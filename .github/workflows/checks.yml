@@ -1,0 +1,51 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main] # also fills the build cache that pull requests read
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GJF_VERSION: 2.0.0
+      GJF_SHA256: c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639
+      RUFF_VERSION: 0.17.8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Java (google-java-format)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gjf.jar" "https://github.com/google/google-java-format/releases/download/v$GJF_VERSION/google-java-format-$GJF_VERSION-all-deps.jar"
+          echo "$GJF_SHA256  $RUNNER_TEMP/gjf.jar" | sha256sum -c
+          "$JAVA_HOME_21_X64/bin/java" -jar "$RUNNER_TEMP/gjf.jar" --dry-run --set-exit-if-changed table/*.java
+      - name: Python (Ruff)
+        if: always()
+        run: pipx run "ruff==$RUFF_VERSION" format --diff .
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build Forge and the table
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: cedh-agents-table # the name Compose gives this image
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: docker compose up -d --no-build
+      - name: Smoke test and scripted checks
+        run: docker compose exec -T table tests/all.sh
