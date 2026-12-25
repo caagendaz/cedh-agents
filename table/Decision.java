@@ -89,11 +89,13 @@ final class Decision {
 
   private void priority(StringBuilder s, List<LegalActions.Act> acts) {
     s.append("You have priority.\n");
-    if (seat.passing.keySpell() != null && Talk.left() > 0)
+    seat.passing.sawTriggers();
+    String fight = Talk.left() > 0 ? seat.passing.fight() : null;
+    if (fight != null)
       s.append("  ")
-          .append(MtgTable.game.getStack().peek().getSourceCard().getName())
+          .append(fight)
           .append(
-              " is a key card. You can talk to the table before you answer: mtg TOKEN say"
+              " You can talk to the table before you answer: mtg TOKEN say"
                   + " \"TEXT\", also with show= or draw (")
           .append(Talk.formatTime(Talk.left()))
           .append(" of talk left for this interaction).\n");
@@ -158,11 +160,20 @@ final class Decision {
             MtgTable.game.getStack().isEmpty()
                 ? " (moves to the next step)"
                 : " (the top of the stack resolves if everyone passes) | resolve = keep passing"
-                    + " until the stack is empty or an opponent adds to it | ignore = pass,"
-                    + " and do not ask again this turn about this same source")
+                    + " until the stack is empty or an opponent casts or activates something"
+                    + " | ignore = pass, and never ask again this game about this same source"
+                    + " (unignore undoes that)")
         .append(
             " | yield = pass for the rest of this turn, attacks included (never skips your own"
-                + " main phase from upkeep) unless an opponent adds to the stack\n");
+                + " main phase from upkeep) unless an opponent casts or activates something"
+                + " | nextturn = pass until your next turn, whatever happens. You still hear table"
+                + " talk; if you say something there, nextturn ends\n"
+                + "  When you cast or activate, you also pass priority. To keep it, end that answer"
+                + " with hold.\n");
+    if (MtgTable.game.getStack().isEmpty()
+        && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me
+        && !seat.passing.ignored().isEmpty())
+      s.append("  You ignore: ").append(seat.passing.ignored()).append("\n");
   }
 
   private void payment(StringBuilder s) {
@@ -427,6 +438,18 @@ final class Decision {
       case "ignore":
         if (top != null) seat.passing.ignore(top);
         break;
+      case "nextturn":
+        seat.passing.untilNextTurn();
+        break;
+      case "unignore":
+        seat.passing.unignore();
+        return stay();
+      case "upkeep:on":
+      case "upkeep:off":
+        seat.passing.upkeeps = t.equals("upkeep:on");
+        return stay();
+      case "hold":
+        return stay();
       default:
         List<LegalActions.Act> m =
             acts.stream().filter(x -> x.tok().equals(t) || x.tok().startsWith(t + ".")).toList();
@@ -445,6 +468,12 @@ final class Decision {
         return null;
     }
     seat.onEdt(pp::passPriority);
+    return null;
+  }
+
+  /** For answers that do not use the priority: shows it again, or goes on with the next answer. */
+  private String stay() {
+    if (seat.queue.isEmpty()) seat.passing.askNext();
     return null;
   }
 

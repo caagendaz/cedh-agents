@@ -8,7 +8,7 @@ def w(
     L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
     H = [
         p0hand,
-        "Force of Will;Swords to Plowshares",
+        "Force of Will;Swords to Plowshares;Silence",
         "Pact of Negation;Lightning Bolt",
         "Snuff Out;Ad Nauseam",
     ]

@@ -1,0 +1,247 @@
+"""passing.py PORT [CLASSES] : checks who is asked for priority and who is passed for, over nine turns. No agents are used."""
+
+import os
+import re
+import sys
+import threading
+
+from drv import *
+
+port = int(sys.argv[1])
+cls = sys.argv[2] if len(sys.argv) > 2 else CP
+
+
+def islands(n):
+    return ";".join(["Island"] * n)
+
+
+HAND = "Sol Ring;Reach Through Mists;Opt;Grizzly Bears;Elvish Mystic;Runeclaw Bear;Runeclaw Bear;Runeclaw Bear;Thassa's Oracle"
+SEATS = [  # hand and board. Kambal triggers on each noncreature spell of an opponent and asks nothing.
+    (HAND, islands(10) + ";Forest" * 8 + ";Soul Warden;Reliquary Tower"),
+    ("Opt", islands(3)),
+    ("Opt;Swan Song", islands(3)),
+    ("Opt", islands(3) + ";Kambal, Consul of Allocation"),
+]
+L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+for i, (hand, board) in enumerate(SEATS):
+    L += [f"p{i}life=60", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
+    L += [f"p{i}library={islands(40)}"]
+state = f"/tmp/cedh-tests/passing{port}.state"
+open(state, "w").write("\n".join(L) + "\n")
+t = T(port, state, cls, opts=["-DmaxTurns=13"])
+ok = []
+seen = {i: [] for i in range(4)}
+talks = {i: [] for i in range(4)}
+did = set()
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    print("ok " if c else "BAD", n, "" if c else str(x)[-1500:], flush=True)
+
+
+def once(k):
+    return k not in did and not did.add(k)
+
+
+class Prompt:
+    """One prompt: its turn, phase, active player, the stack and the name on top of it, and the answer."""
+
+    now = {i: ("", "", "") for i in range(4)}
+
+    def __init__(self, i, r):
+        if m := re.search(r"TURN (\d+) - active: P(\d) - ([^\n]+)", r):
+            Prompt.now[i] = m.groups()
+        self.turn, self.active, self.phase = Prompt.now[i]
+        self.r = r
+        self.last = r.split("--- DECISION")[-1]
+        self.prio = "You have priority" in self.last
+        self.empty = self.prio and "(moves to the next step)" in self.last
+        m = re.search(r"STACK \(top first\):\n((?:\s+[^\[\n]*\[P\d\] [^\n]*\n)+)", r)
+        self.stack = m[1] if m and self.prio and not self.empty else ""
+        self.top = re.search(r"\] ([^\n]*)", self.stack)[1] if self.stack else ""
+        self.answer = None
+
+
+def cast(i, p, name, *rest):
+    m = re.search(r"^  (#\d+\.\d+)  Cast " + re.escape(name), p.last, re.M)
+    if p.empty and m and p.active == str(i) and once((name, p.turn)):
+        return [m[1], "ok", *rest]
+
+
+def p0(p):
+    if p.turn == "5":
+        for c in (
+            ("Sol Ring",),
+            ("Reach Through Mists", "hold"),
+            ("Grizzly Bears",),
+            ("Runeclaw Bear",),
+            ("Elvish Mystic",),
+            ("Thassa's Oracle",),
+        ):
+            if a := cast(0, p, *c):
+                return a
+        if p.empty and once("upkeep"):
+            return ["upkeep:on"]
+    if p.turn in ("9", "13"):
+        return cast(0, p, "Runeclaw Bear")
+
+
+def p1(p):
+    if p.top.startswith(("Grizzly", "Elvish", "Thassa's Oracle -")):
+        return ["yield"]
+    if p.top.startswith("Runeclaw"):
+        return ["ignore"]
+    if p.turn == "6" and p.empty and once("hello"):
+        return ["SAY", "Hello table."]
+    if p.turn == "6" and p.empty and once("draw"):
+        return ["SAY", "draw", "Shall we?"]
+    if p.turn == "10" and p.empty and once("unignore"):
+        return ["unignore"]
+
+
+def p2(p):
+    if p.top and p.turn == "5":
+        return ["nextturn"]
+
+
+def p3(p):
+    if p.top and once("p3 nextturn"):
+        return ["nextturn"]
+
+
+def talk(i, r):
+    talks[i].append(r)
+    if "say agree" in r:
+        return "refuse"
+    return "I hear you." if i == 3 and len(talks[3]) == 1 else "nothing"
+
+
+def seat(i, rule):
+    r = t.wait(i)
+    while r and "GAME OVER" not in r and len(seen[i]) < 200:
+        if "--- TABLE TALK ---" in r:
+            Prompt(i, r)
+            r = t.call(i, "say", talk(i, r))
+        elif "STILL WAITING" in r or "not your decision" in r:
+            r = t.wait(i)
+        else:
+            p = Prompt(i, r)
+            seen[i].append(p)
+            p.answer = rule(p) or (["pass"] if p.prio else passive(r))
+            if p.answer[0] == "SAY":
+                r = t.call(i, "say", *p.answer[1:])
+            else:
+                r = t.act(i, *p.answer)
+
+
+threads = [
+    threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate([p0, p1, p2, p3])
+]
+for x in threads:
+    x.start()
+for x in threads:
+    x.join(280)
+
+
+def tops(i, turn=None):
+    return [p.top for p in seen[i] if p.top and turn in (None, p.turn)]
+
+
+def has(names, start):
+    return any(x.startswith(start) for x in names)
+
+
+def show(i):
+    return [(p.turn, p.phase, p.top[:40], p.answer) for p in seen[i]]
+
+
+def after(i, answer):
+    """The prompt that follows the first one with this answer."""
+    k = next(k for k, p in enumerate(seen[i]) if answer(p.answer))
+    return seen[i][k + 1]
+
+
+check(
+    "caster is not asked about their own new spell",
+    not has(tops(0), ("Grizzly", "Runeclaw")),
+    show(0),
+)
+check(
+    "but is asked again when a trigger above it has resolved",
+    has(tops(0), "Sol Ring") and has(tops(0), "Reach Through Mists"),
+    show(0),
+)
+check(
+    "and is back in the main phase after it",
+    any(p.empty and p.turn == "5" and "Sol Ring#" in p.r for p in seen[0]),
+    show(0),
+)
+z = after(0, lambda a: a[-1] == "hold")
+check(
+    "hold keeps priority, also under an opponent's trigger",
+    z.top.startswith("Whenever an opponent casts")
+    and "Reach Through Mists" in z.stack
+    and "dropped" not in z.r,
+    z.r,
+)
+check(
+    "opponents are asked about a spell",
+    all(any("Sol Ring" in p.stack for p in seen[i]) for i in (1, 2, 3)),
+    show(1),
+)
+
+x = tops(1, "5")
+grizzly = next(k for k, n in enumerate(x) if n.startswith("Grizzly"))
+elvish = next(k for k, n in enumerate(x) if n.startswith("Elvish"))
+check(
+    "yield is stopped by a trigger the first time in a turn, not again",
+    "gain 1 life" in x[grizzly + 1] and x[elvish + 1].startswith("Thassa's Oracle -"),
+    show(1),
+)
+check("yield is stopped by the next spell", has(x, "Runeclaw"), show(1))
+check(
+    "yield is stopped by the trigger that could win",
+    any(n.startswith("When") and "Oracle" in n for n in x),
+    show(1),
+)
+
+check(
+    "ignore lasts into later turns",
+    not has(tops(1, "9"), "Runeclaw") and has(tops(3, "9"), "Runeclaw"),
+    show(1),
+)
+check(
+    "what is ignored is listed",
+    any("You ignore: " in p.r and "Runeclaw Bear" in p.r for p in seen[1] if p.turn == "10"),
+    show(1),
+)
+check("unignore works", has(tops(1, "13"), "Runeclaw"), show(1))
+
+z = after(2, lambda a: a == ["nextturn"])
+check(
+    "nextturn passes until the next turn, even with a usable answer",
+    z.turn == "7" and z.active == "2" and any("Swan Song" in p.r for p in seen[2] if p.turn == "5"),
+    show(2),
+)
+check("and shows what was missed", "Thassa's Oracle" in z.r, z.r)
+check(
+    "nextturn players still hear table talk",
+    any("Hello table." in r for r in talks[2]) and any("Open vote" in r for r in talks[2]),
+    talks[2],
+)
+z = after(3, lambda a: a == ["nextturn"])
+check("saying something there ends nextturn", z.turn == "6" and z.prio, show(3))
+
+
+def upkeeps(i):
+    return {p.turn for p in seen[i] if "Upkeep" in p.phase and p.active != str(i) and p.empty}
+
+
+check("opponents' upkeeps are skipped", not any(upkeeps(i) for i in (1, 2, 3)), show(1))
+check("upkeep:on asks there", {"6", "7", "8"} <= upkeeps(0), show(0))
+log = open(t.out + "/transcript.log").read()
+check("no faults", not re.search("HARNESS|TIMED|ngine error", log))
+print("PASS" if all(ok) else "FAIL", flush=True)
+t.close()
+os._exit(0 if all(ok) else 1)

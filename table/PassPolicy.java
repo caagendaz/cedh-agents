@@ -1,15 +1,19 @@
+import forge.game.*;
 import forge.game.card.*;
 import forge.game.combat.*;
 import forge.game.phase.*;
+import forge.game.player.*;
 import forge.game.spellability.*;
 import java.util.*;
+import java.util.stream.*;
 
 /** Decides when one player is asked for priority, and when the table passes for them. */
 final class PassPolicy {
   enum Kind {
     NONE,
     RESOLVE,
-    YIELD
+    YIELD,
+    NEXT_TURN
   }
 
   /**
@@ -18,51 +22,25 @@ final class PassPolicy {
    */
   record Mode(Kind kind, PhaseType phase, int turn, int stackMark) {}
 
-  private static final Mode NONE = new Mode(Kind.NONE, null, -1, 0);
-
-  private static final Set<String> KEY =
-      Set.of(
-          "Ad Nauseam",
-          "Necropotence",
-          "Necrodominance",
-          "Thassa's Oracle",
-          "Demonic Consultation",
-          "Tainted Pact",
-          "Doomsday",
-          "Enter the Infinite",
-          "Underworld Breach",
-          "Brain Freeze",
-          "Grinding Station",
-          "Yawgmoth's Will",
-          "Mnemonic Betrayal",
-          "Final Fortune",
-          "Last Chance",
-          "Finale of Devastation",
-          "Rhystic Study",
-          "Insidious Dreams",
-          "Oboro Breezecaller",
-          "Beseech the Mirror",
-          "Wheel of Fortune",
-          "Intuition",
-          "Silence",
-          "Grand Abolisher",
-          "Ranger-Captain of Eos",
-          "Seedborn Muse",
-          "Nyxbloom Ancient",
-          "Freed from the Real",
-          "Basalt Monolith",
-          "Pili-Pala",
-          "Chord of Calling",
-          "Eldritch Evolution",
-          "Temporal Trespass",
-          "Vibrance",
-          "Borne Upon a Wind");
+  static final Mode NONE = new Mode(Kind.NONE, null, -1, 0);
 
   private final Seat seat;
   volatile Mode mode = NONE;
-  private final Set<String> ignored = new HashSet<>();
-  private int ignoredTurn = -1;
-  private final Set<String> keyAsked = new HashSet<>();
+
+  /** Sources this player does not want to be asked about, for the whole game. */
+  private final Set<String> ignored = new LinkedHashSet<>();
+
+  /** Triggers this player has seen on the stack, as turn|source. */
+  private final Set<String> triggersSeen = new HashSet<>();
+
+  /** Whether this player wants to be asked in opponents' upkeeps. */
+  boolean upkeeps;
+
+  /** The newest item of their own on the stack that this player has passed or held priority for. */
+  private int ownSeen;
+
+  /** The stack during which this player was last asked because of a fight. */
+  private int fightAsked = -1;
 
   /** Whether the next priority must be shown whatever it offers. */
   private boolean mustAsk;
@@ -79,6 +57,11 @@ final class PassPolicy {
     mode = now(Kind.YIELD);
   }
 
+  /** Passes without being asked until this player's next turn. */
+  void untilNextTurn() {
+    mode = now(Kind.NEXT_TURN);
+  }
+
   private Mode now(Kind k) {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     return new Mode(k, ph.getPhase(), ph.getTurn(), oppStackMax());
@@ -86,56 +69,84 @@ final class PassPolicy {
 
   /** Whether they passed for the rest of this turn. */
   boolean yielding() {
-    return mode.kind == Kind.YIELD && mode.turn == MtgTable.game.getPhaseHandler().getTurn();
+    return (mode.kind == Kind.YIELD || mode.kind == Kind.NEXT_TURN)
+        && mode.turn == MtgTable.game.getPhaseHandler().getTurn();
   }
 
-  /** Passes without asking for the rest of the turn when this source is on top of the stack. */
+  /** From now on, passes without asking when this source is on top of the stack. */
   void ignore(SpellAbilityStackInstance si) {
     ignored.add(key(si));
   }
 
-  /** Forgets every standing order to pass. */
-  void reset() {
-    mode = NONE;
+  void unignore() {
     ignored.clear();
   }
 
-  /** The same, and shows the next priority whatever it offers. */
+  /** The ignored sources for the prompt, or an empty text. */
+  String ignored() {
+    return ignored.stream().map(k -> k.replace('|', ' ')).collect(Collectors.joining("; "));
+  }
+
+  /** Shows the next priority whatever it offers. */
   void askNext() {
-    reset();
+    mode = NONE;
     mustAsk = true;
   }
 
-  /** Lets a card that was taken back count as new when it is cast again. */
-  void forgetKeyCard(String card) {
-    keyAsked.removeIf(k -> k.endsWith("|" + card));
+  /**
+   * What a player says at the table can lead to a deal, so it ends nextturn. A takeback agreed in
+   * the same conversation must not bring it back.
+   */
+  void spoke() {
+    if (mode.kind != Kind.NEXT_TURN) return;
+    mode = NONE;
+    Takeback t = Takeback.last;
+    if (t != null) t.forgetMode(seat);
+  }
+
+  /** Lets the next fight count as new, because a spell was taken back. */
+  void forgetFight() {
+    fightAsked = -1;
+  }
+
+  /** Remembers the triggers this player has now been shown on the stack. */
+  void sawTriggers() {
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.isTrigger()) triggersSeen.add(turnKey(si));
+  }
+
+  private String turnKey(SpellAbilityStackInstance si) {
+    return MtgTable.game.getPhaseHandler().getTurn() + "|" + key(si);
   }
 
   /** Null if this priority should be passed without asking; otherwise the actions on offer. */
   List<LegalActions.Act> priorityActions() {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     int turn = ph.getTurn();
-    if (ignoredTurn != turn) {
-      ignored.clear();
-      ignoredTurn = turn;
-    }
-    if (mustAsk) {
+    boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
+    boolean justPlayed = justPlayed();
+    if (mustAsk || "hold".equals(seat.queue.peek())) {
       mustAsk = false;
       mode = NONE;
       return seat.actions.acts();
     }
-    boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
+    // Tournament rule 4.2: who adds to the stack also passes priority, unless they say they hold
+    // it.
+    if (justPlayed && Loop.current == null && seat.queue.isEmpty()) return null;
     if (mode.kind == Kind.YIELD
         && mine
         && empty
         && ph.getPhase() == PhaseType.MAIN1
         && mode.phase != null
         && mode.phase.isBefore(PhaseType.MAIN1)) mode = NONE;
-    if (mode.kind == Kind.YIELD && mode.turn != turn || mode.kind == Kind.RESOLVE && empty)
-      mode = NONE;
-    if (mode.kind == Kind.YIELD && (empty || oppStackMax() <= mode.stackMark)) return null;
-    if (mode.kind == Kind.RESOLVE && oppStackMax() <= mode.stackMark) return null;
-    if (!empty && ignored.contains(key(MtgTable.game.getStack().peek()))) return null;
+    if (mode.kind == Kind.YIELD && mode.turn != turn
+        || mode.kind == Kind.RESOLVE && empty
+        || mode.kind == Kind.NEXT_TURN && mine && mode.turn != turn) mode = NONE;
+    if (mode.kind == Kind.NEXT_TURN) return null;
+    if (mode.kind == Kind.YIELD && empty) return null;
+    if (mode.kind != Kind.NONE && !stirred()) return null;
+    if (!empty && ignored.contains(key(MtgTable.game.getStack().peek())) && !Loop.stopping(seat))
+      return null;
     if (empty) {
       PhaseType p = ph.getPhase();
       if (mine) {
@@ -152,7 +163,7 @@ final class PassPolicy {
                             && CardText.costOf(x.sa())
                                 .toLowerCase()
                                 .contains("unblocked attacker")))) return null;
-      } else if (p != PhaseType.UPKEEP
+      } else if (!(p == PhaseType.UPKEEP && upkeeps)
           && p != PhaseType.END_OF_TURN
           && !(p == PhaseType.COMBAT_DECLARE_ATTACKERS && attacked())) return null;
     }
@@ -166,8 +177,10 @@ final class PassPolicy {
                 !x.mana()
                     && x.no() == null
                     && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols)));
-    String key = keySpell();
-    if (key != null && Talk.left() > 0 && keyAsked.add(turn + "|" + key)) any = true;
+    if (fightAsked != StackWatch.stackNo && Talk.left() > 0 && fight() != null) {
+      fightAsked = StackWatch.stackNo;
+      any = true;
+    }
     Takeback tk = Takeback.last;
     if (tk != null
         && tk.hits(seat)
@@ -180,21 +193,87 @@ final class PassPolicy {
   }
 
   /**
-   * Set if the top of the stack is an opponent's card that often decides the game. Every opponent
-   * is then asked once, even with nothing to cast, so that anyone can talk or bluff.
+   * True once for each spell or ability of their own, if this player finds it on top of the stack
+   * at their first priority after it. With a trigger above it they are asked as usual, both then
+   * and when that has resolved.
    */
-  String keySpell() {
+  private boolean justPlayed() {
+    SpellAbilityStackInstance own = null;
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.getActivatingPlayer() == seat.me
+          && !si.isTrigger()
+          && (own == null || si.getId() > own.getId())) own = si;
+    if (own == null || own.getId() <= ownSeen) return false;
+    ownSeen = own.getId();
+    return own == MtgTable.game.getStack().peek();
+  }
+
+  /**
+   * True if an opponent has cast or activated something since this player's resolve or yield. A
+   * trigger counts only if it targets this player or something of theirs, or if they have not seen
+   * it this turn.
+   */
+  private boolean stirred() {
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.getActivatingPlayer() != seat.me
+          && si.getId() > mode.stackMark
+          && (!si.isTrigger() || targets(si, seat.me) || !triggersSeen.contains(turnKey(si))))
+        return true;
+    return false;
+  }
+
+  /** True if this targets the player, or a spell, ability or permanent of theirs. */
+  static boolean targets(SpellAbilityStackInstance si, Player p) {
     try {
-      if (MtgTable.game.getStack().isEmpty()) return null;
-      SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
-      return si.getActivatingPlayer() != seat.me
-              && si.getSourceCard() != null
-              && KEY.contains(si.getSourceCard().getName())
-          ? key(si)
-          : null;
+      for (TargetChoices t : si.getSpellAbility().getAllTargetChoices())
+        for (GameObject o : t)
+          if (o == p
+              || o instanceof Card c && c.getController() == p
+              || o instanceof SpellAbility a && a.getActivatingPlayer() == p) return true;
     } catch (RuntimeException e) {
-      return null;
     }
+    return false;
+  }
+
+  /**
+   * Says so if an opponent has just answered another player, who may be this one: with a spell on
+   * top of the other's spell, or with anything that targets something of theirs on the stack.
+   * Everyone is then asked once, even with nothing to cast, so that they can talk or bluff. The
+   * whole table can see a fight, so asking gives no hand away.
+   */
+  String fight() {
+    try {
+      List<SpellAbilityStackInstance> l = new ArrayList<>();
+      for (SpellAbilityStackInstance si : MtgTable.game.getStack()) l.add(si);
+      while (!l.isEmpty() && l.get(0).isTrigger()) l.remove(0);
+      if (l.isEmpty()) return null;
+      SpellAbilityStackInstance top = l.get(0);
+      if (top.getActivatingPlayer() == seat.me) return null;
+      for (SpellAbilityStackInstance si : l.subList(1, l.size()))
+        if (si.getActivatingPlayer() != top.getActivatingPlayer()
+            && (top.isSpell() && si.isSpell() || aims(top, si)))
+          return "P"
+              + MtgTable.seatOf(top.getActivatingPlayer())
+              + (aims(top, si) ? " has answered P" : " has responded to P")
+              + MtgTable.seatOf(si.getActivatingPlayer())
+              + "'s "
+              + si.getSourceCard().getName()
+              + " with "
+              + top.getSourceCard().getName()
+              + ".";
+    } catch (RuntimeException e) {
+    }
+    return null;
+  }
+
+  /** True if a targets b, which is lower on the stack. */
+  private static boolean aims(SpellAbilityStackInstance a, SpellAbilityStackInstance b) {
+    for (TargetChoices t : a.getSpellAbility().getAllTargetChoices())
+      for (GameObject o : t)
+        if (o instanceof SpellAbility x
+            && x.getHostCard() == b.getSourceCard()
+            && x.getActivatingPlayer() == b.getActivatingPlayer()) return true;
+    return false;
   }
 
   private String key(SpellAbilityStackInstance si) {

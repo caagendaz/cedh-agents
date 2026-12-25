@@ -1,4 +1,3 @@
-import forge.game.*;
 import forge.game.card.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
@@ -61,15 +60,15 @@ final class Takeback {
   boolean hits(Seat s) {
     try {
       for (SpellAbilityStackInstance i : MtgTable.game.getStack())
-        if (i.getId() == si)
-          for (TargetChoices t : i.getSpellAbility().getAllTargetChoices())
-            for (GameObject o : t)
-              if (o == s.me
-                  || o instanceof Card c && c.getController() == s.me
-                  || o instanceof SpellAbility a && a.getActivatingPlayer() == s.me) return true;
+        if (i.getId() == si) return PassPolicy.targets(i, s.me);
     } catch (RuntimeException e) {
     }
     return false;
+  }
+
+  /** Does not give this player back their way of passing when the spell is taken back. */
+  void forgetMode(Seat s) {
+    modes.put(s, PassPolicy.NONE);
   }
 
   /** Why this player cannot ask for the last spell to be taken back now, or null if they can. */
@@ -121,7 +120,7 @@ final class Takeback {
     last = null;
     done.add(turn + "|" + cardId);
     for (Seat q : MtgTable.SEATS.values()) {
-      q.passing.forgetKeyCard(card);
+      q.passing.forgetFight();
       if (q != caster) q.passing.mode = modes.get(q);
     }
     caster.startOver();

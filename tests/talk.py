@@ -54,7 +54,11 @@ if st == "draw":
     A = bg(t.act, 0, key(r0, card), "ok")
     W[0][0].join(60)
     r1 = W[0][1]["r"]
-    check("P1 asked about key spell with uncastable FoW", "key card" in r1, r1)
+    check(
+        "P1 is asked, with an uncastable FoW",
+        re.search(r"cannot pay or target[^\n]*Force of Will", r1),
+        r1,
+    )
     x = t.call(1, "say", "show=Pact of Negation", "hi")
     check("cannot show card not held", "you have no Pact" in x, x)
     x = t.call(2, "say", "hello") if False else ""

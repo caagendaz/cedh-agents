@@ -46,17 +46,25 @@ S = {  # hands and boards per seat
             0: ("Swan Song", "City of Brass;Lotus Petal"),
         },
     ),
-    "cmdr": (0, {0: ("", "Island;Forest;Sol Ring"), 1: ("", "Rhystic Study;Island")}),
+    "cmdr": (
+        0,
+        {0: ("", "Island;Forest;Sol Ring"), 1: ("", "Rhystic Study;Island"), 2: ("Opt", "Island")},
+    ),
     "bolt": (0, {0: ("Lightning Bolt", "Mountain"), 1: ("", "Birds of Paradise")}),
     "respond": (
         1,
-        {1: ("Rhystic Study;Swan Song", UU + ";Island"), 0: ("Fierce Guardianship", TH)},
+        {
+            1: ("Rhystic Study;Swan Song", UU + ";Island"),
+            0: ("Fierce Guardianship", TH),
+            2: ("Opt", "Island"),
+        },
     ),
-    "land": (0, {0: ("Island;Ponder", "Island"), 1: ("", "Rhystic Study")}),
-    "stale": (0, {0: ("Rhystic Study", UU), 1: ("Sol Ring", "Island")}),
-    "key": (0, {0: ("Thassa's Oracle", "Island;Island"), 1: ("", "Island")}),
+    "land": (0, {0: ("Island;Ponder", "Island"), 1: ("", "Rhystic Study"), 2: ("Opt", "Island")}),
+    "stale": (0, {0: ("Rhystic Study", UU), 1: ("Opt;Sol Ring", "Island")}),
+    "key": (0, {0: ("Thassa's Oracle", "Island;Island"), 1: ("Opt", "Island")}),
 }
 S["again"] = (1, {**S["free"][1], 1: ("Rhystic Study;Swan Song", UU + ";Island")})
+S["nextturn"] = (1, {**S["free"][1], 2: ("Opt", "Island"), 3: ("Opt", "Island")})
 S.update(refuse=S["free"], silent=S["free"])
 t = T(
     port,
@@ -188,7 +196,7 @@ def asker(r):
     return play("Rhystic Study", r, "ok")
 
 
-if case in ("free", "refuse", "silent", "again", "respond"):
+if case in ("free", "refuse", "silent", "again", "respond", "nextturn"):
     F = {0: counterer("Fierce Guardianship", ["s0"]), 1: asker}
 if case == "pitch":
     F = {0: counterer("Force of Will", []), 1: asker}
@@ -229,6 +237,18 @@ def targeting(r):  # choose the Rhystic spell as target when the engine asks
 
 
 F[0] = targeting
+if case == "nextturn":  # P2 and P3 send nextturn before the spell, then only P2 speaks
+
+    def passer(i):
+        def f(r):
+            if prio(r) and "STACK" in r and once(f"next{i}"):
+                return ("act", "nextturn")
+            if i == 2 and "--- TABLE TALK ---" in r and once("spoke"):
+                return ("say", "Let them have it.")
+
+        return f
+
+    F.update({2: passer(2), 3: passer(3)})
 if case == "respond":
 
     def f1(r):
@@ -249,7 +269,13 @@ if case == "respond":
     F[1] = f1
 
     def f2(r):
-        if prio(r) and "swan" in st and once("late"):
+        if (
+            prio(r)
+            and "swan" in st
+            and "STACK" in r
+            and "Swan Song" not in r.split("STACK")[-1]
+            and once("late")
+        ):
             st["later"] = t.call(2, "say", "takeback", "hm")
             return None
 
@@ -266,7 +292,7 @@ while time.time() < end:
 done.set()
 print(open(t.out + "/talk.log").read() if os.path.exists(t.out + "/talk.log") else "no talk")
 chk = re.findall(r"TAKEBACK.*", L)
-if case in ("free", "pitch", "brass", "cmdr", "bolt", "again", "key", "land"):
+if case in ("free", "pitch", "brass", "cmdr", "bolt", "again", "key", "land", "nextturn"):
     a = st.get("after", "")
     check("caster has priority again", a, (R[0][-3:], R[1][-3:]))
     check(
@@ -301,12 +327,20 @@ if case == "again":
     )
     check("no offer shown", CAN not in st.get("r3", "x" + CAN))
 if case == "stale":
-    check("P1 was asked about the key card", any("is a key card" in x for x in R[1]), R[1])
+    check("P1 was asked about the spell", any("STACK" in x and prio(x) for x in R[1]), R[1])
     check(
         "P1 gets to play turn 6",
         any("TURN 6" in x and "Cast Sol Ring" in x and "You have priority" in x for x in R[1]),
         R[1][-3:],
     )
+if case == "nextturn":
+
+    def asked(i):  # after the takeback, in P1's turn
+        n = next((k for k, x in enumerate(R[i]) if x == ">> act nextturn"), len(R[i]))
+        return [x for x in R[i][n + 1 :] if prio(x) and "TURN 5" in x]
+
+    check("P2 spoke, so their nextturn stays ended after the takeback", asked(2), R[2])
+    check("P3 kept quiet, so theirs goes on", "next3" in st and not asked(3), R[3])
 if case == "respond":
     check("late ask refused", "Nothing was said" in st.get("later", ""), st)
 print(

@@ -64,7 +64,8 @@ final class Loop {
     body = Decision.times(t.subList(i, t.size()));
     if (body.isEmpty()) return "Give the answers of one repetition after the count.";
     for (String b : body)
-      if (b.matches("x\\d+|loop|yield|ignore")) return "'" + b + "' cannot be used inside a loop.";
+      if (b.matches("x\\d+|loop|yield|ignore|unignore|nextturn|hold|upkeep:.*"))
+        return "'" + b + "' cannot be used inside a loop.";
     java.util.regex.Matcher m =
         java.util.regex.Pattern.compile("#(\\d+)").matcher(String.join(" ", body));
     while (m.find()) keepIds.add(m.group(1));
@@ -202,6 +203,12 @@ final class Loop {
   }
 
   // votes
+  /** True while this player has a repetition to act in, because they stopped the loop there. */
+  static boolean stopping(Seat s) {
+    Loop l = current;
+    return l != null && l.stoppers.contains(s);
+  }
+
   /** An agreeing player passes only until an opponent of the owner acts. Then everyone is asked. */
   boolean passes(Seat s) {
     return run
@@ -378,7 +385,7 @@ final class Loop {
         for (var e : votes.entrySet())
           if (e.getValue() == done) {
             stoppers.add(e.getKey());
-            e.getKey().passing.reset();
+            e.getKey().passing.mode = PassPolicy.NONE;
           }
       if (run) {
         owner.queue.addAll(body);

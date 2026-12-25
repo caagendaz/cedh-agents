@@ -251,6 +251,7 @@ final class Talk {
       out.add("P" + s.idx + " does not take up " + c.offer.what + ".");
       counts = true;
     }
+    if (!text.isEmpty() || !show.isEmpty()) s.passing.spoke();
     if (kind.equals("leave")) c.gone.add(s);
     else if (!quiet) c.gone.remove(s);
     boolean n = counts;
