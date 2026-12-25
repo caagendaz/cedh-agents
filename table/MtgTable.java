@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.locks.LockSupport;
 
 /**
  * Four-seat Commander table. Each seat is driven over local HTTP with a secret token and is shown
@@ -147,7 +148,14 @@ public class MtgTable {
       hm.startMatch(r, EnumSet.of(GameType.Commander), ps, guis, null);
       game = hm.getGame();
       game.subscribeToEvents(new StackWatch());
+      // For tests only: a slow machine, on which Forge shows each prompt this long after opening
+      // it.
+      int stall = Integer.getInteger("devStallMs", 0);
       for (Seat s : SEATS.values()) {
+        if (stall > 0)
+          s.pc
+              .getInputQueue()
+              .addObserver((q, x) -> LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(stall)));
         Thread t = new Thread(s::pump, "seat" + s.idx);
         t.setDaemon(true);
         t.start();

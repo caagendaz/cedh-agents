@@ -15,6 +15,7 @@ docker compose run --rm --build test python3 tests/talk.py agree 8203          #
 docker compose run --rm --build test python3 tests/blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
 docker compose run --rm --build test python3 tests/choices.py 8205             # "ok" and "no" never pick a card you did not name
 docker compose run --rm --build test python3 tests/copies.py 8214              # a copy keeps its target unless you pick another
+docker compose run --rm --build test python3 tests/stall.py 8216              # a slow machine: no answer is used on a prompt that Forge has not shown yet
 docker compose run --rm --build test python3 tests/combat.py 8206              # damage to several blockers, deathtouch, trample
 docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, text with @, an engine crash
 docker compose run --rm --build test python3 tests/dialogs.py 8208             # questions show and allow what Forge's own window does

@@ -128,10 +128,14 @@ final class Seat {
     } else Thread.sleep(ms);
   }
 
+  /**
+   * The open prompt, once Forge has shown it. Forge opens a prompt first and sends its text and
+   * buttons later, so until then they are those of the prompt before.
+   */
   private Input settled() throws InterruptedException {
     if (!edt.isDone()) return null;
     Input in = pc.getInputQueue().getInput();
-    if (in == null) return null;
+    if (in == null || gui.shown != in) return null;
     if (in instanceof InputPayMana pm && pm.isActivatingManaAbility()) return null;
     for (int i = 0; i < (quick() && in instanceof InputPassPriority ? 1 : 2); i++) {
       CompletableFuture<Void> f = new CompletableFuture<>();
