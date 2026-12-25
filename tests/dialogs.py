@@ -1,6 +1,8 @@
 """dialogs.py PORT [CLASSES] : checks that questions show what Forge's own window shows and keep its limits. No agents are used."""
 
-import sys, re
+import re
+import sys
+
 from drv import *
 
 port = int(sys.argv[1])

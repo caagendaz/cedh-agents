@@ -1,6 +1,8 @@
 """combat.py PORT [CLASSES] : checks how combat damage is assigned when several creatures block. No agents are used."""
 
-import sys, re
+import re
+import sys
+
 from drv import *
 
 port = int(sys.argv[1])

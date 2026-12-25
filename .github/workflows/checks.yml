@@ -10,25 +10,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  format:
+  pre-commit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      GJF_VERSION: 2.0.0
-      GJF_SHA256: c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639
-      RUFF_VERSION: 0.17.8
+      PRE_COMMIT_VERSION: 4.7.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Java (google-java-format)
-        run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gjf.jar" "https://github.com/google/google-java-format/releases/download/v$GJF_VERSION/google-java-format-$GJF_VERSION-all-deps.jar"
-          echo "$GJF_SHA256  $RUNNER_TEMP/gjf.jar" | sha256sum -c
-          "$JAVA_HOME_21_X64/bin/java" -jar "$RUNNER_TEMP/gjf.jar" --dry-run --set-exit-if-changed table/*.java
-      - name: Python (Ruff)
+          fetch-depth: 0 # the secret scan reads every commit
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml', '.github/google_java_format.py') }}
+      - name: Format and lint
+        run: pipx run "pre-commit==$PRE_COMMIT_VERSION" run --all-files --show-diff-on-failure
+      - name: Secrets in any commit
         if: always()
-        run: pipx run "ruff==$RUFF_VERSION" format --diff .
+        run: pipx run "pre-commit==$PRE_COMMIT_VERSION" run --hook-stage manual gitleaks-history
 
   test:
     runs-on: ubuntu-24.04

@@ -1,5 +1,10 @@
-import subprocess, re, sys, os, time, threading, signal
 import glob
+import os
+import re
+import signal
+import subprocess
+import threading
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORGE = os.environ.get("FORGE_DIR", ROOT + "/forge")
@@ -104,7 +109,7 @@ def passive(r):
     if "Answer with one number" in d:
         return ["1" if "Yes" in d and "No" in d else "0"]
     if "  ok =" not in d:
-        m = re.search(r"^  ((?:#\d+|p\d))", d, re.M)
+        m = re.search(r"^  ((?:#\d+|p\d))", d, re.MULTILINE)
         return [m[1]] if m else ["cancel"]
     return ["ok"]
 

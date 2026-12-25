@@ -1,6 +1,8 @@
 """choices.py PORT [CLASSES] : checks that "ok" and "no" never pick a card the player did not name. No agents are used."""
 
-import sys, re, threading
+import re
+import sys
+
 from drv import *
 
 port = int(sys.argv[1])

@@ -47,7 +47,7 @@ def last(r):
 
 
 def castable(r, name):
-    m = re.search(r"^  (#\d+\.0)  Cast " + name, last(r), re.M)
+    m = re.search(r"^  (#\d+\.0)  Cast " + name, last(r), re.MULTILINE)
     return m and m[1]
 
 
@@ -66,7 +66,7 @@ def answer(i, r):
         return [k]
     if "You have priority" in d:
         return ["pass"]
-    m = re.search(r"^  (s\d+) ", d, re.M)
+    m = re.search(r"^  (s\d+) ", d, re.MULTILINE)
     return [m[1]] if m else passive(r)
 
 
@@ -99,7 +99,7 @@ WHY = "P1 has answered P0's Night's Whisper with Counterspell. You can talk to t
 
 
 def on_stack(name, prompts):
-    return [r for r in prompts if re.search(r"^   s\d+ \[P\d\] " + name, r, re.M)]
+    return [r for r in prompts if re.search(r"^   s\d+ \[P\d\] " + name, r, re.MULTILINE)]
 
 
 for i in (2, 3):

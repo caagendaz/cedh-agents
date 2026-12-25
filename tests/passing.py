@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import threading
+from typing import ClassVar
 
 from drv import *
 
@@ -47,7 +48,7 @@ def once(k):
 class Prompt:
     """One prompt: its turn, phase, active player, the stack and the name on top of it, and the answer."""
 
-    now = {i: ("", "", "") for i in range(4)}
+    now: ClassVar = {i: ("", "", "") for i in range(4)}
 
     def __init__(self, i, r):
         if m := re.search(r"TURN (\d+) - active: P(\d) - ([^\n]+)", r):
@@ -64,7 +65,7 @@ class Prompt:
 
 
 def cast(i, p, name, *rest):
-    m = re.search(r"^  (#\d+\.\d+)  Cast " + re.escape(name), p.last, re.M)
+    m = re.search(r"^  (#\d+\.\d+)  Cast " + re.escape(name), p.last, re.MULTILINE)
     if p.empty and m and p.active == str(i) and once((name, p.turn)):
         return [m[1], "ok", *rest]
 

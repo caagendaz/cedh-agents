@@ -1,4 +1,6 @@
 # loops.py PORT CASE [CLASSES] : checks one loop case and prints PASS or FAIL
+import sys
+
 from drv import *
 
 port, case, cls = int(sys.argv[1]), sys.argv[2], (sys.argv + [CP])[3]

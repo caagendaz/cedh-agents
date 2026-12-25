@@ -43,7 +43,9 @@ def answer_question(d):
         return str(random.randint(low, min(high, low + 4)))
     if m := re.search(r"\((\d+) options, too many to list", d):
         return str(random.randrange(int(m[1])))
-    options = re.findall(r"^  (\d+): ", d, re.M) or re.findall(r"(?:^  |; )(\d+) ", d, re.M)
+    options = re.findall(r"^  (\d+): ", d, re.MULTILINE) or re.findall(
+        r"(?:^  |; )(\d+) ", d, re.MULTILINE
+    )
     if m := re.search(r"Answer with (\d+)( to (\d+))? numbers", d):
         n = random.randint(int(m[1]), int(m[3] or m[1]))
         return ",".join(random.sample(options, n)) or "none"
@@ -57,7 +59,7 @@ def choose(prompt):
     if a := answer_question(d):
         return a
     if "You have priority" in d:
-        actions = re.findall(r"^  (#\d+\.\d+) ", d, re.M)
+        actions = re.findall(r"^  (#\d+\.\d+) ", d, re.MULTILINE)
         if actions and random.random() < 0.75:
             return random.choice(actions)
         return random.choice(["pass", "pass", "pass", "resolve", "yield", "ignore", "nextturn"])
@@ -73,7 +75,7 @@ def choose(prompt):
         return "cancel" if can_cancel else random.choice(list("wubrgc") + sources)
     if "  ok = finish declaring" in d and random.random() < 0.5:
         return "ok"
-    listed = re.findall(r"^  (#\d+|p\d|s\d+) ", d, re.M)
+    listed = re.findall(r"^  (#\d+|p\d|s\d+) ", d, re.MULTILINE)
     options = ["ok"] * can_ok + ["cancel"] * can_cancel
     if listed:
         options += [random.choice(listed)] * 2

@@ -1,4 +1,8 @@
-import sys, re, time, threading
+import re
+import sys
+import threading
+import time
+
 from drv import *
 
 case, port = sys.argv[1], int(sys.argv[2])
@@ -35,7 +39,7 @@ def bg(f, *a):
 
 
 def key(r, n):
-    return re.search(r"^  (#\d+\.0)  .*" + n, r, re.M)[1]
+    return re.search(r"^  (#\d+\.0)  .*" + n, r, re.MULTILINE)[1]
 
 
 def start(i):

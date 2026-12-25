@@ -30,7 +30,7 @@ Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they rep
 docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
 
-After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. The Java code is formatted with [google-java-format](https://github.com/google/google-java-format) 2.0.0, and the Python code with `ruff format` (Ruff 0.17.8). GitHub checks the formatting and runs `tests/all.sh` on every pull request.
+After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. GitHub runs the [pre-commit](https://pre-commit.com) checks and `tests/all.sh` on every pull request.
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
@@ -41,6 +41,18 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
 | `tests/` | Scripted checks of the table, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+
+### Before you commit
+
+Install the hooks once in each clone. They need Python, [uv](https://docs.astral.sh/uv/) or another way to install pre-commit, and nothing else. The first run downloads the tools.
+
+```bash
+uv tool install pre-commit
+pre-commit install --allow-missing-config   # the flag lets you still commit on branches older than the hooks
+pre-commit run --all-files                  # checks every file, not only the ones you commit
+```
+
+They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
 
 ### Repeat the start of a game
 

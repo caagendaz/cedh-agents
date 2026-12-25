@@ -1,6 +1,11 @@
 """takeback.py CASE PORT [CLASSES] : scripted checks of spell takebacks. Each seat follows a small rule; no agents are used."""
 
-import sys, re, time, threading, os
+import os
+import re
+import sys
+import threading
+import time
+
 from drv import *
 
 case, port = sys.argv[1], int(sys.argv[2])
@@ -93,7 +98,7 @@ def prio(r):
 
 
 def key(r, n):
-    m = re.search(r"^  (#\d+\.\d+)  Cast " + n, r, re.M)
+    m = re.search(r"^  (#\d+\.\d+)  Cast " + n, r, re.MULTILINE)
     return m and m[1]
 
 
@@ -166,9 +171,9 @@ def counterer(name, rest):  # P0 casts NAME on Rhystic, once; then talks per cas
             and "cast " + name not in st
             and "Rhystic Study" in r.split("STACK")[-1]
             and "STACK" in r
+            and once("petal")
         ):
-            if once("petal"):
-                return ("act", re.search(r"(#\d+\.m\d+) Lotus Petal", r)[1], "u")
+            return ("act", re.search(r"(#\d+\.m\d+) Lotus Petal", r)[1], "u")
         if "STACK" in r or "[P1] Rhystic" in r or "Rhystic Study" in r:
             return play(name, r, *rest)
 
@@ -216,8 +221,8 @@ if case in ("cmdr", "bolt", "land", "key"):
             return ("act", "pass")
         if case == "land" and prio(r) and "cast " + nm not in st and once("land"):
             return ("act", re.search(r"(#\d+\.0)  Play land Island", r)[1])
-        if case == "bolt" and "cast " + nm in st and re.search(r"^  #\d+ Birds", r, re.M):
-            return ("act", re.search(r"^  (#\d+) Birds", r, re.M)[1])
+        if case == "bolt" and "cast " + nm in st and re.search(r"^  #\d+ Birds", r, re.MULTILINE):
+            return ("act", re.search(r"^  (#\d+) Birds", r, re.MULTILINE)[1])
         return play(nm, r, *({"cmdr": ["ok"]}.get(case, ["ok"] if case != "bolt" else [])))
 
     F = {0: p0, (2 if case in ("cmdr", "land") else 1): asker}
@@ -228,7 +233,7 @@ _c = F.get(0)
 
 def targeting(r):  # choose the Rhystic spell as target when the engine asks
     d = r.split("--- DECISION")[-1]
-    m = re.search(r"^  (s\d+) .*Rhystic", d, re.M)
+    m = re.search(r"^  (s\d+) .*Rhystic", d, re.MULTILINE)
     if m:
         return ("act", m[1])
     if "Choose an ability" in d or "alternative" in d.lower():
@@ -261,7 +266,7 @@ if case == "respond":
             st["p1"] = r
             return ("act", key(r, "Swan Song"))
         d = r.split("--- DECISION")[-1]
-        m = re.search(r"^  (s\d+) .*Fierce", d, re.M)
+        m = re.search(r"^  (s\d+) .*Fierce", d, re.MULTILINE)
         if m:
             return ("act", m[1])
         return play("Rhystic Study", r, "ok")
@@ -277,7 +282,7 @@ if case == "respond":
             and once("late")
         ):
             st["later"] = t.call(2, "say", "takeback", "hm")
-            return None
+            return
 
     F[2] = f2
 _ = [threading.Thread(target=seat, args=(i, F.get(i)), daemon=True).start() for i in range(4)]

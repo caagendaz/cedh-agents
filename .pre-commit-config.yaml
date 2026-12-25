@@ -1,0 +1,59 @@
+# Setup and use: see "Before you commit" in README.md. To raise the versions, run `pre-commit autoupdate --freeze`.
+# records/ is kept as it was when those games were played. Only the secret scan reads it.
+exclude: ^records/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-shebang-scripts-are-executable
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: f610ff2b04f2e83e576ee003a985cff981e338fe # frozen: v3.15.0-1
+    hooks:
+      - id: shfmt
+        args: [--write, --indent=2, --case-indent, --space-redirects]
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        args: [--external-sources, --source-path=SCRIPTDIR]
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: local
+    hooks:
+      - id: google-java-format
+        name: google-java-format
+        language: python
+        entry: python .github/google_java_format.py
+        types: [java]
+        require_serial: true
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        always_run: true # otherwise a commit that only touches records/ skips it
+      - id: gitleaks
+        alias: gitleaks-history
+        name: gitleaks (all commits)
+        entry: gitleaks git --redact --verbose
+        always_run: true
+        stages: [manual]
