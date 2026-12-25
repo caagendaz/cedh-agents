@@ -1,6 +1,6 @@
 # Primers
 
-Our pilots could read a full primer for five of the six decks. Those texts belong to their authors, so they are not here. The guides in `league/guides/` are enough to play.
+Our pilots could read a full primer for six of the seven decks. Those texts belong to their authors, so they are not here. The guides in `league/guides/` are enough to play.
 
 To give pilots a primer too, save it as text in `league/primers/` with a file name that starts with the deck name, such as `blue-farm-tremnek.txt`. Git ignores those files.
 
@@ -11,4 +11,5 @@ To give pilots a primer too, save it as text in `league/primers/` with a file na
 | RogSi | jeremy0120 | No confirmed link |
 | Rog/Thras | anthonyd3288 | No confirmed link |
 | Yuriko | Not recorded | No confirmed link |
+| Sisay | Choirboy2020, Vasher | https://moxfield.com/decks/P_HpAjOOsEW7a12ir626FA/primer |
 | Winota | None used | |
