@@ -11,7 +11,7 @@ RUN git init -q && git fetch -q --depth 1 https://github.com/Card-Forge/forge "$
 
 WORKDIR /repo
 COPY table table
-RUN mkdir -p build/classes && javac -nowarn -cp "$(ls forge/forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d build/classes table/MtgTable.java
+RUN mkdir -p build/classes && javac -nowarn -cp "$(ls forge/forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d build/classes table/*.java
 COPY scripts scripts
 COPY tests tests
 # Passed to Java by start.sh, so that the port published in compose.yaml reaches the table.
