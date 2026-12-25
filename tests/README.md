@@ -16,6 +16,7 @@ docker compose exec -w /repo/tests table python3 blocked.py 8204             # f
 docker compose exec -w /repo/tests table python3 choices.py 8205             # "ok" and "no" never pick a card you did not name
 docker compose exec -w /repo/tests table python3 combat.py 8206              # damage to several blockers, deathtouch, trample
 docker compose exec -w /repo/tests table python3 client.py 8207              # one open shell, text with @, an engine crash
+docker compose exec -w /repo/tests table python3 dialogs.py 8208             # questions show and allow what Forge's own window does
 ```
 
 `mk.py` and `mk2.py` write the starting positions (`*.state`).
