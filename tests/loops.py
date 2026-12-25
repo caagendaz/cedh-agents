@@ -76,6 +76,13 @@ if case == "swords":
     )
     check("Swords was cast", bool(seen))
     check("owner is back in control", "--- DECISION" in r)
+    check(
+        "P2, who agreed to the loop, is asked about Swords",
+        any(
+            i == 2 and "You have priority" in d and "Swords to Plowshares" in d.split("--- DEC")[0]
+            for i, _, d, _ in t.log
+        ),
+    )
 if case == "spent":
     G, B = m["Talon Gates of Madara"], m["Oboro Breezecaller"]
     r = t.act(0, f"{C}.m0", f"{G}.m0", f"{B}.0", C, "g", "c", G, "pass", f"{G}.0", "ok", "pass")
