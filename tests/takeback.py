@@ -250,16 +250,18 @@ if case == "respond":
 
     def f2(r):
         if prio(r) and "swan" in st and once("late"):
-            st["late"] = t.call(2, "say", "takeback", "hm")
+            st["later"] = t.call(2, "say", "takeback", "hm")
             return None
 
     F[2] = f2
 _ = [threading.Thread(target=seat, args=(i, F.get(i)), daemon=True).start() for i in range(4)]
+# The reply that is judged below. It can still be on its way when the last turn starts.
+reply = {"refuse": "ask2r", "again": "ask3r", "respond": "later"}.get(case)
 end = time.time() + float(os.environ.get("SEC", "28"))
 while time.time() < end:
     time.sleep(0.5)
     L = open(t.out + "/transcript.log").read() if os.path.exists(t.out + "/transcript.log") else ""
-    if ("TURN 7" if case == "stale" else "TURN 6") in L:
+    if ("TURN 7" if case == "stale" else "TURN 6") in L and (not reply or reply in st):
         break
 done.set()
 print(open(t.out + "/talk.log").read() if os.path.exists(t.out + "/talk.log") else "no talk")
@@ -306,7 +308,7 @@ if case == "stale":
         R[1][-3:],
     )
 if case == "respond":
-    check("late ask refused", "Nothing was said" in st.get("late", ""), st)
+    check("late ask refused", "Nothing was said" in st.get("later", ""), st)
 print(
     "exceptions",
     open(t.out + ".log").read().count("Exception"),
