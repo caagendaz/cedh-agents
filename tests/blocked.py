@@ -1,6 +1,10 @@
 """blocked.py PORT [CLASSES] : checks prompts for forbidden spells and abilities, a free mulligan, and commands that are incomplete or late. No agents are used."""
 
-import sys, re, threading, urllib.request
+import re
+import sys
+import threading
+import urllib.request
+
 from drv import *
 
 port = int(sys.argv[1])

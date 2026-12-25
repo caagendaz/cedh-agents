@@ -2,6 +2,7 @@
 # smoke.sh [SEED] : four random-move bots play for up to a minute. No AI model is used. Prints PASS or FAIL.
 . "$(dirname "$0")/env.sh"
 need_setup
+[ -f "$ROOT/tests/bot.py" ] || fail "Run this in the test container: docker compose run --rm --build test scripts/smoke.sh"
 SEED=${1:-1}
 PORT=8191
 OUT=$(mktemp -d /tmp/cedh-smoke-XXXXXX)
@@ -15,7 +16,10 @@ trap 'kill $TABLE 2>/dev/null' EXIT
 for _ in $(seq 120); do
   sleep .5
   grep -q 'table open' "$OUT/stdout.txt" && break
+  kill -0 $TABLE 2> /dev/null || break
 done
+grep -q 'table open' "$OUT/stdout.txt" || fail "The table did not open:
+$(tail -20 "$OUT/stdout.txt")"
 MTG_PORT=$PORT python3 "$ROOT/tests/bot.py" "$SEED" 60 a0 a1 a2 a3 | cut -c1-200
 
 LOG=$OUT/transcript.log

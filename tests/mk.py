@@ -20,7 +20,7 @@ def pos(name, seat0, play, hand, gy, opphand, mana=""):
     for i, n in enumerate(names):
         d = deck(n)
 
-        def take(cs):
+        def take(cs, d=d):
             for c in cs:
                 b = c.split("|")[0]
                 if b in d:

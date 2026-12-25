@@ -16,7 +16,7 @@ You need Docker with Compose and about 8 GB of memory, git, curl, and [Claude Co
 
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
-docker compose exec table scripts/smoke.sh      # four random bots play for up to a minute; no AI model is used
+docker compose run --rm --build test scripts/smoke.sh   # four random bots play for up to a minute; no AI model is used
 docker compose exec table scripts/draw.py 1     # draws four decks and their seats for game 1
 docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and prints one prompt for each pilot
 curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100
@@ -30,7 +30,7 @@ Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they rep
 docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
 
-After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. The Java code is formatted with [google-java-format](https://github.com/google/google-java-format) 2.0.0, and the Python code with `ruff format` (Ruff 0.17.8). GitHub checks the formatting and runs `tests/all.sh` on every pull request.
+After you change `table/` or `scripts/`, run `docker compose run --rm --build test`. It runs every check in a new container, so it is safe during a game. To play with the change, run `docker compose up -d --build` again, but not during a game: it replaces the table's container. GitHub runs the [pre-commit](https://pre-commit.com) hooks and the same checks on every pull request.
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
@@ -41,6 +41,18 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
 | `tests/` | Scripted checks of the table, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+
+### Before you commit
+
+Install the hooks once in each clone. They need Python, [uv](https://docs.astral.sh/uv/) or another way to install pre-commit, and nothing else. The first run downloads the tools.
+
+```bash
+uv tool install pre-commit
+pre-commit install --allow-missing-config   # the flag lets you still commit on branches older than the hooks
+pre-commit run --all-files                  # checks every file, not only the ones you commit
+```
+
+They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
 
 ### Repeat the start of a game
 

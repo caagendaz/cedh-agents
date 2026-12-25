@@ -1,6 +1,10 @@
 """client.py PORT [CLASSES] : checks commands sent from one open shell, text the client must not change, and a crash of the engine. No agents are used."""
 
-import sys, re, threading, urllib.request
+import re
+import sys
+import threading
+import urllib.request
+
 from drv import *
 
 port = int(sys.argv[1])

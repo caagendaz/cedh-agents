@@ -1,3 +1,7 @@
 # The code in records/ is kept as it was when those games were played.
 extend-exclude = ["records"]
 line-length = 100
+
+[lint.per-file-ignores]
+# The checks are short scripts: they leave files for Python to close and read the output of commands, not the exit code.
+"tests/*" = ["PLW1510", "SIM115"]

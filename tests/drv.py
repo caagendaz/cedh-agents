@@ -1,5 +1,11 @@
-import subprocess, re, sys, os, time, threading, signal
 import glob
+import os
+import re
+import signal
+import subprocess
+import sys
+import threading
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORGE = os.environ.get("FORGE_DIR", ROOT + "/forge")
@@ -21,7 +27,7 @@ class T:
                 "-Djava.awt.headless=true",
                 "-Dlinger=12000",
                 "-Dseed=1",  # the same opening hands every time
-                "-DdevState=" + os.path.abspath(state),
+                "-DdevState=" + os.path.join(ROOT, "tests", state),
                 *opts,
                 "-Xmx3g",
                 "-cp",
@@ -42,8 +48,12 @@ class T:
         )
         for _ in range(90):
             time.sleep(0.5)
-            if "table open" in open(s.out + ".log").read():
+            log = open(s.out + ".log").read()
+            if "table open" in log or s.j.poll() is not None:
                 break
+        if "table open" not in log:
+            s.close()
+            sys.exit("The table did not open:\n" + log[-3000:])
         s.log = []
         s.last = {}
 
@@ -104,7 +114,7 @@ def passive(r):
     if "Answer with one number" in d:
         return ["1" if "Yes" in d and "No" in d else "0"]
     if "  ok =" not in d:
-        m = re.search(r"^  ((?:#\d+|p\d))", d, re.M)
+        m = re.search(r"^  ((?:#\d+|p\d))", d, re.MULTILINE)
         return [m[1]] if m else ["cancel"]
     return ["ok"]
 
