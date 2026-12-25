@@ -10,7 +10,7 @@ All under `league/` in this repository. DECK is your deck's file name.
 4. For each opponent in this game, `decks/THEIRS.txt` and `guides/THEIRS.md`: their list and their plan. Decklists are open in this league. Use them to know what the win looks like, which card is the one to stop, and what answers they can hold. They do not tell you what is in anyone's hand.
 5. The full primer behind your guide, only if your first prompt names one. Long, and written for a slightly different list, so read the parts on mulligans and win lines and look up the rest when you need it.
 
-The five oldest guides say nothing about Winota or Sisay, and Winota's says nothing about Sisay, because those decks joined later. If a deck your guide leaves out is in your game, read its list and guide closely, so that you know which of its cards matter to you and what you can do about them.
+All deck guides have the same sections and a matchup for every other deck.
 Do NOT open other decks' notebooks, any game log, or any other file. Everyone has the same kinds of files.
 
 ## After GAME OVER: write in your notebook
