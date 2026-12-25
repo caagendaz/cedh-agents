@@ -62,19 +62,29 @@ def say(
         ),
     ] = "",
     kind: Annotated[
-        Literal["talk", "draw", "takeback", "agree", "refuse", "nothing", "leave"],
+        Literal["talk", "draw", "takeback", "deal", "agree", "refuse", "nothing", "leave"],
         Field(
-            description="talk = only speak. draw = propose a draw. takeback = ask for the last spell to be taken back. agree or refuse = answer a proposal. nothing = no reply. leave = stay out of the rest."
+            description="talk = only speak. draw = propose a draw. takeback = ask for the last spell to be taken back. deal = offer a deal, with text as its terms. agree or refuse = answer a proposal. nothing = no reply. leave = stay out of the rest."
         ),
     ] = "talk",
     show: Annotated[
         list[str], Field(description="Names of cards in your hand to show to everyone.")
     ] = (),
+    partners: Annotated[
+        list[str], Field(description='Only for a deal: who you offer it to, for example ["p1"].')
+    ] = (),
+    until: Annotated[
+        int, Field(description="Only for a deal: the last game turn on which it holds.")
+    ] = 0,
 ) -> str:
     """Talks to the whole table, out loud, then blocks until you have to answer again. Prompts write this as: say KIND show="Card Name" "TEXT"."""
     words = [f"show={card}" for card in show]
-    if kind != "talk":
+    if kind == "deal":
+        words.append("deal=" + ",".join(partners))
+    elif kind != "talk":
         words.append(kind)
+    if until:
+        words.append(f"until={until}")
     if text:
         words.append("text=" + text)
     return post(token, "say", *words, code=code)

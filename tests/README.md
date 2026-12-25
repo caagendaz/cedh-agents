@@ -21,6 +21,7 @@ docker compose run --rm --build test python3 tests/dialogs.py 8208             #
 docker compose run --rm --build test python3 tests/mistakes.py 8212            # answers that were not offered, players who do not answer, a table that fails
 docker compose run --rm --build test python3 tests/passing.py 8209             # who is asked for priority: hold, resolve, yield, ignore, nextturn, upkeep
 docker compose run --rm --build test python3 tests/fight.py 8210               # everyone talks when one player answers another, and talk gives those who passed a second chance
+docker compose run --rm --build test python3 tests/deals.py 8215               # deals are offered, recorded, shown and ended, but never enforced
 docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server
 docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
 ```

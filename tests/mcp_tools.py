@@ -87,6 +87,10 @@ async def seat(i):
                     "say", code=k, text="Anyone want a draw?", kind="draw", show=["Brainstorm"]
                 )
                 check("own say returns a prompt with a new code", code(r) not in (None, k), r)
+            elif i == 0 and m and once("deal"):
+                r, _ = await call(
+                    "say", code=k, text="No attacks.", kind="deal", partners=["p1", "p2"], until=6
+                )
             elif i == 0 and m and once("double"):
                 out = []
 
@@ -131,6 +135,11 @@ check("the others heard the talk", heard == {1, 2, 3}, talks)
 check(
     "a text that is also a command is only said",
     'RogThras: "agree"' in log,
+    re.findall("TALK.*", log),
+)
+check(
+    "a deal is offered with its partners and its last turn",
+    'P0 OFFERS P1, P2 A DEAL until the end of turn 6: "No attacks."' in log,
     re.findall("TALK.*", log),
 )
 check("all four finished", len(ended) == 4, ended)
