@@ -1,39 +1,40 @@
 #!/usr/bin/env python3
-"""brief.py DECK: one readable file with everything a new pilot of DECK is briefed on, for handing a deck to another model mid-league."""
+"""brief.py DECK : one file with everything a new pilot of DECK needs, for handing a deck to another model mid-league.
 
-import sys, pathlib
+A note from the old pilot in league/handover/DECK.md is included."""
 
-L = pathlib.Path(__file__).resolve().parent.parent / "league"
-d = sys.argv[1]
-D = ["blue-farm", "kinnan", "rog-si", "rog-thras", "winota", "yuriko"]
-rd = lambda p: (L / p).read_text().strip()
-o = [
-    f"# Full brief for the new {d} pilot",
-    "You are taking over this deck from another pilot in the middle of a league. Its notebook, below, is now yours: weigh its lessons, keep what is right and fix what is not.",
+import sys
+from pathlib import Path
+
+LEAGUE = Path(__file__).resolve().parent.parent / "league"
+DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
+if len(sys.argv) != 2 or sys.argv[1] not in DECKS:
+    sys.exit("usage: brief.py " + "|".join(DECKS))
+deck = sys.argv[1]
+handover = LEAGUE / f"handover/{deck}.md"
+
+parts = [
+    ("YOUR DECKLIST", f"decks/{deck}.txt"),
+    ("YOUR GUIDE: how to win, mulligans, matchups", f"guides/{deck}.md"),
+    ("YOUR NOTEBOOK: lessons from the league so far", f"notebooks/{deck}.md"),
 ]
+if handover.exists():
+    parts.append(("HANDOVER NOTE from the pilot you replace", handover))
+parts.append(("GENERAL cEDH GUIDE", "guides/_how-to-play-cedh.md"))
+for other in DECKS:
+    if other != deck:
+        parts.append((f"OPPONENT {other}: decklist", f"decks/{other}.txt"))
+        title = f"OPPONENT {other}: how that deck plays and wins, as its own pilot is told"
+        parts.append((title, f"guides/{other}.md"))
+for primer in (LEAGUE / "primers").glob(deck + "-*"):
+    parts.append(("YOUR DECK'S FULL PRIMER", primer))
 
-
-def add(t, b):
-    o.extend([f"\n\n=== {t} ===\n", b])
-
-
-add("YOUR DECKLIST", rd(f"decks/{d}.txt"))
-add("YOUR GUIDE: how to win, mulligans, matchups", rd(f"guides/{d}.md"))
-add("YOUR NOTEBOOK: lessons from the league so far", rd(f"notebooks/{d}.md"))
-H = L / f"handover/{d}.md"
-if H.exists():
-    add("HANDOVER NOTE from the pilot you replace", H.read_text().strip())
-add("GENERAL cEDH GUIDE", rd("guides/_how-to-play-cedh.md"))
-for x in D:
-    if x != d:
-        add(f"OPPONENT {x}: decklist", rd(f"decks/{x}.txt"))
-        add(
-            f"OPPONENT {x}: how that deck plays and wins, as its own pilot is told",
-            rd(f"guides/{x}.md"),
-        )
-for p in (L / "primers").glob(d + "-*"):
-    add("YOUR DECK'S FULL PRIMER", rd(p.relative_to(L)))
-(L / "briefs").mkdir(exist_ok=True)
-f = L / "briefs" / f"{d}-full-brief.md"
-f.write_text("\n".join(o) + "\n")
-print(f, f.stat().st_size)
+text = f"""# Full brief for the new {deck} pilot
+You are taking over this deck from another pilot in the middle of a league. Its notebook, below, is now yours: weigh its lessons, keep what is right and fix what is not.
+"""
+for title, path in parts:
+    text += f"\n\n=== {title} ===\n\n{(LEAGUE / path).read_text().strip()}\n"
+out = LEAGUE / "briefs" / f"{deck}-full-brief.md"
+out.parent.mkdir(exist_ok=True)
+out.write_text(text)
+print(out, out.stat().st_size)
