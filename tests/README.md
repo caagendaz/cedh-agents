@@ -6,7 +6,7 @@ These drive a real table with fixed answers. No AI model is used. Run them from 
 docker compose run --rm --build test    # the smoke test and every check below, one after the other
 ```
 
-`all.sh` prints the output of a check only if it fails. GitHub runs it on every pull request. To run a single check:
+`all.sh` prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
 
 ```bash
 docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
