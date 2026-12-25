@@ -27,12 +27,17 @@ final class Decision {
     seat = s;
   }
 
-  /** The prompt as the player reads it: what is new, the question, and the answers it accepts. */
+  /** What is new since the last prompt. While paying mana, the table is left out. */
+  String news(Input in) {
+    return seat.view.news(seat.gui.cur() != null || !(in instanceof InputPayMana)).toString();
+  }
+
+  /** The prompt as the player reads it: the question, and the answers it accepts. */
   String render(Input in, List<LegalActions.Act> acts) {
     boolean again = in == lastIn;
     lastIn = in;
     Ask a = seat.gui.cur();
-    StringBuilder s = seat.view.news(!(a == null && in instanceof InputPayMana));
+    StringBuilder s = new StringBuilder();
     if (seat.err != null) {
       s.append("!! ").append(seat.err).append("\n");
       seat.err = null;
@@ -211,43 +216,63 @@ final class Decision {
               + " that an effect asks you for counts as declined)\n");
   }
 
-  private void selection(StringBuilder s, Input in, boolean again) {
+  /** Something the player can pick, and what the prompt says about it. */
+  private record Choice(String code, String text) {}
+
+  private static String code(TrackableObject o) {
+    return o instanceof PlayerView p
+        ? "p" + MtgTable.seatOf(p)
+        : (o instanceof StackItemView ? "s" : "#") + o.getId();
+  }
+
+  /** What the prompt lists. */
+  private Set<Choice> choices(Input in) {
     Selection sel = seat.gui.getSelection();
-    Set<String> seen = new LinkedHashSet<>();
-    for (CardView c : sel.cards()) seen.add("#" + c.getId() + " " + seat.gui.cv(c));
+    Set<Choice> r = new LinkedHashSet<>();
+    for (CardView c : sel.cards()) r.add(new Choice(code(c), seat.gui.cv(c)));
     for (TrackableObject o : sel.targets())
-      if (o instanceof PlayerView p) seen.add("p" + MtgTable.seatOf(p) + " " + p.getName());
+      if (o instanceof PlayerView p) r.add(new Choice(code(p), p.getName()));
       else if (o instanceof StackItemView v)
-        seen.add("s" + v.getId() + " " + CardText.clean(v.getText()));
+        r.add(new Choice(code(v), CardText.clean(v.getText())));
     if (in instanceof InputLondonMulligan)
-      seat.me.getCardsIn(ZoneType.Hand).forEach(c -> seen.add("#" + c.getId() + " " + c.getName()));
+      seat.me
+          .getCardsIn(ZoneType.Hand)
+          .forEach(c -> r.add(new Choice("#" + c.getId(), c.getName())));
     if (in instanceof InputAttack) {
       for (GameEntity g : MtgTable.game.getCombat().getDefenders())
-        seen.add(
-            g instanceof Player p
-                ? "p"
-                    + MtgTable.seatOf(p)
-                    + " attack "
-                    + p.getName()
-                    + " with the creatures you name next"
-                : "#" + g.getId() + " attack " + g.getName() + " with the creatures you name next");
+        r.add(
+            new Choice(
+                g instanceof Player p ? "p" + MtgTable.seatOf(p) : "#" + g.getId(),
+                "attack " + g.getName() + " with the creatures you name next"));
       for (CardView c : sel.actionable())
-        seen.add("#" + c.getId() + " declare " + c.getCurrentState().getName() + " as attacker");
+        r.add(new Choice(code(c), "declare " + c.getCurrentState().getName() + " as attacker"));
     }
     if (in instanceof InputBlock) {
       for (Card c : MtgTable.game.getCombat().getAttackers())
-        seen.add("#" + c.getId() + " choose attacker " + c.getName() + " to block");
+        r.add(new Choice("#" + c.getId(), "choose attacker " + c.getName() + " to block"));
       for (CardView c : sel.actionable())
-        seen.add("#" + c.getId() + " block with " + c.getCurrentState().getName());
+        r.add(new Choice(code(c), "block with " + c.getCurrentState().getName()));
     }
     if (!(in instanceof InputLondonMulligan
         || in instanceof InputAttack
         || in instanceof InputBlock))
-      for (CardView c : sel.actionable()) seen.add("#" + c.getId() + " " + seat.gui.cv(c));
+      for (CardView c : sel.actionable()) r.add(new Choice(code(c), seat.gui.cv(c)));
     for (Card c : offered(in))
-      seen.add(
-          "#" + c.getId() + " " + c.getName() + " - " + CardText.clean(in.getActivateAction(c)));
-    for (String x : seen) s.append("  ").append(x).append("\n");
+      r.add(
+          new Choice(
+              "#" + c.getId(), c.getName() + " - " + CardText.clean(in.getActivateAction(c))));
+    return r;
+  }
+
+  /** Whether the player has picked this already. Naming it again takes it back. */
+  private boolean chosen(String t) {
+    return seat.gui.getSelection().chosen().stream().anyMatch(o -> code(o).equals(t));
+  }
+
+  private void selection(StringBuilder s, Input in, boolean again) {
+    Selection sel = seat.gui.getSelection();
+    for (Choice x : choices(in))
+      s.append("  ").append(x.code).append(" ").append(x.text).append("\n");
     if (!sel.chosen().isEmpty())
       s.append("  chosen so far")
           .append(
@@ -496,12 +521,15 @@ final class Decision {
 
   private String answerSelection(Input in, String t) {
     try {
-      if (t.matches("p\\d")) {
+      if (!t.matches("p\\d|[s#]\\d+")) return "'" + t + "' is not a valid answer here.";
+      if (choices(in).stream().noneMatch(x -> x.code.equals(t)) && !chosen(t) && !inCombat(in, t))
+        return t + " is not one of the choices.";
+      if (t.startsWith("p")) {
         Player p = MtgTable.game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1)));
         seat.onEdt(() -> in.selectPlayer(p, null));
         return null;
       }
-      if (t.matches("s\\d+")) {
+      if (t.startsWith("s")) {
         int id = Integer.parseInt(t.substring(1));
         for (SpellAbilityStackInstance si : MtgTable.game.getStack())
           if (si.getId() == id) {
@@ -513,28 +541,30 @@ final class Decision {
           }
         return "No stack item " + t + ".";
       }
-      if (t.matches("#\\d+")) {
-        int id = Integer.parseInt(t.substring(1));
-        Card c = null;
-        for (Card x : MtgTable.game.getCardsInGame()) if (x.getId() == id) c = x;
-        if (c == null) c = MtgTable.game.findById(id);
-        if (c == null) return "No card " + t + ".";
-        Card f = c;
-        boolean listed =
-            seat.gui.getSelection().cards().stream().anyMatch(v -> v.getId() == id)
-                || seat.gui.getSelection().actionable().stream().anyMatch(v -> v.getId() == id)
-                || in instanceof InputAttack
-                || in instanceof InputBlock
-                || in instanceof InputLondonMulligan
-                || offered(in).contains(f);
-        if (!listed) return t + " is not one of the choices.";
-        seat.onEdt(() -> in.selectCard(f, null, null));
-        return null;
-      }
+      int id = Integer.parseInt(t.substring(1));
+      Card c = null;
+      for (Card x : MtgTable.game.getCardsInGame()) if (x.getId() == id) c = x;
+      if (c == null) c = MtgTable.game.findById(id);
+      if (c == null) return "No card " + t + ".";
+      Card f = c;
+      boolean undo = chosen(t);
+      seat.onEdt(() -> {
+        if (!in.selectCard(f, null, null) && !undo)
+          seat.err = f.getName() + " " + t + " was not accepted. The prompt may say why.";
+      });
+      return null;
     } catch (RuntimeException e) {
       return "Could not use '" + t + "': " + e;
     }
-    return "'" + t + "' is not a valid answer here.";
+  }
+
+  /**
+   * In combat a player can also name their other creatures: to take back an attacker or blocker, or
+   * to be told why one cannot attack.
+   */
+  private boolean inCombat(Input in, String t) {
+    return (in instanceof InputAttack || in instanceof InputBlock)
+        && seat.me.getCreaturesInPlay().stream().anyMatch(c -> t.equals("#" + c.getId()));
   }
 
   /**
@@ -574,6 +604,7 @@ final class Decision {
     return "Answer agree, or stop:K with a whole number K.";
   }
 
+  /** The answer for a player who does not give one. */
   String fallback(Input in) {
     Ask a = seat.gui.cur();
     if (a != null && a == seat.gui.vote) return "agree";
@@ -593,9 +624,11 @@ final class Decision {
             ? "ok"
             : seat.gui.caE
                 ? "cancel"
-                : seat.gui.getSelection().cards().isEmpty()
-                    ? "p0"
-                    : "#" + seat.gui.getSelection().cards().get(0).getId();
+                : choices(in).stream()
+                    .map(Choice::code)
+                    .filter(x -> !chosen(x))
+                    .findFirst()
+                    .orElse("cancel");
   }
 
   /** "p2x40" stands for p2 forty times, for example to point forty copies at one player. */

@@ -23,6 +23,7 @@ final class LegalActions {
       try {
         r.addAll(coded(c, true));
       } catch (RuntimeException e) {
+        Transcript.checkFailed("the abilities of " + c.getName(), e);
       }
     return r;
   }
@@ -90,6 +91,7 @@ final class LegalActions {
           },
           new PlayerControllerAi(MtgTable.game, seat.me, seat.me.getOriginalLobbyPlayer()));
     } catch (RuntimeException e) {
+      Transcript.checkFailed("the cost of " + sa.getHostCard().getName(), e);
     }
     return r[0];
   }
@@ -122,7 +124,7 @@ final class LegalActions {
                   && StaticAbilityCantBeCast.applyCantBeActivatedAbility(st, sa, h, seat.me))
             return c.getName();
     } catch (RuntimeException e) {
-      Transcript.log("BLOCKER CHECK FAILED for " + h.getName() + ": " + e);
+      Transcript.checkFailed("what forbids " + h.getName(), e);
     }
     return null;
   }

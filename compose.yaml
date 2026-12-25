@@ -16,3 +16,6 @@ services:
       - "127.0.0.1:8099-8100:8099-8100"
     volumes:
       - ./league:/repo/league
+      - games:/var/tmp # the logs of each game, until finish.sh copies them to league/games
+volumes:
+  games:

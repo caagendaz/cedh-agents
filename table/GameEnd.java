@@ -16,6 +16,17 @@ final class GameEnd {
     over = text;
   }
 
+  /** Ends the game without a result, because it cannot go on. */
+  static void abort(String why) {
+    String t =
+        "Aborted by "
+            + why
+            + ". Turn "
+            + MtgTable.game.getPhaseHandler().getTurn()
+            + ".\nThis game has no result. Tell the person who runs the league.\n";
+    end(t, t);
+  }
+
   /** Ends the game as a draw, unless the engine has already decided it. */
   static void draw(String how, String detail) {
     if (MtgTable.game.isGameOver()) return;

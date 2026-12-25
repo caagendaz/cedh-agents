@@ -62,6 +62,7 @@ final class Takeback {
       for (SpellAbilityStackInstance i : MtgTable.game.getStack())
         if (i.getId() == si) return PassPolicy.targets(i, s.me);
     } catch (RuntimeException e) {
+      Transcript.checkFailed("whom " + card + " targets", e);
     }
     return false;
   }
