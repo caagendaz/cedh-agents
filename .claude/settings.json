@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
+  },
   "permissions": {
     "allow": ["mcp__table__*", "Edit(/league/notebooks/**)"]
   }

@@ -39,9 +39,12 @@ $(tail -20 "$OUT/stdout.txt")"
 
 echo "OUT $OUT"
 for i in 0 1 2 3; do
-  DECK=${DECKS[$i]}
+  DECK=${DECKS[$i]} PRIMER=
+  for f in "$ROOT/league/primers/$DECK"*.txt; do
+    [ -f "$f" ] && PRIMER+=" Your deck has a primer: league/primers/$(basename "$f")."
+  done
   echo
   echo "----- prompt for P$i, $DECK -----"
-  sed "s|{DECK}|$(pilot_name "$DECK")|g; s|{FILE}|$DECK|g; s|{GAME}|$GAME|g; s|{SEAT}|P$i|g; s|{TOKEN}|${TOKENS[$i]}|g; s|{SEATS}|$SEATS|g" \
+  sed "s|{DECK}|$(pilot_name "$DECK")|g; s|{FILE}|$DECK|g; s|{GAME}|$GAME|g; s|{SEAT}|P$i|g; s|{TOKEN}|${TOKENS[$i]}|g; s|{SEATS}|$SEATS|g; s|{PRIMER}|$PRIMER|g" \
     "$ROOT/league/PILOT-PROMPT.txt"
 done

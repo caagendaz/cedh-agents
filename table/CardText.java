@@ -15,6 +15,7 @@ final class CardText {
             .replaceAll("<[^>]+>", "")
             .replace("\\r\\n", " ")
             .replaceAll("[\\r\\n]+", " / ")
+            .replace("untapped untapped", "untapped")
             .trim();
   }
 
@@ -42,9 +43,20 @@ final class CardText {
     return s.append(" | ").append(o).toString();
   }
 
+  /**
+   * What a spell or ability on the stack does. When the target of a chosen mode changes, Forge
+   * renews only the text of that mode, so such texts are written again each time.
+   */
+  private static String description(SpellAbilityStackInstance si) {
+    for (var i = si.getSubInstance(); i != null; i = i.getSubInstance())
+      if (i.getTargetChoices() != null && !i.getTargetChoices().isEmpty())
+        return si.getSpellAbility().getStackDescription().replace("\u2022", "");
+    return si.getStackDescription();
+  }
+
   /** Copies differ only by their card number, so leave it out and let the stack list group them. */
   static String copyText(SpellAbilityStackInstance si) {
-    String t = clean(si.getStackDescription());
+    String t = clean(description(si));
     Card c = si.getSourceCard();
     return c != null && c.isCopiedSpell()
         ? t.replace(c.getName() + " (" + c.getId() + ")", c.getName() + " (copy)")
@@ -71,7 +83,10 @@ final class CardText {
       if (g.type() != GameLogEntryType.PHASE
           && g.type() != GameLogEntryType.MANA
           && !(g.type() == GameLogEntryType.GAME_OUTCOME && g.message().matches("Turn \\d+"))) {
-        String t = clean(g.message());
+        // Forge writes this line after the card has taken the name of what it copies.
+        String t =
+            clean(g.message())
+                .replaceAll("^You may have (.+?) enter .*as a copy of .*", "$1 entered as a copy.");
         java.util.regex.Matcher q =
             java.util.regex.Pattern.compile("Life: (.+) (\\d+) > (-?\\d+)").matcher(t);
         if (q.matches()) {

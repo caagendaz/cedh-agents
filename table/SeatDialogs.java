@@ -174,6 +174,15 @@ final class SeatDialogs extends AbstractGuiGame {
                 + "\n");
   }
 
+  /** Whether the prompt asks if the player will pay life for this card's ability, or give it up. */
+  boolean asksPrice(Card c) {
+    CardView v = about;
+    return v != null
+        && v.getId() == c.getId()
+        && prompt.matches("(Pay|Sacrifice|Exile) .*\\?")
+        && okE;
+  }
+
   public void updateButtons(PlayerView o, String l1, String l2, boolean e1, boolean e2, boolean f) {
     okL = l1;
     caL = l2;

@@ -21,6 +21,7 @@ docker compose run --rm --build test python3 tests/mistakes.py 8212            #
 docker compose run --rm --build test python3 tests/passing.py 8209             # who is asked for priority: hold, resolve, yield, ignore, nextturn, upkeep
 docker compose run --rm --build test python3 tests/fight.py 8210               # everyone is asked once when one player answers another
 docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server
+docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
 ```
 
 `mk.py` and `mk2.py` write the starting positions (`*.state`).
