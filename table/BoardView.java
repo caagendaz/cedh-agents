@@ -91,10 +91,8 @@ final class BoardView {
     }
     Set<String> old = new HashSet<>(blocks(lastBoard));
     StringBuilder s = new StringBuilder("--- TABLE (changed parts only) ---\n");
-    int same = 0;
     for (String x : blocks(b))
-      if (old.contains(x) && !x.startsWith("TURN") && !x.startsWith("STACK")) same++;
-      else s.append(x);
+      if (!old.contains(x) || x.startsWith("TURN") || x.startsWith("STACK")) s.append(x);
     return s.toString();
   }
 

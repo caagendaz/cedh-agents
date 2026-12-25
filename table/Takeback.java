@@ -1,6 +1,5 @@
 import forge.game.*;
 import forge.game.card.*;
-import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.undo.*;
@@ -27,7 +26,7 @@ final class Takeback {
   final String card, libs;
   final Set<Integer> asked = ConcurrentHashMap.newKeySet(),
       prompted = ConcurrentHashMap.newKeySet();
-  final Map<Seat, Object[]> modes = new HashMap<>();
+  final Map<Seat, PassPolicy.Mode> modes = new HashMap<>();
 
   Takeback(Seat s, Before b, SpellAbilityStackInstance i) {
     caster = s;
@@ -37,8 +36,7 @@ final class Takeback {
     card = i.getSourceCard().getName();
     cardId = i.getSourceCard().getId();
     turn = MtgTable.game.getPhaseHandler().getTurn();
-    for (Seat q : MtgTable.SEATS.values())
-      modes.put(q, new Object[] {q.mode, q.modePhase, q.modeTurn, q.stackMark});
+    for (Seat q : MtgTable.SEATS.values()) modes.put(q, q.passing.mode);
   }
 
   record Before(GameMemento m, String libs) {
@@ -123,20 +121,12 @@ final class Takeback {
     last = null;
     done.add(turn + "|" + cardId);
     for (Seat q : MtgTable.SEATS.values()) {
-      Object[] m = modes.get(q);
-      q.keyAsked.removeIf(k -> k.endsWith("|" + card));
-      if (q != caster) {
-        q.mode = (String) m[0];
-        q.modePhase = (PhaseType) m[1];
-        q.modeTurn = (int) m[2];
-        q.stackMark = (int) m[3];
-      }
+      q.passing.forgetKeyCard(card);
+      if (q != caster) q.passing.mode = modes.get(q);
     }
     synchronized (caster.mon) {
       caster.queue.clear();
-      caster.mode = "";
-      caster.ignored.clear();
-      caster.mustAsk = true;
+      caster.passing.askNext();
     }
     Transcript.log(
         (ok ? "" : "HARNESS ERROR: ")

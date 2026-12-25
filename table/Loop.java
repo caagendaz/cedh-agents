@@ -375,8 +375,7 @@ final class Loop {
         for (var e : votes.entrySet())
           if (e.getValue() == done) {
             stoppers.add(e.getKey());
-            e.getKey().mode = "";
-            e.getKey().ignored.clear();
+            e.getKey().passing.reset();
           }
       if (run) {
         owner.queue.addAll(body);

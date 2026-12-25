@@ -4,7 +4,6 @@ import forge.card.mana.*;
 import forge.deck.*;
 import forge.game.*;
 import forge.game.card.*;
-import forge.game.combat.*;
 import forge.game.event.*;
 import forge.game.phase.*;
 import forge.game.player.*;
@@ -38,67 +37,21 @@ final class Seat extends AbstractGuiGame {
   boolean okE, caE;
   final BoardView view = new BoardView(this);
   final LegalActions actions = new LegalActions(this);
+  final PassPolicy passing = new PassPolicy(this);
   // exchange with the client
   final Object mon = new Object();
   String talkMsg, sayShell;
   final List<String> heard = new ArrayList<>();
-  final Set<String> keyAsked = new HashSet<>();
   String published;
   Deque<String> queue = new ArrayDeque<>();
   String err;
   long publishedAt;
   int decisions = 0, timeouts = 0;
   int decisionNo = 0;
-  // passing policy
-  String mode = "";
-  PhaseType modePhase;
-  int modeTurn = -1, stackMark = 0;
-  static final Set<String> KEY =
-      Set.of(
-          "Ad Nauseam",
-          "Necropotence",
-          "Necrodominance",
-          "Thassa's Oracle",
-          "Demonic Consultation",
-          "Tainted Pact",
-          "Doomsday",
-          "Enter the Infinite",
-          "Underworld Breach",
-          "Brain Freeze",
-          "Grinding Station",
-          "Yawgmoth's Will",
-          "Mnemonic Betrayal",
-          "Final Fortune",
-          "Last Chance",
-          "Finale of Devastation",
-          "Rhystic Study",
-          "Insidious Dreams",
-          "Oboro Breezecaller",
-          "Beseech the Mirror",
-          "Wheel of Fortune",
-          "Intuition",
-          "Silence",
-          "Grand Abolisher",
-          "Ranger-Captain of Eos",
-          "Seedborn Muse",
-          "Nyxbloom Ancient",
-          "Freed from the Real",
-          "Basalt Monolith",
-          "Pili-Pala",
-          "Chord of Calling",
-          "Eldritch Evolution",
-          "Temporal Trespass",
-          "Vibrance",
-          "Borne Upon a Wind");
-
-  final Set<String> ignored = new HashSet<>();
-  int ignoredTurn = -1;
   int seqMark = 0, seqLen = 1;
-  // The prompt this player was last shown, and whether the next priority must be shown whatever
-  // it offers.
+  // The prompt this player was last shown.
   volatile Input pubIn;
   List<LegalActions.Act> pubActs;
-  boolean mustAsk;
 
   Seat(int i, String d, String t) {
     idx = i;
@@ -590,115 +543,8 @@ final class Seat extends AbstractGuiGame {
 
   // ---- what this player may see ----
   // ---- actions ----
-  String key(SpellAbilityStackInstance si) {
-    return si.getActivatingPlayer().getName()
-        + "|"
-        + (si.isSpell() ? "spell" : si.isTrigger() ? "trigger" : "ability")
-        + "|"
-        + si.getSourceCard().getName();
-  }
-
-  int oppStackMax() {
-    int m = 0;
-    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
-      if (si.getActivatingPlayer() != me) m = Math.max(m, si.getId());
-    return m;
-  }
-
-  /** Null if this priority should be passed without asking; otherwise the actions on offer. */
-  List<LegalActions.Act> priorityActions() {
-    PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    int turn = ph.getTurn();
-    if (ignoredTurn != turn) {
-      ignored.clear();
-      ignoredTurn = turn;
-    }
-    if (mustAsk) {
-      mustAsk = false;
-      mode = "";
-      return actions.acts();
-    }
-    boolean mine = ph.getPlayerTurn() == me, empty = MtgTable.game.getStack().isEmpty();
-    if (mode.equals("yield")
-        && mine
-        && empty
-        && ph.getPhase() == PhaseType.MAIN1
-        && modePhase != null
-        && modePhase.isBefore(PhaseType.MAIN1)) mode = "";
-    if (mode.equals("yield") && modeTurn != turn || mode.equals("resolve") && empty) mode = "";
-    if (mode.equals("yield") && (empty || oppStackMax() <= stackMark)) return null;
-    if (mode.equals("resolve") && oppStackMax() <= stackMark) return null;
-    if (!empty && ignored.contains(key(MtgTable.game.getStack().peek()))) return null;
-    if (empty) {
-      PhaseType p = ph.getPhase();
-      if (mine) {
-        if (p != PhaseType.UPKEEP
-            && p != PhaseType.MAIN1
-            && p != PhaseType.MAIN2
-            && p != PhaseType.END_OF_TURN
-            && p != PhaseType.COMBAT_DECLARE_BLOCKERS
-            && !((p == PhaseType.COMBAT_DAMAGE || p == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE)
-                && actions.acts().stream()
-                    .anyMatch(x ->
-                        x.can()
-                            && !x.mana()
-                            && CardText.costOf(x.sa())
-                                .toLowerCase()
-                                .contains("unblocked attacker")))) return null;
-      } else if (p != PhaseType.UPKEEP
-          && p != PhaseType.END_OF_TURN
-          && !(p == PhaseType.COMBAT_DECLARE_ATTACKERS && attacked())) return null;
-    }
-    List<LegalActions.Act> a = actions.acts();
-    boolean main = mine && empty && ph.getPhase() == PhaseType.MAIN1;
-    int most = actions.mostMana(a);
-    String cols = actions.colours(a);
-    boolean any =
-        a.stream()
-            .anyMatch(x ->
-                !x.mana()
-                    && x.no() == null
-                    && (main || x.can() || actions.couldPay(x.sa(), most, cols)));
-    String key = keySpell();
-    if (key != null && Talk.left() > 0 && keyAsked.add(turn + "|" + key)) any = true;
-    Takeback tk = Takeback.last;
-    if (tk != null
-        && tk.hits(this)
-        && Takeback.whyNot(this) == null
-        && Talk.left() > 0
-        && tk.prompted.add(idx)) any = true;
-    if (!any) return null;
-    mode = "";
-    return a;
-  }
-
-  /**
-   * Set if the top of the stack is an opponent's card that often decides the game. Every opponent
-   * is then asked once, even with nothing to cast, so that anyone can talk or bluff.
-   */
-  String keySpell() {
-    try {
-      if (MtgTable.game.getStack().isEmpty()) return null;
-      SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
-      return si.getActivatingPlayer() != me
-              && si.getSourceCard() != null
-              && KEY.contains(si.getSourceCard().getName())
-          ? key(si)
-          : null;
-    } catch (RuntimeException e) {
-      return null;
-    }
-  }
-
   boolean lifePay() {
     return prompt != null && prompt.toLowerCase().contains("life total");
-  }
-
-  boolean attacked() {
-    Combat c = MtgTable.game.getCombat();
-    if (c == null) return false;
-    for (Card a : c.getAttackers()) if (c.getDefenderPlayerByAttacker(a) == me) return true;
-    return false;
   }
 
   // ---- rendering ----
@@ -760,7 +606,7 @@ final class Seat extends AbstractGuiGame {
     }
     s.append(in instanceof InputPassPriority ? "You have priority." : prompt).append("\n");
     if (!(in instanceof InputPassPriority)) s.append(beside());
-    if (in instanceof InputPassPriority && keySpell() != null && Talk.left() > 0)
+    if (in instanceof InputPassPriority && passing.keySpell() != null && Talk.left() > 0)
       s.append("  ")
           .append(MtgTable.game.getStack().peek().getSourceCard().getName())
           .append(
@@ -1042,17 +888,13 @@ final class Seat extends AbstractGuiGame {
         case "ok":
           break;
         case "resolve":
-          mode = "resolve";
-          stackMark = oppStackMax();
+          passing.resolve();
           break;
         case "yield":
-          mode = "yield";
-          modePhase = MtgTable.game.getPhaseHandler().getPhase();
-          modeTurn = MtgTable.game.getPhaseHandler().getTurn();
-          stackMark = oppStackMax();
+          passing.yieldTurn();
           break;
         case "ignore":
-          if (top != null) ignored.add(key(top));
+          if (top != null) passing.ignore(top);
           break;
         default:
           List<LegalActions.Act> m =
@@ -1317,7 +1159,10 @@ final class Seat extends AbstractGuiGame {
           return;
         }
         boolean looping = lp != null && lp.owner == this && !queue.isEmpty();
-        acts = looping ? List.of() : !queue.isEmpty() && in == pubIn ? pubActs : priorityActions();
+        acts =
+            looping
+                ? List.of()
+                : !queue.isEmpty() && in == pubIn ? pubActs : passing.priorityActions();
         if (acts == null) {
           onEdt(pp::passPriority);
           while (!edt.isDone()) Thread.sleep(1);
@@ -1339,11 +1184,7 @@ final class Seat extends AbstractGuiGame {
         waitDone();
         return;
       }
-      if (in instanceof InputAttack
-          && okE
-          && queue.isEmpty()
-          && mode.equals("yield")
-          && modeTurn == MtgTable.game.getPhaseHandler().getTurn()) {
+      if (in instanceof InputAttack && okE && queue.isEmpty() && passing.yielding()) {
         onEdt(input::selectButtonOK);
         waitDone();
         return;
@@ -1355,7 +1196,7 @@ final class Seat extends AbstractGuiGame {
     if (Loop.current != null && Loop.current.owner == this) {
       if (Loop.current.step(in)) return;
       if (in instanceof InputPassPriority && acts != null && acts.isEmpty()) {
-        acts = priorityActions();
+        acts = passing.priorityActions();
         if (acts == null) acts = actions.acts();
       }
     } else if (!queue.isEmpty() && seqMark != StackWatch.othersPut(idx)) {
