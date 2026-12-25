@@ -188,9 +188,10 @@ if case == "rhystic":
         len(asked),
         re.findall("P1 BlueFarm.*", t.call(0, "table"))[0][:80],
     )
-print(case, "PASS" if all(ok) and ok else "FAIL", flush=True)
+passed = bool(ok) and all(ok)
+print(case, "PASS" if passed else "FAIL", flush=True)
 os.system(
     f"grep '^\\[.*LOOP' /tmp/cedh-tests/t{port}/transcript.log | cut -c1-260; grep -c 'HARNESS\\|Engine error' /tmp/cedh-tests/t{port}/transcript.log"
 )
 t.close()
-os._exit(0)
+os._exit(0 if passed else 1)

@@ -3,6 +3,12 @@
 These drive a real table with fixed answers. No AI model is used. Run `docker compose up -d --build` in the top folder first, then run them in the container. Each takes a free port and prints PASS or FAIL.
 
 ```bash
+docker compose exec table tests/all.sh    # the smoke test and every check below, one after the other
+```
+
+`all.sh` prints the output of a check only if it fails. GitHub runs it on every pull request. To run a single check:
+
+```bash
 docker compose exec -w /repo/tests table python3 loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
 docker compose exec -w /repo/tests table python3 takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent
 docker compose exec -w /repo/tests table python3 talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over

@@ -314,5 +314,6 @@ print(
     len(re.findall("HARNESS|TIMED|ngine error", L)),
 )
 t.close()
-print(case, "PASS" if ok and all(ok) else "FAIL", flush=True)
-os._exit(0)
+passed = bool(ok) and all(ok)
+print(case, "PASS" if passed else "FAIL", flush=True)
+os._exit(0 if passed else 1)
