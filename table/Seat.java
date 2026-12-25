@@ -158,6 +158,10 @@ final class Seat {
         return;
       }
       final Input input = in;
+      if (decision.paysPrice(in)) {
+        waitDone();
+        return;
+      }
       if (in instanceof InputPassPriority pp) {
         Loop lp = Loop.current;
         if (lp != null && lp.passes(this)) {
@@ -222,11 +226,14 @@ final class Seat {
       }
       retries = 0;
       if (e != null) {
+        boolean hold = !(in instanceof InputPassPriority) && queue.remove("hold");
+        if (hold) passing.askNext();
         err =
             e
                 + (queue.isEmpty()
                     ? ""
-                    : " Dropped the rest of your sequence: " + String.join(" ", queue));
+                    : " Dropped the rest of your sequence: " + String.join(" ", queue))
+                + (hold ? " Your hold still counts." : "");
         queue.clear();
       } else {
         waitDone();

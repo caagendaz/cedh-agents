@@ -23,6 +23,9 @@ final class Decision {
 
   private Input lastIn;
 
+  /** The card whose mana ability the player named last, while it may still ask something. */
+  private Card tapped;
+
   Decision(Seat s) {
     seat = s;
   }
@@ -80,7 +83,11 @@ final class Decision {
             .append(" options, too many to list: answer '=Exact Name')\n");
       s.append(
           a.max == 1
-              ? (a.min == 0 ? "Answer with one number, or none.\n" : "Answer with one number.\n")
+              ? (a.min == 0
+                  ? "Answer with one number, or none.\n"
+                  : a.opts.contains("GREEN")
+                      ? "Answer with one number, or with a color: w u b r g.\n"
+                      : "Answer with one number.\n")
               : "Answer with "
                   + (a.min == a.max ? "" + a.min : a.min + " to " + a.max)
                   + " numbers joined by commas, no spaces (e.g. 0,2)"
@@ -216,6 +223,48 @@ final class Decision {
               + " that an effect asks you for counts as declined)\n");
   }
 
+  /**
+   * Who names a mana source agrees to its price, and may name a color after it: "#51.m0 g". This
+   * answers the question about the price, and drops the color if the engine did not ask for one.
+   * Returns true if it answered.
+   */
+  boolean paysPrice(Input in) {
+    if (tapped == null || in == null) return false;
+    String next = seat.queue.peek();
+    if (in instanceof InputPayMana || in instanceof InputPassPriority) {
+      if (next != null
+          && isColor(next)
+          && (in instanceof InputPassPriority
+              || seat.me.getManaPool().getAmountOfColor(MagicColor.fromName(next)) == 0))
+        seat.queue.poll();
+      tapped = null;
+      return false;
+    }
+    if (!(in instanceof InputConfirm)
+        || !seat.gui.asksPrice(tapped)
+        || next != null && next.matches("ok|yes|cancel|no")) return false;
+    seat.onEdt(in::selectButtonOK);
+    return true;
+  }
+
+  private static boolean isColor(String t) {
+    return t.length() == 1 && "wubrg".contains(t);
+  }
+
+  /** Whether a button offers this color of mana, as when a source can make one of two. */
+  private static boolean offers(String button, String t) {
+    return isColor(t) && button.equalsIgnoreCase(MagicColor.toLongString(MagicColor.fromName(t)));
+  }
+
+  /** The letter that stands for a button with a color on it, for the prompt. */
+  private static String letter(String button) {
+    return Stream.of("w", "u", "b", "r", "g")
+        .filter(x -> offers(button, x))
+        .map(x -> " (or " + x + ")")
+        .findFirst()
+        .orElse("");
+  }
+
   /** Something the player can pick, and what the prompt says about it. */
   private record Choice(String code, String text) {}
 
@@ -233,7 +282,8 @@ final class Decision {
     for (TrackableObject o : sel.targets())
       if (o instanceof PlayerView p) r.add(new Choice(code(p), p.getName()));
       else if (o instanceof StackItemView v)
-        r.add(new Choice(code(v), CardText.clean(v.getText())));
+        for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+          if (si.getId() == v.getId()) r.add(new Choice(code(v), CardText.copyText(si)));
     if (in instanceof InputLondonMulligan)
       seat.me
           .getCardsIn(ZoneType.Hand)
@@ -294,13 +344,14 @@ final class Decision {
                   : in instanceof InputBlock
                       ? "finish declaring blockers"
                       : seat.gui.okL
+                          + letter(seat.gui.okL)
                           + (declines(in)
                               ? " - you have chosen NOTHING, so this declines (inside a"
                                   + " sequence use none instead)"
                               : ""))
           .append("\n");
     if (seat.gui.caE && !(in instanceof InputAttack))
-      s.append("  cancel = ").append(seat.gui.caL).append("\n");
+      s.append("  cancel = ").append(seat.gui.caL).append(letter(seat.gui.caL)).append("\n");
   }
 
   /** Cards the engine accepts here without listing them as selectable (convoke, improvise). */
@@ -364,8 +415,16 @@ final class Decision {
   /** Uses one answer. Returns what is wrong with it, or null. */
   private String exec(Input in, List<LegalActions.Act> acts, String t) {
     Ask a = seat.gui.cur();
+    if (t.equals("hold")
+        && !(in instanceof InputPassPriority)
+        && (a == null || a != seat.gui.vote && !a.text)) {
+      seat.passing.askNext(); // the spell asks something first
+      return null;
+    }
     if (a != null) return a == seat.gui.vote ? castVote(a, t) : answerQuestion(a, t);
     if (in instanceof InputPassPriority pp) return answerPriority(pp, acts, t);
+    if (in instanceof InputConfirm && offers(seat.gui.okL, t)) t = "ok";
+    if (in instanceof InputConfirm && offers(seat.gui.caL, t)) t = "cancel";
     if (t.equals("ok") || t.equals("yes") || t.equals("auto")) {
       if (!seat.gui.okE) return "'ok' is not available now.";
       if (seat.seqLen > 1 && declines(in))
@@ -478,6 +537,7 @@ final class Decision {
               + m.stream().map(LegalActions.Act::tok).collect(Collectors.joining(" or "))
               + ".";
         SpellAbility sa = m.get(0).sa();
+        if (m.get(0).mana()) tapped = sa.getHostCard();
         seat.onEdt(() -> pp.selectAbility(sa));
         return null;
     }
@@ -503,6 +563,7 @@ final class Decision {
       for (int i = 0; i < ma.size(); i++)
         if (t.equals("#" + c.getId() + ".m" + i) || ma.size() == 1 && t.equals("#" + c.getId())) {
           SpellAbility sa = ma.get(i);
+          tapped = c;
           seat.onEdt(() -> {
             if (!pm.selectAbility(sa)) seat.err = c.getName() + " cannot pay for this cost.";
           });
