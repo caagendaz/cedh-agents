@@ -1,25 +1,37 @@
 #!/usr/bin/env python3
-"""draw.py [--seed N] GAME...: for each game, draw four of the six decks and their seats at random, the decks with the fewest games first; append to league/seating.csv. The same seed and the same earlier rows give the same draw."""
+"""draw.py [--seed N] GAME... : draws four decks and their seats for each game, and adds them to league/seating.csv.
 
-import random, sys, pathlib
+The decks with the fewest games come first. The same seed and the same earlier rows give the same draw."""
 
-F = pathlib.Path(__file__).resolve().parent.parent / "league/seating.csv"
-D = ["blue-farm", "kinnan", "rog-si", "rog-thras", "winota", "yuriko"]
-if not F.exists():
-    F.write_text("game,seat1,seat2,seat3,seat4,sits_out\n")
-a = sys.argv[1:]
-r = random.SystemRandom()
-if a[:1] == ["--seed"]:
-    r = random.Random(int(a[1]))
-    a = a[2:]
-for g in a:
-    rows = F.read_text().splitlines()[1:]
-    if any(l.startswith(g + ",") for l in rows):
-        sys.exit(f"game {g} already drawn")
-    n = {d: sum(d in l.split(",")[1:5] for l in rows) for d in D}
-    s = sorted(D, key=lambda d: (n[d], r.random()))[:4]
-    r.shuffle(s)
-    out = "+".join(d for d in D if d not in s)
-    with F.open("a") as f:
-        f.write(",".join([g, *s, out]) + "\n")
-    print(g, *s, "| sits out:", out)
+import argparse
+import random
+import sys
+from pathlib import Path
+
+LEAGUE = Path(__file__).resolve().parent.parent / "league"
+SEATING = LEAGUE / "seating.csv"
+DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
+
+
+def draw(game, rng):
+    rows = [line.split(",") for line in SEATING.read_text().splitlines()[1:]]
+    if any(row[0] == game for row in rows):
+        sys.exit(f"game {game} already drawn")
+    played = {deck: sum(deck in row[1:5] for row in rows) for deck in DECKS}
+    seats = sorted(DECKS, key=lambda deck: (played[deck], rng.random()))[:4]
+    rng.shuffle(seats)
+    out = "+".join(deck for deck in DECKS if deck not in seats)
+    with SEATING.open("a") as f:
+        f.write(",".join([game, *seats, out]) + "\n")
+    print(game, *seats, "| sits out:", out)
+
+
+args = argparse.ArgumentParser(usage="draw.py [--seed N] GAME...")
+args.add_argument("--seed", type=int)
+args.add_argument("game", nargs="+")
+args = args.parse_args()
+if not SEATING.exists():
+    SEATING.write_text("game,seat1,seat2,seat3,seat4,sits_out\n")
+rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)
+for game in args.game:
+    draw(game, rng)

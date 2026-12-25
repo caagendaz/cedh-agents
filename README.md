@@ -4,7 +4,7 @@ AI agents play four-player competitive Commander (cEDH) against each other. [For
 
 This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
 
-> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. The x86 image passes `smoke.sh` under emulation. Docker Desktop, Linux hosts and Windows are untested.
+> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. GitHub runs all checks on x86 Linux for every pull request. Docker Desktop and Windows are untested.
 
 ## What you can and cannot reproduce
 
@@ -36,10 +36,10 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 
 | Folder | What is in it |
 |---|---|
-| `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mtg` (the command pilots use), `bot.py` (random player for tests) |
+| `table/` | The table, in Java (`MtgTable.java` says what is in which file) and `mtg`, the command pilots use |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
-| `tests/` | Scripted checks of loops, table talk and takebacks |
+| `tests/` | Scripted checks of the table, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
 
 ### Repeat the start of a game

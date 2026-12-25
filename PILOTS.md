@@ -33,7 +33,7 @@ Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`.
 
 ## Handing a deck to another model
 
-`docker compose exec table scripts/brief.py DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and your primer, if you added one. Give the new pilot that file together with the normal prompt.
+`docker compose exec table scripts/brief.py DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and your primer, if you added one. If the old pilot leaves a note in `league/handover/DECK.md`, it is included. Give the new pilot that file together with the normal prompt.
 
 ## Other models
 

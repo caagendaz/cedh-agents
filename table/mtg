@@ -1,8 +1,23 @@
 #!/bin/bash
 # usage: mtg TOKEN wait | act ANSWER... | say "TEXT" [show="Card"] [draw|takeback|agree|refuse|nothing|leave] | note "REASON" | table | card "NAME"
-T=$1; C=$2; shift 2; P=${MTG_PORT:-8099}; [[ $T == *-2 ]] && P=8100
-if [ "$C" = act ] || [ "$C" = say ]; then B=$(for a in "$@"; do printf '%s\n' "${a//$'\n'/ }"; done); else B="$*"; fi
-# identifies the shell command this runs in, so the table can tell chained answers from ones sent after reading the last reply
-if [ -r /proc/$$/stat ]; then G=$(cut -d" " -f6 /proc/$$/stat); S="$G-$(cut -d' ' -f22 /proc/$G/stat 2>/dev/null)"
-else G=$(ps -o pgid= -p $$ | tr -d ' '); S="$G-$(ps -o lstart= -p $G | tr -dc 0-9A-Za-z)"; fi # macOS has no /proc
-printf %s "$B" | curl -sS -H "X-Shell: $S" --noproxy '*' --max-time 590 --data-binary @- "http://127.0.0.1:$P/$T/$C"
+TOKEN=$1 CMD=$2
+shift 2
+PORT=${MTG_PORT:-8099}
+[[ $TOKEN == *-2 ]] && PORT=8100 # a token of the second table
+
+# act and say send one answer per line, everything else is plain text
+case $CMD in
+  act | say) BODY=$(for a in "$@"; do printf '%s\n' "${a//$'\n'/ }"; done) ;;
+  *) BODY="$*" ;;
+esac
+
+# Identifies the shell command this runs in by its process group and the time that started. The table can then
+# tell chained answers from ones sent after reading the last reply.
+if [ -r /proc/$$/stat ]; then
+  GROUP=$(cut -d' ' -f6 /proc/$$/stat)
+  START=$(cut -d' ' -f22 "/proc/$GROUP/stat" 2> /dev/null)
+else # macOS has no /proc
+  GROUP=$(ps -o pgid= -p $$ | tr -d ' ')
+  START=$(ps -o lstart= -p "$GROUP" | tr -dc 0-9A-Za-z)
+fi
+printf %s "$BODY" | curl -sS -H "X-Shell: $GROUP-$START" --noproxy '*' --max-time 590 --data-binary @- "http://127.0.0.1:$PORT/$TOKEN/$CMD"
