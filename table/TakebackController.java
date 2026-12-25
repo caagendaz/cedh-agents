@@ -4,8 +4,12 @@ import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.player.*;
 import java.util.*;
+import java.util.function.*;
 
-/** The engine's own controller, plus a snapshot before each spell so that it can be taken back. */
+/**
+ * The engine's own controller, plus a snapshot before each spell so that it can be taken back, and
+ * the targets a copy already has.
+ */
 final class TakebackController extends PlayerControllerHuman {
   static Takeback.Before
       tapped; // from before the mana abilities a player has just activated by hand
@@ -26,6 +30,27 @@ final class TakebackController extends PlayerControllerHuman {
     }
     if (r == null) tapped = null;
     return r;
+  }
+
+  /**
+   * A copy keeps its targets unless the player picks new ones. Forge does not say which those are,
+   * and suggests the top of the stack instead, so the prompt has to name them.
+   */
+  @Override
+  public TargetChoices chooseNewTargetsFor(
+      SpellAbility sa, Predicate<GameObject> filter, boolean optional) {
+    if (!optional || !sa.getRootAbility().isCopied())
+      return super.chooseNewTargetsFor(sa, filter, optional);
+    for (Seat s : MtgTable.SEATS.values())
+      if (s.me == getPlayer()) {
+        s.decision.copyTargets = CardText.targets(sa);
+        try {
+          return super.chooseNewTargetsFor(sa, filter, optional);
+        } finally {
+          s.decision.copyTargets = "";
+        }
+      }
+    return super.chooseNewTargetsFor(sa, filter, optional);
   }
 
   @Override

@@ -1,6 +1,7 @@
 import forge.card.*;
 import forge.game.*;
 import forge.game.card.*;
+import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.zone.*;
 import java.util.*;
@@ -61,6 +62,26 @@ final class CardText {
     return c != null && c.isCopiedSpell()
         ? t.replace(c.getName() + " (" + c.getId() + ")", c.getName() + " (copy)")
         : t;
+  }
+
+  /** The targets a spell or ability has now, with the codes that prompts use. */
+  static String targets(SpellAbility sa) {
+    List<String> r = new ArrayList<>();
+    for (GameObject o : sa.getTargets()) {
+      SpellAbilityStackInstance si =
+          o instanceof SpellAbility x
+              ? MtgTable.game.getStack().getInstanceMatchingSpellAbilityID(x)
+              : null;
+      r.add(
+          si != null
+              ? "s" + si.getId() + " " + si.getSourceCard().getName()
+              : o instanceof SpellAbility x
+                  ? x.getHostCard().getName() + ", which has left the stack"
+                  : o instanceof Player p
+                      ? "p" + MtgTable.seatOf(p) + " " + p.getName()
+                      : o instanceof Card c ? c.getName() + " #" + c.getId() : clean(o));
+    }
+    return String.join(", ", r);
   }
 
   static String costOf(SpellAbility sa) {
