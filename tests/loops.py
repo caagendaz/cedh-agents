@@ -49,5 +49,5 @@ if case=='rhystic':
     r=lp('12',f'{W}.0',C,'pass','cancel','pass','pass','ok',f'{S}.0',W,f'{T_}.m0','g','pass','cancel','pass',T_,C,'ok'); n=0
     while 'LOOP paused' in r and n<40: n+=1; d=r.split('--- DECISION')[-1]; print('  paused:',re.findall('LOOP paused.*',r)[0][:150],'|',' '.join(d.split('\n')[1:4])[:200]); r=t.act(0,'cancel' if 'cancel' in d else 'ok')
     print(re.findall('LOOP by.*',r)); time.sleep(1); asked=[x for x in t.log if x[0]==1 and 'You have priority' in x[2]]; check('loop finished',n<3 and 'after 12 complete' in r); check('P1 drew 24 cards','hand 26' in t.call(0,'table')); print('  P1 priority prompts:',len(asked), re.findall('P1 BlueFarm.*',t.call(0,'table'))[0][:80])
-print(case,'PASS' if all(ok) and ok else 'FAIL'); 
+print(case,'PASS' if all(ok) and ok else 'FAIL',flush=True)
 os.system(f"grep '^\\[.*LOOP' /tmp/cedh-tests/t{port}/transcript.log | cut -c1-260; grep -c 'HARNESS\\|Engine error' /tmp/cedh-tests/t{port}/transcript.log"); t.close(); os._exit(0)

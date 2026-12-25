@@ -9,4 +9,4 @@ R=$ROOT/league/results.csv; [ -f $R ] || echo "game,seat1,seat2,seat3,seat4,sits
 W=$(grep -oE '^OUTCOME P[0-3] [A-Za-z]+: win' $G/result.txt | grep -oE 'P[0-3] [A-Za-z]+'); TURN=$(head -1 $G/result.txt | grep -oE 'Turn [0-9]+' | tr -dc 0-9)
 grep -q "^$N," $R || echo "$(grep "^$N," "$ROOT/league/seating.csv" | tr -d '\r'),${W:-draw},$TURN,$(cat $O/seed)" >> $R
 python3 "$ROOT/scripts/report.py" $G | cut -c1-200 | tail -25
-pkill -f "MtgTable $((8098+T)) $O"; true
+J="MtgTable $((8098+T)) $O"; pkill -f "$J"; for i in $(seq 50); do pgrep -f "$J" >/dev/null || exit 0; sleep .2; done; pkill -9 -f "$J"; true
