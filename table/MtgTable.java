@@ -1036,22 +1036,6 @@ public class MtgTable {
           a.stream()
               .anyMatch(
                   x -> !x.mana && x.no == null && (main || x.can || couldPay(x.sa, most, cols)));
-      if (any
-          && !main
-          && Boolean.getBoolean("debugAsk")
-          && a.stream().noneMatch(x -> !x.mana && x.can))
-        System.out.println(
-            "ASKED ONLY BECAUSE OF THE LOOSE TEST: P"
-                + idx
-                + " "
-                + ph.getPhase()
-                + " most="
-                + most
-                + " "
-                + a.stream()
-                    .filter(x -> !x.mana && x.no == null && couldPay(x.sa, most, cols))
-                    .map(x -> x.sa.getHostCard().getName() + costOf(x.sa))
-                    .toList());
       String key = keySpell();
       if (key != null && Talk.left() > 0 && keyAsked.add(turn + "|" + key)) any = true;
       Take tk = take;
@@ -1180,14 +1164,12 @@ public class MtgTable {
      */
     StringBuilder news(boolean withBoard) {
       StringBuilder s = new StringBuilder();
-      List<GameLogEntry> le = game.getGameLog().getAllEntries();
-      List<GameLogEntry> l = new ArrayList<>(le);
-      Collections.sort(l, (x, y) -> 0);
+      List<GameLogEntry> l = new ArrayList<>(game.getGameLog().getAllEntries());
       int n = l.size();
       if (n > logSeen) {
         String e =
             squash(
-                chron(l).subList(Math.min(logSeen, n), n).stream()
+                l.subList(Math.min(logSeen, n), n).stream()
                     .filter(g -> !g.message().startsWith(TALK))
                     .toList());
         if (e.length() > 0)
@@ -1514,10 +1496,6 @@ public class MtgTable {
               .append(v > 1 && !k.contains(" picked {") ? "  (x" + v + " in this stretch)" : "")
               .append("\n"));
       return e.toString();
-    }
-
-    static List<GameLogEntry> chron(List<GameLogEntry> l) {
-      return l;
     }
 
     int pidx(PlayerView p) {
@@ -1993,7 +1971,7 @@ public class MtgTable {
           acts = priorityActions();
           if (acts == null) acts = acts();
         }
-      } else if (!queue.isEmpty() && oppActs.get() != null && seqMark != oppCount()) {
+      } else if (!queue.isEmpty() && seqMark != oppCount()) {
         err =
             "An opponent acted, so the rest of your sequence was dropped: "
                 + String.join(" ", queue);
@@ -2088,8 +2066,6 @@ public class MtgTable {
       long t = System.currentTimeMillis();
       while (!edt.isDone() && ask == null && System.currentTimeMillis() - t < 5000) nap(1);
     }
-
-    final ThreadLocal<Object> oppActs = ThreadLocal.withInitial(Object::new);
 
     int oppCount() {
       int n = 0;
