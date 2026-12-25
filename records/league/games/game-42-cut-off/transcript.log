@@ -1,0 +1,1233 @@
+[  10.7] P0 ASKED (RogThras)
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 (YOU) RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    P1 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Invasion of Ikoria#43 {X}{G}{G}, Tropical Island#90, Boseiju, Who Endures#6, Command Tower#17, Misty Rainforest#57, Wild Growth#97 {G}, Flusterstorm#34 {U}
+    CARD TEXT (first time seen):
+      Invasion of Ikoria {X}{G}{G} | Battle - Siege | (As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen Invasion of Ikoria enters, search your library and/or graveyard for a non-Human creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. // other face: Zilortha, Apex of Ikoria | Legendary Creature - Dinosaur | Reach\nFor each non-Human creature you control, you may have that creature assign its combat damage as though it weren't blocked.
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+      Boseiju, Who Endures | Legendary Land | {T}: Add {G}.\nChannel — {1}{G}, Discard Boseiju, Who Endures: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.
+      Command Tower | Land | {T}: Add one mana of any color in your commander's color identity.
+      Misty Rainforest | Land | {T}, Pay 1 life, Sacrifice Misty Rainforest: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.
+      Wild Growth {G} | Enchantment - Aura | Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.
+      Flusterstorm {U} | Instant | Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+      Silas Renn, Seeker Adept {1}{U}{B} | Legendary Artifact Creature - Human 2/2 | Deathtouch\nWhenever Silas Renn, Seeker Adept deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)
+      Kinnan, Bonder Prodigy {G}{U} | Legendary Creature - Human Druid 2/2 | Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+    --- DECISION 1 ---
+    RogThras, you are going first! / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  83.3] P0 REASON: Slow seven: Wild Growth T1, Thrasios T2, Invasion for Speaker T4, no win before T5. Flusterstorm is only a partial answer to RogSi (misses Necropotence/Rhystic). Free mulligan, so I send it back looking for faster development plus a real answer.
+[  83.4] P0 ANSWERED cancel
+[  83.6] P0 ASKED (RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Mana Vault#52 {1}, Talon Gates of Madara#87, Louisoix's Sacrifice#49 {U}, Snap#77 {1}{U}, Vibrance#95 {3}{R/G}{R/G}, Faerie Mastermind#29 {1}{U}, Eternal Witness#27 {1}{G}{G}
+    CARD TEXT (first time seen):
+      Mana Vault {1} | Artifact | This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.
+      Talon Gates of Madara | Land - Gate | When Talon Gates of Madara enters, up to one target creature phases out.\n{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{4}: Put Talon Gates of Madara from your hand onto the battlefield.
+      Louisoix's Sacrifice {U} | Instant | As an additional cost to cast this spell, sacrifice a legendary creature or pay {2}.\nCounter target activated ability, triggered ability, or noncreature spell.
+      Snap {1}{U} | Instant | Return target creature to its owner's hand. Untap up to two lands.
+      Vibrance {3}{R/G}{R/G} | Creature - Elemental Incarnation 4/4 | When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.\nWhen this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.\nEvoke {R/G}{R/G}
+      Faerie Mastermind {1}{U} | Creature - Faerie Rogue 2/1 | Flash\nFlying\nWhenever an opponent draws their second card each turn, you draw a card.\n{3}{U}: Each player draws a card.
+      Eternal Witness {1}{G}{G} | Creature - Human Shaman 2/1 | When Eternal Witness enters, you may return target card from your graveyard to your hand.
+    --- DECISION 2 ---
+    Return 0 card(s) to the bottom of your library
+      #52 Mana Vault
+      #87 Talon Gates of Madara
+      #49 Louisoix's Sacrifice
+      #77 Snap
+      #95 Vibrance
+      #29 Faerie Mastermind
+      #27 Eternal Witness
+      ok = OK
+
+[  86.6] P0 ANSWERED ok
+[  86.6] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 7 cards.
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    P1 (YOU) Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Signal Pest#176 {1}, Bloodstained Mire#103, Fourth Bridge Prowler#135 {B}, Gemstone Caverns#136, Orcish Bowmasters#163 {1}{B}, Morphic Pool#157, Command Tower#109
+    CARD TEXT (first time seen):
+      Signal Pest {1} | Artifact Creature - Pest 0/1 | Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nSignal Pest can't be blocked except by creatures with flying or reach.
+      Bloodstained Mire | Land | {T}, Pay 1 life, Sacrifice Bloodstained Mire: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.
+      Fourth Bridge Prowler {B} | Creature - Human Rogue 1/1 | When Fourth Bridge Prowler enters, you may have target creature get -1/-1 until end of turn.
+      Gemstone Caverns | Legendary Land | If Gemstone Caverns is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+      Orcish Bowmasters {1}{B} | Creature - Orc Archer 1/1 | Flash\nWhen Orcish Bowmasters enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, Orcish Bowmasters deals 1 damage to any target. Then amass Orcs 1.
+      Morphic Pool | Land | Morphic Pool enters tapped unless you have two or more opponents.\n{T}: Add {U} or {B}.
+      Command Tower | Land | {T}: Add one mana of any color in your commander's color identity.
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+      Silas Renn, Seeker Adept {1}{U}{B} | Legendary Artifact Creature - Human 2/2 | Deathtouch\nWhenever Silas Renn, Seeker Adept deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)
+      Kinnan, Bonder Prodigy {G}{U} | Legendary Creature - Human Druid 2/2 | Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+    --- DECISION 1 ---
+    RogThras is going first. / Yuriko, you are going 2nd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  99.4] P1 REASON: Keep 7. Caverns on battlefield exiling Morphic Pool. T1 land, Prowler+Signal Pest (Prowler can shoot Rograkh or a dork); T2 ninjutsu Yuriko off Pest/Prowler and connect 1-2 ninjas, 1 mana left over; T3 Bowmasters/more ninjas. Dominant piece: Yuriko T2, on 3 mana. Faster opponent: nothing in hand stops RogSi yet; Bowmasters punishes draws, early flips dig ~3 cards for a free counter by its turn 3; two other pilots also mulligan for answers. I deviate from the counterspell rule because Caverns makes the development far above average.
+[  99.4] P1 ANSWERED ok
+[  99.4] P2 ASKED (RogSi)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 7 cards.
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    P1 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+    P2 (YOU) RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Flash Photography#236 {2}{U}{U}, Borne Upon a Wind#213 {1}{U}, Geist of Saint Thalia#242 {1}{U}, Infernal Plunge#248 {R}, Culling the Weak#222 {B}, Flare of Duplication#235 {1}{R}{R}, Otawara, Soaring City#267
+    CARD TEXT (first time seen):
+      Flash Photography {2}{U}{U} | Sorcery | You may cast this spell as though it had flash if it targets a permanent you control.\nCreate a token that's a copy of target permanent.\nFlashback {4}{U}{U}
+      Borne Upon a Wind {1}{U} | Instant | You may cast spells this turn as though they had flash.\nDraw a card.
+      Geist of Saint Thalia {1}{U} | Legendary Creature - Spirit Cleric 1/2 | Flying\nNoncreature spells you cast cost {1} less to cast.
+      Infernal Plunge {R} | Sorcery | As an additional cost to cast this spell, sacrifice a creature.\nAdd {R}{R}{R}.
+      Culling the Weak {B} | Instant | As an additional cost to cast this spell, sacrifice a creature.\nAdd {B}{B}{B}{B}.
+      Flare of Duplication {1}{R}{R} | Instant | You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy.
+      Otawara, Soaring City | Legendary Land | {T}: Add {U}.\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+      Silas Renn, Seeker Adept {1}{U}{B} | Legendary Artifact Creature - Human 2/2 | Deathtouch\nWhenever Silas Renn, Seeker Adept deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)
+      Kinnan, Bonder Prodigy {G}{U} | Legendary Creature - Human Druid 2/2 | Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+    --- DECISION 1 ---
+    RogThras is going first. / RogSi, you are going 3rd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 100.9] P2 REASON: One land, no payoff, no plan; no win turn. Free mulligan.
+[ 101.0] P2 ANSWERED cancel
+[ 101.2] P2 ASKED (RogSi)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Brain Freeze#214 {1}{U}, Mana Confluence#252, Watery Grave#297, Strike It Rich#286 {R}, Ad Nauseam#203 {3}{B}{B}, Grim Monolith#244 {2}, Arcane Signet#206 {2}
+    CARD TEXT (first time seen):
+      Brain Freeze {1}{U} | Instant | Target player mills three cards.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+      Mana Confluence | Land | {T}, Pay 1 life: Add one mana of any color.
+      Watery Grave | Land - Island Swamp | ({T}: Add {U} or {B}.)\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+      Strike It Rich {R} | Sorcery | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+      Ad Nauseam {3}{B}{B} | Instant | Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.
+      Grim Monolith {2} | Artifact | This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{4}: Untap this artifact.
+      Arcane Signet {2} | Artifact | {T}: Add one mana of any color in your commander's color identity.
+    --- DECISION 2 ---
+    Return 0 card(s) to the bottom of your library
+      #214 Brain Freeze
+      #252 Mana Confluence
+      #297 Watery Grave
+      #286 Strike It Rich
+      #203 Ad Nauseam
+      #244 Grim Monolith
+      #206 Arcane Signet
+      ok = OK
+
+[ 107.6] P2 REASON: Keep plan: T1 land + Strike It Rich (Treasure). T2 land + Monolith = CCC + Treasure = 4 mana, one short of Ad Nauseam; any ritual/mox/drum drawn makes T2 Ad Nauseam. Otherwise T2 Monolith+Signet, T3 Ad Nauseam with 2-3 mana spare. Expected win: turn 3 (T2 with a fast mana draw). What stops a faster opponent: nothing in the hand; relying on table and speed.
+[ 107.6] P2 ANSWERED ok
+[ 107.7] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 7 cards.
+      RogSi has mulliganed down to 7 cards.
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    P1 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 (YOU) Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Archdruid's Charm#306 {G}{G}{G}, Barkchannel Pathway#308, Rok-Tahk, Budding Scientist#379 {4}{G}{G}, Flusterstorm#337 {U}, Enduring Vitality#332 {1}{G}{G}, Pili-Pala#375 {2}, Glen Elendra Archmage#347 {3}{U}
+    CARD TEXT (first time seen):
+      Archdruid's Charm {G}{G}{G} | Instant | Choose one —\n• Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.\n• Put a +1/+1 counter on target creature you control. Then that creature deals damage equal to its power to target creature you don't control.\n• Exile target artifact or enchantment.
+      Barkchannel Pathway | Land | {T}: Add {G}. // other face: Tidechannel Pathway | Land | {T}: Add {U}.
+      Rok-Tahk, Budding Scientist {4}{G}{G} | Legendary Creature - Brikar Scientist 5/5 | Creatures you control have "{T}: Add {G}{G}."\nWhen Rok-Tahk enters, create Murf, a legendary 0/1 green Ooze Slug creature token with indestructible.
+      Flusterstorm {U} | Instant | Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+      Enduring Vitality {1}{G}{G} | Enchantment Creature - Elk Glimmer 3/3 | Vigilance\nCreatures you control have "{T}: Add one mana of any color."\nWhen Enduring Vitality dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+      Pili-Pala {2} | Artifact Creature - Scarecrow 1/1 | Flying\n{2}, {Q}: Add one mana of any color. ({Q} is the untap symbol.)
+      Glen Elendra Archmage {3}{U} | Creature - Faerie Wizard 2/2 | Flying\n{U}, Sacrifice Glen Elendra Archmage: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+      Silas Renn, Seeker Adept {1}{U}{B} | Legendary Artifact Creature - Human 2/2 | Deathtouch\nWhenever Silas Renn, Seeker Adept deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)
+      Kinnan, Bonder Prodigy {G}{U} | Legendary Creature - Human Druid 2/2 | Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+    --- DECISION 1 ---
+    RogThras is going first. / Kinnan, you are going 4th. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 109.9] P3 REASON: One land, no dork: no plan. T1 Pathway, T2 maybe nothing. Win turn: none nameable (5+). Stops faster opp: Flusterstorm. Free mulligan, send back.
+[ 109.9] P3 ANSWERED cancel
+[ 110.1] P3 ASKED (Kinnan)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Mana Confluence#359, Loam Dryad#357 {G}, Lotus Petal#358 {0}, Sol Ring#384 {1}, Pact of Negation#371 {0}, Enduring Vitality#332 {1}{G}{G}, Chrome Mox#318 {0}
+    CARD TEXT (first time seen):
+      Mana Confluence | Land | {T}, Pay 1 life: Add one mana of any color.
+      Loam Dryad {G} | Creature - Dryad Horror 1/2 | {T}, Tap an untapped creature you control: Add one mana of any color.
+      Lotus Petal {0} | Artifact | {T}, Sacrifice Lotus Petal: Add one mana of any color.
+      Sol Ring {1} | Artifact | {T}: Add {C}{C}.
+      Pact of Negation {0} | Instant | Counter target spell.\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
+      Chrome Mox {0} | Artifact | Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.
+    --- DECISION 2 ---
+    Return 0 card(s) to the bottom of your library
+      #359 Mana Confluence
+      #357 Loam Dryad
+      #358 Lotus Petal
+      #384 Sol Ring
+      #371 Pact of Negation
+      #332 Enduring Vitality
+      #318 Chrome Mox
+      ok = OK
+
+[ 118.4] P3 REASON: Keep: T1 Confluence->Sol Ring, Petal(U)+Chrome Mox(G, imprint Dryad)->Kinnan. T2 has 6 mana (+land=7 => Kinnan activation) or Enduring Vitality. T3 multiple activations. Expected win T3. Stops a faster opponent: Pact of Negation (payable on my T2 only w/ UU, so mostly emergency). Also only one land, but artifacts replace it.
+[ 118.4] P3 ANSWERED ok
+[ 118.4] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 7 cards.
+      RogSi has mulliganed down to 7 cards.
+      Kinnan has mulliganed down to 7 cards.
+    --- DECISION 3 ---
+    RogThras, you are going first! / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 122.4] P0 REASON: One colourless land, no coloured source without filtering Mana Vault mana; Thrasios needs luck. Plan would need drawn lands. Mulligan to six, per my own lesson.
+[ 122.4] P0 ANSWERED cancel
+[ 122.6] P0 ASKED (RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Samut, Tyrant of Naktamun#72 {1}{U}, Training Grounds#89 {U}, Expedition Map#28 {1}, Eternal Witness#27 {1}{G}{G}, Chrome Mox#14 {0}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64
+    CARD TEXT (first time seen):
+      Samut, Tyrant of Naktamun {1}{U} | Legendary Creature - Human Wizard 2/1 | Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+      Training Grounds {U} | Enchantment | Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+      Expedition Map {1} | Artifact | {2}, {T}, Sacrifice Expedition Map: Search your library for a land card, reveal it, put it into your hand, then shuffle.
+      Chrome Mox {0} | Artifact | Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.
+      Minamo, School at Water's Edge | Legendary Land | {T}: Add {U}.\n{U}, {T}: Untap target legendary permanent.
+      Otawara, Soaring City | Legendary Land | {T}: Add {U}.\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.
+    --- DECISION 4 ---
+    Return 1 card(s) to the bottom of your library
+      #72 Samut, Tyrant of Naktamun
+      #89 Training Grounds
+      #28 Expedition Map
+      #27 Eternal Witness
+      #14 Chrome Mox
+      #55 Minamo, School at Water's Edge
+      #64 Otawara, Soaring City
+      cancel = Auto
+
+[ 131.1] P0 REASON: Six: T1 Rograkh, land, Chrome Mox on Witness (G), Training Grounds and Map. T2 Thrasios. T3 Map for Cradle with 2-mana Thrasios activations = dominant by T3, win about T4-5. Against a faster opponent: nothing yet, rely on digging. Bottom Samut.
+[ 131.1] P0 ANSWERED #72
+[ 131.1] P0 ASKED (RogThras)
+    --- DECISION 5 ---
+    Return 0 card(s) to the bottom of your library
+      #72 Samut, Tyrant of Naktamun
+      #89 Training Grounds
+      #28 Expedition Map
+      #27 Eternal Witness
+      #14 Chrome Mox
+      #55 Minamo, School at Water's Edge
+      #64 Otawara, Soaring City
+      chosen so far: Samut, Tyrant of Naktamun #72 (Hand)
+      ok = OK
+
+[ 131.1] P0 ANSWERED ok
+[ 131.2] P2 ASKED (RogSi)
+    SINCE YOUR LAST DECISION:
+      RogSi has mulliganed down to 7 cards.
+      Kinnan has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 6 cards.
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 6 | library 92 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    --- DECISION 3 ---
+    RogThras is going first. / RogSi, you are going 3rd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 132.3] P2 ANSWERED ok
+[ 132.3] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Kinnan has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 6 cards.
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 6 | library 92 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    --- DECISION 3 ---
+    RogThras is going first. / Kinnan, you are going 4th. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 133.5] P3 ANSWERED ok
+[ 133.6] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 6 cards.
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    P0 (YOU) RogThras | life 40 | hand 6 | library 92 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    YOUR HAND: Training Grounds#89 {U}, Expedition Map#28 {1}, Eternal Witness#27 {1}{G}{G}, Chrome Mox#14 {0}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64
+    --- DECISION 6 ---
+    RogThras, you are going first! / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[ 134.7] P0 ANSWERED ok
+[ 134.7] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      RogSi has mulliganed down to 7 cards.
+      Kinnan has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 6 cards.
+      RogThras has kept a hand of 6 cards
+      Yuriko has kept a hand of 7 cards
+      RogSi has kept a hand of 7 cards
+      Kinnan has kept a hand of 7 cards
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    P0 RogThras | life 40 | hand 6 | library 92 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    --- DECISION 2 ---
+    Choose cards to activate from opening hand and their order [Activate first]
+      0: Gemstone Caverns #136 (Hand)
+    Answer with one number, or none.
+
+[ 136.0] P1 ANSWERED 0
+[ 136.1] P1 ASKED (Yuriko)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    P1 (YOU) Yuriko | life 40 | hand 6 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck]
+    YOUR HAND: Signal Pest#176 {1}, Bloodstained Mire#103, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Morphic Pool#157, Command Tower#109
+    --- DECISION 3 ---
+    Gemstone Caverns (136) /  - If you do, exile a card from your hand. / Select a card from your hand
+      #103 Bloodstained Mire #103 (Hand)
+      #109 Command Tower #109 (Hand)
+      #135 Fourth Bridge Prowler #135 (Hand)
+      #157 Morphic Pool #157 (Hand)
+      #163 Orcish Bowmasters #163 (Hand)
+      #176 Signal Pest #176 (Hand)
+
+[ 137.4] P1 ANSWERED #157
+[ 137.8] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras has kept a hand of 6 cards
+      Yuriko has kept a hand of 7 cards
+      RogSi has kept a hand of 7 cards
+      Kinnan has kept a hand of 7 cards
+      Turn 1 (RogThras)
+    --- TABLE ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#99 | command zone: Thrasios, Triton Hero#101
+    P1 Yuriko | life 40 | hand 5 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck]
+       exile: Morphic Pool#157
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Training Grounds#89 {U}, Expedition Map#28 {1}, Eternal Witness#27 {1}{G}{G}, Chrome Mox#14 {0}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64, Flooded Strand#33
+    CARD TEXT (first time seen):
+      Flooded Strand | Land | {T}, Pay 1 life, Sacrifice Flooded Strand: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.
+      Gemstone Caverns | Legendary Land | If Gemstone Caverns is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+    --- DECISION 7 ---
+    You have priority.
+      #14.0  Cast Chrome Mox {cost: {0}}
+      #55.0  Play land Minamo, School at Water's Edge
+      #64.0  Play land Otawara, Soaring City
+      #33.0  Play land Flooded Strand
+      #99.0  Cast Rograkh, Son of Rohgahh [from Command] {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #89.0 Training Grounds {{U}}; #28.0 Expedition Map {{1}}; #27.0 Eternal Witness {{1}{G}{G}}; #64.1 Otawara, Soaring City {{3}{U}, Discard this}; #101.0 Thrasios, Triton Hero {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 154.3] P0 REASON: T1: Strand for Tropical (GU) + Chrome Mox imprint Witness (G) = 2 mana. No win. Line: Rograkh, Mox, Thrasios now; T2 Training Grounds plus one activation, to dig for free counters before RogSi's turn 2. Preferred over Map+Grounds because it draws more cards by T3.
+[ 154.4] P0 ANSWERED #99.0 pass
+[ 154.9] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      RogThras has kept a hand of 6 cards
+      Yuriko has kept a hand of 7 cards
+      RogSi has kept a hand of 7 cards
+      Kinnan has kept a hand of 7 cards
+      Turn 1 (RogThras)
+      RogThras cast Rograkh, Son of Rohgahh
+    --- TABLE ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 RogThras | life 40 | hand 7 | library 91 | command zone: Thrasios, Triton Hero#101
+    P1 Yuriko | life 40 | hand 5 | library 92 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck]
+       exile: Morphic Pool#157
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 (YOU) Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    STACK (top first):
+       s1 [P0] Rograkh, Son of Rohgahh - Creature 0 / 1
+    YOUR HAND: Mana Confluence#359, Loam Dryad#357 {G}, Lotus Petal#358 {0}, Sol Ring#384 {1}, Pact of Negation#371 {0}, Enduring Vitality#332 {1}{G}{G}, Chrome Mox#318 {0}
+    CARD TEXT (first time seen):
+      Gemstone Caverns | Legendary Land | If Gemstone Caverns is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+    --- DECISION 4 ---
+    You have priority.
+      Rograkh, Son of Rohgahh by P0 can still be taken back, because nobody has responded to it. To ask P0 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 156.1] P3 ANSWERED resolve
+[ 156.1] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 7 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick]
+    !! Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that.
+    --- DECISION 8 ---
+    You have priority.
+      #14.0  Cast Chrome Mox {cost: {0}}
+      #55.0  Play land Minamo, School at Water's Edge
+      #64.0  Play land Otawara, Soaring City
+      #33.0  Play land Flooded Strand
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #89.0 Training Grounds {{U}}; #28.0 Expedition Map {{1}}; #27.0 Eternal Witness {{1}{G}{G}}; #64.1 Otawara, Soaring City {{3}{U}, Discard this}; #101.0 Thrasios, Triton Hero {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 156.2] P0 ANSWERED #14.0 pass
+[ 156.5] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Chrome Mox
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 RogThras | life 40 | hand 6 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick]
+    STACK (top first):
+       s2 [P0] Chrome Mox
+    --- DECISION 5 ---
+    You have priority.
+      Chrome Mox by P0 can still be taken back, because nobody has responded to it. To ask P0 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 157.7] P3 ANSWERED resolve
+[ 157.9] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Chrome Mox
+      Chrome Mox
+      RogThras triggered Chrome Mox
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 6 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+    STACK (top first):
+       s3 [P0] Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (14)]
+    YOUR HAND: Training Grounds#89 {U}, Expedition Map#28 {1}, Eternal Witness#27 {1}{G}{G}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64, Flooded Strand#33
+    !! 'pass' is not a valid answer here.
+    --- DECISION 9 ---
+    Use triggered ability of Chrome Mox (14)? / Triggered by: Chrome Mox (14)
+      ok = Yes
+      cancel = No
+
+[ 159.2] P0 ANSWERED ok #27 ok
+[ 159.3] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (14)]
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 5 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+       exile: Eternal Witness#27
+    YOUR HAND: Training Grounds#89 {U}, Expedition Map#28 {1}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64, Flooded Strand#33
+    --- DECISION 10 ---
+    You have priority.
+      #28.0  Cast Expedition Map {cost: {1}}
+      #55.0  Play land Minamo, School at Water's Edge
+      #64.0  Play land Otawara, Soaring City
+      #33.0  Play land Flooded Strand
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #89.0 Training Grounds {{U}}; #64.1 Otawara, Soaring City {{3}{U}, Discard this}; #101.0 Thrasios, Triton Hero {{G}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #14.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 159.4] P0 ANSWERED #33.0
+[ 159.4] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras played Flooded Strand (33)
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 4 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+       lands: Flooded Strand#33
+       exile: Eternal Witness#27
+    YOUR HAND: Training Grounds#89 {U}, Expedition Map#28 {1}, Minamo, School at Water's Edge#55, Otawara, Soaring City#64
+    --- DECISION 11 ---
+    You have priority.
+      #28.0  Cast Expedition Map {cost: {1}}
+      #33.0  Activate Flooded Strand {cost: {T}, Pay 1 life, Sacrifice this} - {T}, Pay 1 life, Sacrifice Flooded Strand: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #89.0 Training Grounds {{U}}; #64.0 Otawara, Soaring City {{3}{U}, Discard this}; #101.0 Thrasios, Triton Hero {{G}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #14.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 159.5] P0 ANSWERED #33.0
+[ 159.5] P0 ASKED (RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 40 | hand 4 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+       lands: Flooded Strand#33[T]
+       exile: Eternal Witness#27
+    --- DECISION 12 ---
+    Pay 1 life?
+      ok = Yes
+      cancel = No
+
+[ 161.0] P0 ANSWERED ok pass
+[ 161.1] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Life: RogThras 40 > 39
+      Flooded Strand (33) was put into Graveyard from Battlefield.
+      RogThras activated Flooded Strand
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 39 | hand 4 | library 91 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    STACK (top first):
+       s4 [P0] Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+    !! This decision needs numbers, not 'pass'.
+    --- DECISION 13 ---
+    Select a card from your library
+      0: Breeding Pool #8
+      1: Island #44
+      2: Tropical Island #90
+      3: Volcanic Island #96
+    Answer with one number, or none.
+
+[ 162.5] P0 ANSWERED 2
+[ 162.5] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 39 | hand 4 | library 90 | command zone: Thrasios, Triton Hero#101
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14
+       lands: Tropical Island#90
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    --- DECISION 14 ---
+    You have priority.
+      #89.0  Cast Training Grounds {cost: {U}}
+      #28.0  Cast Expedition Map {cost: {1}}
+      #101.0  Cast Thrasios, Triton Hero [from Command] {cost: {G}{U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #64.0 Otawara, Soaring City {{3}{U}, Discard this}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #14.m0 Chrome Mox ({T}: one color, chosen when you tap it); #90.m0 Tropical Island ({T}: U); #90.m1 Tropical Island ({T}: G)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 162.6] P0 ANSWERED #101.0 ok pass
+[ 162.9] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Chrome Mox
+      RogThras triggered Chrome Mox
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (14)]
+      RogThras played Flooded Strand (33)
+      Life: RogThras 40 > 39
+      Flooded Strand (33) was put into Graveyard from Battlefield.
+      RogThras activated Flooded Strand
+      Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+      RogThras cast Thrasios, Triton Hero
+    NOTE: REVEALED to you: Looking at cards in RogThras' exile -> Eternal Witness #27 (Exile, RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    STACK (top first):
+       s7 [P0] Thrasios, Triton Hero - Creature 1 / 3
+    CARD TEXT (first time seen):
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+    --- DECISION 6 ---
+    You have priority.
+      Thrasios, Triton Hero by P0 can still be taken back, because nobody has responded to it. To ask P0 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 164.1] P3 ANSWERED resolve
+[ 164.2] P0 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Thrasios, Triton Hero
+      Thrasios, Triton Hero - Creature 1 / 3
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    !! Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that.
+    --- DECISION 15 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #89.0 Training Grounds {{U}}; #28.0 Expedition Map {{1}}; #64.0 Otawara, Soaring City {{3}{U}, Discard this}; #101.0 Thrasios, Triton Hero {{4}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 165.5] P0 ANSWERED yield
+[ 166.1] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Turn 1 (RogThras)
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Chrome Mox
+      Chrome Mox
+      RogThras triggered Chrome Mox
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (14)]
+      RogThras played Flooded Strand (33)
+      Life: RogThras 40 > 39
+      Flooded Strand (33) was put into Graveyard from Battlefield.
+      RogThras activated Flooded Strand
+      Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+      RogThras cast Thrasios, Triton Hero
+      Thrasios, Triton Hero - Creature 1 / 3
+      Turn 2 (Yuriko)
+    NOTE: REVEALED to you: Looking at cards in RogThras' exile -> Eternal Witness #27 (Exile, RogThras)
+    --- TABLE ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 (YOU) Yuriko | life 40 | hand 6 | library 91 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck]
+       exile: Morphic Pool#157
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Signal Pest#176 {1}, Bloodstained Mire#103, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Command Tower#109, Street Wraith#186 {3}{B}{B}
+    CARD TEXT (first time seen):
+      Street Wraith {3}{B}{B} | Creature - Wraith 3/4 | Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nCycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)
+      Chrome Mox {0} | Artifact | Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+    --- DECISION 4 ---
+    You have priority.
+      #176.0  Cast Signal Pest {cost: {1}}
+      #103.0  Play land Bloodstained Mire
+      #135.0  Cast Fourth Bridge Prowler {cost: {B}}
+      #109.0  Play land Command Tower
+      #186.1  Activate Street Wraith {cost: Pay 2 life, Discard this} - Cycling— Pay 2 life (Pay 2 life, Discard this card: Draw a card.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #163.0 Orcish Bowmasters {{1}{B}}; #186.0 Street Wraith {{3}{B}{B}}; #201.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 175.3] P1 REASON: Mana: Caverns(any)+Mire->Sea = 2. No win. Line: Mire for Underground Sea, cycle Street Wraith to dig for a free answer/ninja, Signal Pest + Prowler killing Rog/Thras's Rograkh. T2: attack with both, ninjutsu returning Prowler and recast it on a dork.
+[ 175.4] P1 ANSWERED #103.0 #103.0
+[ 175.4] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Yuriko played Bloodstained Mire (103)
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 40 | hand 5 | library 91 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Bloodstained Mire#103[T]
+       exile: Morphic Pool#157
+    YOUR HAND: Signal Pest#176 {1}, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Command Tower#109, Street Wraith#186 {3}{B}{B}
+    --- DECISION 5 ---
+    Pay 1 life?
+      ok = Yes
+      cancel = No
+
+[ 177.2] P1 ANSWERED ok
+[ 177.2] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Life: Yuriko 40 > 39
+      Bloodstained Mire (103) was put into Graveyard from Battlefield.
+      Yuriko activated Bloodstained Mire
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 39 | hand 5 | library 91 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck]
+       graveyard: Bloodstained Mire#103
+       exile: Morphic Pool#157
+    STACK (top first):
+       s8 [P1] Bloodstained Mire (103) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+    --- DECISION 6 ---
+    You have priority.
+      #186.0  Activate Street Wraith {cost: Pay 2 life, Discard this} - Cycling— Pay 2 life (Pay 2 life, Discard this card: Draw a card.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #163.0 Orcish Bowmasters {{1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 177.2] P1 ANSWERED pass
+[ 177.3] P1 ASKED (Yuriko)
+    --- DECISION 7 ---
+    Select a card from your library
+      0: Snow-Covered Swamp #181
+      1: Swamp #188
+      2: Underground Sea #194
+      3: Watery Grave #197
+    Answer with one number, or none.
+
+[ 179.0] P1 ANSWERED 2
+[ 179.1] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Bloodstained Mire (103) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 39 | hand 5 | library 90 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103
+       exile: Morphic Pool#157
+    CARD TEXT (first time seen):
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+    --- DECISION 8 ---
+    You have priority.
+      #176.0  Cast Signal Pest {cost: {1}}
+      #135.0  Cast Fourth Bridge Prowler {cost: {B}}
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      #186.1  Activate Street Wraith {cost: Pay 2 life, Discard this} - Cycling— Pay 2 life (Pay 2 life, Discard this card: Draw a card.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #186.0 Street Wraith {{3}{B}{B}}; #201.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 179.1] P1 ANSWERED #186.1
+[ 179.1] P1 ASKED (Yuriko)
+    --- DECISION 9 ---
+    Pay 2 life?
+      ok = Yes
+      cancel = No
+
+[ 179.1] P1 ANSWERED ok
+[ 179.2] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Life: Yuriko 39 > 37
+      Yuriko discards Street Wraith (186).
+      Yuriko activated Street Wraith
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 4 | library 90 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157
+    STACK (top first):
+       s9 [P1] Street Wraith (186) - Yuriko draws a card.
+    YOUR HAND: Signal Pest#176 {1}, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 10 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 180.5] P1 ANSWERED pass
+[ 180.6] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Street Wraith (186) - Yuriko draws a card.
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 5 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157
+    YOUR HAND: Signal Pest#176 {1}, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Command Tower#109, Chrome Mox#107 {0}
+    --- DECISION 11 ---
+    You have priority.
+      #176.0  Cast Signal Pest {cost: {1}}
+      #135.0  Cast Fourth Bridge Prowler {cost: {B}}
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      #107.0  Cast Chrome Mox {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #201.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 193.2] P1 REASON: Drew Chrome Mox. Imprint Prowler, play Signal Pest off Caverns, hold Bowmasters with Sea+Mox to flash in on a Kinnan/Rog-Thras dork or in response to draws. T2: 4 mana: ninjutsu Yuriko returning Bowmasters and recast it.
+[ 193.2] P1 ANSWERED #107.0
+[ 193.4] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Yuriko cast Chrome Mox
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 4 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157
+    STACK (top first):
+       s10 [P1] Chrome Mox
+    YOUR HAND: Signal Pest#176 {1}, Fourth Bridge Prowler#135 {B}, Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 12 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 193.5] P1 ANSWERED ok
+[ 193.6] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Thrasios, Triton Hero - Creature 1 / 3
+      Turn 2 (Yuriko)
+      Yuriko played Bloodstained Mire (103)
+      Life: Yuriko 40 > 37
+      Bloodstained Mire (103) was put into Graveyard from Battlefield.
+      Yuriko activated Bloodstained Mire
+      Bloodstained Mire (103) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Yuriko discards Street Wraith (186).
+      Yuriko activated Street Wraith
+      Street Wraith (186) - Yuriko draws a card.
+      Yuriko cast Chrome Mox
+    --- TABLE ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 Yuriko | life 37 | hand 4 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 (YOU) Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    STACK (top first):
+       s10 [P1] Chrome Mox
+    YOUR HAND: Mana Confluence#359, Loam Dryad#357 {G}, Lotus Petal#358 {0}, Sol Ring#384 {1}, Pact of Negation#371 {0}, Enduring Vitality#332 {1}{G}{G}, Chrome Mox#318 {0}
+    CARD TEXT (first time seen):
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+    --- DECISION 7 ---
+    You have priority.
+      Chrome Mox by P1 can still be taken back, because nobody has responded to it. To ask P1 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 194.7] P3 ANSWERED resolve
+[ 194.9] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Chrome Mox
+      Yuriko triggered Chrome Mox
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 4 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157
+    STACK (top first):
+       s11 [P1] Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (107)]
+    --- DECISION 13 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 195.1] P1 ANSWERED pass
+[ 195.2] P1 ASKED (Yuriko)
+    --- DECISION 14 ---
+    Use triggered ability of Chrome Mox (107)? / Triggered by: Chrome Mox (107)
+      ok = Yes
+      cancel = No
+
+[ 196.7] P1 ANSWERED ok #135
+[ 196.8] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (107)]
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 3 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107
+       lands: Gemstone Caverns#136[1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    YOUR HAND: Signal Pest#176 {1}, Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 15 ---
+    You have priority.
+      #176.0  Cast Signal Pest {cost: {1}}
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      #201.0  Cast Yuriko, the Tiger's Shadow [from Command] {cost: {1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #136.m0 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 196.8] P1 ANSWERED #176.0
+[ 196.9] P1 ASKED (Yuriko)
+    --- DECISION 16 ---
+    Signal Pest - Creature 0 / 1 / Pay Mana Cost: {1}
+      Floating: none
+      Sources: #136 Gemstone Caverns ({T}: C+any color); #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107 Chrome Mox ({T}: one color, chosen when you tap it)
+      ok = pay automatically using [Chrome Mox#107]
+      cancel = do not pay (a spell or ability you are casting is taken back; a payment that an effect asks you for counts as declined)
+
+[ 200.6] P1 ANSWERED #136
+[ 200.6] P1 ASKED (Yuriko)
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    YOUR HAND: Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 17 ---
+    Select Mana to Produce
+      0: WHITE
+      1: BLUE
+      2: BLACK
+      3: RED
+      4: GREEN
+    Answer with one number.
+
+[ 202.0] P1 ANSWERED 1
+[ 202.0] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Yuriko cast Signal Pest
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    STACK (top first):
+       s13 [P1] Signal Pest - Creature 0 / 1
+    --- DECISION 18 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 202.1] P1 ANSWERED resolve
+[ 202.1] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Chrome Mox
+      Yuriko triggered Chrome Mox
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (107)]
+      Yuriko cast Signal Pest
+    NOTE: REVEALED to you: Looking at cards in Yuriko's exile -> Fourth Bridge Prowler #135 (Exile, Yuriko)
+    NOTE: Gemstone Caverns (136) picked {U}
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    STACK (top first):
+       s13 [P1] Signal Pest - Creature 0 / 1
+    CARD TEXT (first time seen):
+      Signal Pest {1} | Artifact Creature - Pest 0/1 | Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nSignal Pest can't be blocked except by creatures with flying or reach.
+    --- DECISION 8 ---
+    You have priority.
+      Signal Pest by P1 can still be taken back, because nobody has responded to it. To ask P1 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 203.3] P3 ANSWERED resolve
+[ 203.4] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Signal Pest - Creature 0 / 1
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    --- DECISION 19 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #201.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 205.0] P1 ANSWERED yield
+[ 205.5] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Turn 3 (RogSi)
+    --- TABLE ---
+    TURN 3 - active: P2 - Upkeep step
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 (YOU) Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    P2 RogSi | life 40 | hand 7 | library 91 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 20 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 207.2] P1 ANSWERED pass
+[ 207.2] P2 ASKED (RogSi)
+    SINCE YOUR LAST DECISION:
+      RogThras has kept a hand of 6 cards
+      Yuriko has kept a hand of 7 cards
+      RogSi has kept a hand of 7 cards
+      Kinnan has kept a hand of 7 cards
+      Turn 1 (RogThras)
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Chrome Mox
+      Chrome Mox  (x2 in this stretch)
+      RogThras triggered Chrome Mox
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (14)]
+      RogThras played Flooded Strand (33)
+      Life: RogThras 40 > 39
+      Flooded Strand (33) was put into Graveyard from Battlefield.
+      RogThras activated Flooded Strand
+      Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+      RogThras cast Thrasios, Triton Hero
+      Thrasios, Triton Hero - Creature 1 / 3
+      Turn 2 (Yuriko)
+      Yuriko played Bloodstained Mire (103)
+      Life: Yuriko 40 > 37
+      Bloodstained Mire (103) was put into Graveyard from Battlefield.
+      Yuriko activated Bloodstained Mire
+      Bloodstained Mire (103) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Yuriko discards Street Wraith (186).
+      Yuriko activated Street Wraith
+      Street Wraith (186) - Yuriko draws a card.
+      Yuriko cast Chrome Mox
+      Yuriko triggered Chrome Mox
+      Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (107)]
+      Yuriko cast Signal Pest
+      Signal Pest - Creature 0 / 1
+      Turn 3 (RogSi)
+    NOTE: REVEALED to you: Looking at cards in RogThras' exile -> Eternal Witness #27 (Exile, RogThras)
+    NOTE: REVEALED to you: Looking at cards in Yuriko's exile -> Fourth Bridge Prowler #135 (Exile, Yuriko)
+    NOTE: Gemstone Caverns (136) picked {U}
+    --- TABLE ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    P2 (YOU) RogSi | life 40 | hand 8 | library 90 | command zone: Silas Renn, Seeker Adept#301 | command zone: Rograkh, Son of Rohgahh#303
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Brain Freeze#214 {1}{U}, Mana Confluence#252, Watery Grave#297, Strike It Rich#286 {R}, Ad Nauseam#203 {3}{B}{B}, Grim Monolith#244 {2}, Arcane Signet#206 {2}, Disrupting Shoal#230 {X}{U}{U}
+    CARD TEXT (first time seen):
+      Disrupting Shoal {X}{U}{U} | Instant - Arcane | You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.\nCounter target spell if its mana value is X.
+      Chrome Mox {0} | Artifact | Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+      Gemstone Caverns | Legendary Land | If Gemstone Caverns is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+      Signal Pest {1} | Artifact Creature - Pest 0/1 | Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nSignal Pest can't be blocked except by creatures with flying or reach.
+    --- DECISION 4 ---
+    You have priority.
+      #252.0  Play land Mana Confluence
+      #297.0  Play land Watery Grave
+      #303.0  Cast Rograkh, Son of Rohgahh [from Command] {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #214.0 Brain Freeze {{1}{U}}; #286.0 Strike It Rich {{R}}; #203.0 Ad Nauseam {{3}{B}{B}}; #244.0 Grim Monolith {{2}}; #206.0 Arcane Signet {{2}}; #230.0 Disrupting Shoal {{X}{U}{U}}; #230.1 Disrupting Shoal {{0}, Exile a blue card from your hand}; #301.0 Silas Renn, Seeker Adept {{1}{U}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 210.8] P2 REASON: T1: mana R from Confluence only. No win. Line: Rograkh, Confluence, Strike It Rich for a Treasure. Next turn: Watery + Confluence -> Monolith, one mana short of Ad Nauseam unless I draw fast mana.
+[ 210.8] P2 ANSWERED #303.0 pass #252.0 #286.0 ok
+[ 211.0] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Signal Pest - Creature 0 / 1
+      Turn 3 (RogSi)
+      RogSi cast Rograkh, Son of Rohgahh
+    --- TABLE ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    P2 RogSi | life 40 | hand 8 | library 90 | command zone: Silas Renn, Seeker Adept#301
+    P3 (YOU) Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    STACK (top first):
+       s14 [P2] Rograkh, Son of Rohgahh - Creature 0 / 1
+    YOUR HAND: Mana Confluence#359, Loam Dryad#357 {G}, Lotus Petal#358 {0}, Sol Ring#384 {1}, Pact of Negation#371 {0}, Enduring Vitality#332 {1}{G}{G}, Chrome Mox#318 {0}
+    --- DECISION 9 ---
+    You have priority.
+      Rograkh, Son of Rohgahh by P2 can still be taken back, because nobody has responded to it. To ask P2 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 212.6] P3 ANSWERED pass
+[ 212.7] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      RogSi cast Rograkh, Son of Rohgahh
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 RogSi | life 40 | hand 8 | library 90 | command zone: Silas Renn, Seeker Adept#301
+    STACK (top first):
+       s14 [P2] Rograkh, Son of Rohgahh - Creature 0 / 1
+    --- DECISION 21 ---
+    You have priority.
+      Rograkh, Son of Rohgahh by P2 can still be taken back, because nobody has responded to it. To ask P2 for that: say takeback "TEXT"
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 214.1] P1 ANSWERED pass
+[ 214.4] P2 ASKED (RogSi)
+    SINCE YOUR LAST DECISION:
+      RogSi cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogSi played Mana Confluence (252)
+      Life: RogSi 40 > 39
+      Mana Confluence (252) picked {R}
+      RogSi cast Strike It Rich
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick]
+       lands: Mana Confluence#252[T]
+    STACK (top first):
+       s16 [P2] Strike It Rich (286) - RogSi creates a Treasure token.
+    YOUR HAND: Brain Freeze#214 {1}{U}, Watery Grave#297, Ad Nauseam#203 {3}{B}{B}, Grim Monolith#244 {2}, Arcane Signet#206 {2}, Disrupting Shoal#230 {X}{U}{U}
+    --- DECISION 5 ---
+    You have priority.
+      #230.1  Cast Disrupting Shoal {cost: {0}, Exile a blue card from your hand} - (You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.)  Counter target spell if its mana value is X.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #214.0 Brain Freeze {{1}{U}}; #203.0 Ad Nauseam {{3}{B}{B}}; #230.0 Disrupting Shoal {{X}{U}{U}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 216.8] P2 ANSWERED pass
+[ 216.8] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogSi played Mana Confluence (252)
+      Life: RogSi 40 > 39
+      Mana Confluence (252) picked {R}
+      RogSi cast Strike It Rich
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick]
+       lands: Mana Confluence#252[T]
+    STACK (top first):
+       s16 [P2] Strike It Rich (286) - RogSi creates a Treasure token.
+    CARD TEXT (first time seen):
+      Strike It Rich {R} | Sorcery | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+    --- DECISION 10 ---
+    You have priority.
+      Strike It Rich by P2 can still be taken back, because nobody has responded to it. To ask P2 for that: say takeback "TEXT"
+      #371.0  Cast Pact of Negation {cost: {0}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 218.0] P3 ANSWERED pass
+[ 218.1] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogSi played Mana Confluence (252)
+      Life: RogSi 40 > 39
+      Mana Confluence (252) picked {R}
+      RogSi cast Strike It Rich
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick]
+       lands: Mana Confluence#252[T]
+    STACK (top first):
+       s16 [P2] Strike It Rich (286) - RogSi creates a Treasure token.
+    CARD TEXT (first time seen):
+      Mana Confluence | Land | {T}, Pay 1 life: Add one mana of any color.
+      Strike It Rich {R} | Sorcery | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+    --- DECISION 22 ---
+    You have priority.
+      Strike It Rich by P2 can still be taken back, because nobody has responded to it. To ask P2 for that: say takeback "TEXT"
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 219.4] P1 ANSWERED pass
+[ 219.6] P2 ASKED (RogSi)
+    SINCE YOUR LAST DECISION:
+      Strike It Rich (286) - RogSi creates a Treasure token.
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick], Treasure Token#406[token]
+       lands: Mana Confluence#252[T]
+       graveyard: Strike It Rich#286
+    --- DECISION 6 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #214.0 Brain Freeze {{1}{U}}; #203.0 Ad Nauseam {{3}{B}{B}}; #244.0 Grim Monolith {{2}}; #206.0 Arcane Signet {{2}}; #230.0 Disrupting Shoal {{X}{U}{U}}; #230.1 Disrupting Shoal {{0}, Exile a blue card from your hand}; #301.0 Silas Renn, Seeker Adept {{1}{U}{B}}; #286.0 Strike It Rich {{2}{R}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #406.m0 Treasure Token ({T}, Sacrifice this token: any colorx1)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 221.2] P2 ANSWERED pass
+[ 221.6] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Strike It Rich (286) - RogSi creates a Treasure token.
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - End step
+    P2 RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick], Treasure Token#406[token]
+       lands: Mana Confluence#252[T]
+       graveyard: Strike It Rich#286
+    --- DECISION 23 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 223.3] P1 ANSWERED pass
+[ 223.4] P1 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Turn 4 (Kinnan)
+    --- TABLE ---
+    TURN 4 - active: P3 - Upkeep step
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 (YOU) Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    P2 RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick], Treasure Token#406[token]
+       lands: Mana Confluence#252[T]
+       graveyard: Strike It Rich#286
+    P3 Kinnan | life 40 | hand 7 | library 92 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Orcish Bowmasters#163 {1}{B}, Command Tower#109
+    --- DECISION 24 ---
+    You have priority.
+      #163.0  Cast Orcish Bowmasters {cost: {1}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #194.m0 Underground Sea ({T}: U); #194.m1 Underground Sea ({T}: B); #107.m0 Chrome Mox ({T}: one color, chosen when you tap it)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 224.7] P1 ANSWERED pass
+[ 224.8] P3 ASKED (Kinnan)
+    SINCE YOUR LAST DECISION:
+      Strike It Rich (286) - RogSi creates a Treasure token.
+      Turn 4 (Kinnan)
+    --- TABLE ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P0 RogThras | life 39 | hand 4 | library 90
+       board: Rograkh, Son of Rohgahh#99 0/1[sick], Chrome Mox#14[T], Thrasios, Triton Hero#101 1/3[sick]
+       lands: Tropical Island#90[T]
+       graveyard: Flooded Strand#33
+       exile: Eternal Witness#27
+    P1 Yuriko | life 37 | hand 2 | library 89 | command zone: Yuriko, the Tiger's Shadow#201
+       board: Chrome Mox#107, Signal Pest#176 0/1[sick]
+       lands: Gemstone Caverns#136[T,1 Luck], Underground Sea#194
+       graveyard: Bloodstained Mire#103, Street Wraith#186
+       exile: Morphic Pool#157, Fourth Bridge Prowler#135
+    P2 RogSi | life 39 | hand 6 | library 90 | command zone: Silas Renn, Seeker Adept#301
+       board: Rograkh, Son of Rohgahh#303 0/1[sick], Treasure Token#406[token]
+       lands: Mana Confluence#252[T]
+       graveyard: Strike It Rich#286
+    P3 (YOU) Kinnan | life 40 | hand 8 | library 91 | command zone: Kinnan, Bonder Prodigy#403
+    YOUR HAND: Mana Confluence#359, Loam Dryad#357 {G}, Lotus Petal#358 {0}, Sol Ring#384 {1}, Pact of Negation#371 {0}, Enduring Vitality#332 {1}{G}{G}, Chrome Mox#318 {0}, Botanical Sanctum#313
+    CARD TEXT (first time seen):
+      Botanical Sanctum | Land | Botanical Sanctum enters tapped unless you control two or fewer other lands.\n{T}: Add {G} or {U}.
+    --- DECISION 11 ---
+    You have priority.
+      #359.0  Play land Mana Confluence
+      #358.0  Cast Lotus Petal {cost: {0}}
+      #318.0  Cast Chrome Mox {cost: {0}}
+      #313.0  Play land Botanical Sanctum
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #357.0 Loam Dryad {{G}}; #384.0 Sol Ring {{1}}; #371.0 Pact of Negation {{0}}; #332.0 Enduring Vitality {{1}{G}{G}}; #403.0 Kinnan, Bonder Prodigy {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+

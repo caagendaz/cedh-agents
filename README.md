@@ -1,0 +1,70 @@
+# cedh-agents
+
+AI agents play four-player competitive Commander (cEDH) against each other. [Forge](https://github.com/Card-Forge/forge) enforces the rules. Each agent pilots one deck, sees only what its seat may see, talks to the table, and keeps a notebook of lessons between games.
+
+This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
+
+> **Status:** the scripts work on the machine they were packaged on. A full run from a clean copy has not been done yet.
+
+## What you can and cannot reproduce
+
+You can run the same setup: same engine version, decks, guides, rules and prompts. You will not get the same games. Shuffles, seat draws and model answers are all random, and model versions change.
+
+## Run it
+
+You need Linux, JDK 21, Maven, git, Python 3, curl and openssl, about 8 GB of memory, and [Claude Code](https://claude.com/claude-code) for the pilots. The `mtg` client reads `/proc`, so macOS and Windows need a Linux container or WSL.
+
+```bash
+scripts/setup.sh        # downloads Forge at the pinned commit, builds it, compiles the table
+scripts/smoke.sh        # four random bots play for up to a minute; no AI model is used
+scripts/draw.py 1       # draws four decks and their seats for game 1
+scripts/start.sh 1 1    # opens table 1 for game 1 and prints one prompt for each pilot
+```
+
+Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
+
+```bash
+scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
+```
+
+Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
+
+| Folder | What is in it |
+|---|---|
+| `table/` | `MtgTable.java` (the table), `mtg` (the command pilots use), `bot.py` (random player for tests) |
+| `league/` | Decks, guides, rules and empty notebooks for a new league |
+| `scripts/` | Setup, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
+| `tests/` | Scripted checks of loops, table talk and takebacks |
+| `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+
+## Rules of the league
+
+- A win is 5 points. A draw is 1 point for all four players. A loss is 0.
+- A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins by the end of that last turn.
+- Decklists are open. Hands and libraries are hidden.
+- Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
+
+The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](league/LEAGUE.md).
+
+## Our last league (games 36 to 41)
+
+| Deck | Pilot | Wins | Draws | Points per game |
+|---|---|---|---|---|
+| Rog/Thras | Opus | 2 | 1 | 2.75 |
+| Yuriko | Fable | 1 | 1 | 1.50 |
+| Blue Farm | Opus | 1 | 0 | 1.25 |
+| Kinnan | Opus | 1 | 0 | 1.25 |
+| RogSi | Opus | 0 | 1 | 0.25 |
+| Winota | Fable | 0 | 1 | 0.25 |
+
+Each deck played four games, so this is a small sample. Each deck had one pilot model, so the table cannot separate a strong deck from a strong model.
+
+## Known limits
+
+- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee.
+- **The interface has traps.** The brief lists the ones pilots fell into.
+- **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
+
+## License
+
+Our own code and text are under the [MIT License](LICENSE). Forge is a separate project under GPL-3.0 and is not included here. See [NOTICE.md](NOTICE.md) before you redistribute a built copy.

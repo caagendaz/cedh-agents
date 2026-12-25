@@ -1,0 +1,14 @@
+Winner: RogThras Turn 22.
+Yuriko has lost trying to draw cards from empty library
+RogThras has won because all opponents have lost
+RogSi has lost trying to draw cards from empty library
+BlueFarm has lost because life total reached 0
+OUTCOME P0 Yuriko: loss
+OUTCOME P1 RogThras: win
+OUTCOME P2 RogSi: loss
+OUTCOME P3 BlueFarm: loss
+
+P0 Yuriko: decisions 137, tokens executed 144, timeouts 0
+P1 RogThras: decisions 173, tokens executed 4955, timeouts 0
+P2 RogSi: decisions 88, tokens executed 97, timeouts 0
+P3 BlueFarm: decisions 101, tokens executed 112, timeouts 0

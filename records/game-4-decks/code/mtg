@@ -1,0 +1,5 @@
+#!/bin/bash
+# usage: mtg TOKEN wait | act ANSWER... | note REASON | table | card NAME
+T=$1; C=$2; shift 2; P=${MTG_PORT:-8099}
+if [ "$C" = act ]; then B=$(printf '%s\n' "$@"); else B="$*"; fi
+curl -sS --noproxy '*' --max-time 590 --data-binary "$B" "http://127.0.0.1:$P/$T/$C"

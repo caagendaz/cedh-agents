@@ -1,0 +1,14 @@
+Winner: RogSi Turn 10.
+RogSi has won due to effect of 'Thassa's Oracle'
+RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+OUTCOME P0 RogSi: win
+OUTCOME P1 RogThras: loss
+OUTCOME P2 BlueFarm: loss
+OUTCOME P3 Kinnan: loss
+
+P0 RogSi: decisions 91, tokens executed 195, timeouts 0
+P1 RogThras: decisions 39, tokens executed 40, timeouts 0
+P2 BlueFarm: decisions 47, tokens executed 54, timeouts 0
+P3 Kinnan: decisions 25, tokens executed 23, timeouts 0

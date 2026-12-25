@@ -1,0 +1,10 @@
+Winner: BlueFarm Turn 8.
+RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+RogSi has lost because an opponent has won by spell 'Thassa's Oracle'
+BlueFarm has won due to effect of 'Thassa's Oracle'
+
+P0 RogThras: decisions 31, tokens executed 39, timeouts 0
+P1 Kinnan: decisions 31, tokens executed 39, timeouts 0
+P2 RogSi: decisions 35, tokens executed 59, timeouts 0
+P3 BlueFarm: decisions 129, tokens executed 235, timeouts 0

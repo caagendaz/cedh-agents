@@ -1,0 +1,744 @@
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 6 cards.
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 6 cards
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+TURN: Turn 1 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Minamo, School at Water's Edge (55)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Minamo, School at Water's Edge (55) - {T}: Add {U}.
+STACK_ADD: RogThras cast Sol Ring
+STACK_RESOLVE: Sol Ring
+MANA: Sol Ring (78) - {T}: Add {C}{C}.
+DISCARD: RogThras discards Step Through (83).
+STACK_ADD: RogThras activated Step Through
+STACK_RESOLVE: Step Through (83) - RogThras searches their library for a Wizard card, reveals it, puts it into their hand, then shuffles.
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 2 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Tundra (189)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 3 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Underground Sea (295)
+MANA: Underground Sea (295) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Mystic Remora
+MANA: Tundra (189) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Enlightened Tutor
+STACK_RESOLVE: Enlightened Tutor (125) - BlueFarm searches their library for an artifact or enchantment card, reveals it, puts it, then shuffles.
+STACK_RESOLVE: Mystic Remora
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 4 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogSi played Misty Rainforest (359)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Misty Rainforest (359) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (359) - RogSi searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (391) - {T}: Add {B}.
+STACK_ADD: RogSi cast Springleaf Drum
+STACK_ADD: Yuriko triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Springleaf Drum (384), Activator: RogSi, SpellAbility: Springleaf Drum]
+STACK_RESOLVE: Springleaf Drum
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 5 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Otawara, Soaring City (64)
+MANA: Sol Ring (78) - {T}: Add {C}{C}.
+MANA: Otawara, Soaring City (64) - {T}: Add {U}.
+STACK_ADD: RogThras cast Spellseeker
+STACK_RESOLVE: Spellseeker - Creature 1 / 1
+STACK_ADD: RogThras triggered Spellseeker
+STACK_RESOLVE: When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Spellseeker (80)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 6 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Marsh Flats (151)
+MANA: Tundra (189) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Sol Ring
+STACK_ADD: Yuriko triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Sol Ring (182), Activator: BlueFarm, SpellAbility: Sol Ring]
+STACK_RESOLVE: Sol Ring
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: BlueFarm cast Arcane Signet
+STACK_ADD: Yuriko triggered Mystic Remora
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Marsh Flats (151) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Marsh Flats
+STACK_RESOLVE: Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Arcane Signet (105), Activator: BlueFarm, SpellAbility: Arcane Signet]
+STACK_RESOLVE: Arcane Signet
+MANA: Scrubland (176) - {T}: Add {W}.
+LAND: BlueFarm picked {W}
+LAND: BlueFarm picked {W}
+LAND: BlueFarm picked {W}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+MANA: Simian Spirit Guide (179) - Exile Simian Spirit Guide from your hand: Add {R}.
+STACK_ADD: BlueFarm cast Ranger-Captain of Eos
+STACK_RESOLVE: Ranger-Captain of Eos - Creature 3 / 3
+STACK_ADD: BlueFarm triggered Ranger-Captain of Eos
+STACK_RESOLVE: When Ranger-Captain of Eos enters, you may search your library for a creature card with mana value 1 or less, reveal that card, reveal it, put it into your hand, then shuffle. [Zone Changer: Ranger-Captain of Eos (169)]
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+STACK_ADD: Yuriko cast Force of Despair
+ZONE_CHANGE: Ranger-Captain of Eos (169) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Ranger-Captain of Eos
+STACK_RESOLVE: Ranger-Captain of Eos (169) - Sacrifice Ranger-Captain of Eos: Your opponents can't cast noncreature spells this turn.
+STACK_RESOLVE: Force of Despair (233) - Destroy all creatures that entered this turn.
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 7 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+STACK_ADD: Yuriko triggered Mystic Remora
+MANA: Underground Sea (295) - {T}: Add {B}.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: Yuriko]
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Verdant Catacombs (297)
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 8 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Otawara, Soaring City (368)
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 9 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Scalding Tarn (73)
+LIFE: Life: RogThras 40 > 39
+ZONE_CHANGE: Scalding Tarn (73) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (73) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Tropical Island (90) - {T}: Add {G}.
+STACK_ADD: RogThras cast Llanowar Elves
+STACK_RESOLVE: Llanowar Elves - Creature 1 / 1
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Spellseeker (80) to attack BlueFarm.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: BlueFarm didn't block Spellseeker (80).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Spellseeker (80) deals 1 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 39 > 38
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 10 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+MANA: Tundra (189) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Esper Sentinel
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Verdant Catacombs (297) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Verdant Catacombs
+LIFE: Life: Yuriko 39 > 37
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Verdant Catacombs (297) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Watery Grave (298) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Mystical Tutor
+STACK_RESOLVE: Mystical Tutor (262) - Yuriko searches their library for an instant or sorcery card, reveals it, puts it, then shuffles.
+STACK_RESOLVE: Esper Sentinel - Creature 1 / 1
+MANA: Scrubland (176) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Rain of Filth
+STACK_ADD: Yuriko triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Rain of Filth (168), Activator: BlueFarm, SpellAbility: Until end of turn, lands you control gain "Sacrifice this land: Add {B}."]
+STACK_RESOLVE: Rain of Filth (168) - Until end of turn, lands you control gain "Sacrifice this land: Add {B}."
+ZONE_CHANGE: Tundra (189) was put into Graveyard from Battlefield.
+MANA: Tundra (189) - Sacrifice Tundra: Add {B}.
+ZONE_CHANGE: Scrubland (176) was put into Graveyard from Battlefield.
+MANA: Scrubland (176) - Sacrifice Scrubland: Add {B}.
+LAND: BlueFarm picked {B}
+LAND: BlueFarm picked {B}
+LAND: BlueFarm picked {B}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: BlueFarm cast Necrodominance
+STACK_ADD: Yuriko triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Necrodominance (161), Activator: BlueFarm, SpellAbility: Necrodominance]
+STACK_ADD: RogSi cast Mindbreak Trap targeting [Necrodominance]
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: Yuriko triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Mindbreak Trap (357), Activator: RogSi, SpellAbility: Exile any number of target spells. (If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.) ]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Mindbreak Trap (357), Activator: RogSi, SpellAbility: Exile any number of target spells. (If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.) ]
+STACK_RESOLVE: Mindbreak Trap (357) - Exile any number of target spells. (Targeting: Necrodominance (161))
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 11 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+STACK_ADD: Yuriko triggered Mystic Remora
+ZONE_CHANGE: Mystic Remora (261) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: Yuriko]
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Misty Rainforest (255)
+LIFE: Life: Yuriko 37 > 36
+ZONE_CHANGE: Misty Rainforest (255) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (255) - Yuriko searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (295) - {T}: Add {B}.
+MANA: Watery Grave (298) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Demonic Tutor
+STACK_ADD: BlueFarm triggered Esper Sentinel
+MANA: Snow-Covered Island (281) - {T}: Add {U}.
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Demonic Tutor (218), Activator: Yuriko, SpellAbility: Search your library for a card, put that card into your hand, then shuffle.]
+STACK_RESOLVE: Demonic Tutor (218) - Search your library for a card, put that card into your hand, then shuffle.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+MANA: Otawara, Soaring City (368) - {T}: Add {U}.
+MANA: Underground Sea (391) - {T}: Add {B}.
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi triggered Brain Freeze
+STACK_ADD: BlueFarm triggered Esper Sentinel
+LAND: Springleaf Drum (384) picked {U}
+LAND: Springleaf Drum (384) picked {U}
+LAND: Springleaf Drum (384) picked {U}
+MANA: Springleaf Drum (384) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast An Offer You Can't Refuse targeting [Target player mills three cards.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: An Offer You Can't Refuse (305) - Counter Brain Freeze (315). Its controller creates two Treasure tokens.
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Brain Freeze (315), Activator: RogSi, SpellAbility: Target player mills three cards.]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (315), Activator: RogSi, SpellAbility: Target player mills three cards.]
+ZONE_CHANGE: BlueFarm milled Snapback (181), Command Tower (118) and Flare of Duplication (131).
+STACK_RESOLVE: Brain Freeze (409) - BlueFarm mills three cards.
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Dismember (219).
+DISCARD: Yuriko discards Sakashima's Student (271).
+TURN: Turn 12 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LIFE: Life: RogSi 39 > 37
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogSi played Watery Grave (398)
+MANA: Underground Sea (391) - {T}: Add {B}.
+MANA: Watery Grave (398) - {T}: Add {B}.
+LAND: Springleaf Drum (384) picked {B}
+LAND: Springleaf Drum (384) picked {B}
+LAND: Springleaf Drum (384) picked {B}
+MANA: Springleaf Drum (384) - {T}, Tap an untapped creature you control: Add one mana of any color.
+MANA: Otawara, Soaring City (368) - {T}: Add {U}.
+ZONE_CHANGE: Springleaf Drum (384) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Beseech the Mirror
+STACK_ADD: BlueFarm triggered Esper Sentinel
+MANA: Sol Ring (78) - {T}: Add {C}{C}.
+MANA: Otawara, Soaring City (64) - {T}: Add {U}.
+STACK_ADD: RogThras cast Valley Floodcaller
+STACK_RESOLVE: Valley Floodcaller - Creature 2 / 2
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Beseech the Mirror (310), Activator: RogSi, SpellAbility: Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.   ]
+MANA: Minamo, School at Water's Edge (55) - {T}: Add {U}.
+STACK_ADD: RogThras cast Flusterstorm targeting [Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.   ]
+STACK_ADD: RogThras triggered Flusterstorm
+STACK_ADD: RogThras triggered Valley Floodcaller
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Flusterstorm (34), Activator: RogThras, SpellAbility: Counter target instant or sorcery spell unless its controller pays {1}.]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Flusterstorm (34), Activator: RogThras, SpellAbility: Counter target instant or sorcery spell unless its controller pays {1}.]
+STACK_ADD: RogThras cast Flusterstorm targeting [Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.   ]
+STACK_ADD: RogThras cast Flusterstorm targeting [Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.   ]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Flusterstorm (34), Activator: RogThras, SpellAbility: Counter target instant or sorcery spell unless its controller pays {1}.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Flusterstorm (410) - Counter Beseech the Mirror (310) unless its controller pays {1}.
+STACK_RESOLVE: Flusterstorm ability fizzles.
+STACK_RESOLVE: Flusterstorm ability fizzles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 13 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Sol Ring (78) - {T}: Add {C}{C}.
+MANA: Otawara, Soaring City (64) - {T}: Add {U}.
+STACK_ADD: RogThras cast Chain of Vapor targeting [Spellseeker (80)]
+STACK_ADD: RogThras triggered Valley Floodcaller
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Chain of Vapor (12), Activator: RogThras, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Chain of Vapor (12), Activator: RogThras, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+ZONE_CHANGE: Otawara, Soaring City (64) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Chain of Vapor targeting [Sol Ring (78)]
+STACK_RESOLVE: Chain of Vapor (12) - Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. (Targeting: Spellseeker (80))
+STACK_RESOLVE: Chain of Vapor (412) - Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. (Targeting: Sol Ring (78))
+STACK_ADD: RogThras cast Sol Ring
+STACK_ADD: RogThras triggered Valley Floodcaller
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Sol Ring (78), Activator: RogThras, SpellAbility: Sol Ring]
+STACK_RESOLVE: Sol Ring
+MANA: Sol Ring (78) - {T}: Add {C}{C}.
+MANA: Tropical Island (90) - {T}: Add {U}.
+STACK_ADD: RogThras cast Spellseeker
+STACK_RESOLVE: Spellseeker - Creature 1 / 1
+STACK_ADD: RogThras triggered Spellseeker
+STACK_RESOLVE: When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Spellseeker (80)]
+MANA: Llanowar Elves (47) - {T}: Add {G}.
+ZONE_CHANGE: Tropical Island (90) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Crop Rotation
+STACK_ADD: RogThras triggered Valley Floodcaller
+LIFE: Life: Yuriko 36 > 35
+STACK_ADD: Yuriko cast Force of Will targeting [As an additional cost to cast this spell, sacrifice a land. / Search your library for a land card, put that card onto the battlefield, then shuffle.]
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Force of Will (235), Activator: Yuriko, SpellAbility: Counter target spell. (You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.) ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (235) - Counter Crop Rotation (18).
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Crop Rotation (18), Activator: RogThras, SpellAbility: As an additional cost to cast this spell, sacrifice a land. / Search your library for a land card, put that card onto the battlefield, then shuffle.]
+MANA: Minamo, School at Water's Edge (55) - {T}: Add {U}.
+STACK_ADD: RogThras cast Training Grounds
+STACK_ADD: RogThras triggered Valley Floodcaller
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Training Grounds (89), Activator: RogThras, SpellAbility: Training Grounds]
+STACK_RESOLVE: Training Grounds
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 14 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Flooded Strand (132)
+LIFE: Life: BlueFarm 38 > 37
+ZONE_CHANGE: Flooded Strand (132) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Flooded Strand
+STACK_RESOLVE: Flooded Strand (132) - BlueFarm searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (190) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+STACK_ADD: BlueFarm cast Necropotence
+STACK_RESOLVE: Necropotence
+LAND: BlueFarm picked {R}
+LAND: BlueFarm picked {R}
+LAND: BlueFarm picked {R}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: BlueFarm cast Jeska's Will
+STACK_RESOLVE: Jeska's Will (144) - Add {R} for each card in target opponent's hand. (Targeting: Yuriko)
+STACK_ADD: BlueFarm cast Final Fortune
+STACK_RESOLVE: Final Fortune (130) - BlueFarm takes an extra turn after this one.
+LIFE: Life: BlueFarm 37 > 36
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 36 > 35
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 35 > 34
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 34 > 33
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 33 > 32
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 32 > 31
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 31 > 30
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 30 > 29
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 29 > 28
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 28 > 27
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 27 > 26
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 26 > 25
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 25 > 24
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 24 > 23
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 23 > 22
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 22 > 21
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 21 > 20
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 20 > 19
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 19 > 18
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 18 > 17
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 17 > 16
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 16 > 15
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 15 > 14
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 14 > 13
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 13 > 12
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 12 > 11
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 11 > 10
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 10 > 9
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 9 > 8
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 8 > 7
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 7 > 6
+STACK_ADD: BlueFarm activated Necropotence
+LIFE: Life: BlueFarm 6 > 5
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (162) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H17)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H18)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H19)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H20)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H21)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H22)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H23)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H24)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H25)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H26)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H27)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H28)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H29)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H30)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H31)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H32)]) [Phase: BlueFarm]
+PHASE: BlueFarm's Cleanup step
+DISCARD: BlueFarm discards Chain of Vapor (115).
+DISCARD: BlueFarm discards Mystic Remora (159).
+DISCARD: BlueFarm discards Fellwar Stone (128).
+DISCARD: BlueFarm discards Gleaming Splendor (138).
+DISCARD: BlueFarm discards Gamble (136).
+DISCARD: BlueFarm discards Gemstone Caverns (137).
+DISCARD: BlueFarm discards Ragavan, Nimble Pilferer (167).
+DISCARD: BlueFarm discards Otawara, Soaring City (163).
+DISCARD: BlueFarm discards Wheel of Fortune (197).
+DISCARD: BlueFarm discards Ad Nauseam (102).
+DISCARD: BlueFarm discards The Queen of Dale (188).
+DISCARD: BlueFarm discards Last Chance (145).
+DISCARD: BlueFarm discards Birgi, God of Storytelling (109).
+DISCARD: BlueFarm discards Badlands (107).
+DISCARD: BlueFarm discards Lion's Eye Diamond (146).
+DISCARD: BlueFarm discards Exotic Orchard (127).
+DISCARD: BlueFarm discards Grand Abolisher (139).
+DISCARD: BlueFarm discards Pact of Negation (164).
+DISCARD: BlueFarm discards An Offer You Can't Refuse (103).
+DISCARD: BlueFarm discards Verdant Catacombs (194).
+DISCARD: BlueFarm discards Rite of Flame (172).
+DISCARD: BlueFarm discards Bloodstained Mire (110).
+DISCARD: BlueFarm discards Plateau (165).
+DISCARD: BlueFarm discards Brain Freeze (112).
+DISCARD: BlueFarm discards Smothering Tithe (180).
+DISCARD: BlueFarm discards Chrome Mox (116).
+DISCARD: BlueFarm discards Arid Mesa (106).
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Chain of Vapor (115), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mystic Remora (159), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Fellwar Stone (128), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gleaming Splendor (138), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gamble (136), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gemstone Caverns (137), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ragavan, Nimble Pilferer (167), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Otawara, Soaring City (163), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Wheel of Fortune (197), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ad Nauseam (102), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: The Queen of Dale (188), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Last Chance (145), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Birgi, God of Storytelling (109), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Badlands (107), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lion's Eye Diamond (146), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Exotic Orchard (127), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Grand Abolisher (139), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pact of Negation (164), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: An Offer You Can't Refuse (103), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Verdant Catacombs (194), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Rite of Flame (172), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Bloodstained Mire (110), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Plateau (165), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Brain Freeze (112), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Smothering Tithe (180), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Chrome Mox (116), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arid Mesa (106), Cause: null]
+PHASE: RepeatBlueFarm's Cleanup step
+TURN: Turn 15 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+EFFECT_REPLACED: Skip your draw step.
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played City of Brass (117)
+STACK_ADD: BlueFarm cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+STACK_ADD: BlueFarm cast Mox Amber
+STACK_RESOLVE: Mox Amber
+MANA: Underground Sea (190) - {T}: Add {U}.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: BlueFarm cast Samut, Tyrant of Naktamun
+STACK_RESOLVE: Samut, Tyrant of Naktamun - Creature 2 / 1
+LAND: City of Brass (117) picked {B}
+LAND: City of Brass (117) picked {B}
+LAND: City of Brass (117) picked {B}
+MANA: City of Brass (117) - {T}: Add one mana of any color.
+ZONE_CHANGE: Esper Sentinel (126) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm cast Culling the Weak
+STACK_ADD: BlueFarm triggered City of Brass
+DAMAGE: City of Brass (117) deals 1 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 5 > 4
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (117)]
+STACK_RESOLVE: Culling the Weak (119) - BlueFarm adds {B}{B}{B}{B}.
+MANA: Mox Amber (156) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: BlueFarm cast Intuition
+STACK_RESOLVE: Intuition (143) - BlueFarm searches their library for three cards reveals them. RogThras chooses one. BlueFarm puts that card into their hand and the rest into their graveyard. Then BlueFarm shuffles.
+LAND: BlueFarm picked {U}
+LAND: BlueFarm picked {U}
+LAND: BlueFarm picked {U}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+ZONE_CHANGE: Lotus Petal (148) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (148) picked {U}
+LAND: Lotus Petal (148) picked {U}
+LAND: Lotus Petal (148) picked {U}
+MANA: Lotus Petal (148) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: BlueFarm cast Thassa's Oracle
+LIFE: Life: Yuriko 35 > 33
+DISCARD: Yuriko discards Street Wraith (287).
+STACK_ADD: Yuriko activated Street Wraith
+STACK_RESOLVE: Street Wraith (287) - Yuriko draws a card.
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: BlueFarm triggered Thassa's Oracle
+STACK_ADD: BlueFarm cast Tainted Pact
+STACK_RESOLVE: Tainted Pact (184) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+GAME_OUTCOME: Match Duration 21m : 26s
+GAME_OUTCOME: Turn 8
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogSi has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogThras: 0 BlueFarm: 1 Yuriko: 0 RogSi: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (187)]

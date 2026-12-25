@@ -1,0 +1,14 @@
+Winner: RogThras Turn 18.
+Yuriko has lost because life total reached 0
+Kinnan has lost because life total reached 0
+RogSi has lost because life total reached 0
+RogThras has won because all opponents have lost
+OUTCOME P0 Yuriko: loss
+OUTCOME P1 Kinnan: loss
+OUTCOME P2 RogSi: loss
+OUTCOME P3 RogThras: win
+
+P0 Yuriko: decisions 153, tokens executed 178, timeouts 0
+P1 Kinnan: decisions 93, tokens executed 99, timeouts 0
+P2 RogSi: decisions 115, tokens executed 166, timeouts 0
+P3 RogThras: decisions 232, tokens executed 2657, timeouts 0

@@ -1,0 +1,10 @@
+Winner: RogSi Turn 13.
+RogSi has won due to effect of 'Thassa's Oracle'
+Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+
+P0 RogSi: decisions 167, tokens executed 266, timeouts 0
+P1 Yuriko: decisions 109, tokens executed 123, timeouts 0
+P2 BlueFarm: decisions 86, tokens executed 167, timeouts 0
+P3 RogThras: decisions 58, tokens executed 68, timeouts 0

@@ -1,0 +1,986 @@
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: Kinnan has mulliganed down to 6 cards.
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 6 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+TURN: Turn 1 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Command Tower (17)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+MANA: Command Tower (17) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogThras cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 2 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Bloodstained Mire (111)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Bloodstained Mire (111) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (111) - RogSi searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Underground Sea (189) - {T}: Add {B}.
+STACK_ADD: RogSi cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+MANA: Springleaf Drum (182) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast Mystic Remora
+STACK_RESOLVE: Mystic Remora
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 3 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Tarnished Citadel (291)
+LAND: Tarnished Citadel (291) picked {G}
+LAND: Tarnished Citadel (291) picked {G}
+LAND: Tarnished Citadel (291) picked {G}
+DAMAGE: Tarnished Citadel (291) deals 3 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 40 > 37
+MANA: Tarnished Citadel (291) - {T}: Add one mana of any color. Tarnished Citadel deals 3 damage to you.
+STACK_ADD: Kinnan cast Delighted Halfling
+STACK_RESOLVE: Delighted Halfling - Creature 1 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 4 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Scrubland (378)
+MANA: Scrubland (378) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Imperial Seal
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Imperial Seal (343), Activator: BlueFarm, SpellAbility: Search your library for a card, then shuffle and put that card on top. You lose 2 life. ]
+LIFE: Life: BlueFarm 40 > 38
+STACK_RESOLVE: Imperial Seal (343) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 5 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Elvish Spirit Guide (24) - Exile Elvish Spirit Guide from your hand: Add {G}.
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+MANA: Command Tower (17) - {T}: Add one mana of any color in your commander's color identity.
+LAND: Springleaf Drum (82) picked {R}
+LAND: Springleaf Drum (82) picked {R}
+LAND: Springleaf Drum (82) picked {R}
+MANA: Springleaf Drum (82) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Rhystic Study
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Rhystic Study (70), Activator: RogThras, SpellAbility: Rhystic Study]
+STACK_RESOLVE: Rhystic Study
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 6 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mystic Remora
+MANA: Underground Sea (189) - {T}: Add {B}.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogSi]
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Marsh Flats (153)
+LIFE: Life: RogSi 39 > 38
+ZONE_CHANGE: Marsh Flats (153) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Marsh Flats
+STACK_RESOLVE: Marsh Flats (153) - RogSi searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (107) - {T}: Add {R}.
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+MANA: Springleaf Drum (182) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast Arcane Signet
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Arcane Signet (105), Activator: RogSi, SpellAbility: Arcane Signet]
+STACK_RESOLVE: Arcane Signet
+STACK_ADD: RogSi cast Chrome Mox
+STACK_ADD: RogThras triggered Rhystic Study
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Chrome Mox (116), Activator: RogSi, SpellAbility: Chrome Mox]
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: RogSi triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (116)]
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 7 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+MANA: Delighted Halfling (226) - {T}: Add {C}.
+LAND: Tarnished Citadel (291) picked {G}
+LAND: Tarnished Citadel (291) picked {G}
+LAND: Tarnished Citadel (291) picked {G}
+DAMAGE: Tarnished Citadel (291) deals 3 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 37 > 34
+MANA: Tarnished Citadel (291) - {T}: Add one mana of any color. Tarnished Citadel deals 3 damage to you.
+STACK_ADD: Kinnan cast Devoted Druid
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Devoted Druid (227), Activator: Kinnan, SpellAbility: Devoted Druid - Creature 0 / 2]
+STACK_RESOLVE: Devoted Druid - Creature 0 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 8 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Badlands (309)
+MANA: Scrubland (378) - {T}: Add {B}.
+MANA: Badlands (309) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Cabal Ritual
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Cabal Ritual (315), Activator: BlueFarm, SpellAbility: Add {B}{B}{B}. Threshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.]
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Cabal Ritual (315), Activator: BlueFarm, SpellAbility: Add {B}{B}{B}. Threshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.]
+STACK_RESOLVE: Cabal Ritual (315) - BlueFarm adds mana.
+STACK_ADD: BlueFarm cast Necropotence
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Necropotence (364), Activator: BlueFarm, SpellAbility: Necropotence]
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Necropotence (364), Activator: BlueFarm, SpellAbility: Necropotence]
+STACK_ADD: RogSi cast Force of Negation targeting [Necropotence]
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Force of Negation (138), Activator: RogSi, SpellAbility: Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.) ]
+ZONE_CHANGE: Send countered spell to Exile
+STACK_RESOLVE: Force of Negation (138) - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (Targeting: Necropotence (364))
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 9 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Mana Confluence (51)
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+MANA: Command Tower (17) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogThras cast Mana Vault
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Mana Vault (52), Activator: RogThras, SpellAbility: Mana Vault]
+STACK_RESOLVE: Mana Vault
+MANA: Mana Vault (52) - {T}: Add {C}{C}{C}.
+LIFE: Life: RogThras 40 > 39
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+MANA: Mana Confluence (51) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: RogThras cast Sowing Mycospawn
+STACK_ADD: RogThras triggered Sowing Mycospawn
+STACK_RESOLVE: When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle. [Card: Sowing Mycospawn (79), Activator: RogThras, SpellAbility: Sowing Mycospawn - Creature 3 / 3]
+STACK_RESOLVE: Sowing Mycospawn - Creature 3 / 3
+LAND: Springleaf Drum (82) picked {R}
+LAND: Springleaf Drum (82) picked {R}
+LAND: Springleaf Drum (82) picked {R}
+MANA: Springleaf Drum (82) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer - Creature 2 / 1
+MANA: Gaea's Cradle (38) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Relic of Legends
+STACK_ADD: RogSi triggered Mystic Remora
+MANA: Chrome Mox (116) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: RogSi cast Vampiric Tutor
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Vampiric Tutor (192), Activator: RogSi, SpellAbility: Search your library for a card, then shuffle and put that card on top. You lose 2 life. ]
+LIFE: Life: RogSi 38 > 36
+STACK_RESOLVE: Vampiric Tutor (192) - RogSi searches their library for a card, reveals it, puts it, then shuffles. RogSi loses 2 life.
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Relic of Legends (69), Activator: RogThras, SpellAbility: Relic of Legends]
+STACK_RESOLVE: Relic of Legends
+LAND: Relic of Legends (69) picked {G}
+LAND: Relic of Legends (69) picked {G}
+LAND: Relic of Legends (69) picked {G}
+MANA: Relic of Legends (69) - Tap an untapped untapped legendary creature you control: Add one mana of any color.
+LAND: Relic of Legends (69) picked {U}
+LAND: Relic of Legends (69) picked {U}
+LAND: Relic of Legends (69) picked {U}
+MANA: Relic of Legends (69) - Tap an untapped untapped legendary creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 10 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mystic Remora
+ZONE_CHANGE: Mystic Remora (162) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogSi]
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played City of Brass (117)
+MANA: Chrome Mox (116) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Underground Sea (189) - {T}: Add {B}.
+MANA: Badlands (107) - {T}: Add {B}.
+STACK_ADD: RogSi cast Necropotence
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Necropotence (164), Activator: RogSi, SpellAbility: Necropotence]
+STACK_RESOLVE: Necropotence
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+LAND: Springleaf Drum (182) picked {U}
+MANA: Springleaf Drum (182) - {T}, Tap an untapped creature you control: Add one mana of any color.
+LAND: City of Brass (117) picked {U}
+LAND: City of Brass (117) picked {U}
+LAND: City of Brass (117) picked {U}
+MANA: City of Brass (117) - {T}: Add one mana of any color.
+STACK_ADD: RogSi cast Borne Upon a Wind
+STACK_ADD: RogSi triggered City of Brass
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Borne Upon a Wind (112), Activator: RogSi, SpellAbility: You may cast spells this turn as though they had flash. Draw a card.]
+DAMAGE: City of Brass (117) deals 1 non-combat damage to RogSi.
+LIFE: Life: RogSi 36 > 35
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (117)]
+STACK_RESOLVE: Borne Upon a Wind (112) - You may cast spells this turn as though they had flash. RogSi draws a card.
+LIFE: Life: RogSi 35 > 34
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 34 > 33
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 33 > 32
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 32 > 31
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 31 > 30
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 30 > 29
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 29 > 28
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 28 > 27
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 27 > 26
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 26 > 25
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 25 > 24
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 24 > 23
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 23 > 22
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 22 > 21
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 21 > 20
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 20 > 19
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 19 > 18
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 18 > 17
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 17 > 16
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 16 > 15
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 15 > 14
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 12 > 11
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 11 > 10
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 10 > 9
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 9 > 8
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 7 > 6
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (164) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H17)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H18)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H19)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H20)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H21)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H22)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H23)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H24)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H25)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H26)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H27)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H28)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H29)]) [Phase: RogSi]
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+MANA: Arcane Signet (105) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Rite of Flame
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Rite of Flame (176), Activator: RogSi, SpellAbility: Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard. ]
+STACK_RESOLVE: Rite of Flame (176) - RogSi adds {R}{R}. RogSi adds mana.
+STACK_ADD: RogSi cast Hexing Squelcher
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Hexing Squelcher (145), Activator: RogSi, SpellAbility: Hexing Squelcher - Creature 2 / 2]
+STACK_RESOLVE: Hexing Squelcher - Creature 2 / 2
+STACK_ADD: RogSi cast Mox Opal
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Mox Opal (161), Activator: RogSi, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (161) picked {R}
+LAND: Mox Opal (161) picked {R}
+LAND: Mox Opal (161) picked {R}
+MANA: Mox Opal (161) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: RogSi cast Pyroblast
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Pyroblast (171), Activator: RogSi, SpellAbility: Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  Destroy target permanent if it's blue.]
+STACK_ADD: RogThras cast Deflecting Swat targeting [Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  Destroy target permanent if it's blue.]
+STACK_RESOLVE: Deflecting Swat (19) - You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.)
+STACK_ADD: RogSi cast Deflecting Swat targeting [Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  Destroy target permanent if it's blue.]
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Deflecting Swat (125), Activator: RogSi, SpellAbility: You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+ZONE_CHANGE: Rograkh, Son of Rohgahh (99) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Flare of Duplication targeting [You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+STACK_ADD: RogThras cast Deflecting Swat targeting [You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+STACK_RESOLVE: Flare of Duplication (32) - Copy Deflecting Swat (125).
+STACK_RESOLVE: Deflecting Swat (406) - You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.)
+STACK_RESOLVE: Deflecting Swat ability fizzles.
+STACK_ADD: RogSi cast Misdirection targeting [Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  Destroy target permanent if it's blue.]
+STACK_ADD: RogThras triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Misdirection (156), Activator: RogSi, SpellAbility: Change the target of target spell with a single target. (You may exile a blue card from your hand rather than pay this spell's mana cost.) ]
+STACK_RESOLVE: Misdirection (156) - Change the target of target spell with a single target. (You may exile a blue card from your hand rather than pay this spell's mana cost.)
+ZONE_CHANGE: Rhystic Study (70) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Pyroblast (171) - Destroy target permanent if it's blue. (Targeting: Rhystic Study (70))
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+STACK_ADD: RogSi cast Mox Diamond
+DISCARD: RogSi discards Gemstone Caverns (142).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gemstone Caverns (142), Cause:    ]
+LAND: Mox Diamond (160) picked {R}
+LAND: Mox Diamond (160) picked {R}
+LAND: Mox Diamond (160) picked {R}
+MANA: Mox Diamond (160) - {T}: Add one mana of any color.
+ZONE_CHANGE: Rograkh, Son of Rohgahh (202) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Infernal Plunge
+STACK_RESOLVE: Infernal Plunge (147) - RogSi adds {R}{R}{R}.
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Rain of Filth
+STACK_RESOLVE: Rain of Filth (173) - Until end of turn, lands you control gain "Sacrifice this land: Add {B}."
+STACK_ADD: RogSi cast Underworld Breach
+STACK_RESOLVE: Underworld Breach
+STACK_ADD: RogSi cast Paradise Mantle
+STACK_RESOLVE: Paradise Mantle
+STACK_ADD: RogSi cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond
+ZONE_CHANGE: Underground Sea (189) was put into Graveyard from Battlefield.
+MANA: Underground Sea (189) - Sacrifice Underground Sea: Add {B}.
+ZONE_CHANGE: Badlands (107) was put into Graveyard from Battlefield.
+MANA: Badlands (107) - Sacrifice Badlands: Add {B}.
+ZONE_CHANGE: City of Brass (117) was put into Graveyard from Battlefield.
+MANA: City of Brass (117) - Sacrifice City of Brass: Add {B}.
+ZONE_CHANGE: Mox Opal (161) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Beseech the Mirror
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_RESOLVE: Beseech the Mirror (108) - RogSi searches their library for a card, exiles it, then shuffles. RogSi may cast without paying their mana cost. RogSi puts a card into their hand.
+STACK_ADD: RogSi triggered Brain Freeze
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (113), Activator: RogSi, SpellAbility: Target player mills three cards. (without paying its mana cost)]
+ZONE_CHANGE: RogSi milled Simian Spirit Guide (179), Demonic Tutor (127) and Birgi, God of Storytelling (109).
+STACK_RESOLVE: Brain Freeze (407) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Volcanic Island (195), Grim Monolith (143) and Jeska's Will (148).
+STACK_RESOLVE: Brain Freeze (408) - RogSi mills three cards.
+ZONE_CHANGE: Kinnan milled Starting Town (287), Nature's Rhythm (267) and Waterlogged Grove (296).
+STACK_RESOLVE: Brain Freeze (409) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Botanical Sanctum (212), Formidable Speaker (240) and Riptide Shapeshifter (277).
+STACK_RESOLVE: Brain Freeze (410) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Green Sun's Zenith (248), Sphinx of the Second Sun (285) and Chrome Mox (217).
+STACK_RESOLVE: Brain Freeze (411) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Mox Amber (264), Enduring Vitality (231) and Flusterstorm (236).
+STACK_RESOLVE: Brain Freeze (412) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Forbidden Orchard (237), Finale of Devastation (234) and Great Oak Guardian (247).
+STACK_RESOLVE: Brain Freeze (413) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Otawara, Soaring City (269), Citanul Stalwart (219) and Elvish Mystic (229).
+STACK_RESOLVE: Brain Freeze (414) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Chord of Calling (216), Loam Dryad (256) and Glen Elendra Archmage (246).
+STACK_RESOLVE: Brain Freeze (415) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Phantasmal Image (272), Brutalizer Exarch (214) and Circle of Dreams Druid (218).
+STACK_RESOLVE: Brain Freeze (416) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Boseiju, Who Endures (211), Ulvenwald Oddity (293) and Archdruid's Charm (205).
+STACK_RESOLVE: Brain Freeze (417) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Mental Misstep (261), Stunt Double (288) and Verdant Catacombs (294).
+STACK_RESOLVE: Brain Freeze (418) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Arcane Signet (204), Paradise Mantle (271) and Swan Song (290).
+STACK_RESOLVE: Brain Freeze (419) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Rejuvenating Springs (276), Fyndhorn Elves (241) and Leech Bonder (254).
+STACK_RESOLVE: Brain Freeze (420) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Lotus Petal (257), Disciple of Freyalise (228) and Mana Confluence (258).
+STACK_RESOLVE: Brain Freeze (421) - Kinnan mills three cards.
+ZONE_CHANGE: RogSi milled Rhystic Study (175), Mental Misstep (154) and Mystical Tutor (163).
+STACK_RESOLVE: Brain Freeze (422) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Culling the Weak (121), Grinding Station (144) and Disrupting Shoal (129).
+STACK_RESOLVE: Brain Freeze (423) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Mindbreak Trap (155), Snapback (180) and Strike It Rich (185).
+STACK_RESOLVE: Brain Freeze (424) - RogSi mills three cards.
+ZONE_CHANGE: Kinnan milled Manglehorn (259), Badgermole Cub (206) and Volatile Stormdrake (295).
+STACK_RESOLVE: Brain Freeze (113) - Kinnan mills three cards.
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi triggered Brain Freeze
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [Kinnan]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (113), Activator: RogSi, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: RogThras milled Marwyn, the Preserver (53), Mox Diamond (60) and Minamo, School at Water's Edge (55).
+STACK_RESOLVE: Brain Freeze (425) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Gamble (39), Six (76) and Brain Freeze (7).
+STACK_RESOLVE: Brain Freeze (426) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Gene Pollinator (41), Snap (77) and Mox Amber (59).
+STACK_RESOLVE: Brain Freeze (427) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Flusterstorm (34), Borne Upon a Wind (5) and Misty Rainforest (57).
+STACK_RESOLVE: Brain Freeze (428) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Eternal Witness (27), Emergence Zone (25) and Mystic Remora (61).
+STACK_RESOLVE: Brain Freeze (429) - RogThras mills three cards.
+ZONE_CHANGE: Kinnan milled Shang-Chi, Master of Kung Fu (281), Nyxbloom Ancient (268) and Elvish Spirit Guide (230).
+STACK_RESOLVE: Brain Freeze (430) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled An Offer You Can't Refuse (203), Incubation Druid (249) and Mox Diamond (265).
+STACK_RESOLVE: Brain Freeze (431) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Rok-Tahk, Budding Scientist (278), Cryptolith Rite (224) and Pili-Pala (274).
+STACK_RESOLVE: Brain Freeze (432) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Sink into Stupor (282), Force of Vigor (238) and Birds of Paradise (209).
+STACK_RESOLVE: Brain Freeze (433) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Springleaf Drum (286), Fierce Guardianship (233) and Gene Pollinator (244).
+STACK_RESOLVE: Brain Freeze (434) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Knacksaw Clique (253), Yavimaya Coast (301) and Biomancer's Familiar (208).
+STACK_RESOLVE: Brain Freeze (435) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Jaspera Sentinel (252), Flesh Duplicate (235) and Forest (239).
+STACK_RESOLVE: Brain Freeze (436) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Llanowar Elves (255), Multiversal Passage (266) and Collector Ouphe (222).
+STACK_RESOLVE: Brain Freeze (437) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Windswept Heath (297), Faerie Mastermind (232) and Misty Rainforest (263).
+STACK_RESOLVE: Brain Freeze (438) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Command Tower (223), Woodland Bellower (299) and Gigantoplasm (245).
+STACK_RESOLVE: Brain Freeze (439) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Gaea's Cradle (242), Deadeye Navigator (225) and Bloom Tender (210).
+STACK_RESOLVE: Brain Freeze (440) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled City of Brass (220), Into the Flood Maw (250) and Barkchannel Pathway (207).
+STACK_RESOLVE: Brain Freeze (441) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Breeding Pool (213), Seedborn Muse (280) and Tropical Island (292).
+STACK_RESOLVE: Brain Freeze (442) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Mindbreak Trap (262), Spellskite (284) and Chain of Vapor (215).
+STACK_RESOLVE: Brain Freeze (443) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Island (251), Worldly Tutor (300) and Phyrexian Metamorph (273).
+STACK_RESOLVE: Brain Freeze (444) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Gemstone Caverns (243), Sol Ring (283) and Wooded Foothills (298).
+STACK_RESOLVE: Brain Freeze (445) - Kinnan mills three cards.
+ZONE_CHANGE: Kinnan milled Marvin, Murderous Mimic (260).
+STACK_RESOLVE: Brain Freeze (113) - Kinnan mills three cards. (Escaped)
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi triggered Brain Freeze
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (113), Activator: RogSi, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+LAND: Relic of Legends (69) picked {G}
+LAND: Relic of Legends (69) picked {G}
+LAND: Relic of Legends (69) picked {G}
+MANA: Relic of Legends (69) - {T}: Add one mana of any color.
+STACK_ADD: RogThras cast Veil of Summer
+LIFE: Life: RogSi 6 > 5
+STACK_ADD: RogSi cast Force of Will targeting [Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)  ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (139) - Counter Veil of Summer (93).
+ZONE_CHANGE: BlueFarm milled Lotho, Corrupt Shirriff (349), Tundra (391) and Jeska's Will (346).
+STACK_RESOLVE: Brain Freeze (446) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Misty Rainforest (355), Enlightened Tutor (327) and Command Tower (320).
+STACK_RESOLVE: Brain Freeze (447) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Cavern of Souls (316), Arcane Signet (307) and Fellwar Stone (330).
+STACK_RESOLVE: Brain Freeze (448) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Smothering Tithe (382), Lotus Petal (350) and Culling the Weak (321).
+STACK_RESOLVE: Brain Freeze (449) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mockingbird (357), Polluted Delta (368) and Dark Ritual (322).
+STACK_RESOLVE: Brain Freeze (450) - BlueFarm mills three cards.
+ZONE_CHANGE: RogThras milled Birds of Paradise (4), Polluted Delta (67) and Pia, Aether Ascetic (66).
+STACK_RESOLVE: Brain Freeze (451) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Verdant Catacombs (94), Shifting Woodland (75) and Training Grounds (89).
+STACK_RESOLVE: Brain Freeze (452) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Sylvan Scrying (85), Gemstone Caverns (40) and Chrome Mox (14).
+STACK_RESOLVE: Brain Freeze (453) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Forest (36), Breeding Pool (8) and Formidable Speaker (37).
+STACK_RESOLVE: Brain Freeze (454) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Otawara, Soaring City (64), Pact of Negation (65) and Magus of the Candelabra (50).
+STACK_RESOLVE: Brain Freeze (455) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Tropical Island (90), Force of Will (35) and Spellseeker (80).
+STACK_RESOLVE: Brain Freeze (456) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Island (44), Chain of Vapor (12) and Shang-Chi, Master of Kung Fu (74).
+STACK_RESOLVE: Brain Freeze (457) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Boseiju, Who Endures (6), Mindbreak Trap (56) and Chord of Calling (13).
+STACK_RESOLVE: Brain Freeze (458) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Expedition Map (28), Earthcraft (23) and Delighted Halfling (20).
+STACK_RESOLVE: Brain Freeze (459) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Oboro Breezecaller (63), Samut, Hazoret's Champion (71) and Wooded Foothills (98).
+STACK_RESOLVE: Brain Freeze (460) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Mockingbird (58), Valley Floodcaller (92) and Scalding Tarn (73).
+STACK_RESOLVE: Brain Freeze (461) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Deserted Temple (21), Carnivorous Cultivator (10) and Springheart Nantuko (81).
+STACK_RESOLVE: Brain Freeze (462) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Wild Growth (97), Louisoix's Sacrifice (49) and Crop Rotation (18).
+STACK_RESOLVE: Brain Freeze (463) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Mental Misstep (54), Cloud of Faeries (16) and Llanowar Elves (47).
+STACK_RESOLVE: Brain Freeze (464) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Invasion of Ikoria (43), Fierce Guardianship (30) and Vibrance (95).
+STACK_RESOLVE: Brain Freeze (465) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled City of Brass (15), Underworld Breach (91) and Lotus Petal (48).
+STACK_RESOLVE: Brain Freeze (466) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Summoner's Pact (84), Talon Gates of Madara (87) and Green Sun's Zenith (42).
+STACK_RESOLVE: Brain Freeze (467) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Nature's Rhythm (62), Taiga (86) and Flooded Strand (33).
+STACK_RESOLVE: Brain Freeze (468) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Badgermole Cub (2), Faerie Mastermind (29) and Kinnan, Bonder Prodigy (45).
+STACK_RESOLVE: Brain Freeze (469) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Step Through (83).
+STACK_RESOLVE: Brain Freeze (113) - RogThras mills three cards. (Escaped)
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi triggered Brain Freeze
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogSi cast Brain Freeze targeting [RogSi]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (113), Activator: RogSi, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: RogSi milled Watery Grave (196), Vexing Bauble (194) and Defense Grid (124).
+STACK_RESOLVE: Brain Freeze (470) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Scheming Symmetry (178), Flare of Duplication (134) and Flusterstorm (137).
+STACK_RESOLVE: Brain Freeze (471) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Verdant Catacombs (193), Sol Ring (181) and Geist of Saint Thalia (141).
+STACK_RESOLVE: Brain Freeze (472) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Arid Mesa (106), Mana Vault (152) and Otawara, Soaring City (166).
+STACK_RESOLVE: Brain Freeze (473) - RogSi mills three cards.
+ZONE_CHANGE: RogSi milled Imperial Seal (146), Polluted Delta (170) and Ad Nauseam (102).
+STACK_RESOLVE: Brain Freeze (474) - RogSi mills three cards.
+ZONE_CHANGE: BlueFarm milled Fierce Guardianship (331), Valley Floodcaller (394) and City of Brass (319).
+STACK_RESOLVE: Brain Freeze (475) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Snapback (383), Borne Upon a Wind (313) and Tataru Taru (388).
+STACK_RESOLVE: Brain Freeze (476) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Ancient Tomb (306), An Offer You Can't Refuse (305) and Sol Ring (384).
+STACK_RESOLVE: Brain Freeze (477) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Simian Spirit Guide (381), Beseech the Mirror (310) and Spire of Industry (385).
+STACK_RESOLVE: Brain Freeze (478) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Gleaming Splendor (340), Gamble (338) and Hexing Squelcher (342).
+STACK_RESOLVE: Brain Freeze (479) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Diabolic Intent (326), Red Elemental Blast (372) and Brain Freeze (314).
+STACK_RESOLVE: Brain Freeze (480) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Tainted Pact (386), Ranger-Captain of Eos (371) and Force of Will (337).
+STACK_RESOLVE: Brain Freeze (481) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rhystic Study (373), Underground Sea (392) and Demonic Tutor (325).
+STACK_RESOLVE: Brain Freeze (482) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Grand Abolisher (341), Force of Negation (336) and Plateau (367).
+STACK_RESOLVE: Brain Freeze (483) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Necrodominance (363), Volcanic Island (398) and Wishclaw Talisman (401).
+STACK_RESOLVE: Brain Freeze (484) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Ragavan, Nimble Pilferer (369), Vampiric Tutor (395) and Verdant Catacombs (396).
+STACK_RESOLVE: Brain Freeze (485) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Flooded Strand (334), Mox Diamond (359) and Otawara, Soaring City (365).
+STACK_RESOLVE: Brain Freeze (486) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Underworld Breach (393), Gemstone Caverns (339) and The Queen of Dale (390).
+STACK_RESOLVE: Brain Freeze (487) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mnemonic Betrayal (356), Mana Vault (352) and Last Chance (347).
+STACK_RESOLVE: Brain Freeze (488) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mystic Remora (361), Intuition (345) and Flare of Duplication (333).
+STACK_RESOLVE: Brain Freeze (489) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Demonic Consultation (324), Samut, Tyrant of Naktamun (376) and Rite of Flame (374).
+STACK_RESOLVE: Brain Freeze (490) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Exotic Orchard (329), Mox Amber (358) and Esper Sentinel (328).
+STACK_RESOLVE: Brain Freeze (491) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Flusterstorm (335), Mox Opal (360) and Mana Confluence (351).
+STACK_RESOLVE: Brain Freeze (492) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Arid Mesa (308), Bloodstained Mire (312) and Birgi, God of Storytelling (311).
+STACK_RESOLVE: Brain Freeze (493) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Lion's Eye Diamond (348), Thassa's Oracle (389) and Silence (380).
+STACK_RESOLVE: Brain Freeze (494) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Ad Nauseam (304), Mental Misstep (354) and Windswept Heath (400).
+STACK_RESOLVE: Brain Freeze (495) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Into the Flood Maw (344), Voice of Victory (397) and Mystical Tutor (362).
+STACK_RESOLVE: Brain Freeze (496) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Marsh Flats (353), Final Fortune (332) and Rograkh, Son of Rohgahh (375).
+STACK_RESOLVE: Brain Freeze (497) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Chrome Mox (318), Sevinne's Reclamation (379) and Tarnished Citadel (387).
+STACK_RESOLVE: Brain Freeze (498) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Wheel of Fortune (399) and Chain of Vapor (317).
+STACK_RESOLVE: Brain Freeze (113) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal (Escaped)
+STACK_ADD: RogSi cast Mox Opal
+STACK_RESOLVE: Mox Opal (Escaped)
+STACK_ADD: RogSi cast Vexing Bauble
+STACK_RESOLVE: Vexing Bauble (Escaped)
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Blood Crypt (110).
+DISCARD: RogSi discards Wooded Foothills (198).
+DISCARD: RogSi discards Phyrexian Tower (169).
+DISCARD: RogSi discards Starting Town (183).
+DISCARD: RogSi discards City of Traitors (118).
+DISCARD: RogSi discards Yawgmoth's Will (199).
+DISCARD: RogSi discards Ragavan, Nimble Pilferer (172).
+DISCARD: RogSi discards Wishclaw Talisman (197).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Blood Crypt (110), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Wooded Foothills (198), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Phyrexian Tower (169), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Starting Town (183), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: City of Traitors (118), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Yawgmoth's Will (199), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ragavan, Nimble Pilferer (172), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Wishclaw Talisman (197), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 11 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+STACK_ADD: RogSi triggered Underworld Breach
+ZONE_CHANGE: Underworld Breach (190) was put into Graveyard from Battlefield.
+STACK_RESOLVE: At the beginning of the end step, sacrifice Underworld Breach. [Phase: Kinnan]
+PHASE: Kinnan's Cleanup step
+TURN: Turn 12 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 13 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogThras]
+PHASE: RogThras' Draw step
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+GAME_OUTCOME: Match Duration 24m : 19s
+GAME_OUTCOME: Turn 7
+GAME_OUTCOME: RogThras has lost trying to draw cards from empty library
+GAME_OUTCOME: RogSi has won because all opponents have lost
+GAME_OUTCOME: Kinnan has lost trying to draw cards from empty library
+GAME_OUTCOME: BlueFarm has lost trying to draw cards from empty library
+MATCH_RESULTS: RogThras: 0 RogSi: 1 Kinnan: 0 BlueFarm: 0

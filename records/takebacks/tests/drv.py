@@ -1,0 +1,44 @@
+import subprocess,re,sys,os,time,threading,signal
+CP='/home/user/mtgbench/classes'; JAR='../forge-gui-desktop/target/forge-gui-desktop-2.0.17-SNAPSHOT-jar-with-dependencies.jar'
+class T:
+    def __init__(s,port,state,cls=CP,opts=()):
+        s.port=port; s.out=f'/tmp/w/t{port}'; subprocess.run(['rm','-rf',s.out]); s.toks=['a0','a1','a2','a3']
+        n=['rog-thras','blue-farm','rog-si','yuriko']
+        s.j=subprocess.Popen(['java','-Djava.awt.headless=true','-Dlinger=12000','-DdevState='+os.path.abspath(state),*opts,'-Xmx3g','-cp',cls+':'+JAR,'MtgTable',str(port),s.out,'/home/user/w/decks']+[f'{d}:{m}:a{i}' for i,(d,m) in enumerate(zip(n,['RogThras','BlueFarm','RogSi','Yuriko']))],cwd='/home/user/card-forge/forge/forge-gui',stdout=open(s.out+'.log','w'),stderr=subprocess.STDOUT,start_new_session=True)
+        for _ in range(90):
+            time.sleep(.5)
+            if 'table open' in open(s.out+'.log').read(): break
+        s.log=[]; s.last={}
+    def call(s,i,cmd,*a):
+        return subprocess.run(['/home/user/mtgbench/mtg',f'a{i}',cmd,*a],capture_output=True,text=True,start_new_session=True,env={**os.environ,'MTG_PORT':str(s.port)}).stdout
+    def wait(s,i):
+        r=s.call(i,'wait')
+        while 'STILL WAITING' in r: r=s.call(i,'wait')
+        return r
+    def act(s,i,*a):
+        r=s.call(i,'act',*a)
+        while 'STILL WAITING' in r: r=s.call(i,'wait')
+        return r
+    def opp(s,i,f):   # background player: f(prompt)->answers
+        def run():
+            r=s.wait(i)
+            while r and 'GAME OVER' not in r:
+                if 'not your decision' in r: r=s.wait(i); continue
+                a=f(r); s.log.append((i,time.time(),r,a)); 'LOOP' in r+' '.join(a) and print(i,r[-1500:],a,flush=True); 'proposes' in r and print(i,r[-1800:],a,flush=True); r=s.act(i,*a)
+        t=threading.Thread(target=run,daemon=True); t.start()
+    def close(s):
+        try: os.killpg(s.j.pid,signal.SIGKILL)
+        except ProcessLookupError: pass
+def passive(r):
+    d=r.split('--- DECISION')[-1]
+    if 'proposes a shortcut' in d: return os.environ.get('VOTE'+d[d.find('--')+0:0],os.environ.get('VOTE','agree')).split()
+    if 'You have priority' in d: return ['resolve' if '| resolve' in d else 'pass']
+    if 'Answer with one number' in d: return ['1' if 'Yes' in d and 'No' in d else '0']
+    if '  ok =' not in d:
+        m=re.search(r'^  ((?:#\d+|p\d))',d,re.M)
+        return [m[1]] if m else ['cancel']
+    return ['ok']
+def ids(txt):
+    m={}
+    for n,i in re.findall(r"([A-Z][A-Za-z',\- ]+?)#(\d+)",txt): m.setdefault(n.strip(),'#'+i)
+    return m

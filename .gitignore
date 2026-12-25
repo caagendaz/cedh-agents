@@ -1,0 +1,8 @@
+/forge/
+/build/
+/league/games/
+/league/briefs/
+/league/seating.csv
+/league/results.csv
+/league/primers/*.txt
+__pycache__/

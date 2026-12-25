@@ -1,0 +1,563 @@
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 6 cards.
+MULLIGAN: Yuriko has mulliganed down to 6 cards.
+MULLIGAN: RogSi has kept a hand of 6 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: Yuriko has kept a hand of 6 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Polluted Delta (69)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Polluted Delta (69) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (69) - RogSi searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 2 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+STACK_ADD: BlueFarm cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Esper Sentinel
+STACK_RESOLVE: Esper Sentinel - Creature 1 / 1
+LAND: BlueFarm played Misty Rainforest (153)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Misty Rainforest (153) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (153) - BlueFarm searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (190) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Mockingbird
+EFFECT_REPLACED: You may have Esper Sentinel enter the battlefield as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast Esper Sentinel, except it's a Bird in addition to its other types and it has flying.
+STACK_RESOLVE: Mockingbird - Creature 1 / 1 (X=0)
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 3 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Bloodstained Mire (204)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Bloodstained Mire (204) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (204) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Gemstone Caverns (237) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: Yuriko cast Sol Ring
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: BlueFarm triggered Esper Sentinel
+MANA: Underground Sea (295) - {T}: Add {B}.
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Sol Ring (284), Activator: Yuriko, SpellAbility: Sol Ring]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Sol Ring (284), Activator: Yuriko, SpellAbility: Sol Ring]
+STACK_RESOLVE: Sol Ring
+STACK_ADD: Yuriko cast Ornithopter
+STACK_RESOLVE: Ornithopter - Creature 0 / 2
+MANA: Sol Ring (284) - {T}: Add {C}{C}.
+STACK_ADD: Yuriko cast Signal Pest
+STACK_RESOLVE: Signal Pest - Creature 0 / 1
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 4 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Minamo, School at Water's Edge (358)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Wooded Foothills (97)
+LIFE: Life: RogSi 39 > 38
+ZONE_CHANGE: Wooded Foothills (97) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Wooded Foothills
+STACK_RESOLVE: Wooded Foothills (97) - RogSi searches their library for a Mountain or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Volcanic Island (94) - {T}: Add {R}.
+MANA: Underground Sea (88) - {T}: Add {B}.
+STACK_ADD: RogSi cast Arcane Signet
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Arcane Signet (4), Activator: RogSi, SpellAbility: Arcane Signet]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Arcane Signet (4), Activator: RogSi, SpellAbility: Arcane Signet]
+STACK_RESOLVE: Arcane Signet
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 6 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Scrubland (176)
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+MANA: Underground Sea (190) - {T}: Add {B}.
+MANA: Scrubland (176) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Tymna the Weaver
+STACK_RESOLVE: Tymna the Weaver - Creature 2 / 2
+INFORMATION: TALK P1 BlueFarm opens a conversation (turn 6, Main phase, precombat).
+INFORMATION: TALK P1 BlueFarm: "I'm swinging a 1/1 each at RogSi and RogThras. RogSi untaps with four or five mana before I do again, and I'm digging for free counterspells for that turn. RogThras, no need to risk Rograkh blocking for 1 damage."
+INFORMATION: TALK P3 RogThras: "Fine, no block from me. Then those cards are for RogSi's next turn, and keep the Sentinels off my development when you can choose where to point answers."
+INFORMATION: TALK P1 BlueFarm: "Deal."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+COMBAT: BlueFarm assigned Esper Sentinel (126) to attack RogThras. / BlueFarm assigned Esper Sentinel (155) to attack RogSi.
+PHASE: BlueFarm's Declare Blockers Step
+COMBAT: RogThras didn't block Esper Sentinel (126).
+COMBAT: RogSi didn't block Esper Sentinel (155).
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+DAMAGE: Esper Sentinel (155) deals 1 combat damage to RogSi.
+DAMAGE: Esper Sentinel (126) deals 1 combat damage to RogThras.
+LIFE: Life: RogSi 38 > 37
+LIFE: Life: RogThras 40 > 39
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+STACK_ADD: BlueFarm triggered Tymna the Weaver
+LIFE: Life: BlueFarm 39 > 37
+STACK_RESOLVE: At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards. [Phase: BlueFarm]
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 7 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Island (246)
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Ornithopter (265) and Signal Pest (277) to attack RogSi.
+STACK_ADD: Yuriko triggered Signal Pest
+STACK_RESOLVE: Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.) [Attacker: Signal Pest (277)]
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogSi didn't block Ornithopter (265). / RogSi didn't block Signal Pest (277).
+MANA: Underground Sea (295) - {T}: Add {B}.
+MANA: Island (246) - {T}: Add {U}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (302) - Put Yuriko, the Tiger's Shadow (302) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Ornithopter (265) deals 1 combat damage to RogSi.
+DAMAGE: Yuriko, the Tiger's Shadow (302) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 37 > 35
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 39 > 38
+LIFE: Life: RogSi 35 > 34
+LIFE: Life: BlueFarm 37 > 36
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (302), Damaged: RogSi, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+MANA: Sol Ring (284) - {T}: Add {C}{C}.
+STACK_ADD: Yuriko cast Signal Pest
+STACK_RESOLVE: Signal Pest - Creature 0 / 1
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 8 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Dryad Arbor (325)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Verdant Catacombs (92)
+LIFE: Life: RogSi 34 > 33
+ZONE_CHANGE: Verdant Catacombs (92) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Verdant Catacombs
+LIFE: Life: RogSi 33 > 31
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Verdant Catacombs (92) - RogSi searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Volcanic Island (94) - {T}: Add {R}.
+STACK_ADD: RogSi cast Mana Vault
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: BlueFarm triggered Esper Sentinel
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+MANA: Arcane Signet (4) - {T}: Add one mana of any color in your commander's color identity.
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Mana Vault (51), Activator: RogSi, SpellAbility: Mana Vault]
+MANA: Watery Grave (95) - {T}: Add {B}.
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Mana Vault (51), Activator: RogSi, SpellAbility: Mana Vault]
+STACK_RESOLVE: Mana Vault
+MANA: Underground Sea (88) - {T}: Add {U}.
+MANA: Mana Vault (51) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogSi cast Rhystic Study
+INFORMATION: TALK P1 BlueFarm opens a conversation (turn 9, Main phase, precombat, Rhystic Study on the stack).
+INFORMATION: TALK P1 BlueFarm: "Rhystic in RogSi's deck is a win card, and it's down to 1 floating mana and 3 cards. I have nothing castable. RogThras, Rograkh makes Fierce Guardianship free. Yuriko, you too. If someone has it, this is the spot."
+INFORMATION: TALK P2 Yuriko: "RogThras, this one is yours if you have Guardianship or Force. What I hold is better aimed at the instant or sorcery payoff, and I'm keeping it for that."
+INFORMATION: TALK P3 RogThras: "I can't counter an enchantment. Yuriko, if you have a free one, this is the one to use it on. If it lands, we all pay the 1 and nobody feeds it."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+STACK_RESOLVE: Rhystic Study
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 10 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+INFORMATION: TALK P1 BlueFarm opens a conversation (turn 10, Main phase, precombat).
+INFORMATION: TALK P1 BlueFarm: "Same deal as last turn, RogThras? One Sentinel at you, no block. With RogSi's Rhystic down I need every card, and an active Rhystic hurts you as much as me."
+INFORMATION: TALK P3 RogThras: "No block, if my development next turn goes unchallenged from you, and you pay for Rhystic or bounce it. RogSi untaps with a full board and that enchantment, so your answers belong there."
+INFORMATION: TALK P1 BlueFarm: "Agreed. Yuriko, Tymna is coming your way for 2. If you let it through too, those cards go at RogSi first."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+COMBAT: BlueFarm assigned Tymna the Weaver (202) to attack Yuriko. / BlueFarm assigned Esper Sentinel (126) to attack RogThras. / BlueFarm assigned Esper Sentinel (155) to attack RogSi.
+PHASE: BlueFarm's Declare Blockers Step
+COMBAT: Yuriko didn't block Tymna the Weaver (202).
+COMBAT: RogThras didn't block Esper Sentinel (126).
+COMBAT: RogSi didn't block Esper Sentinel (155).
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+DAMAGE: Esper Sentinel (155) deals 1 combat damage to RogSi.
+DAMAGE: Esper Sentinel (126) deals 1 combat damage to RogThras.
+DAMAGE: Tymna the Weaver (202) deals 2 combat damage to Yuriko.
+LIFE: Life: BlueFarm 36 > 38
+LIFE: Life: RogSi 31 > 30
+LIFE: Life: Yuriko 39 > 37
+LIFE: Life: RogThras 38 > 37
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+STACK_ADD: BlueFarm triggered Tymna the Weaver
+LIFE: Life: BlueFarm 38 > 35
+STACK_RESOLVE: At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards. [Phase: BlueFarm]
+LAND: BlueFarm played Ancient Tomb (104)
+DAMAGE: Ancient Tomb (104) deals 2 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 35 > 33
+MANA: Ancient Tomb (104) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Hexing Squelcher
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Hexing Squelcher (140), Activator: BlueFarm, SpellAbility: Hexing Squelcher - Creature 2 / 2]
+STACK_RESOLVE: Hexing Squelcher - Creature 2 / 2
+STACK_ADD: BlueFarm cast Mana Vault
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Mana Vault (150), Activator: BlueFarm, SpellAbility: Mana Vault]
+STACK_RESOLVE: Mana Vault
+MANA: Scrubland (176) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Dark Ritual
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Dark Ritual (120), Activator: BlueFarm, SpellAbility: Add {B}{B}{B}.]
+STACK_RESOLVE: Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+STACK_ADD: BlueFarm cast Imperial Seal
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Imperial Seal (141), Activator: BlueFarm, SpellAbility: Search your library for a card, then shuffle and put that card on top. You lose 2 life. ]
+LIFE: Life: BlueFarm 33 > 31
+STACK_RESOLVE: Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+MANA: Mana Vault (150) - {T}: Add {C}{C}{C}.
+STACK_ADD: BlueFarm cast Tainted Pact
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Tainted Pact (184), Activator: BlueFarm, SpellAbility: Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.  ]
+STACK_RESOLVE: Tainted Pact (184) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+MANA: Underground Sea (190) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Intuition
+STACK_ADD: RogSi triggered Rhystic Study
+INFORMATION: TALK P3 RogThras opens a conversation (turn 10, Main phase, postcombat, Rhystic Study on the stack).
+INFORMATION: TALK P3 RogThras: "Intuition here is Breach plus LED plus Sevinne's, and under Squelcher nobody can counter the win afterwards. I can bounce Squelcher in response, right now. Then Intuition is counterable and Blue Farm has one black floating. Yuriko, your Flusterstorm would have about seven copies. RogSi, or a free one from you. Who commits?"
+INFORMATION: TALK P2 Yuriko: "Committed. Bounce Squelcher and I Flusterstorm the Intuition with every copy on it; Blue Farm can pay for one at most."
+INFORMATION: TALK P1 BlueFarm: "Count my mana: one black floating, every land and Vault tapped, so I'm not comboing this turn. The pile is Force of Will, Fierce Guardianship, Chain of Vapor, and Yuriko picks which I get. RogSi has nine cards, Rhystic and Mana Vault, and untaps before I do. Spend your bounce and Flusterstorm on me and nobody has anything for RogSi's turn. Bounce Rhystic with it instead."
+INFORMATION: TALK P0 RogSi: "Squelcher means I can't counter this Intuition right now. If it's bounced while Intuition is still on the stack, I'll Force of Will the Intuition, since that is their Breach and LED win. Nobody should count on a free counter from me for anything else."
+INFORMATION: TALK P3 RogThras: "RogSi, show Force of Will and I bounce Squelcher now. You Force Intuition, Yuriko keeps Flusterstorm as backup and only fires if the Force does not happen. Blue Farm, nobody can check a pile before you search it."
+INFORMATION: TALK P1 BlueFarm: "RogThras, look at what RogSi just told you: nine cards AND Force of Will. That's a protected win on its next turn, and it wants you both to empty your hands on me first. I have Squelcher out and want answers that RogSi can't counter. If you do it anyway, Yuriko should keep Flusterstorm and make RogSi pay with the Force it just claimed."
+INFORMATION: TALK P2 Yuriko: "Good, then we layer it. RogThras bounces Squelcher, RogSi Forces the Intuition as promised, and my Flusterstorm stays up as the second layer if Blue Farm fights back, and for whatever comes next. RogSi, you act last in priority after the bounce, so this is on your word."
+INFORMATION: TALK P3 RogThras: "RogSi, last call: show the Force. If you don't show it, Yuriko should assume it's not coming and fire Flusterstorm, because you act after Yuriko."
+INFORMATION: TALK P1 BlueFarm: "RogSi, notice the deal: you lose Force of Will and a blue card right before your own big turn, and Yuriko keeps Flusterstorm for exactly that turn. They're using me to disarm you."
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+MANA: Minamo, School at Water's Edge (358) - {T}: Add {U}.
+STACK_ADD: RogThras cast Chain of Vapor targeting [Hexing Squelcher (140)]
+STACK_ADD: BlueFarm triggered Hexing Squelcher
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Chain of Vapor (315), Activator: RogThras, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Chain of Vapor (315), Activator: RogThras, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Chain of Vapor (315), Activator: RogThras, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+LIFE: Life: RogThras 37 > 35
+STACK_RESOLVE: Ward—Pay 2 life. (Whenever this permanent becomes the target of a spell or ability an opponent controls, counter it unless that player pays 2 life.) [Source: Chain of Vapor (315), Target: Hexing Squelcher (140)]
+LIFE: Life: BlueFarm 31 > 29
+STACK_ADD: BlueFarm cast Mental Misstep targeting [Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. ]
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Mental Misstep (152), Activator: BlueFarm, SpellAbility: Counter target spell with mana value 1.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Mental Misstep (152) - Counter Chain of Vapor (315).
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Intuition (143), Activator: BlueFarm, SpellAbility: Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.  ]
+STACK_RESOLVE: Intuition (143) - BlueFarm searches their library for three cards reveals them. Yuriko chooses one. BlueFarm puts that card into their hand and the rest into their graveyard. Then BlueFarm shuffles.
+STACK_ADD: BlueFarm cast Rain of Filth
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Rain of Filth (168), Activator: BlueFarm, SpellAbility: Until end of turn, lands you control gain "Sacrifice this land: Add {B}."]
+STACK_RESOLVE: Rain of Filth (168) - Until end of turn, lands you control gain "Sacrifice this land: Add {B}."
+STACK_ADD: BlueFarm cast Mox Diamond
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Mox Diamond (157), Activator: BlueFarm, SpellAbility: Mox Diamond]
+DISCARD: BlueFarm discards Arid Mesa (106).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+STACK_ADD: BlueFarm cast Lotus Petal
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Lotus Petal (148), Activator: BlueFarm, SpellAbility: Lotus Petal]
+STACK_RESOLVE: Lotus Petal
+ZONE_CHANGE: Lotus Petal (148) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (148) picked {W}
+LAND: Lotus Petal (148) picked {W}
+LAND: Lotus Petal (148) picked {W}
+MANA: Lotus Petal (148) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+ZONE_CHANGE: Scrubland (176) was put into Graveyard from Battlefield.
+MANA: Scrubland (176) - Sacrifice Scrubland: Add {B}.
+ZONE_CHANGE: Ancient Tomb (104) was put into Graveyard from Battlefield.
+MANA: Ancient Tomb (104) - Sacrifice Ancient Tomb: Add {B}.
+STACK_ADD: BlueFarm cast Sevinne's Reclamation targeting [Underworld Breach (191)]
+STACK_ADD: RogSi triggered Rhystic Study
+INFORMATION: TALK P2 Yuriko opens a conversation (turn 10, Main phase, postcombat, Rhystic Study on the stack).
+INFORMATION: TALK P2 Yuriko: "This is the Breach win, live now. Anyone with instant removal for Squelcher (Snapback, Deflecting Swat tricks, anything), use it now and I counter the Reclamation with Flusterstorm on about ten copies."
+INFORMATION: TALK P3 RogThras: "Squelcher stops counters, not redirects. RogSi, with fourteen cards: Deflecting Swat is free with Rograkh and points Reclamation at Lotus Petal instead of Breach. Misdirection does the same, Commandeer takes it, and a free Snapback on Squelcher lets Yuriko and your Force work. Yuriko, you also run Misdirection and Commandeer. This is the last moment for it."
+INFORMATION: TALK P0 RogSi: "I have no removal for Squelcher, so nothing I hold can hit this Reclamation."
+INFORMATION: TALK P3 RogThras: "Check again for Mindbreak Trap as well: it exiles instead of countering, so it beats Squelcher, and it has been free for ages this turn. Both of you play it."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+ZONE_CHANGE: Gemstone Caverns (137) was put into Graveyard from Battlefield.
+MANA: Gemstone Caverns (137) - Sacrifice Gemstone Caverns: Add {B}.
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Sevinne's Reclamation (177), Activator: BlueFarm, SpellAbility: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy. ]
+STACK_RESOLVE: Sevinne's Reclamation (177) - Return Underworld Breach (191) from the graveyard to the battlefield. Copy Sevinne's Reclamation (177).
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Lion's Eye Diamond (146), Activator: BlueFarm, SpellAbility: Escape— {0}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+DISCARD: BlueFarm discards City of Brass (117).
+DISCARD: BlueFarm discards Badlands (107).
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Intuition
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Intuition (143), Activator: BlueFarm, SpellAbility: Escape— {2}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.) Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.  ]
+STACK_RESOLVE: Intuition (143) - BlueFarm searches their library for three cards reveals them. Yuriko chooses one. BlueFarm puts that card into their hand and the rest into their graveyard. Then BlueFarm shuffles.
+LAND: Mox Diamond (157) picked {W}
+LAND: Mox Diamond (157) picked {W}
+LAND: Mox Diamond (157) picked {W}
+MANA: Mox Diamond (157) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Silence
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Silence (178), Activator: BlueFarm, SpellAbility: Your opponents can't cast spells this turn.]
+INFORMATION: TALK P3 RogThras opens a conversation (turn 10, Main phase, postcombat, Silence on the stack).
+INFORMATION: TALK P3 RogThras: "RogSi, eighteen cards, and this Silence is your last window to cast anything. Blue Farm has an empty hand and all its mana is spent. Mindbreak Trap on Silence changes nothing by itself, so hit Squelcher with Snapback, then Force of Will on Silence keeps us live for Brain Freeze. If you have it, show it now."
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+STACK_RESOLVE: Silence (178) - Your opponents can't cast spells this turn.
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Lion's Eye Diamond (146), Activator: BlueFarm, SpellAbility: Escape— {0}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+ZONE_CHANGE: Underground Sea (190) was put into Graveyard from Battlefield.
+MANA: Underground Sea (190) - Sacrifice Underground Sea: Add {B}.
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Pact of Negation (164), Voice of Victory (195) and Gleaming Splendor (138).
+STACK_RESOLVE: Brain Freeze (406) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Spire of Industry (183), Flare of Duplication (131) and Command Tower (118).
+STACK_RESOLVE: Brain Freeze (407) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Tarnished Citadel (185), Plateau (165) and Fellwar Stone (128).
+STACK_RESOLVE: Brain Freeze (408) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Necropotence (162), Into the Flood Maw (142) and Flusterstorm (133).
+STACK_RESOLVE: Brain Freeze (409) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Polluted Delta (166), Red Elemental Blast (170) and Last Chance (145).
+STACK_RESOLVE: Brain Freeze (410) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Diabolic Intent (124), Final Fortune (130) and Samut, Tyrant of Naktamun (174).
+STACK_RESOLVE: Brain Freeze (411) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Arcane Signet (105), Mystical Tutor (160) and Necrodominance (161).
+STACK_RESOLVE: Brain Freeze (412) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Smothering Tithe (180), Mox Amber (156) and Vampiric Tutor (193).
+STACK_RESOLVE: Brain Freeze (413) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Beseech the Mirror (108), Scalding Tarn (175) and Otawara, Soaring City (163).
+STACK_RESOLVE: Brain Freeze (414) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Culling the Weak (119), Gamble (136) and Jeska's Will (144).
+STACK_RESOLVE: Brain Freeze (415) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rite of Flame (172), Marsh Flats (151) and Ranger-Captain of Eos (169).
+STACK_RESOLVE: Brain Freeze (416) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Chain of Vapor (115), Flooded Strand (132) and Cavern of Souls (114).
+STACK_RESOLVE: Brain Freeze (417) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rhystic Study (171), Enlightened Tutor (125) and Wishclaw Talisman (199).
+STACK_RESOLVE: Brain Freeze (418) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Demonic Tutor (123), Verdant Catacombs (194) and Simian Spirit Guide (179).
+STACK_RESOLVE: Brain Freeze (419) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Volcanic Island (196), Fierce Guardianship (129) and Lotho, Corrupt Shirriff (147).
+STACK_RESOLVE: Brain Freeze (420) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled An Offer You Can't Refuse (103), Wheel of Fortune (197) and Mox Opal (158).
+STACK_RESOLVE: Brain Freeze (421) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled The Queen of Dale (188), Mana Confluence (149) and Mnemonic Betrayal (154).
+STACK_RESOLVE: Brain Freeze (112) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Borne Upon a Wind (111), Windswept Heath (198) and Mystic Remora (159).
+STACK_RESOLVE: Brain Freeze (422) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Demonic Consultation (122), Snapback (181) and Ad Nauseam (102).
+STACK_RESOLVE: Brain Freeze (423) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Birgi, God of Storytelling (109), Cabal Ritual (113) and Ragavan, Nimble Pilferer (167).
+STACK_RESOLVE: Brain Freeze (424) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Force of Will (135), Exotic Orchard (127) and Force of Negation (134).
+STACK_RESOLVE: Brain Freeze (425) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Tataru Taru (186), Chrome Mox (116) and Grand Abolisher (139).
+STACK_RESOLVE: Brain Freeze (426) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Bloodstained Mire (110), Valley Floodcaller (192) and Deflecting Swat (121).
+STACK_RESOLVE: Brain Freeze (427) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Sol Ring (182).
+STACK_RESOLVE: Brain Freeze (428) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (429) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (430) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (431) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (432) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (433) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (434) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (435) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (436) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (437) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (438) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (112) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Lion's Eye Diamond (146), Activator: BlueFarm, SpellAbility: Escape— {0}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Thassa's Oracle
+STACK_ADD: RogSi triggered Rhystic Study
+STACK_RESOLVE: Whenever an opponent casts a spell, you may draw a card unless that player pays {1}. [Card: Thassa's Oracle (187), Activator: BlueFarm, SpellAbility: Escape— {U}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3 (Escaped)
+STACK_ADD: BlueFarm triggered Thassa's Oracle
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+GAME_OUTCOME: Match Duration 19m : 29s
+GAME_OUTCOME: Turn 5
+GAME_OUTCOME: RogSi has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogSi: 0 BlueFarm: 1 Yuriko: 0 RogThras: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (187)]

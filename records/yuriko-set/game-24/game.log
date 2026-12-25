@@ -1,0 +1,1823 @@
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has mulliganed down to 6 cards.
+MULLIGAN: RogSi has mulliganed down to 6 cards.
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: Yuriko has kept a hand of 6 cards
+MULLIGAN: RogSi has kept a hand of 6 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+TURN: Turn 1 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Verdant Catacombs (93)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Verdant Catacombs (93) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (93) - BlueFarm searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Gamble
+DISCARD: BlueFarm discards Spire of Industry (82).
+STACK_RESOLVE: Gamble (35) - BlueFarm searches their library for a card, reveals it, puts it into their hand, then shuffles. BlueFarm discards a card at random. BlueFarm shuffles their library.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 2 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Swamp (188)
+MANA: Swamp (188) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Imperial Seal
+LIFE: Life: Yuriko 40 > 38
+STACK_RESOLVE: Imperial Seal (141) - Yuriko searches their library for a card, reveals it, puts it, then shuffles. Yuriko loses 2 life.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 3 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played City of Traitors (219)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogSi cast Paradise Mantle
+STACK_RESOLVE: Paradise Mantle
+MANA: City of Traitors (219) - {T}: Add {C}{C}.
+STACK_ADD: RogSi cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+STACK_ADD: RogSi activated Paradise Mantle targeting [Rograkh, Son of Rohgahh (303)]
+STACK_RESOLVE: Paradise Mantle (269) - Attach Paradise Mantle (269) to Rograkh, Son of Rohgahh (303).
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 4 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogThras played Verdant Catacombs (397)
+LIFE: Life: RogThras 40 > 39
+ZONE_CHANGE: Verdant Catacombs (397) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (397) - RogThras searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Tropical Island (393) - {T}: Add {G}.
+STACK_ADD: RogThras cast Delighted Halfling
+STACK_RESOLVE: Delighted Halfling - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 5 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Polluted Delta (65)
+MANA: Badlands (6) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (19) - BlueFarm adds {B}{B}{B}.
+STACK_ADD: BlueFarm cast Necropotence
+STACK_ADD: RogSi cast Fierce Guardianship targeting [Necropotence]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (233) - Counter Necropotence (61).
+LIFE: Life: BlueFarm 39 > 38
+ZONE_CHANGE: Polluted Delta (65) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (65) - BlueFarm searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 6 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LIFE: Life: Yuriko 38 > 35
+EFFECT_REPLACED: As Boggart Bog enters, you may pay 3 life. If you don't, it enters tapped.
+LAND: Yuriko played Boggart Bog (104)
+STACK_ADD: Yuriko cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: Yuriko triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (107)]
+MANA: Chrome Mox (107) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Yuriko cast Harrier Strix
+STACK_RESOLVE: Harrier Strix - Creature 1 / 1
+STACK_ADD: Yuriko triggered Harrier Strix targeting [Scrubland (75)]
+STACK_RESOLVE: When Harrier Strix enters, tap target permanent. (Targeting: [[Scrubland (75)]]) [Zone Changer: Harrier Strix (139)]
+MANA: Swamp (188) - {T}: Add {B}.
+MANA: Boggart Bog (104) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Splinter, Hamato Yoshi
+STACK_RESOLVE: Splinter, Hamato Yoshi - Creature 1 / 3
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 7 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 8 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Volcanic Island (399)
+LAND: Delighted Halfling (323) picked {G}
+LAND: Delighted Halfling (323) picked {G}
+LAND: Delighted Halfling (323) picked {G}
+MANA: Delighted Halfling (323) - {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.
+MANA: Elvish Spirit Guide (327) - Exile Elvish Spirit Guide from your hand: Add {G}.
+MANA: Volcanic Island (399) - {T}: Add {U}.
+STACK_ADD: RogThras cast Pia, Aether Ascetic
+STACK_RESOLVE: Pia, Aether Ascetic - Creature 2 / 2
+STACK_ADD: RogThras triggered Pia, Aether Ascetic
+DISCARD: RogThras discards Six (379).
+STACK_RESOLVE: When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle. [Zone Changer: Pia, Aether Ascetic (369)]
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Mystic Remora
+STACK_RESOLVE: Mystic Remora
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 9 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Volcanic Island (95)
+MANA: Scrubland (75) - {T}: Add {W}.
+MANA: Badlands (6) - {T}: Add {R}.
+MANA: Volcanic Island (95) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Sevinne's Reclamation targeting [Necropotence (61)]
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Sevinne's Reclamation (76), Activator: BlueFarm, SpellAbility: Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy. ]
+STACK_RESOLVE: Sevinne's Reclamation (76) - Return Necropotence (61) from the graveyard to the battlefield. Copy Sevinne's Reclamation (76).
+LIFE: Life: BlueFarm 38 > 37
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 37 > 36
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 36 > 35
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 35 > 34
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 34 > 33
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 33 > 32
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 32 > 31
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 31 > 30
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 30 > 29
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 29 > 28
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 28 > 27
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 27 > 26
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 26 > 25
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 25 > 24
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 24 > 23
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 23 > 22
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 22 > 21
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 21 > 20
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 20 > 19
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 19 > 18
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 18 > 17
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 17 > 16
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 16 > 15
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 15 > 14
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 14 > 13
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 13 > 12
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 12 > 11
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: BlueFarm 11 > 10
+STACK_ADD: BlueFarm activated Necropotence
+STACK_RESOLVE: Necropotence (61) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H17)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H18)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H19)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H20)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H21)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H22)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H23)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H24)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H25)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H26)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H27)]) [Phase: BlueFarm]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H28)]) [Phase: BlueFarm]
+PHASE: BlueFarm's Cleanup step
+DISCARD: BlueFarm discards Tarnished Citadel (84).
+DISCARD: BlueFarm discards Culling the Weak (18).
+DISCARD: BlueFarm discards Mystical Tutor (59).
+DISCARD: BlueFarm discards Necrodominance (60).
+DISCARD: BlueFarm discards Arid Mesa (5).
+DISCARD: BlueFarm discards Ranger-Captain of Eos (68).
+DISCARD: BlueFarm discards Tataru Taru (85).
+DISCARD: BlueFarm discards Chain of Vapor (14).
+DISCARD: BlueFarm discards Ancient Tomb (3).
+DISCARD: BlueFarm discards Last Chance (44).
+DISCARD: BlueFarm discards Mana Confluence (48).
+DISCARD: BlueFarm discards Ragavan, Nimble Pilferer (66).
+DISCARD: BlueFarm discards Lion's Eye Diamond (45).
+DISCARD: BlueFarm discards Ad Nauseam (1).
+DISCARD: BlueFarm discards Windswept Heath (97).
+DISCARD: BlueFarm discards Final Fortune (29).
+DISCARD: BlueFarm discards Mox Amber (55).
+DISCARD: BlueFarm discards Mockingbird (54).
+DISCARD: BlueFarm discards Plateau (64).
+DISCARD: BlueFarm discards Enlightened Tutor (24).
+DISCARD: BlueFarm discards Silence (77).
+DISCARD: BlueFarm discards Force of Negation (33).
+DISCARD: BlueFarm discards Lotus Petal (47).
+DISCARD: BlueFarm discards Marsh Flats (50).
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_ADD: BlueFarm triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Tarnished Citadel (84), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Culling the Weak (18), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mystical Tutor (59), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Necrodominance (60), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arid Mesa (5), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ranger-Captain of Eos (68), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Tataru Taru (85), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Chain of Vapor (14), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ancient Tomb (3), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Last Chance (44), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mana Confluence (48), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ragavan, Nimble Pilferer (66), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lion's Eye Diamond (45), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ad Nauseam (1), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Windswept Heath (97), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Final Fortune (29), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mox Amber (55), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mockingbird (54), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Plateau (64), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Enlightened Tutor (24), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Silence (77), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Force of Negation (33), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lotus Petal (47), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Marsh Flats (50), Cause: null]
+PHASE: RepeatBlueFarm's Cleanup step
+TURN: Turn 10 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Harrier Strix (139) and Splinter, Hamato Yoshi (185) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: BlueFarm didn't block Harrier Strix (139). / BlueFarm didn't block Splinter, Hamato Yoshi (185).
+MANA: Chrome Mox (107) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Swamp (188) - {T}: Add {B}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (201) - Put Yuriko, the Tiger's Shadow (201) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Splinter, Hamato Yoshi (185) deals 1 combat damage to BlueFarm.
+DAMAGE: Yuriko, the Tiger's Shadow (201) deals 2 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 10 > 7
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogSi 40 > 36
+LIFE: Life: RogThras 39 > 35
+LIFE: Life: BlueFarm 7 > 3
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Splinter, Hamato Yoshi (185), Damaged: BlueFarm, Amount: 1]
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (201), Damaged: BlueFarm, Amount: 2]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+LIFE: Life: Yuriko 35 > 33
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: Yuriko played Watery Grave (197)
+MANA: Watery Grave (197) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Harrier Strix
+STACK_RESOLVE: Harrier Strix - Creature 1 / 1
+STACK_ADD: Yuriko triggered Harrier Strix targeting [Springleaf Drum (283)]
+STACK_RESOLVE: When Harrier Strix enters, tap target permanent. (Targeting: [[Springleaf Drum (283)]]) [Zone Changer: Harrier Strix (139)]
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 11 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+MANA: City of Traitors (219) - {T}: Add {C}{C}.
+LAND: Rograkh, Son of Rohgahh (303) picked {B}
+LAND: Rograkh, Son of Rohgahh (303) picked {B}
+LAND: Rograkh, Son of Rohgahh (303) picked {B}
+MANA: Rograkh, Son of Rohgahh (303) - {T}: Add one mana of any color.
+STACK_ADD: RogSi cast Cabal Ritual
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Cabal Ritual (215), Activator: RogSi, SpellAbility: Add {B}{B}{B}. Threshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.]
+STACK_RESOLVE: Cabal Ritual (215) - RogSi adds mana.
+ZONE_CHANGE: Paradise Mantle (269) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Beseech the Mirror
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Beseech the Mirror (209), Activator: RogSi, SpellAbility: Search your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.   ]
+STACK_ADD: RogSi cast Necropotence
+STACK_RESOLVE: Beseech the Mirror (209) - RogSi searches their library for a card, exiles it, then shuffles. RogSi may cast without paying their mana cost. RogSi puts a card into their hand.
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Necropotence (265), Activator: RogSi, SpellAbility: Necropotence (without paying its mana cost)]
+STACK_RESOLVE: Necropotence
+LIFE: Life: RogSi 36 > 35
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 35 > 34
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 34 > 33
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 33 > 32
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 32 > 31
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 31 > 30
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 30 > 29
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 29 > 28
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 28 > 27
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 27 > 26
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 26 > 25
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 25 > 24
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 24 > 23
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 23 > 22
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 22 > 21
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 21 > 20
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 20 > 19
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 19 > 18
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 18 > 17
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 17 > 16
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 16 > 15
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 15 > 14
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H30)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H31)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H32)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H33)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H34)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H35)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H36)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H37)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H38)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H39)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H40)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H41)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H42)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H43)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H44)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H45)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H46)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H47)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H48)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H49)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H50)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H51)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H52)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H53)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Mnemonic Betrayal (259).
+DISCARD: RogSi discards Mox Diamond (261).
+DISCARD: RogSi discards Infernal Plunge (248).
+DISCARD: RogSi discards Lion's Eye Diamond (250).
+DISCARD: RogSi discards Starting Town (284).
+DISCARD: RogSi discards Defense Grid (225).
+DISCARD: RogSi discards Chrome Mox (217).
+DISCARD: RogSi discards Mana Vault (253).
+DISCARD: RogSi discards Yawgmoth's Will (300).
+DISCARD: RogSi discards Hexing Squelcher (246).
+DISCARD: RogSi discards Polluted Delta (271).
+DISCARD: RogSi discards Badlands (208).
+DISCARD: RogSi discards Mystic Remora (263).
+DISCARD: RogSi discards Wooded Foothills (299).
+DISCARD: RogSi discards Grim Monolith (244).
+DISCARD: RogSi discards Ad Nauseam (203).
+DISCARD: RogSi discards Pact of Negation (268).
+DISCARD: RogSi discards Storm-Kiln Artist (285).
+DISCARD: RogSi discards Deflecting Swat (226).
+DISCARD: RogSi discards Disrupting Shoal (230).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mnemonic Betrayal (259), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mox Diamond (261), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Infernal Plunge (248), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lion's Eye Diamond (250), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Starting Town (284), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Defense Grid (225), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Chrome Mox (217), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mana Vault (253), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Yawgmoth's Will (300), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Hexing Squelcher (246), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Polluted Delta (271), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Badlands (208), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mystic Remora (263), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Wooded Foothills (299), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Grim Monolith (244), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ad Nauseam (203), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pact of Negation (268), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Storm-Kiln Artist (285), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Deflecting Swat (226), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Disrupting Shoal (230), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 12 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mystic Remora
+MANA: Volcanic Island (399) - {T}: Add {U}.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogThras]
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Delighted Halfling (323) and Pia, Aether Ascetic (369) to attack BlueFarm.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: BlueFarm didn't block Delighted Halfling (323). / BlueFarm didn't block Pia, Aether Ascetic (369).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Delighted Halfling (323) deals 1 combat damage to BlueFarm.
+DAMAGE: Pia, Aether Ascetic (369) deals 2 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 3 > 0
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+LAND: RogThras played Wooded Foothills (401)
+LIFE: Life: RogThras 35 > 34
+ZONE_CHANGE: Wooded Foothills (401) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Wooded Foothills
+STACK_RESOLVE: Wooded Foothills (401) - RogThras searches their library for a Mountain or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Tropical Island (393) - {T}: Add {U}.
+MANA: Forest (339) - {T}: Add {G}.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 13 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Harrier Strix (139), Splinter, Hamato Yoshi (185) and Yuriko, the Tiger's Shadow (201) to attack RogSi.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogSi didn't block Harrier Strix (139). / RogSi didn't block Splinter, Hamato Yoshi (185). / RogSi didn't block Yuriko, the Tiger's Shadow (201).
+MANA: Swamp (188) - {T}: Add {B}.
+MANA: Boggart Bog (104) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Splinter's Technique
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_ADD: RogSi cast Commandeer targeting [Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)]
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Commandeer (221), Activator: RogSi, SpellAbility: Gain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent you control enters.) (You may exile two blue cards from your hand rather than pay this spell's mana cost.)  ]
+STACK_RESOLVE: Commandeer (221) - [RogSi] gains control of Splinter's Technique (184).
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Splinter's Technique (184), Activator: Yuriko, SpellAbility: Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)]
+STACK_RESOLVE: Splinter's Technique (Sneak)
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Splinter, Hamato Yoshi (185) deals 1 combat damage to RogSi.
+DAMAGE: Yuriko, the Tiger's Shadow (201) deals 2 combat damage to RogSi.
+LIFE: Life: RogSi 12 > 9
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Splinter, Hamato Yoshi (185), Damaged: RogSi, Amount: 1]
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (201), Damaged: RogSi, Amount: 2]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+LAND: Yuriko played Snow-Covered Island (180)
+MANA: Snow-Covered Island (180) - {T}: Add {U}.
+MANA: Watery Grave (197) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Gush
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Gush (138), Activator: Yuriko, SpellAbility: Draw two cards. (You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.) ]
+STACK_RESOLVE: Gush (138) - Yuriko draws two cards.
+STACK_ADD: Yuriko cast Samut, Tyrant of Naktamun
+STACK_RESOLVE: Samut, Tyrant of Naktamun - Creature 2 / 1
+STACK_ADD: Yuriko cast Lotus Petal
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Lotus Petal (148), Activator: Yuriko, SpellAbility: Lotus Petal]
+STACK_RESOLVE: Lotus Petal
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 14 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+ZONE_CHANGE: Splinter, Hamato Yoshi (185) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko cast Flare of Malice
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Flare of Malice (129), Activator: Yuriko, SpellAbility: Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control. (You may sacrifice a nontoken black creature rather than pay this spell's mana cost.)   ]
+ZONE_CHANGE: Rograkh, Son of Rohgahh (303) was put into Graveyard from Battlefield.
+ZONE_CHANGE: Pia, Aether Ascetic (369) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Flare of Malice (129) - Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control. (You may sacrifice a nontoken black creature rather than pay this spell's mana cost.) Sacrifice all cards.
+EFFECT_REPLACED: Skip your draw step.
+PHASE: RogSi's Main phase, precombat
+MANA: City of Traitors (219) - {T}: Add {C}{C}.
+LAND: RogSi played Underground Sea (290)
+STACK_ADD: RogSi triggered City of Traitors
+ZONE_CHANGE: City of Traitors (219) was put into Graveyard from Battlefield.
+STACK_RESOLVE: When you play another land, sacrifice City of Traitors. [Land played: Underground Sea (290)]
+STACK_ADD: RogSi cast Grinding Station
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Grinding Station (245), Activator: RogSi, SpellAbility: Grinding Station]
+STACK_RESOLVE: Grinding Station
+STACK_ADD: RogSi triggered Grinding Station
+STACK_RESOLVE: Whenever an artifact enters, you may untap Grinding Station. [Zone Changer: Grinding Station (245)]
+STACK_ADD: RogSi cast Mox Opal
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Mox Opal (262), Activator: RogSi, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+STACK_ADD: RogSi triggered Grinding Station
+LAND: Mox Opal (262) picked {R}
+LAND: Mox Opal (262) picked {R}
+MANA: Mox Opal (262) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+ZONE_CHANGE: Mox Opal (262) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Grinding Station targeting [RogSi]
+ZONE_CHANGE: RogSi milled Simian Spirit Guide (280), Flash Photography (236) and Scalding Tarn (278).
+STACK_RESOLVE: Grinding Station (245) - RogSi mills three cards.
+STACK_RESOLVE: Whenever an artifact enters, you may untap Grinding Station. [Zone Changer: Mox Opal (262)]
+MANA: Underground Sea (290) - {T}: Add {B}.
+STACK_ADD: RogSi cast Underworld Breach
+STACK_ADD: RogThras triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Underworld Breach (291), Activator: RogSi, SpellAbility: Underworld Breach]
+STACK_ADD: RogThras cast Fierce Guardianship targeting [Underworld Breach]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (333) - Counter Underworld Breach (291).
+LIFE: Life: RogSi 9 > 8
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 7 > 6
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 6 > 5
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (265) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H54)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H55)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H56)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H57)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+TURN: Turn 15 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mystic Remora
+ZONE_CHANGE: Mystic Remora (364) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogThras]
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Forest (339) - {T}: Add {G}.
+MANA: Volcanic Island (399) - {T}: Add {U}.
+STACK_ADD: RogThras cast Badgermole Cub
+STACK_RESOLVE: Badgermole Cub - Creature 2 / 2
+STACK_ADD: RogThras triggered Badgermole Cub targeting [Tropical Island (393)]
+STACK_RESOLVE: When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.) (Targeting: [[Tropical Island (393)]]) [Zone Changer: Badgermole Cub (305)]
+MANA: Delighted Halfling (323) - {T}: Add {C}.
+STACK_ADD: RogThras cast Sylvan Scrying
+STACK_RESOLVE: Sylvan Scrying (388) - RogThras searches their library for a land card, reveals it, puts it into their hand, then shuffles.
+LAND: RogThras played Gaea's Cradle (341)
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Oboro Breezecaller
+ZONE_CHANGE: Lotus Petal (148) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (148) picked {B}
+LAND: Lotus Petal (148) picked {B}
+MANA: Lotus Petal (148) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: Yuriko cast Demonic Consultation
+STACK_RESOLVE: Yuriko names Mindbreak Trap (Demonic Consultation (116)).
+STACK_RESOLVE: Demonic Consultation (116) - Yuriko names a card. Yuriko exiles the top six cards of their library. Yuriko exiles cards from their library until they exile a named card. Put that card into their hand and exile all other cards revealed this way.
+STACK_ADD: Yuriko cast Mindbreak Trap targeting [Oboro Breezecaller - Creature 1 / 1]
+STACK_RESOLVE: Mindbreak Trap (152) - Exile any number of target spells. (Targeting: Oboro Breezecaller (366))
+STACK_ADD: RogThras cast Llanowar Elves
+STACK_RESOLVE: Llanowar Elves - Creature 1 / 1
+STACK_ADD: RogThras cast Candelabra of Tawnos
+STACK_RESOLVE: Candelabra of Tawnos
+STACK_ADD: RogSi triggered Grinding Station
+STACK_RESOLVE: Whenever an artifact enters, you may untap Grinding Station. [Zone Changer: Candelabra of Tawnos (312)]
+STACK_ADD: RogThras activated Candelabra of Tawnos targeting [Gaea's Cradle (341), Tropical Island (393), Volcanic Island (399)]
+STACK_RESOLVE: Candelabra of Tawnos (312) - Untap Gaea's Cradle (341), Tropical Island (393) and Volcanic Island (399). (X=3)
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Chord of Calling
+STACK_RESOLVE: Chord of Calling (316) - Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. (X=3)
+STACK_ADD: RogThras triggered Spellseeker
+STACK_RESOLVE: When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Spellseeker (383)]
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Spellseeker (383)]
+STACK_RESOLVE: Snap (380) - Return Spellseeker (383) to its owner's hand. Untap up to 2 Lands.
+MANA: Volcanic Island (399) - {T}: Add {U}.
+STACK_ADD: RogThras cast Spellseeker
+STACK_RESOLVE: Spellseeker - Creature 1 / 1
+STACK_ADD: RogThras triggered Spellseeker
+STACK_RESOLVE: When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Spellseeker (383)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Green Sun's Zenith
+STACK_RESOLVE: Green Sun's Zenith (345) - Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle into its owner's library. (X=3)
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (330)]
+STACK_RESOLVE: Snap (380) - Return Eternal Witness (330) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (380)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (380)]]) [Zone Changer: Eternal Witness (330)]
+MANA: Gaea's Cradle (341) - {T}: Add {G} for each creature you control.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: As Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: Shifting Woodland enters tapped unless you control a Forest.
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (404) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras cast Veil of Summer
+STACK_RESOLVE: Veil of Summer (396) - Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. Rograkh, Son of Rohgahh (402), Tropical Island (393), Delighted Halfling (323), Volcanic Island (399), Forest (339), Thrasios, Triton Hero (404), Badgermole Cub (305), Gaea's Cradle (341), Llanowar Elves (350), Candelabra of Tawnos (312), Spellseeker (383), Eternal Witness (330), Dryad Arbor (325), Emergence Zone (328), Breeding Pool (311), Polluted Delta (370), Boseiju, Who Endures (309), Taiga (389), Flooded Strand (336), City of Brass (318), Mana Confluence (354), Otawara, Soaring City (367), Shifting Woodland (378) and RogThras gain hexproof black and hexproof blue until end of turn.
+STACK_ADD: RogThras cast Marwyn, the Preserver
+STACK_RESOLVE: Marwyn, the Preserver - Creature 3 / 2
+STACK_ADD: RogThras cast Enduring Vitality
+STACK_RESOLVE: Enduring Vitality - Creature 3 / 3
+STACK_ADD: RogThras cast Shang-Chi, Master of Kung Fu
+STACK_RESOLVE: Shang-Chi, Master of Kung Fu - Creature 2 / 2
+STACK_ADD: RogThras cast Birds of Paradise
+STACK_RESOLVE: Birds of Paradise - Creature 0 / 1
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+STACK_ADD: RogThras cast The Unbeatable Squirrel Girl
+STACK_RESOLVE: The Unbeatable Squirrel Girl - Creature 4 / 4
+STACK_ADD: RogThras triggered The Unbeatable Squirrel Girl
+STACK_RESOLVE: Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token. [Zone Changer: The Unbeatable Squirrel Girl (391)]
+STACK_ADD: RogThras cast Finale of Devastation
+STACK_RESOLVE: Finale of Devastation (334) - RogThras searches their library and/or graveyard for a creature card, puts it onto the battlefield, then shuffles if they searched their library. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn. (X=100)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Spellseeker (383), Eternal Witness (330), Marwyn, the Preserver (356), Enduring Vitality (329) and Birds of Paradise (307) to attack Yuriko. / RogThras assigned Shang-Chi, Master of Kung Fu (377), The Unbeatable Squirrel Girl (391), Squirrel Token (410), Magus of the Candelabra (353) and Ragavan, Nimble Pilferer (371) to attack RogSi.
+STACK_ADD: RogThras triggered The Unbeatable Squirrel Girl
+STACK_RESOLVE: Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token. [Attacker: The Unbeatable Squirrel Girl (391)]
+PHASE: RogThras' Declare Blockers Step
+COMBAT: Yuriko didn't block Spellseeker (383). / Yuriko didn't block Eternal Witness (330). / Yuriko didn't block Marwyn, the Preserver (356). / Yuriko didn't block Enduring Vitality (329). / Yuriko didn't block Birds of Paradise (307).
+COMBAT: RogSi didn't block Shang-Chi, Master of Kung Fu (377). / RogSi didn't block The Unbeatable Squirrel Girl (391). / RogSi didn't block Squirrel Token (410). / RogSi didn't block Magus of the Candelabra (353). / RogSi didn't block Ragavan, Nimble Pilferer (371).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Spellseeker (383) deals 101 combat damage to Yuriko.
+DAMAGE: Eternal Witness (330) deals 102 combat damage to Yuriko.
+DAMAGE: Marwyn, the Preserver (356) deals 103 combat damage to Yuriko.
+DAMAGE: Enduring Vitality (329) deals 103 combat damage to Yuriko.
+DAMAGE: Birds of Paradise (307) deals 100 combat damage to Yuriko.
+DAMAGE: Shang-Chi, Master of Kung Fu (377) deals 102 combat damage to RogSi.
+DAMAGE: The Unbeatable Squirrel Girl (391) deals 104 combat damage to RogSi.
+DAMAGE: Squirrel Token (410) deals 101 combat damage to RogSi.
+DAMAGE: Magus of the Candelabra (353) deals 101 combat damage to RogSi.
+DAMAGE: Ragavan, Nimble Pilferer (371) deals 102 combat damage to RogSi.
+LIFE: Life: Yuriko 33 > -476
+LIFE: Life: RogSi 5 > -505
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+GAME_OUTCOME: Match Duration 24m : 16s
+GAME_OUTCOME: Turn 8
+GAME_OUTCOME: BlueFarm has lost because life total reached 0
+GAME_OUTCOME: Yuriko has lost because life total reached 0
+GAME_OUTCOME: RogSi has lost because life total reached 0
+GAME_OUTCOME: RogThras has won because all opponents have lost
+MATCH_RESULTS: BlueFarm: 0 Yuriko: 0 RogSi: 0 RogThras: 1

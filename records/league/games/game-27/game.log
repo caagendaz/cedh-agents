@@ -1,0 +1,617 @@
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Command Tower (18)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+MANA: Command Tower (18) - {T}: Add one mana of any color in your commander's color identity.
+ZONE_CHANGE: Rograkh, Son of Rohgahh (101) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Culling the Weak
+STACK_RESOLVE: Culling the Weak (20) - RogSi adds {B}{B}{B}{B}.
+STACK_ADD: RogSi cast Necropotence
+INFORMATION: TALK P1 RogThras opens a conversation (turn 1, Main phase, precombat, Necropotence on the stack).
+INFORMATION: TALK P1 RogThras: "Turn 1 Necro has to be countered. I'm telling you straight: I cannot stop this one on the stack. Blue Farm, Kinnan, if either of you has Force, Misstep doesn't hit it, use it now, don't wait for me."
+INFORMATION: TALK P3 Kinnan: "I have no free counter either. Blue Farm, you're the last one who can stop this: if you have Force, it has to be now."
+INFORMATION: TALK P0 RogSi: "Note the player asking you to two-for-one yourselves is keeping their own hand full. I'm tapped out with no mana, so I can't win this turn. Blue Farm, spend Force on me and the two creature decks run away with it."
+INFORMATION: TALK P2 BlueFarm: "I can't cast anything before my turn. Kinnan, this is their third spell, so Mindbreak Trap is free, Pact works too. If it resolves, Force of Vigor is free on their turn. If you have it, it has to be now."
+INFORMATION: TALK P3 Kinnan: "I don't have any of those. Then nobody stops it on the stack: whoever can remove the enchantment or attack RogSi's life total should do it on their next turn."
+INFORMATION: TALK P2 BlueFarm: "Confirmed, I have no free counter. Then we all save answers for their turn 2: they will hold a full seven, so Rog/Thras and Kinnan, please keep mana for the payoff."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+STACK_RESOLVE: Necropotence
+LIFE: Life: RogSi 40 > 39
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 39 > 38
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 38 > 37
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 37 > 36
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 36 > 35
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 35 > 34
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 34 > 33
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 33 > 32
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 32 > 31
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 31 > 30
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 30 > 29
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 29 > 28
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 28 > 27
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 27 > 26
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 26 > 25
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 25 > 24
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 24 > 23
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 23 > 22
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 22 > 21
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 21 > 20
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 20 > 19
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 19 > 18
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 18 > 17
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 17 > 16
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 16 > 15
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 15 > 14
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H17)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H18)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H19)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H20)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H21)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H22)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H23)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H24)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H25)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H26)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H27)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H28)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Blood Crypt (9).
+DISCARD: RogSi discards Gamble (39).
+DISCARD: RogSi discards Arid Mesa (5).
+DISCARD: RogSi discards Phyrexian Tower (68).
+DISCARD: RogSi discards Misdirection (55).
+DISCARD: RogSi discards Pyroblast (70).
+DISCARD: RogSi discards Ad Nauseam (1).
+DISCARD: RogSi discards Misty Rainforest (56).
+DISCARD: RogSi discards Bloodstained Mire (10).
+DISCARD: RogSi discards Lion's Eye Diamond (48).
+DISCARD: RogSi discards Cabal Ritual (13).
+DISCARD: RogSi discards Arcane Signet (4).
+DISCARD: RogSi discards City of Brass (16).
+DISCARD: RogSi discards Hexing Squelcher (44).
+DISCARD: RogSi discards Paradise Mantle (67).
+DISCARD: RogSi discards An Offer You Can't Refuse (2).
+DISCARD: RogSi discards Underworld Breach (89).
+DISCARD: RogSi discards Scheming Symmetry (77).
+DISCARD: RogSi discards Demonic Tutor (26).
+DISCARD: RogSi discards Mindbreak Trap (54).
+DISCARD: RogSi discards Birgi, God of Storytelling (8).
+DISCARD: RogSi discards Mox Opal (60).
+DISCARD: RogSi discards Opposition Agent (64).
+DISCARD: RogSi discards Commandeer (19).
+DISCARD: RogSi discards Gemstone Caverns (41).
+DISCARD: RogSi discards Force of Negation (37).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Blood Crypt (9), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gamble (39), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arid Mesa (5), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Phyrexian Tower (68), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Misdirection (55), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pyroblast (70), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Ad Nauseam (1), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Misty Rainforest (56), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Bloodstained Mire (10), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lion's Eye Diamond (48), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Cabal Ritual (13), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arcane Signet (4), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: City of Brass (16), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Hexing Squelcher (44), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Paradise Mantle (67), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: An Offer You Can't Refuse (2), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Underworld Breach (89), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Scheming Symmetry (77), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Demonic Tutor (26), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mindbreak Trap (54), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Birgi, God of Storytelling (8), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mox Opal (60), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Opposition Agent (64), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Commandeer (19), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Gemstone Caverns (41), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Force of Negation (37), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogThras cast Mox Diamond
+DISCARD: RogThras discards Boseiju, Who Endures (107).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+LAND: RogThras played City of Brass (116)
+LAND: Mox Diamond (161) picked {U}
+LAND: Mox Diamond (161) picked {U}
+LAND: Mox Diamond (161) picked {U}
+MANA: Mox Diamond (161) - {T}: Add one mana of any color.
+LAND: City of Brass (116) picked {G}
+LAND: City of Brass (116) picked {G}
+LAND: City of Brass (116) picked {G}
+MANA: City of Brass (116) - {T}: Add one mana of any color.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_ADD: RogThras triggered City of Brass
+DAMAGE: City of Brass (116) deals 1 non-combat damage to RogThras.
+LIFE: Life: RogThras 40 > 39
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (116)]
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+INFORMATION: TALK P1 RogThras opens a conversation (turn 2, Main phase, precombat).
+INFORMATION: TALK P1 RogThras: "RogSi has a hand-picked seven, one land and 12 life. Blue Farm, Kinnan: a Wheel, a Silence held for their turn, or a Collector Ouphe now is worth more than any development. RogSi, for the record, I drew a card since Necro resolved and I kept my interaction."
+INFORMATION: TALK P0 RogSi: "For the record: I kept free interaction too, and I'll use it on whoever tries to win before me. A Wheel fills Rog/Thras's hand as well, next to an active Thrasios."
+INFORMATION: TALK P3 Kinnan: "Agreed: RogSi kept seven out of 33, expect Oracle plus protection next turn. I have no hate piece I can cast on turn 1. Blue Farm, please use tutors for Silence or interaction, and Rog/Thras, please keep your counter for the payoff."
+INFORMATION: TALK P2 BlueFarm: "Agreed, RogSi next turn is the whole game: expect Oracle plus Consultation with counters behind it. I will leave an answer up on their turn instead of racing. Kinnan, Ouphe or a held Swan Song/Flusterstorm please. Several small answers beat one."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Polluted Delta (267)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Polluted Delta (267) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (267) - BlueFarm searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+STACK_ADD: BlueFarm cast Mox Diamond
+DISCARD: BlueFarm discards Tundra (290).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+MANA: Underground Sea (291) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Sol Ring
+LIFE: Life: RogSi 12 > 10
+STACK_ADD: RogSi cast Mental Misstep targeting [Sol Ring]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Mental Misstep (53) - Counter Sol Ring (283).
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 4 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Forest (340)
+STACK_ADD: Kinnan cast Mox Amber
+STACK_RESOLVE: Mox Amber
+MANA: Forest (340) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Delighted Halfling
+STACK_RESOLVE: Delighted Halfling - Creature 1 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+EFFECT_REPLACED: Skip your draw step.
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Volcanic Island (94)
+MANA: Simian Spirit Guide (78) - Exile Simian Spirit Guide from your hand: Add {R}.
+STACK_ADD: RogSi cast Strike It Rich
+STACK_RESOLVE: Strike It Rich (84) - RogSi creates a Treasure token.
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+MANA: Command Tower (18) - {T}: Add one mana of any color in your commander's color identity.
+MANA: Volcanic Island (94) - {T}: Add {U}.
+STACK_ADD: RogSi cast Defense Grid
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 5, Main phase, precombat, Defense Grid on the stack).
+INFORMATION: TALK P2 BlueFarm: "This is the last cheap window: once Defense Grid resolves, every answer costs 3 more on RogSi's turn and they come back with a sculpted seven. Rog/Thras, your commanders are in play, so Fierce Guardianship is free. I'd use it here. My only free line would make me lose next upkeep."
+INFORMATION: TALK P0 RogSi: "Rog/Thras, spend Guardianship on a two-mana artifact and I'm happy: my real spells are still in hand and you'd have nothing left for them. Grid also stops everybody countering what you do on your own turn."
+INFORMATION: TALK P3 Kinnan: "I can't counter it. RogSi has two cards, one Treasure and 10 life, so the real win is next turn cycle behind this Grid. Rog/Thras, a free Fierce here is worth it; if it resolves I'll look for artifact removal on my turn but can't promise it."
+INFORMATION: TALK P1 RogThras: "I'm not trading for a Grid. RogSi is down to two cards and one Treasure this turn, so the payoff is what matters. Kinnan, if you have Force of Vigor, Grid and Necro together are the perfect pair of targets."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Defense Grid
+LIFE: Life: RogSi 10 > 9
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 9 > 8
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 7 > 6
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 6 > 5
+STACK_ADD: RogSi activated Necropotence
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 5, Main phase, precombat, Necropotence on the stack).
+INFORMATION: TALK P2 BlueFarm: "RogSi is at 5 life with no blockers. Rog/Thras and Kinnan: every attacker you have should go at RogSi this cycle, I will send whatever I can too. Five damage ends the Grid and the Necro at once, and fetches or City of Brass help us. Any haste or bounce for the Grid counts double."
+INFORMATION: TALK P1 RogThras: "Agreed. Thrasios swings at RogSi on my turn. Kinnan, Blue Farm: keep your bodies pointed at the same place, and RogSi never gets another main phase."
+INFORMATION: TALK P3 Kinnan: "Yes, all damage at RogSi. Thrasios for 1 plus Ragavan for 2 brings it to 2, and I can attack with Halfling for 1. If the two of you get RogSi to 1, I finish it on my turn."
+INFORMATION: TALK P0 RogSi: "Tapping Thrasios, Halfling and new creatures for one damage each doesn't add up to five, and it costs you your mana and blockers. Meanwhile Blue Farm sits on a full grip asking the creature decks to do the work."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H29)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H30)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H31)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H32)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H33)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+TURN: Turn 6 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: Mox Diamond (161) picked {U}
+LAND: Mox Diamond (161) picked {U}
+LAND: Mox Diamond (161) picked {U}
+MANA: Mox Diamond (161) - {T}: Add one mana of any color.
+STACK_ADD: RogThras cast Mana Vault
+STACK_RESOLVE: Mana Vault
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Thrasios, Triton Hero (202) to attack RogSi.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: RogSi didn't block Thrasios, Triton Hero (202).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Thrasios, Triton Hero (202) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 5 > 4
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 7 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 7, Main phase, precombat).
+INFORMATION: TALK P2 BlueFarm: "Rog/Thras, Kinnan: I have a line this turn that kills RogSi outright, but it costs me my entire hand. Please don't interfere with my spells this turn, and leave me alone for a turn cycle afterwards. Otherwise RogSi untaps with seven sculpted cards behind the Grid."
+INFORMATION: TALK P3 Kinnan: "Go for it. I won't interfere with anything aimed at RogSi, and I'm not coming after you for it."
+INFORMATION: TALK P1 RogThras: "Deal. If it kills RogSi, I won't touch it, and I won't attack you for the next cycle. Go ahead."
+INFORMATION: TALK P0 RogSi: "Blue Farm, think about where that leaves you: no hand, facing Rog/Thras with Thrasios and four open mana, and Kinnan about to explode. You'd be playing for them. Show me one card that proves the line and I'll make you a concrete offer that beats that."
+INFORMATION: TALK P3 Kinnan: "Blue Farm, any offer from RogSi only lasts until the turn they untap with the win. Take the kill."
+INFORMATION: TALK P1 RogThras: "RogSi's only offer is that all three of us lose next turn. Blue Farm, my word stands: do it, and I leave you alone for the cycle. Better a real three-player game than this."
+INFORMATION: TALK P2 BlueFarm: "Thanks both. RogSi, no offer beats you not having a turn."
+INFORMATION: TALK P0 SHOWS Thassa's Oracle from their hand (the table confirms it is real). [Thassa's Oracle {U}{U} | Creature - Merfolk Wizard 1/3 | When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)]
+INFORMATION: TALK P0 RogSi: "Blue Farm: here is Oracle, and I untap with the rest of the win behind the Grid. Empty your hand to kill me and you're third in line behind two creature decks that promised you one turn. Take the pact instead: you keep your whole hand, develop freely, help guard my turn, and we both score. If my win somehow fails, your deck is still intact."
+INFORMATION: TALK P0 PROPOSES A DRAW PACT between P0, P2. It needs a yes from: P2.
+INFORMATION: TALK P3 Kinnan: "Blue Farm, that pact is permanent: you could never score more than 1 point this game, and if RogSi's win fails, Rog/Thras and I both play against you. Kill RogSi and you have a real shot at 5. I also promise you the full turn cycle: no attacks and no removal on your commanders or permanents."
+INFORMATION: TALK P0 RogSi: "The offer is on the table until your first spell. After that you've spent the cards that make it worth anything to you: Rog/Thras's 'one cycle' is exactly how long they need."
+INFORMATION: TALK P1 SHOWS Force of Will from their hand (the table confirms it is real). [Force of Will {3}{U}{U} | Instant | You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell.]
+INFORMATION: TALK P1 RogThras: "Blue Farm, that pact is worth one point at best, and it isn't safe: I left Mana Vault and City up precisely to Force through the Grid, so Oracle or Consult gets countered. Kill RogSi and you're playing for five points on an open board, with a promise from both of us."
+INFORMATION: TALK P2 BlueFarm: "No pact. Thanks for showing Oracle, it settles the question."
+INFORMATION: TALK P2 REFUSES P0's proposal of a draw pact between P0, P2.
+INFORMATION: TALK NO DEAL: P0's proposal of a draw pact between P0, P2 fails, because P2 did not agree. The game goes on.
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+LAND: BlueFarm played Flooded Strand (233)
+LIFE: Life: BlueFarm 39 > 38
+ZONE_CHANGE: Flooded Strand (233) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Flooded Strand
+STACK_RESOLVE: Flooded Strand (233) - BlueFarm searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+LAND: Mox Diamond (258) picked {R}
+LAND: Mox Diamond (258) picked {R}
+LAND: Mox Diamond (258) picked {R}
+MANA: Mox Diamond (258) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Gamble
+DISCARD: BlueFarm discards Lion's Eye Diamond (247).
+STACK_RESOLVE: Gamble (237) - BlueFarm searches their library for a card, reveals it, puts it into their hand, then shuffles. BlueFarm discards a card at random. BlueFarm shuffles their library.
+MANA: Underground Sea (291) - {T}: Add {B}.
+MANA: Scrubland (277) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Arcane Signet
+STACK_RESOLVE: Arcane Signet
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 7, Main phase, precombat).
+INFORMATION: TALK P2 BlueFarm: "The Gamble threw away Lion's Eye Diamond, so no kill from me. Kinnan, you are the last turn before RogSi: hit them with Halfling, and remove the Grid if you can so all of us can answer. Rog/Thras, that Force is now the plan, please don't tap the Vault."
+INFORMATION: TALK P1 RogThras: "Understood, the Vault and City stay up for RogSi's turn. But RogSi knows about my one Force, so I need backup: Blue Farm, keep Signet up with whatever you hold, and Kinnan, a second answer or the Grid gone makes this safe."
+INFORMATION: TALK P0 RogSi: "With that Force shown I'm not running my only Oracle into it. Kinnan, one point of damage does nothing now, but a Halfling that makes your commander uncounterable while Rog/Thras is frozen holding Vault does a lot. Rog/Thras is the one who untaps ahead of everybody."
+INFORMATION: TALK P3 Kinnan: "Unlucky. I'm holding artifact removal for the Grid and it depends on my draw whether I can pay for it. Blue Farm, keep your Signet mana and anything you can cast; Rog/Thras, keep Vault and City untapped, I'll tell you both exactly what I leave you."
+INFORMATION: TALK P2 BlueFarm: "I have one instant I can fire if the Grid is gone; Signet stays up. Kinnan, take the Grid out if you can pay for it at all."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 8 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+MANA: Forest (340) - {T}: Add {G}.
+LAND: Delighted Halfling (327) picked {U}
+LAND: Delighted Halfling (327) picked {U}
+LAND: Delighted Halfling (327) picked {U}
+MANA: Delighted Halfling (327) - {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+MANA: Mox Amber (365) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Arcane Signet
+STACK_RESOLVE: Arcane Signet
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+MANA: Arcane Signet (305) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: Kinnan cast Fyndhorn Elves
+STACK_RESOLVE: Fyndhorn Elves - Creature 1 / 1
+STACK_ADD: Kinnan cast Saruli Caretaker
+STACK_RESOLVE: Saruli Caretaker - Creature 0 / 3
+INFORMATION: TALK P3 Kinnan opens a conversation (turn 8, Main phase, precombat).
+INFORMATION: TALK P3 Kinnan: "I was exactly one mana short of removing the Grid. Rog/Thras, please spend the Force and Vault on the payoff itself, Oracle or its trigger's partner, not on a ritual or bait."
+INFORMATION: TALK P2 BlueFarm: "Best target is Consultation or Tainted Pact with Oracle's trigger on the stack: RogSi's library is then intact and both halves are spent. RogSi may bait first, so hold it."
+INFORMATION: TALK P1 RogThras: "Noted, I'll aim at the payoff. If RogSi has protection behind it I can't do it alone, so Blue Farm, your Signet mana goes first against anything it can hit."
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+EFFECT_REPLACED: Skip your draw step.
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Mana Confluence (50)
+LIFE: Life: RogSi 4 > 3
+LAND: Mana Confluence (50) picked {B}
+LAND: Mana Confluence (50) picked {B}
+LAND: Mana Confluence (50) picked {B}
+MANA: Mana Confluence (50) - {T}, Pay 1 life: Add one mana of any color.
+ZONE_CHANGE: Treasure Token (406) was put into Graveyard from Battlefield.
+LAND: Treasure Token (406) picked {B}
+LAND: Treasure Token (406) picked {B}
+LAND: Treasure Token (406) picked {B}
+MANA: Treasure Token (406) - {T}, Sacrifice this token: Add one mana of any color.
+STACK_ADD: RogSi cast Tainted Pact
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 9, Main phase, precombat, Tainted Pact on the stack).
+INFORMATION: TALK P2 BlueFarm: "Rog/Thras: RogSi has exactly UU left. If they exile their library now, Force on Oracle itself ends them for good, since Force hits creatures. Same protection either way, but countering Oracle leaves them nothing. Your call on timing."
+INFORMATION: TALK P3 Kinnan: "I'm tapped out. Agree with Blue Farm: one Force, so point it where it ends RogSi. If they exile the whole library now, Force on Oracle finishes them; if they stop on a protection card, you still have it."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Tainted Pact (86) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+MANA: Volcanic Island (94) - {T}: Add {R}.
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+MANA: Command Tower (18) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Final Fortune
+MANA: Mana Vault (153) - {T}: Add {C}{C}{C}.
+LIFE: Life: RogThras 39 > 38
+STACK_ADD: RogThras cast Force of Will targeting [Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.]
+LIFE: Life: RogSi 3 > 2
+STACK_ADD: RogSi cast Force of Will targeting [Counter target spell. (You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.) ]
+INFORMATION: TALK P2 BlueFarm opens a conversation (turn 9, Main phase, precombat, Force of Will on the stack).
+INFORMATION: TALK P2 SHOWS Demonic Consultation from their hand (the table confirms it is real). [Demonic Consultation {B} | Instant | Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.]
+INFORMATION: TALK P2 BlueFarm: "RogSi, Final Fortune means you either win on that extra turn or you are dead, and your Force is spent. I hold Consultation, which turns into any free answer I name, and I still have an untapped mana source and two players helping me look for the rest. If you are not completely certain of the turn, take the draw now."
+INFORMATION: TALK P2 PROPOSES A DRAW. It needs a yes from everyone: P0, P1, P3.
+INFORMATION: TALK P0 REFUSES P2's proposal of a draw.
+INFORMATION: TALK P1 RogThras: "RogSi, two life, a Confluence that costs you one, no library access, and you lose at end of turn if anything goes wrong. A sure point beats dying on the spot. I agree."
+INFORMATION: TALK P1 AGREES to P2's proposal of a draw.
+INFORMATION: TALK P3 Kinnan: "RogSi, it's your turn that is at risk, so I'd like to hear your answer first."
+INFORMATION: TALK NO DEAL: P2's proposal of a draw fails, because P0 did not agree. The game goes on.
+INFORMATION: TALK P3 Kinnan: "Then let's look for answers together. Rog/Thras, Blue Farm: everything counts, including damage. RogSi is at 2, Mana Confluence and Necropotence both cost them life."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (38) - Counter Force of Will (136).
+STACK_RESOLVE: Final Fortune (32) - RogSi takes an extra turn after this one.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 10 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+EFFECT_REPLACED: Skip your draw step.
+PHASE: RogSi's Main phase, precombat
+MANA: Volcanic Island (94) - {T}: Add {U}.
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+MANA: Command Tower (18) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: RogSi triggered Thassa's Oracle
+LIFE: Life: RogSi 2 > 1
+LAND: Mana Confluence (50) picked {B}
+LAND: Mana Confluence (50) picked {B}
+LAND: Mana Confluence (50) picked {B}
+MANA: Mana Confluence (50) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: RogSi cast Demonic Consultation
+STACK_RESOLVE: RogSi names Culling the Weak (Demonic Consultation (25)).
+STACK_RESOLVE: Demonic Consultation (25) - RogSi names a card. RogSi exiles the top six cards of their library. RogSi exiles cards from their library until they exile a named card. Put that card into their hand and exile all other cards revealed this way.
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+GAME_OUTCOME: Match Duration 17m : 03s
+GAME_OUTCOME: Turn 5
+GAME_OUTCOME: RogSi has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogSi: 1 RogThras: 0 BlueFarm: 0 Kinnan: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (87)]

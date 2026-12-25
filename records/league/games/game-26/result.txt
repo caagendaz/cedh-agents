@@ -1,0 +1,14 @@
+Winner: RogSi Turn 10.
+RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+RogSi has won due to effect of 'Thassa's Oracle'
+Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+OUTCOME P0 RogThras: loss
+OUTCOME P1 RogSi: win
+OUTCOME P2 Kinnan: loss
+OUTCOME P3 Yuriko: loss
+
+P0 RogThras: decisions 32, tokens executed 52, timeouts 0
+P1 RogSi: decisions 21, tokens executed 33, timeouts 0
+P2 Kinnan: decisions 46, tokens executed 52, timeouts 0
+P3 Yuriko: decisions 19, tokens executed 19, timeouts 0

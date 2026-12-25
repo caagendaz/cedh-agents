@@ -1,0 +1,384 @@
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 6 cards.
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 6 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+TURN: Turn 1 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Ancient Tomb (305)
+DAMAGE: Ancient Tomb (305) deals 2 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 40 > 38
+MANA: Ancient Tomb (305) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: Kinnan cast Marvin, Murderous Mimic
+STACK_RESOLVE: Marvin, Murderous Mimic - Creature 2 / 2
+MANA: Elvish Spirit Guide (329) - Exile Elvish Spirit Guide from your hand: Add {G}.
+STACK_ADD: Kinnan cast Jaspera Sentinel
+STACK_RESOLVE: Jaspera Sentinel - Creature 1 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+STACK_ADD: RogThras cast Mox Diamond
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+MANA: Gemstone Caverns (43) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+MANA: Mox Amber (58) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras cast Springheart Nantuko
+STACK_RESOLVE: Springheart Nantuko - Creature 1 / 1
+LAND: RogThras played Verdant Catacombs (93)
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Verdant Catacombs (93)]
+LIFE: Life: RogThras 40 > 39
+ZONE_CHANGE: Verdant Catacombs (93) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (93) - RogThras searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Tropical Island (90)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogSi played Marsh Flats (153)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Marsh Flats (153) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Marsh Flats
+STACK_RESOLVE: Marsh Flats (153) - RogSi searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 4 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Tarnished Citadel (287)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 5 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Misty Rainforest (363)
+LIFE: Life: Kinnan 38 > 37
+ZONE_CHANGE: Misty Rainforest (363) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (363) - Kinnan searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+LAND: Jaspera Sentinel (353) picked {G}
+LAND: Jaspera Sentinel (353) picked {G}
+LAND: Jaspera Sentinel (353) picked {G}
+MANA: Jaspera Sentinel (353) - {T}, Tap an untapped creature you control: Add one mana of any color.
+MANA: Tropical Island (395) - {T}: Add {G}.
+DAMAGE: Ancient Tomb (305) deals 2 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 37 > 35
+MANA: Ancient Tomb (305) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: Kinnan cast Enduring Vitality
+STACK_RESOLVE: Enduring Vitality - Creature 3 / 3
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 6 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Emergence Zone (26)
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Emergence Zone (26)]
+MANA: Tropical Island (90) - {T}: Add {U}.
+MANA: Gemstone Caverns (43) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Springheart Nantuko (80), Insect Token (407) and Insect Token (410) to attack BlueFarm.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: BlueFarm didn't block Springheart Nantuko (80). / BlueFarm didn't block Insect Token (407). / BlueFarm didn't block Insect Token (410).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Springheart Nantuko (80) deals 1 combat damage to BlueFarm.
+DAMAGE: Insect Token (407) deals 1 combat damage to BlueFarm.
+DAMAGE: Insect Token (410) deals 1 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 40 > 37
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 7 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Misty Rainforest (157)
+LIFE: Life: RogSi 39 > 38
+ZONE_CHANGE: Misty Rainforest (157) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (157) - RogSi searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 8 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+EFFECT_REPLACED: This land enters tapped unless it's your first, second, or third turn of the game.
+LAND: BlueFarm played Starting Town (284)
+LAND: Tarnished Citadel (287) picked {W}
+LAND: Tarnished Citadel (287) picked {W}
+LAND: Tarnished Citadel (287) picked {W}
+DAMAGE: Tarnished Citadel (287) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 37 > 34
+MANA: Tarnished Citadel (287) - {T}: Add one mana of any color. Tarnished Citadel deals 3 damage to you.
+LIFE: Life: BlueFarm 34 > 33
+LAND: Starting Town (284) picked {B}
+LAND: Starting Town (284) picked {B}
+LAND: Starting Town (284) picked {B}
+MANA: Starting Town (284) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: BlueFarm cast Lotho, Corrupt Shirriff
+STACK_RESOLVE: Lotho, Corrupt Shirriff - Creature 2 / 1
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 9 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Command Tower (321)
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+MANA: Command Tower (321) - {T}: Add one mana of any color in your commander's color identity.
+MANA: Tropical Island (395) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_ADD: RogSi cast Snapback targeting [Enduring Vitality (332)]
+LAND: Enduring Vitality (332) picked {G}
+LAND: Enduring Vitality (332) picked {G}
+LAND: Enduring Vitality (332) picked {G}
+MANA: Enduring Vitality (332) - {T}: Add one mana of any color.
+STACK_RESOLVE: Snapback (180) - Return Enduring Vitality (332) to its owner's hand.
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+LAND: Jaspera Sentinel (353) picked {G}
+LAND: Jaspera Sentinel (353) picked {G}
+LAND: Jaspera Sentinel (353) picked {G}
+MANA: Jaspera Sentinel (353) - {T}, Tap an untapped creature you control: Add one mana of any color.
+DAMAGE: Ancient Tomb (305) deals 2 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 35 > 33
+MANA: Ancient Tomb (305) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: Kinnan cast Enduring Vitality
+STACK_ADD: BlueFarm triggered Lotho, Corrupt Shirriff
+LIFE: Life: BlueFarm 33 > 32
+STACK_RESOLVE: Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.") [Card: Enduring Vitality (332), Activator: Kinnan, SpellAbility: Enduring Vitality - Creature 3 / 3]
+STACK_RESOLVE: Enduring Vitality - Creature 3 / 3
+LAND: Marvin, Murderous Mimic (359) picked {G}
+LAND: Marvin, Murderous Mimic (359) picked {G}
+LAND: Marvin, Murderous Mimic (359) picked {G}
+MANA: Marvin, Murderous Mimic (359) - {T}: Add one mana of any color.
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 10 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Boseiju, Who Endures (6)
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Boseiju, Who Endures (6)]
+MANA: Boseiju, Who Endures (6) - {T}: Add {G}.
+MANA: Mox Amber (58) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+MANA: Emergence Zone (26) - {T}: Add {C}.
+MANA: Gemstone Caverns (43) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (101) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+MANA: Tropical Island (90) - {T}: Add {U}.
+STACK_ADD: RogThras cast Training Grounds
+STACK_RESOLVE: Training Grounds
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Springheart Nantuko (80), Insect Token (407), Insect Token (410) and Insect Token (413) to attack RogSi.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: RogSi didn't block Springheart Nantuko (80). / RogSi didn't block Insect Token (407). / RogSi didn't block Insect Token (410). / RogSi didn't block Insect Token (413).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Springheart Nantuko (80) deals 1 combat damage to RogSi.
+DAMAGE: Insect Token (407) deals 1 combat damage to RogSi.
+DAMAGE: Insect Token (410) deals 1 combat damage to RogSi.
+DAMAGE: Insect Token (413) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 38 > 34
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+MANA: Underground Sea (189) - {T}: Add {B}.
+MANA: Volcanic Island (195) - {T}: Add {R}.
+STACK_ADD: RogSi cast Tainted Pact
+STACK_RESOLVE: Tainted Pact (187) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+PHASE: RogThras' Cleanup step
+TURN: Turn 11 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Command Tower (119)
+MANA: Underground Sea (189) - {T}: Add {B}.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (122) - RogSi adds {B}{B}{B}.
+MANA: Volcanic Island (195) - {T}: Add {R}.
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+LAND: RogSi picked {R}
+MANA: Command Tower (119) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Ad Nauseam
+STACK_ADD: BlueFarm triggered Lotho, Corrupt Shirriff
+LIFE: Life: BlueFarm 32 > 31
+STACK_RESOLVE: Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.") [Card: Ad Nauseam (102), Activator: RogSi, SpellAbility: Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.]
+ZONE_CHANGE: Thrasios, Triton Hero (101) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Flare of Denial targeting [Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.]
+STACK_ADD: RogSi cast Deflecting Swat targeting [Counter target spell. (You may sacrifice a nontoken blue creature rather than pay this spell's mana cost.) ]
+STACK_RESOLVE: Deflecting Swat (125) - You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.)
+STACK_RESOLVE: Flare of Denial ability fizzles.
+LIFE: Life: RogSi 34 > 33
+LIFE: Life: RogSi 33 > 30
+LIFE: Life: RogSi 30 > 29
+LIFE: Life: RogSi 29 > 27
+LIFE: Life: RogSi 27 > 25
+LIFE: Life: RogSi 25 > 23
+LIFE: Life: RogSi 23 > 20
+LIFE: Life: RogSi 20 > 17
+LIFE: Life: RogSi 17 > 15
+LIFE: Life: RogSi 15 > 11
+LIFE: Life: RogSi 11 > 10
+STACK_RESOLVE: Ad Nauseam (102) - Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.
+STACK_ADD: RogSi cast Mox Amber
+STACK_RESOLVE: Mox Amber
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+MANA: Mox Amber (159) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Cabal Ritual
+STACK_RESOLVE: Cabal Ritual (114) - RogSi adds mana.
+MANA: Simian Spirit Guide (179) - Exile Simian Spirit Guide from your hand: Add {R}.
+STACK_ADD: RogSi cast Hexing Squelcher
+STACK_RESOLVE: Hexing Squelcher - Creature 2 / 2
+STACK_ADD: RogSi cast Yawgmoth's Will
+STACK_RESOLVE: Yawgmoth's Will (199) - Until end of turn, you may play lands and cast spells from your graveyard. If a card would be put into your graveyard from anywhere this turn, exile that card instead.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (122) - RogSi adds {B}{B}{B}.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+STACK_ADD: RogSi cast Cabal Ritual
+STACK_RESOLVE: Cabal Ritual (114) - RogSi adds mana.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+STACK_ADD: RogSi cast Demonic Tutor
+STACK_RESOLVE: Demonic Tutor (127) - Search your library for a card, put that card into your hand, then shuffle.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+STACK_ADD: RogSi cast Mox Diamond
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Exotic Orchard (130).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+LAND: Mox Diamond (160) picked {U}
+LAND: Mox Diamond (160) picked {U}
+LAND: Mox Diamond (160) picked {U}
+MANA: Mox Diamond (160) - {T}: Add one mana of any color.
+ZONE_CHANGE: Lotus Petal (150) was put into Exile from Battlefield.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+LAND: Lotus Petal (150) picked {U}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: RogSi triggered Thassa's Oracle
+STACK_ADD: RogSi cast Tainted Pact
+STACK_RESOLVE: Tainted Pact (187) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+GAME_OUTCOME: Match Duration 8m : 39s
+GAME_OUTCOME: Turn 6
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogSi has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogThras: 0 RogSi: 1 BlueFarm: 0 Kinnan: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (188)]

@@ -1,0 +1,255 @@
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 6 cards.
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 6 cards
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+TURN: Turn 1 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Mana Confluence (51)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LIFE: Life: RogThras 40 > 39
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+MANA: Mana Confluence (51) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: RogThras cast Delighted Halfling
+STACK_RESOLVE: Delighted Halfling - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 2 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Bloodstained Mire (111)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Bloodstained Mire (111) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (111) - RogSi searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (189) - {T}: Add {B}.
+STACK_ADD: RogSi cast Imperial Seal
+LIFE: Life: RogSi 39 > 37
+STACK_RESOLVE: Imperial Seal (146) - RogSi searches their library for a card, reveals it, puts it, then shuffles. RogSi loses 2 life.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 3 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Underground Sea (295)
+MANA: Underground Sea (295) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Fourth Bridge Prowler
+STACK_RESOLVE: Fourth Bridge Prowler - Creature 1 / 1
+STACK_ADD: Yuriko triggered Fourth Bridge Prowler targeting [Rograkh, Son of Rohgahh (99)]
+STACK_RESOLVE: When Fourth Bridge Prowler enters, you may have target creature get -1/-1 until end of turn. (Targeting: [[Rograkh, Son of Rohgahh (99)]]) [Zone Changer: Fourth Bridge Prowler (236)]
+ZONE_CHANGE: Rograkh, Son of Rohgahh (99) was put into Graveyard from Battlefield.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 4 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Command Tower (320)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 5 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+EFFECT_REPLACED: Shifting Woodland enters tapped unless you control a Forest.
+LAND: RogThras played Shifting Woodland (75)
+LAND: Delighted Halfling (20) picked {R}
+LAND: Delighted Halfling (20) picked {R}
+LAND: Delighted Halfling (20) picked {R}
+MANA: Delighted Halfling (20) - {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.
+STACK_ADD: RogThras cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer - Creature 2 / 1
+LIFE: Life: RogThras 39 > 38
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+LAND: Mana Confluence (51) picked {G}
+MANA: Mana Confluence (51) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 6 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Command Tower (119)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Underground Sea (189) - {T}: Add {B}.
+ZONE_CHANGE: Rograkh, Son of Rohgahh (202) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Culling the Weak
+STACK_RESOLVE: Culling the Weak (121) - RogSi adds {B}{B}{B}{B}.
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+LAND: RogSi picked {U}
+MANA: Command Tower (119) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Ad Nauseam
+LAND: BlueFarm picked {U}
+LAND: BlueFarm picked {U}
+LAND: BlueFarm picked {U}
+MANA: Command Tower (320) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: BlueFarm cast An Offer You Can't Refuse targeting [Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.]
+LIFE: Life: RogSi 37 > 36
+STACK_ADD: RogSi cast Force of Will targeting [Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (139) - Counter An Offer You Can't Refuse (305).
+LIFE: Life: RogSi 36 > 35
+LIFE: Life: RogSi 35 > 34
+LIFE: Life: RogSi 34 > 33
+LIFE: Life: RogSi 33 > 30
+LIFE: Life: RogSi 30 > 29
+LIFE: Life: RogSi 29 > 27
+LIFE: Life: RogSi 27 > 26
+LIFE: Life: RogSi 26 > 24
+LIFE: Life: RogSi 24 > 23
+LIFE: Life: RogSi 23 > 21
+LIFE: Life: RogSi 21 > 19
+LIFE: Life: RogSi 19 > 17
+LIFE: Life: RogSi 17 > 16
+LIFE: Life: RogSi 16 > 14
+LIFE: Life: RogSi 14 > 13
+LIFE: Life: RogSi 13 > 12
+LIFE: Life: RogSi 12 > 10
+STACK_RESOLVE: Ad Nauseam (102) - Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.
+STACK_ADD: RogSi cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: RogSi triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (116)]
+STACK_ADD: RogSi cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+STACK_ADD: RogSi cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond
+MANA: Chrome Mox (116) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: RogSi cast Rite of Flame
+STACK_RESOLVE: Rite of Flame (176) - RogSi adds {R}{R}. RogSi adds mana.
+STACK_ADD: RogSi cast Mana Vault
+STACK_RESOLVE: Mana Vault
+MANA: Mana Vault (152) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogSi cast Vexing Bauble
+STACK_RESOLVE: Vexing Bauble
+ZONE_CHANGE: Lotus Petal (150) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+LAND: Lotus Petal (150) picked {B}
+MANA: Lotus Petal (150) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogSi cast Cabal Ritual
+STACK_RESOLVE: Cabal Ritual (114) - RogSi adds mana.
+STACK_ADD: RogSi cast Demonic Tutor
+STACK_RESOLVE: Demonic Tutor (127) - Search your library for a card, put that card into your hand, then shuffle.
+STACK_ADD: RogSi cast Underworld Breach
+STACK_RESOLVE: Underworld Breach
+STACK_ADD: RogSi cast Grinding Station
+STACK_RESOLVE: Grinding Station
+STACK_ADD: RogSi triggered Grinding Station
+ZONE_CHANGE: Mana Vault (152) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Grinding Station targeting [RogSi]
+ZONE_CHANGE: RogSi milled Demonic Consultation (126), Disrupting Shoal (129) and Misty Rainforest (157).
+STACK_RESOLVE: Grinding Station (144) - RogSi mills three cards.
+STACK_RESOLVE: Whenever an artifact enters, you may untap Grinding Station. [Zone Changer: Grinding Station (144)]
+DISCARD: RogSi discards Flusterstorm (137).
+DISCARD: RogSi discards Chain of Vapor (115).
+DISCARD: RogSi discards Red Elemental Blast (174).
+DISCARD: RogSi discards Rhystic Study (175).
+DISCARD: RogSi discards Gamble (140).
+DISCARD: RogSi discards Geist of Saint Thalia (141).
+DISCARD: RogSi discards Mental Misstep (154).
+DISCARD: RogSi discards Borne Upon a Wind (112).
+DISCARD: RogSi discards Watery Grave (196).
+DISCARD: RogSi discards Tainted Pact (187).
+DISCARD: RogSi discards Flooded Strand (136).
+DISCARD: RogSi discards Snapback (180).
+DISCARD: RogSi discards Swan Song (186).
+ZONE_CHANGE: Lion's Eye Diamond (149) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (149) picked {U}
+LAND: Lion's Eye Diamond (149) picked {U}
+LAND: Lion's Eye Diamond (149) picked {U}
+MANA: Lion's Eye Diamond (149) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+ZONE_CHANGE: Chrome Mox (116) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Grinding Station targeting [RogSi]
+ZONE_CHANGE: RogSi milled Dark Ritual (122), Mystical Tutor (163) and Polluted Delta (170).
+STACK_RESOLVE: Grinding Station (144) - RogSi mills three cards.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (122) - RogSi adds {B}{B}{B}. (Escaped)
+STACK_ADD: RogSi cast Mana Vault
+STACK_RESOLVE: Mana Vault (Escaped)
+STACK_ADD: RogSi triggered Grinding Station
+STACK_RESOLVE: Whenever an artifact enters, you may untap Grinding Station. [Zone Changer: Mana Vault (152)]
+MANA: Mana Vault (152) - {T}: Add {C}{C}{C}.
+ZONE_CHANGE: Mana Vault (152) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Grinding Station targeting [RogSi]
+ZONE_CHANGE: RogSi milled Mnemonic Betrayal (158), Ragavan, Nimble Pilferer (172) and Misdirection (156).
+STACK_RESOLVE: Grinding Station (144) - RogSi mills three cards.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (122) - RogSi adds {B}{B}{B}. (Escaped)
+STACK_ADD: RogSi cast Demonic Tutor
+STACK_RESOLVE: Demonic Tutor (127) - Search your library for a card, put that card into your hand, then shuffle.
+STACK_ADD: RogSi cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: RogSi triggered Thassa's Oracle
+STACK_ADD: RogSi cast Demonic Consultation
+STACK_RESOLVE: RogSi names Demonic Tutor (Demonic Consultation (126)).
+STACK_RESOLVE: Demonic Consultation (126) - RogSi names a card. (Escaped) RogSi exiles the top six cards of their library. RogSi exiles cards from their library until they exile a named card. Put that card into their hand and exile all other cards revealed this way.
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+GAME_OUTCOME: Match Duration 5m : 38s
+GAME_OUTCOME: Turn 3
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogSi has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogThras: 0 RogSi: 1 Yuriko: 0 BlueFarm: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (188)]

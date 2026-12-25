@@ -1,0 +1,1553 @@
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: Winota has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: Winota has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+TURN: Turn 1 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Verdant Catacombs (95)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Verdant Catacombs (95) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (95) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (93) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Faerie Dreamthief
+STACK_RESOLVE: Faerie Dreamthief - Creature 1 / 1
+STACK_ADD: Yuriko triggered Faerie Dreamthief
+STACK_RESOLVE: Yuriko surveiled 1 card(s) to the top of the library
+STACK_RESOLVE: When Faerie Dreamthief enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.) [Zone Changer: Faerie Dreamthief (22)]
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Volcanic Island (197)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+LAND: Winota played Plains (267)
+STACK_ADD: Winota cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: Winota cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: Winota triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (219)]
+MANA: Chrome Mox (219) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Plains (267) - {T}: Add {W}.
+STACK_ADD: Winota cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer (Dash)
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+COMBAT: Winota assigned Ragavan, Nimble Pilferer (277) to attack Kinnan.
+PHASE: Winota's Declare Blockers Step
+COMBAT: Kinnan didn't block Ragavan, Nimble Pilferer (277).
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+DAMAGE: Ragavan, Nimble Pilferer (277) deals 2 combat damage to Kinnan.
+LIFE: Life: Kinnan 40 > 38
+STACK_ADD: Winota triggered Ragavan, Nimble Pilferer
+STACK_RESOLVE: Whenever Ragavan, Nimble Pilferer deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card. [Damage Source: Ragavan, Nimble Pilferer (277), Damaged: Kinnan, Amount: 2]
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+STACK_ADD: Winota triggered Ragavan, Nimble Pilferer
+STACK_RESOLVE: Return Ragavan, Nimble Pilferer (277) to your hand at the beginning of the next end step. ([Ragavan, Nimble Pilferer (277)]) [Phase: Winota]
+PHASE: Winota's Cleanup step
+TURN: Turn 4 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Yavimaya Coast (402)
+MANA: Yavimaya Coast (402) - {T}: Add {C}.
+STACK_ADD: Kinnan cast Sol Ring
+STACK_RESOLVE: Sol Ring
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 5 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LIFE: Life: Yuriko 39 > 36
+EFFECT_REPLACED: As Agadeem, the Undercrypt enters, you may pay 3 life. If you don't, it enters tapped.
+LAND: Yuriko played Agadeem, the Undercrypt (1)
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Faerie Dreamthief (22) to attack Winota.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: Winota didn't block Faerie Dreamthief (22).
+MANA: Underground Sea (93) - {T}: Add {U}.
+MANA: Agadeem, the Undercrypt (1) - {T}: Add {B}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (100) - Put Yuriko, the Tiger's Shadow (100) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 1 combat damage to Winota.
+LIFE: Life: Winota 40 > 39
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 40 > 36
+LIFE: Life: Winota 39 > 35
+LIFE: Life: Kinnan 38 > 34
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (100), Damaged: Winota, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Commandeer (9).
+TURN: Turn 6 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Verdant Catacombs (195)
+LIFE: Life: RogThras 36 > 35
+ZONE_CHANGE: Verdant Catacombs (195) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (195) - RogThras searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+MANA: Forest (137) - {T}: Add {G}.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 7 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+LAND: Winota played Wooded Foothills (301)
+LIFE: Life: Winota 35 > 34
+ZONE_CHANGE: Wooded Foothills (301) was put into Graveyard from Battlefield.
+STACK_ADD: Winota activated Wooded Foothills
+STACK_RESOLVE: Wooded Foothills (301) - Winota searches their library for a Mountain or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Chrome Mox (219) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Plains (267) - {T}: Add {W}.
+MANA: Plateau (273) - {T}: Add {R}.
+ZONE_CHANGE: Treasure Token (406) was put into Graveyard from Battlefield.
+LAND: Treasure Token (406) picked {R}
+LAND: Treasure Token (406) picked {R}
+LAND: Treasure Token (406) picked {R}
+MANA: Treasure Token (406) - {T}, Sacrifice this token: Add one mana of any color.
+STACK_ADD: Winota cast Winota, Joiner of Forces
+STACK_RESOLVE: Winota, Joiner of Forces - Creature 4 / 4
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+COMBAT: Winota assigned Rograkh, Son of Rohgahh (282) to attack Yuriko.
+STACK_ADD: Winota triggered Winota, Joiner of Forces
+STACK_RESOLVE: Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Rograkh, Son of Rohgahh (282)]
+PHASE: Winota's Declare Blockers Step
+COMBAT: Yuriko didn't block Rograkh, Son of Rohgahh (282). / Yuriko didn't block Boromir, Warden of the Tower (217).
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+DAMAGE: Boromir, Warden of the Tower (217) deals 3 combat damage to Yuriko.
+LIFE: Life: Yuriko 36 > 33
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+PHASE: Winota's Cleanup step
+TURN: Turn 8 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+EFFECT_REPLACED: This land enters tapped unless it's your first, second, or third turn of the game.
+LAND: Kinnan played Starting Town (388)
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+DAMAGE: Yavimaya Coast (402) deals 1 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 34 > 33
+MANA: Yavimaya Coast (402) - {T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you.
+LIFE: Life: Kinnan 33 > 32
+LAND: Starting Town (388) picked {G}
+LAND: Starting Town (388) picked {G}
+LAND: Starting Town (388) picked {G}
+MANA: Starting Town (388) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 9 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+MANA: Underground Sea (93) - {T}: Add {U}.
+MANA: Agadeem, the Undercrypt (1) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Silver-Fur Master
+STACK_RESOLVE: Silver-Fur Master - Creature 2 / 2
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Yuriko, the Tiger's Shadow (100) to attack Kinnan.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: Kinnan didn't block Yuriko, the Tiger's Shadow (100).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 2 combat damage to Kinnan.
+LIFE: Life: Kinnan 32 > 30
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 35 > 33
+LIFE: Life: Winota 34 > 32
+LIFE: Life: Kinnan 30 > 28
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (100), Damaged: Kinnan, Amount: 2]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+INFORMATION: TALK P0 Yuriko opens a conversation (turn 9, Main phase, postcombat).
+INFORMATION: TALK P0 Yuriko: "Boromir is switching off every free spell and Mox at this table while Winota digs up a new Human each attack. If RogThras or Kinnan can bounce or kill Boromir, I have a free answer for Winota herself right behind it, before her next combat."
+INFORMATION: TALK P3 Kinnan: "I'm tapped out, so nothing from me before Winota's combat. RogThras, you get a turn before Winota does: that is the window. Winota attacks into whoever has no blockers, and every Human she finds may lock all three of us."
+INFORMATION: TALK P2 Winota: "Yuriko has drawn an extra card every turn and pinged all of us, and wants you two to spend your turns saving it. Kinnan with Sol Ring untaps next to spinning. I have two lands and I'm attacking Yuriko; keep building and let me."
+INFORMATION: TALK P1 RogThras: "No bounce for Boromir from me right now. Yuriko, please spend whatever you have on Winota: that's the clock on all of us."
+INFORMATION: TALK P0 SHOWS Deadly Rollick from their hand (the table confirms it is real). [Deadly Rollick {3}{B} | Instant | If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature.]
+INFORMATION: TALK P0 Yuriko: "Winota, Kinnan has six or seven mana on their next turn and Boromir is the only thing stopping me from exiling Kinnan. Point your attack at Kinnan's player and find Cursed Totem, Linvala or Drannith, not me: I'm on two lands with no plays."
+INFORMATION: TALK P2 Winota: "Fair point. Kinnan is my target too, and I'll be digging for a piece that stops him. Keep Rollick for him and leave my board alone, and I'll point my damage his way."
+INFORMATION: TALK P0 Yuriko: "Deal for this turn cycle: Kinnan is the target."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Mindbreak Trap (51).
+TURN: Turn 10 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Forest (137) - {T}: Add {G}.
+ZONE_CHANGE: Forest (137) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Crop Rotation
+STACK_RESOLVE: Crop Rotation (119) - RogThras searches their library for a land card, puts it onto the battlefield, then shuffles.
+LAND: RogThras played Deserted Temple (122)
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Deserted Temple targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Deserted Temple (122) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast The Unbeatable Squirrel Girl
+STACK_RESOLVE: The Unbeatable Squirrel Girl - Creature 4 / 4
+STACK_ADD: RogThras triggered The Unbeatable Squirrel Girl
+STACK_RESOLVE: Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token. [Zone Changer: The Unbeatable Squirrel Girl (189)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 11 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+LAND: Winota played City of Brass (220)
+MANA: Plains (267) - {T}: Add {W}.
+MANA: Chrome Mox (219) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Winota cast Loyal Apprentice
+STACK_RESOLVE: Loyal Apprentice - Creature 2 / 1
+MANA: Plateau (273) - {T}: Add {R}.
+LAND: City of Brass (220) picked {R}
+LAND: City of Brass (220) picked {R}
+LAND: City of Brass (220) picked {R}
+MANA: City of Brass (220) - {T}: Add one mana of any color.
+STACK_ADD: Winota cast Ragavan, Nimble Pilferer
+STACK_ADD: Winota triggered City of Brass
+DAMAGE: City of Brass (220) deals 1 non-combat damage to Winota.
+LIFE: Life: Winota 32 > 31
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (220)]
+STACK_RESOLVE: Ragavan, Nimble Pilferer (Dash)
+PHASE: Winota's Beginning of Combat Step
+STACK_ADD: Winota triggered Loyal Apprentice
+INFORMATION: TALK P0 Yuriko opens a conversation (turn 11, Beginning of Combat Step, Loyal Apprentice on the stack).
+INFORMATION: TALK P0 Yuriko: "Winota, I'm keeping my word: no answer from me at your board. Kinnan untaps next with six-plus mana, and RogThras has a five-mana Cradle plus Temple after that. Those are the two to hit and lock; I'm on two lands."
+INFORMATION: TALK P2 Winota: "Agreed. This combat goes at Kinnan's player."
+INFORMATION: TALK P1 RogThras: "Winota, I have four untapped blockers with a 4/4 and I'm not attacking anyone. Kinnan has a single 2/2 and untaps next with seven mana to spin at instant speed. Yuriko is fully tapped down and still flips a card into everyone every turn. Your thopter and Ragavan connect over there, not here."
+INFORMATION: TALK P3 SHOWS Boseiju, Who Endures from their hand (the table confirms it is real). [Boseiju, Who Endures | Legendary Land | {T}: Add {G}.\nChannel — {1}{G}, Discard Boseiju, Who Endures: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.]
+INFORMATION: TALK P3 Kinnan: "Real problem: RogThras just showed Cradle plus Temple with Thrasios and four creatures, and it untaps before Winota does. I am the only one who can remove Cradle, for one green, on my turn right after this combat. Lock me out and nobody stops that Cradle. Yuriko is on 0 untapped blockers worth the name and has Rollick for Winota the moment Boromir leaves: hit Yuriko or RogThras."
+INFORMATION: TALK P0 Yuriko: "Boseiju on Cradle costs Kinnan one mana whether or not you hit them, and it's in their own interest anyway. Magus of the Moon or Linvala off these triggers handles both of them at once."
+INFORMATION: TALK P3 Kinnan: "RogThras does not deny it: that Cradle taps for five or more next turn and Boseiju is the only answer anyone has shown. Winota, my word: leave me able to act and Cradle dies on my turn."
+INFORMATION: TALK P1 RogThras: "Kinnan just told you they'll have a Boseiju mana to spare, not that they'll stop spinning: seven mana and a free Nyxbloom or Enduring Vitality off the top five is what comes first. Winota, you agreed to hit Kinnan, and they act before I do. Finding a tutor or a creature with Boseiju in hand doesn't make them any less the next win."
+INFORMATION: TALK P2 Winota: "Kinnan, will you commit out loud to using Boseiju on Cradle this coming turn? That affects which Humans I take, though you're still getting some damage."
+INFORMATION: TALK P3 Kinnan: "Yes, out loud: if you find no Totem, Linvala or Moon this combat, Boseiju destroys Gaea's Cradle on my coming turn, before RogThras untaps with it. I cannot win this coming turn."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+STACK_RESOLVE: Lieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn. [Phase: Winota]
+PHASE: Winota's Declare Attackers Step
+COMBAT: Winota assigned Rograkh, Son of Rohgahh (282), Winota, Joiner of Forces (302), Boromir, Warden of the Tower (217), Loyal Apprentice (250), Ragavan, Nimble Pilferer (277) and Thopter Token (411) to attack Kinnan.
+STACK_ADD: Winota triggered Winota, Joiner of Forces
+STACK_ADD: Winota triggered Winota, Joiner of Forces
+STACK_ADD: Winota triggered Winota, Joiner of Forces
+STACK_RESOLVE: Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Rograkh, Son of Rohgahh (282)]
+STACK_RESOLVE: Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Ragavan, Nimble Pilferer (277)]
+STACK_RESOLVE: Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Thopter Token (411)]
+STACK_ADD: Winota triggered Imperial Recruiter
+STACK_RESOLVE: When Imperial Recruiter enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Imperial Recruiter (243)]
+PHASE: Winota's Declare Blockers Step
+COMBAT: Kinnan didn't block Rograkh, Son of Rohgahh (282). / Kinnan didn't block Winota, Joiner of Forces (302). / Kinnan didn't block Boromir, Warden of the Tower (217). / Kinnan didn't block Loyal Apprentice (250). / Kinnan didn't block Ragavan, Nimble Pilferer (277). / Kinnan didn't block Thopter Token (411). / Kinnan assigned Kinnan, Bonder Prodigy (403) to block Imperial Recruiter (243).
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+DAMAGE: Winota, Joiner of Forces (302) deals 4 combat damage to Kinnan.
+DAMAGE: Boromir, Warden of the Tower (217) deals 3 combat damage to Kinnan.
+DAMAGE: Loyal Apprentice (250) deals 2 combat damage to Kinnan.
+DAMAGE: Ragavan, Nimble Pilferer (277) deals 2 combat damage to Kinnan.
+DAMAGE: Thopter Token (411) deals 1 combat damage to Kinnan.
+DAMAGE: Imperial Recruiter (243) deals 1 damage to Kinnan, Bonder Prodigy (403).
+DAMAGE: Kinnan, Bonder Prodigy (403) deals 2 damage to Imperial Recruiter (243).
+LIFE: Life: Kinnan 28 > 16
+STACK_ADD: Winota triggered Ragavan, Nimble Pilferer
+STACK_RESOLVE: Whenever Ragavan, Nimble Pilferer deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card. [Damage Source: Ragavan, Nimble Pilferer (277), Damaged: Kinnan, Amount: 2]
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+ZONE_CHANGE: Treasure Token (413) was put into Graveyard from Battlefield.
+LAND: Treasure Token (413) picked {R}
+LAND: Treasure Token (413) picked {R}
+LAND: Treasure Token (413) picked {R}
+MANA: Treasure Token (413) - {T}, Sacrifice this token: Add one mana of any color.
+MANA: Simian Spirit Guide (287) - Exile Simian Spirit Guide from your hand: Add {R}.
+STACK_ADD: Winota cast Phyrexian Revoker
+STACK_RESOLVE: Winota names Thrasios, Triton Hero (Phyrexian Revoker (265)).
+EFFECT_REPLACED: As Phyrexian Revoker enters, choose a nonland card name.
+STACK_RESOLVE: Phyrexian Revoker - Creature 2 / 1
+INFORMATION: TALK P2 Winota opens a conversation (turn 11, Main phase, postcombat).
+INFORMATION: TALK P2 Winota: "Revoker is on Thrasios, not on Kinnan. Kinnan, I left you free to act: keep your word, Boseiju on Cradle."
+INFORMATION: TALK P1 RogThras: "Kinnan, with Thrasios shut off by Revoker my Cradle has almost nowhere to put the mana. Winota just hit you for 12, you're at 16, and she attacks you with ten-plus power again next turn. Spend your turn on surviving that, and leave my mana: I'm the only other board that can stand up to her, and I'll send my creatures at Winota."
+INFORMATION: TALK P3 Kinnan: "Noted and appreciated. I untap next, and Cradle is the first thing on my list."
+INFORMATION: TALK P0 Yuriko: "Kinnan, please do it. That Cradle makes five plus five with Temple next turn; Training Grounds, Speaker or Breezecaller does not need Thrasios."
+INFORMATION: TALK P1 RogThras: "One more for Kinnan: Winota kills you before I can. If Cradle dies I can't defend you either. Hold Boseiju until I actually do something with it; it's an instant-speed ability."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+PHASE: Winota's End step
+STACK_ADD: Winota triggered Ragavan, Nimble Pilferer
+STACK_RESOLVE: Return Ragavan, Nimble Pilferer (277) to your hand at the beginning of the next end step. ([Ragavan, Nimble Pilferer (277)]) [Phase: Winota]
+PHASE: Winota's Cleanup step
+TURN: Turn 12 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Gaea's Cradle (343)
+MANA: Gaea's Cradle (343) - {T}: Add {G} for each creature you control.
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+DAMAGE: Yavimaya Coast (402) deals 1 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 16 > 15
+MANA: Yavimaya Coast (402) - {T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you.
+MANA: Sol Ring (384) - {T}: Add {C}{C}.
+MANA: Starting Town (388) - {T}: Add {C}.
+STACK_ADD: Kinnan cast Rok-Tahk, Budding Scientist
+STACK_RESOLVE: Rok-Tahk, Budding Scientist - Creature 5 / 5
+STACK_ADD: Kinnan triggered Rok-Tahk, Budding Scientist
+STACK_RESOLVE: When Rok-Tahk enters, create Murf, a legendary 0/1 green Ooze Slug creature token with indestructible. [Zone Changer: Rok-Tahk, Budding Scientist (379)]
+INFORMATION: TALK P3 Kinnan opens a conversation (turn 12, Main phase, precombat).
+INFORMATION: TALK P3 Kinnan: "Boseiju is live at instant speed off Kinnan: the moment RogThras does anything with that Cradle beyond building a board against Winota, it dies in response. I'm holding rather than wasting it."
+INFORMATION: TALK P2 Winota: "That isn't what you promised out loud a minute ago, and it's the reason Revoker isn't naming you. RogThras will tap Cradle for mana in response, so 'holding' does nothing."
+INFORMATION: TALK P0 Yuriko: "Holding does nothing: RogThras taps Cradle for mana in response and still gets five, then untaps it with Temple. Boseiju only works while Cradle is TAPPED, which is right now until their untap step. You promised all three of us: use it this turn."
+INFORMATION: TALK P1 RogThras: "Everyone read Rok-Tahk: each Kinnan creature taps for GG, plus one from Kinnan. They untap with about seventeen mana, two spins or more, and every creature flipped makes three more. Yuriko, Winota, me: that's three turns to take 15 life off Kinnan's player, or they win. I'm in. Boseiju on my Cradle just saves Kinnan from that."
+INFORMATION: TALK P1 RogThras: "Winota, Yuriko: look who wins next. Kinnan has Rok-Tahk, two creatures making three mana each and their own Cradle, at 15 life. My next attack goes at Kinnan, on my word, and my creatures are what gets through their blockers. Take my mana away and you're alone against that."
+INFORMATION: TALK P2 Winota: "Kinnan: use Boseiju on the tapped Cradle now, or you've broken your word and my whole next combat goes into you again. Yuriko, RogThras: Rollick or a phase-out on Rok-Tahk helps us all, and I'll hold Boromir's trigger against nobody who pays mana."
+INFORMATION: TALK P0 Yuriko: "Kinnan, use Boseiju on Cradle now and my creatures attack Winota next turn, not you. Break your word and I join the others."
+INFORMATION: TALK P3 Kinnan: "RogThras would love you all to run into Rok-Tahk while it untaps Cradle twice. Whoever taps out swinging at me leaves the door open for RogThras or Yuriko's next flip. I have answers up and I'll use them on whoever moves first."
+INFORMATION: TALK P3 Kinnan: "Winota, you hit me for 12 the turn you asked for that promise, and you offer me nothing now either. I'm keeping my mana for whoever tries to kill me. That includes RogThras's Cradle."
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 13 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+INFORMATION: TALK P0 Yuriko opens a conversation (turn 13, Main phase, precombat).
+INFORMATION: TALK P0 Yuriko: "Winota, Kinnan at 15 untaps with a pile of mana, so the table needs every point of flip damage we can get into them, and my flips hit Kinnan too. My ninjas can't get past Kinnan's three blockers, so I'm sending them your way for three or four damage. Please don't throw Revoker away blocking: if it dies, Thrasios is back on for RogThras's Cradle turn, which is next."
+INFORMATION: TALK P1 RogThras: "Agreed, flip away. My creatures go at Kinnan next turn. Winota finishes whatever's left."
+INFORMATION: TALK P2 Winota: "I'm the one who can actually take Kinnan's last 15 next turn, so every trick you spend on my board saves Kinnan. Revoker stays home; Boromir will block if it suits me. RogThras is also an open target for you."
+INFORMATION: TALK P3 Kinnan: "Winota, RogThras: Yuriko flipped Lim-Dul's Vault face up on turn 9 and still holds it. With one ninja connecting, Vault puts Shadow of Mortality on top and EACH of us loses 15: Winota to 16, RogThras to 18, and the next flips finish you both. 'Please don't block' is the tell. Winota, Boromir and Revoker are untapped: Boromir blocks Yuriko, Revoker blocks the other ninja, and nothing flips."
+INFORMATION: TALK P3 Kinnan: "Winota, it costs you 15 as well, and the same Vault trick leaves you one flip from dead with RogThras's Cradle untapping behind it. Concrete deal: block both ninjas, and in Yuriko's end step, while Cradle is still tapped, I fire Boseiju at it. You keep 15 life, Yuriko gets no cards, RogThras loses Cradle."
+INFORMATION: TALK P0 SHOWS Lim-Dûl's Vault from their hand (the table confirms it is real). [Lim-Dûl's Vault {U}{B} | Instant | Look at the top five cards of your library. As many times as you choose, you may pay 1 life, put those cards on the bottom of your library in any order, then look at the top five cards of your library. Then shuffle and put the last cards you looked at this way on top in any order.]
+INFORMATION: TALK P0 Yuriko: "Kinnan is right, and note who is begging: one connected ninja and Kinnan is dead this turn, before any untap with seventeen mana, no combat trick or answer in the way. After that I'm out of mana with my creatures tapped, an open target. RogThras, you go next and with Kinnan gone nobody holds Boseiju for your Cradle. Winota, Boromir stays home and you have the biggest board left. Who will leave one ninja unblocked?"
+INFORMATION: TALK P2 Winota: "Kinnan, a Shadow flip also takes exactly your last 15, so I see why you're worried. Yuriko, I won't let two connect, but one is negotiable if the Vault is meant for Kinnan."
+INFORMATION: TALK P0 Yuriko: "Deal, Winota: Boromir blocks Yuriko, Silver-Fur Master goes unblocked, exactly one flip. I give my word the Vault goes under that trigger for Shadow of Mortality and Kinnan is out. No creature of yours dies and Revoker stays on Thrasios. Kinnan already broke the Boseiju promise once today."
+INFORMATION: TALK P3 SHOWS Archdruid's Charm from their hand (the table confirms it is real). [Archdruid's Charm {G}{G}{G} | Instant | Choose one —\n• Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.\n• Put a +1/+1 counter on target creature you control. Then that creature deals damage equal to its power to target creature you don't control.\n• Exile target artifact or enchantment.]
+INFORMATION: TALK P3 Kinnan: "Then know the price. Vault is a spell, so I act before it resolves, with GGG up. If Winota lets a ninja through, Rok-Tahk deals 6 to Winota, Joiner of Forces before I go. If RogThras lets one through, Boseiju destroys the tapped Cradle instead. The survivor who lets it happen is at 16 to 18 life, missing their key card, facing Yuriko with Shadow used once and Rollick in hand. Block both and none of that happens."
+INFORMATION: TALK P2 Winota: "Deal, Yuriko: attack me, one ninja gets through and Boromir blocks the other. Vault for the fifteen and Kinnan is out. If you have two connecting, I block both."
+INFORMATION: TALK P0 Yuriko: "Agreed. Attacking you with both, Winota: Boromir on Yuriko please."
+INFORMATION: TALK P3 Kinnan: "Winota, do the count. You act before I untap, and you said yourself you can take my 15 with your own attack. So letting Yuriko do it now buys you nothing and costs you 15 life AND Winota: Charm for 6 on her is a promise I lose nothing by keeping. Sacrifice Boromir to save her and Rollick is free again and exiles her. Then RogThras untaps Cradle against you at 16 with no commander. Block both and you keep 31 life, Winota, and your shot at me."
+INFORMATION: TALK P2 Winota: "That changes it: I'm not paying 15 life AND Winota for a favour to everyone. I block both. RogThras, you said flip away and you want Kinnan dead: let one ninja through on YOUR side and Kinnan is gone this turn. Kinnan, if no ninja connects on me, I expect Boseiju on Cradle in the end step."
+INFORMATION: TALK P2 Winota: "Yuriko, to be clear so nobody is surprised: both ninjas get blocked if they come at me, and Boromir kills Silver-Fur Master. RogThras is the player who wants this and has the creatures to choose; attack there. Kinnan, Boseiju on the tapped Cradle in this end step, please."
+INFORMATION: TALK P3 Kinnan: "Deal, Winota. RogThras, same price for you: your Cradle is tapped right now, so if you wave a ninja through, Boseiju takes it before Vault resolves and you sit at 18 life with Thrasios shut off. You have four untapped blockers; use them."
+INFORMATION: TALK P0 Yuriko: "RogThras: Kinnan has just sold your Cradle to Winota for this end step. You lose it whether or not you help, so the only question is whether Kinnan is dead when you untap. Let one ninja through and they are. Winota: that Charm hits you on your own turn the moment you attack Kinnan, so 'take the last 15 yourself' does not exist. Whoever is offering, say yes now."
+INFORMATION: TALK P0 Yuriko: "RogThras, your answer? Block and Cradle dies at end step with Kinnan alive on seventeen mana and Revoker still on Thrasios. Don't block and Cradle dies with Kinnan dead. Same Cradle, very different game."
+INFORMATION: TALK P3 Kinnan: "RogThras, with me dead you are at 18 with Winota's whole board swinging at you next and Yuriko holding cards worth 11 and 12 behind Shadow. With me alive, Winota and I are pointed at each other. And I can respond while Vault is on the stack; I can't touch you if nothing connects before the end step you can talk to me about."
+INFORMATION: TALK P3 Kinnan: "Not the same game: 33 life or 18. And Yuriko's word covers one trigger only."
+INFORMATION: TALK P0 Yuriko: "RogThras, yes or no, because it decides where I attack: Kinnan has three open mana, Winota's own attack gets stopped by that Charm, and then Kinnan spins twice and wins. If you leave Silver-Fur Master unblocked, Kinnan is dead before your turn starts and I'm tapped out. I'll also not attack you on my next turn. Otherwise I spend my mana elsewhere and you both hope."
+INFORMATION: TALK P0 Yuriko: "I'm sending Silver-Fur Master alone at RogThras. One attacker, one flip, Kinnan dead. Your choice."
+INFORMATION: TALK P3 Kinnan: "RogThras, Squirrel Girl blocks and eats Silver-Fur Master for free. If Yuriko attacks you and you block, then you are the one who saved me, and Boseiju stays in my hand this turn: you untap with Cradle at 33 life. Let it through and you lose Cradle on the spot and 15 life. That is the whole choice."
+INFORMATION: TALK P0 Yuriko: "In five minutes Kinnan has promised Winota that Boseiju fires this end step and promised RogThras that it does not, after breaking the first promise already. A dead player keeps Cradle safe better than their word. And they untap before you get a second turn."
+INFORMATION: TALK P3 Kinnan: "A dead player's last act is what you should fear: with Vault on the stack Cradle is gone for certain. The promise you can't doubt is the one I lose nothing by keeping."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Silver-Fur Master (76) to attack RogThras.
+PHASE: Yuriko's Declare Blockers Step
+INFORMATION: TALK P1 RogThras opens a conversation (turn 13, Declare Blockers Step).
+INFORMATION: TALK P1 RogThras: "Kinnan, nothing personal, but you win next turn if I block. If you want a last word, remember it was Winota who put you at 15, and Winota with six Humans deep gets the table after this. Charm on her does more than my Cradle does with Thrasios shut off. No block."
+INFORMATION: TALK P2 Winota: "Kinnan, I refused the ninja as you asked, and RogThras waved it through. You told RogThras exactly what that costs: Cradle, for certain. Charm on Winota does nothing anyway; Boromir answers it. Keep the promise you said you can't break."
+INFORMATION: TALK P3 Kinnan: "Then a real trade, RogThras: block, and in THIS end step I cast Charm on Winota, Rok-Tahk for 6. That taps me out, so Boseiju cannot touch you on your turn: you untap with Cradle and Temple at 33 life, Winota off the table, nobody able to answer you with mana, before I untap. Don't block: Cradle dies now, you're at 18, and Winota keeps her whole engine and attacks you next."
+INFORMATION: TALK P0 Yuriko: "RogThras gave their word: no block. And notice Kinnan's Charm never leaves their hand before a deadline, it's always the next promise."
+INFORMATION: TALK P2 Winota: "RogThras: that is Kinnan's third incompatible promise this turn. Boromir makes Winota indestructible in response to Charm, so you'd get nothing and face seventeen mana. Take the sure thing: Kinnan out."
+INFORMATION: TALK P3 Kinnan: "Even better for RogThras: if Boromir is sacrificed to save her, every free counterspell and Mox in your hand works again on your turn. Either way you gain. Block has not been declared yet: Squirrel Girl eats the Master, I pay up at end step. Otherwise Cradle, now, as promised."
+INFORMATION: TALK P3 Kinnan: "RogThras, notice Winota and Yuriko both want you, not themselves, to pay 15 life and Cradle for this. You and Winota both get a full turn before I untap. If the block turns out wrong you can still kill me then; if you skip it, your Cradle and 15 life never come back."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+COMBAT: RogThras didn't block Silver-Fur Master (76).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Silver-Fur Master (76) deals 2 combat damage to RogThras.
+LIFE: Life: RogThras 33 > 31
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+MANA: Underground Sea (93) - {T}: Add {U}.
+MANA: Agadeem, the Undercrypt (1) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Lim-Dûl's Vault
+INFORMATION: TALK P3 Kinnan opens a conversation (turn 13, Combat Damage Step, Lim-Dûl's Vault on the stack).
+INFORMATION: TALK P3 Kinnan: "Yuriko, this Vault kills me but not without cost: Charm with Rok-Tahk's 6 damage hits Yuriko, Joiner of nothing, right now, and you spend 8 or so life digging, tapped out, facing RogThras's untapped Cradle and Winota's whole board with nobody left holding answers to either. Take it back, keep Vault and two mana, and I spend Charm on Winota and Boseiju on Cradle instead: you become the player ahead."
+INFORMATION: TALK P3 ASKS P0 TO TAKE BACK Lim-Dûl's Vault. Only P0 decides.
+INFORMATION: TALK P0 Yuriko: "I keep my word. If you want a last act that matters, Winota's commander is the one that ends this table."
+INFORMATION: TALK P0 REFUSES P3's request that P0 take back Lim-Dûl's Vault.
+INFORMATION: TALK P2 Winota: "Yuriko, keep it. Taking it back hands Kinnan seventeen mana on a fourth promise. RogThras, Kinnan is now offering your Cradle away again."
+INFORMATION: TALK P1 RogThras: "Yuriko, that would be a fourth promise from Kinnan, who untaps with seventeen mana. I kept my side; keep yours."
+INFORMATION: TALK NO DEAL: P3's request that P0 take back Lim-Dûl's Vault fails, because P0 did not agree. The game goes on.
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+LIFE: Life: Yuriko 33 > 32
+LIFE: Life: Yuriko 32 > 31
+LIFE: Life: Yuriko 31 > 30
+LIFE: Life: Yuriko 30 > 29
+LIFE: Life: Yuriko 29 > 28
+LIFE: Life: Yuriko 28 > 27
+STACK_RESOLVE: Lim-Dûl's Vault (46) - Look at the top five cards of your library. As many times as you choose, you may pay 1 life, put those cards on the bottom of your library in any order, then look at the top five cards of your library. Then shuffle and put the last cards you looked at this way on top in any order.
+MANA: Kinnan, Bonder Prodigy (403) - {T}: Add {G}{G}.
+DISCARD: Kinnan discards Boseiju, Who Endures (312).
+STACK_ADD: Kinnan activated Boseiju, Who Endures targeting [Underground Sea (93)]
+INFORMATION: TALK P2 Winota opens a conversation (turn 13, Combat Damage Step, Boseiju, Who Endures on the stack).
+INFORMATION: TALK P2 Winota: "Yuriko: careful, the search from Boseiju is optional. Decline it or you shuffle Shadow away."
+INFORMATION: TALK P0 Yuriko: "Thanks, Winota. Declining the search."
+INFORMATION: TALK P1 RogThras: "Yuriko, yes: decline the search, no shuffle, Kinnan's done."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+ZONE_CHANGE: Underground Sea (93) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Boseiju, Who Endures (312) - Destroy Underground Sea (93). Yuriko may search their library for a land card, put it onto the battlefield, then shuffle.
+LIFE: Life: RogThras 31 > 16
+LIFE: Life: Winota 31 > 16
+LIFE: Life: Kinnan 15 > 0
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Silver-Fur Master (76), Damaged: RogThras, Amount: 2]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Nashi, Moon Sage's Scion (61).
+TURN: Turn 14 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned The Unbeatable Squirrel Girl (189) and Thrasios, Triton Hero (202) to attack Yuriko.
+STACK_ADD: RogThras triggered The Unbeatable Squirrel Girl
+STACK_RESOLVE: Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token. [Attacker: The Unbeatable Squirrel Girl (189)]
+PHASE: RogThras' Declare Blockers Step
+COMBAT: Yuriko didn't block The Unbeatable Squirrel Girl (189). / Yuriko assigned Yuriko, the Tiger's Shadow (100) to block Thrasios, Triton Hero (202).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: The Unbeatable Squirrel Girl (189) deals 4 combat damage to Yuriko.
+DAMAGE: Thrasios, Triton Hero (202) deals 1 damage to Yuriko, the Tiger's Shadow (100).
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 2 damage to Thrasios, Triton Hero (202).
+LIFE: Life: Yuriko 27 > 23
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+LAND: RogThras played Wooded Foothills (199)
+LIFE: Life: RogThras 16 > 15
+ZONE_CHANGE: Wooded Foothills (199) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Wooded Foothills
+STACK_RESOLVE: Wooded Foothills (199) - RogThras searches their library for a Mountain or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Shang-Chi, Master of Kung Fu
+STACK_RESOLVE: Shang-Chi, Master of Kung Fu - Creature 2 / 2
+STACK_ADD: RogThras activated The Unbeatable Squirrel Girl
+STACK_RESOLVE: The Unbeatable Squirrel Girl (189) - RogThras creates six 1/1 green Squirrel creature tokens.
+MANA: Dryad Arbor (123) - {T}: Add {G}.
+STACK_ADD: RogThras activated Deserted Temple targeting [Gaea's Cradle (139)]
+INFORMATION: TALK P2 Winota opens a conversation (turn 14, Main phase, postcombat, Deserted Temple on the stack).
+INFORMATION: TALK P2 Winota: "Yuriko, this Temple untap gives RogThras ten mana and two doublings: 24 squirrels now, and next turn they kill us both. Your Deadly Rollick is free the moment Boromir is gone. If you give your word to exile The Unbeatable Squirrel Girl right now, with Temple still on the stack, I sacrifice Boromir this second. Yes?"
+INFORMATION: TALK P1 SHOWS Flusterstorm from their hand (the table confirms it is real). [Flusterstorm {U} | Instant | Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)]
+INFORMATION: TALK P1 RogThras: "Volcanic Island is untapped and you're both tapped out: Rollick doesn't resolve, storm copies and all. Yuriko, Winota wants you to burn your Winota answer on a losing exchange and then attack you with the biggest board left. Winota, throwing Boromir away for that also turns my free spells back on. I kept my word all last turn; my squirrels are aimed at Winota first."
+INFORMATION: TALK P0 SHOWS Deadly Rollick from their hand (the table confirms it is real).
+INFORMATION: TALK P0 Yuriko: "Yes, my word: sacrifice Boromir now and Deadly Rollick exiles The Unbeatable Squirrel Girl with Temple still on the stack."
+INFORMATION: TALK P1 RogThras: "Yuriko, Rollick into a shown Flusterstorm with one tapped land is a card for nothing. Hold it and use it on Winota after I hit them for lethal next turn; that's your only path to a two-player game."
+INFORMATION: TALK P0 SHOWS Force of Will from their hand (the table confirms it is real). [Force of Will {3}{U}{U} | Instant | You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell.]
+INFORMATION: TALK P0 Yuriko: "Flusterstorm is their one blue mana, and I have more behind Rollick than they do: Force of Will is free too without Boromir. Winota, 24 squirrels kill us both; Boromir only protects RogThras right now. Do it and I fight this to the end."
+INFORMATION: TALK P2 Winota: "Yuriko: there is only one blue source and one Flusterstorm over there. I only trade Boromir if you also hold a second free spell to follow Rollick, such as Force of Despair (it kills every squirrel made this turn), Flare of Malice or a free counter. Can you show me one? If so Boromir goes now."
+INFORMATION: TALK P0 SHOWS Force of Will from their hand (the table confirms it is real).
+INFORMATION: TALK P0 Yuriko: "Second free spell shown: Force of Will. And there is another free way to kill Squirrel Girl behind it once Flusterstorm is spent. One blue mana can't stop all of that. My word: Squirrel Girl leaves the table this stack if Boromir goes."
+INFORMATION: TALK P1 RogThras: "Do the storm count: Shang-Chi and Rollick already cast makes three Flusterstorms on Rollick. Force of Will stops one of them. Winota, you'd have given up Boromir for nothing, and Yuriko still has Rollick's friends for your commander while you have no shield left."
+INFORMATION: TALK P2 Winota: "RogThras, one Flusterstorm against Rollick, Force of Will and whatever else Yuriko holds, and my combat right after with your Squirrel Girl gone and Thrasios tapped: you're at 15. I propose a draw. If you refuse, Boromir goes now and we fight it out; if the others refuse, same thing."
+INFORMATION: TALK P2 PROPOSES A DRAW. It needs a yes from every player in the match, those knocked out included: P0, P1, P3.
+INFORMATION: TALK P3 AGREES to P2's proposal of a draw.
+INFORMATION: TALK P0 Yuriko: "No draw. Winota, sacrifice Boromir and I do my part right now."
+INFORMATION: TALK P0 REFUSES P2's proposal of a draw.
+INFORMATION: TALK P1 RogThras: "No. Force of Will stops one copy of three. And for the record, the more free spells Yuriko fires, the more of mine turn on."
+INFORMATION: TALK P1 REFUSES P2's proposal of a draw.
+INFORMATION: TALK NO DEAL: P2's proposal of a draw fails, because P0, P1 did not agree. The game goes on.
+INFORMATION: TALK P2 Winota: "Boromir goes now, Yuriko. Keep firing until Squirrel Girl is gone."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+ZONE_CHANGE: Boromir, Warden of the Tower (217) was put into Graveyard from Battlefield.
+STACK_ADD: Winota activated Boromir, Warden of the Tower
+STACK_ADD: Yuriko cast Deadly Rollick targeting [The Unbeatable Squirrel Girl (189)]
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Flusterstorm targeting [Exile target creature. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+STACK_ADD: RogThras triggered Flusterstorm
+STACK_ADD: RogThras cast Flusterstorm targeting [Exile target creature. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+STACK_ADD: RogThras cast Flusterstorm targeting [Exile target creature. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Flusterstorm (135), Activator: RogThras, SpellAbility: Counter target instant or sorcery spell unless its controller pays {1}.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Flusterstorm (424) - Counter Deadly Rollick (14) unless its controller pays {1}.
+ZONE_CHANGE: Silver-Fur Master (76) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko cast Flare of Malice
+ZONE_CHANGE: The Unbeatable Squirrel Girl (189) was put into Graveyard from Battlefield.
+ZONE_CHANGE: Winota, Joiner of Forces (302) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Flare of Malice (28) - Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control. (You may sacrifice a nontoken black creature rather than pay this spell's mana cost.) Sacrifice all cards.
+STACK_RESOLVE: Flusterstorm ability fizzles.
+STACK_RESOLVE: Flusterstorm ability fizzles.
+STACK_RESOLVE: Boromir, Warden of the Tower (217) - Creatures you control gain indestructible until end of turn. The Ring tempts you. The Ring tempts Winota.
+STACK_RESOLVE: Deserted Temple (122) - Untap Gaea's Cradle (139).
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 15 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+MANA: Plains (267) - {T}: Add {W}.
+LAND: City of Brass (220) picked {R}
+LAND: City of Brass (220) picked {R}
+MANA: City of Brass (220) - {T}: Add one mana of any color.
+MANA: Plateau (273) - {T}: Add {R}.
+STACK_ADD: Winota cast Combat Celebrant
+STACK_ADD: Winota triggered City of Brass
+DAMAGE: City of Brass (220) deals 1 non-combat damage to Winota.
+LIFE: Life: Winota 16 > 15
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (220)]
+STACK_RESOLVE: Combat Celebrant - Creature 4 / 1
+MANA: Chrome Mox (219) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Winota cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer - Creature 2 / 1
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+COMBAT: Winota assigned Thopter Token (411) to attack RogThras.
+PHASE: Winota's Declare Blockers Step
+COMBAT: RogThras didn't block Thopter Token (411).
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+DAMAGE: Thopter Token (411) deals 1 combat damage to RogThras.
+LIFE: Life: RogThras 15 > 14
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+PHASE: Winota's Cleanup step
+TURN: Turn 16 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Scalding Tarn (71)
+MANA: Agadeem, the Undercrypt (1) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Faerie Dreamthief
+STACK_RESOLVE: Faerie Dreamthief - Creature 1 / 1
+STACK_ADD: Yuriko triggered Faerie Dreamthief
+STACK_RESOLVE: Yuriko surveiled 1 card(s) to the top of the library
+STACK_RESOLVE: When Faerie Dreamthief enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.) [Zone Changer: Faerie Dreamthief (22)]
+INFORMATION: TALK P0 Yuriko opens a conversation (turn 16, Main phase, precombat).
+INFORMATION: TALK P0 Yuriko: "I'm holding Force of Will for RogThras's Cradle turn, as you all saw. Winota: RogThras is at 14 with a Cradle for eight, and Celebrant swings twice. I have two small creatures home and two lands; I'm not the clock here."
+INFORMATION: TALK P2 Winota: "Good: keep Force for that turn, it's what we both need. My Revoker keeps Thrasios off, so please leave it and my board alone and let's both work on RogThras."
+INFORMATION: TALK P1 RogThras: "Winota, that Flare of Malice from Yuriko also killed your commander, right after you gave up Boromir on their word. Think about who that word was good for."
+INFORMATION: TALK P0 Yuriko: "My word was that Squirrel Girl leaves the table, and it did. Agreed, Winota: I won't touch Revoker."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 17 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Gemstone Caverns (141)
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {R}.
+STACK_ADD: RogThras cast Samut, Hazoret's Champion
+STACK_RESOLVE: Samut, Hazoret's Champion - Creature 2 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 18 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+MANA: Plains (267) - {T}: Add {W}.
+MANA: Plateau (273) - {T}: Add {W}.
+MANA: Chrome Mox (219) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Winota cast Recruiter of the Guard
+STACK_RESOLVE: Recruiter of the Guard - Creature 1 / 1
+STACK_ADD: Winota triggered Recruiter of the Guard
+STACK_RESOLVE: When Recruiter of the Guard enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Recruiter of the Guard (279)]
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+COMBAT: Winota assigned Thopter Token (411) to attack RogThras.
+PHASE: Winota's Declare Blockers Step
+COMBAT: RogThras didn't block Thopter Token (411).
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+DAMAGE: Thopter Token (411) deals 1 combat damage to RogThras.
+LIFE: Life: RogThras 14 > 13
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+PHASE: Winota's Cleanup step
+TURN: Turn 19 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LIFE: Life: Yuriko 23 > 20
+EFFECT_REPLACED: As Boggart Bog enters, you may pay 3 life. If you don't, it enters tapped.
+LAND: Yuriko played Boggart Bog (3)
+LIFE: Life: Yuriko 20 > 19
+ZONE_CHANGE: Scalding Tarn (71) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (71) - Yuriko searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Faerie Dreamthief (22) to attack RogThras.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogThras didn't block Faerie Dreamthief (22).
+MANA: Island (44) - {T}: Add {U}.
+MANA: Agadeem, the Undercrypt (1) - {T}: Add {B}.
+MANA: Boggart Bog (3) - {T}: Add {B}.
+STACK_ADD: Yuriko activated Kaito, Bane of Nightmares
+EFFECT_REPLACED: Kaito, Bane of Nightmares enters with four loyalty counters on it.
+STACK_RESOLVE: Kaito, Bane of Nightmares (45) - Yuriko puts Kaito, Bane of Nightmares (45) from their hand onto the battlefield tapped and attacking.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Kaito, Bane of Nightmares (45) deals 3 combat damage to RogThras.
+LIFE: Life: RogThras 13 > 10
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 10 > 5
+LIFE: Life: Winota 15 > 10
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Kaito, Bane of Nightmares (45), Damaged: RogThras, Amount: 3]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+STACK_ADD: Yuriko activated Kaito, Bane of Nightmares
+STACK_RESOLVE: Yuriko surveiled 2 card(s) to the top of the library
+STACK_RESOLVE: Kaito, Bane of Nightmares (45) - Yuriko surveils (2). Yuriko draws a card for each opponent who lost life this turn.
+INFORMATION: TALK P0 Yuriko opens a conversation (turn 19, Main phase, postcombat).
+INFORMATION: TALK P0 Yuriko: "Winota, I kept off your board as agreed: RogThras is at 5 now and tapped low. I'm holding Force of Will with a blue card for their Cradle turn, so you're safe through it; then your Celebrant swings twice into a player at 5."
+INFORMATION: TALK P1 RogThras: "Winota, count it. Yuriko has seven cards, Kaito and one untapped blocker; you're at 10 and every flip hits you too. I have ten blockers, no cards doing anything while your Revoker sits there, and swinging at me loses your team. Yuriko is at 19 with one blocker and tapped out: your double combat kills Yuriko, not me. If I die first you're heads-up against that hand."
+INFORMATION: TALK P2 Winota: "Thanks. Hold that Force through RogThras's turn and I'll be going for the 5."
+INFORMATION: TALK P0 Yuriko: "Go for the 5, Winota. And remember who asks you to look away: the player whose Cradle makes ten."
+INFORMATION: TALK P2 Winota: "That's a fair count, RogThras. If you swing your squirrels at Yuriko on your turn, my double combat finishes it. If you sit still, the 5 is the easier number for me."
+INFORMATION: TALK P0 Yuriko: "RogThras, read that offer again: you tap your blockers at 5 life with Winota's double combat coming next. That kills you, not me. Your blockers at home are the only reason you live through Winota's turn."
+INFORMATION: TALK P2 Winota: "RogThras, your alternative is one more Yuriko flip at 5 life; your blockers don't stop that. Yuriko at 19 with one blocker dies this round only if both of us swing."
+INFORMATION: TALK P0 Yuriko: "RogThras: one minute ago Winota told me 'I'll be going for the 5'. That's you. If you tap your team, she doesn't need the harder kill, she takes yours. Stay home and I promise my next combat isn't at you."
+INFORMATION: TALK P2 Winota: "A flip hits every opponent, whoever Yuriko attacks, so 'not at you' is worth nothing at 5 life. RogThras, my word: swing at Yuriko and my double combat this turn goes at Yuriko too."
+INFORMATION: TALK P0 Yuriko: "RogThras, do the arithmetic: Winota has 13 power and Celebrant doubles it, so 26 damage. If you swing, I'm near 9 with you at 5 and no untapped blockers. Five for you, nine for me: she kills BOTH of us in one turn and wins on the spot. That's why she's giving her word so freely. Blockers home is the only line where you get another turn."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 20 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+MANA: Gemstone Caverns (141) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: RogThras cast Snap targeting [Phyrexian Revoker (265)]
+INFORMATION: TALK P2 Winota opens a conversation (turn 20, Main phase, precombat, Snap on the stack).
+INFORMATION: TALK P2 Winota: "Yuriko, this is the turn you kept Force of Will for. Snap turns Thrasios back on AND untaps Cradle with ten green already floating: thirty mana into Thrasios, and there is no spell to counter after this one. Force it now, please."
+INFORMATION: TALK P0 Yuriko: "Winota, you have City of Brass open. If you hold Pyroblast, Red Elemental Blast or Silence, use it here and I back it up with Force; that's how we beat a Fierce Guardianship from RogThras. Do you have one?"
+INFORMATION: TALK P2 Winota: "No, nothing castable on the stack. It's you or nobody. Even if RogThras answers the Force, you lose nothing you'd need later: at the next pass we're both dead."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+LIFE: Life: Yuriko 19 > 18
+STACK_ADD: Yuriko cast Force of Will targeting [Return target creature to its owner's hand. Untap up to two lands. ]
+STACK_ADD: RogThras cast Fierce Guardianship targeting [Counter target spell. (You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.) ]
+LIFE: Life: Yuriko 18 > 16
+DISCARD: Yuriko discards Street Wraith (85).
+STACK_ADD: Yuriko activated Street Wraith
+STACK_RESOLVE: Street Wraith (85) - Yuriko draws a card.
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (131) - Counter Force of Will (33).
+STACK_RESOLVE: Snap (178) - Return Phyrexian Revoker (265) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras cast Chord of Calling
+INFORMATION: TALK P2 Winota opens a conversation (turn 20, Main phase, precombat, Chord of Calling on the stack).
+INFORMATION: TALK P2 Winota: "Chord for three is Eternal Witness for Snap or Breezecaller: infinite Cradle mana into Thrasios. Yuriko, anything free left has to go now, on Chord, or on Thrasios in response."
+INFORMATION: TALK P0 Yuriko: "I kept a free black answer for the creature, not for the Chord: whatever comes in dies in response to its first untap. Then you're at 5 with your team tapped and Winota's double combat next. But if I spend it, Winota wins, not me. So: draw, or we find out."
+INFORMATION: TALK P0 PROPOSES A DRAW. It needs a yes from every player in the match, those knocked out included: P1, P2, P3.
+INFORMATION: TALK P3 AGREES to P0's proposal of a draw.
+INFORMATION: TALK P1 RogThras: "No thanks."
+INFORMATION: TALK P1 REFUSES P0's proposal of a draw.
+INFORMATION: TALK P2 Winota: "I agree. RogThras: Yuriko has kept every word about free answers so far, and you're at 5 with a tapped team if this fails."
+INFORMATION: TALK P2 AGREES to P0's proposal of a draw.
+INFORMATION: TALK NO DEAL: P0's proposal of a draw fails, because P1 did not agree. The game goes on.
+INFORMATION: TALK P2 Winota: "Then use it, Yuriko, in response to the first untap. You still have 16 life and seven-card turns ahead; I can't kill you next turn through your blocker, so using it leaves you in the game."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Chord of Calling (114) - Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. (X=3)
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+LAND: Shang-Chi, Master of Kung Fu (175) picked {U}
+LAND: Shang-Chi, Master of Kung Fu (175) picked {U}
+MANA: Shang-Chi, Master of Kung Fu (175) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras cast Candelabra of Tawnos
+STACK_RESOLVE: Candelabra of Tawnos
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Snap targeting [Eternal Witness (128)]
+STACK_RESOLVE: Snap (178) - Return Eternal Witness (128) to its owner's hand. Untap up to 2 Lands.
+STACK_ADD: RogThras cast Eternal Witness
+STACK_RESOLVE: Eternal Witness - Creature 2 / 1
+STACK_ADD: RogThras triggered Eternal Witness targeting [Snap (178)]
+STACK_RESOLVE: When Eternal Witness enters, you may return target card from your graveyard to your hand. (Targeting: [[Snap (178)]]) [Zone Changer: Eternal Witness (128)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: As Cavern of Souls enters, choose a creature type.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: Shifting Woodland enters tapped unless you control a Forest.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Yuriko, the Tiger's Shadow (100)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Yuriko, the Tiger's Shadow (100)]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras cast Veil of Summer
+STACK_RESOLVE: Veil of Summer (194) - Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. Volcanic Island (197), Rograkh, Son of Rohgahh (200), Thrasios, Triton Hero (202), Gaea's Cradle (139), Deserted Temple (122), Squirrel Token (409), Squirrel Token (419), Dryad Arbor (123), Shang-Chi, Master of Kung Fu (175), Squirrel Token (421), Squirrel Token (422), Squirrel Token (423), Gemstone Caverns (141), Samut, Hazoret's Champion (172), Candelabra of Tawnos (110), Eternal Witness (128), Misty Rainforest (158), Cavern of Souls (112), City of Brass (116), Emergence Zone (126), Island (145), Minamo, School at Water's Edge (156), Command Tower (118), Otawara, Soaring City (165), Shifting Woodland (176), Talon Gates of Madara (188) and RogThras gain hexproof black and hexproof blue until end of turn.
+STACK_ADD: RogThras activated Candelabra of Tawnos targeting [Island (145), Minamo, School at Water's Edge (156), Command Tower (118), Otawara, Soaring City (165), City of Brass (116)]
+STACK_RESOLVE: Candelabra of Tawnos (110) - Untap Island (145), Minamo, School at Water's Edge (156), Command Tower (118), Otawara, Soaring City (165) and City of Brass (116). (X=5)
+MANA: Volcanic Island (197) - {T}: Add {U}.
+STACK_ADD: RogThras cast Faerie Mastermind
+STACK_RESOLVE: Faerie Mastermind - Creature 2 / 1
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras triggered Brain Freeze
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_ADD: RogThras cast Brain Freeze targeting [Winota]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (108), Activator: RogThras, SpellAbility: Target player mills three cards.]
+ZONE_CHANGE: Winota milled Ornithopter (264), Professional Face-Breaker (275) and Adeline, Resplendent Cathar (203).
+STACK_RESOLVE: Brain Freeze (429) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Aven Interrupter (211), Windswept Heath (299) and Plains (271).
+STACK_RESOLVE: Brain Freeze (430) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Aven Mindcensor (212), Angel's Grace (205) and Plains (268).
+STACK_RESOLVE: Brain Freeze (431) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Spectator Seating (290), Enlightened Tutor (230) and Hushbringer (242).
+STACK_RESOLVE: Brain Freeze (432) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Mox Opal (260), Red Elemental Blast (280) and Eiganjo, Seat of the Empire (229).
+STACK_RESOLVE: Brain Freeze (433) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Orim's Chant (263), High Noon (240) and Mountain (257).
+STACK_RESOLVE: Brain Freeze (434) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Sanctum Prelate (284), Cavern of Souls (218) and Jeska's Will (245).
+STACK_RESOLVE: Brain Freeze (435) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Gingerbrute (236), Pyroblast (276) and Mana Vault (253).
+STACK_RESOLVE: Brain Freeze (436) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Thalia, Heretic Cathar (295), Swords to Plowshares (292) and Plains (272).
+STACK_RESOLVE: Brain Freeze (437) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Drannith Magistrate (227), Plains (269) and Battlefield Forge (213).
+STACK_RESOLVE: Brain Freeze (438) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Linvala, Keeper of Silence (248), Archivist of Oghma (208) and Cursed Totem (224).
+STACK_RESOLVE: Brain Freeze (439) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Lapse of Certainty (246), Phyrexian Walker (266) and Thalia, Guardian of Thraben (294).
+STACK_RESOLVE: Brain Freeze (440) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Ethersworn Canonist (232), Lotus Petal (249) and Command Tower (223).
+STACK_RESOLVE: Brain Freeze (441) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Silence (286), Arcane Signet (207) and Arid Mesa (210).
+STACK_RESOLVE: Brain Freeze (442) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Eidolon of Rhetoric (228), Mox Amber (258) and Voice of Victory (297).
+STACK_RESOLVE: Brain Freeze (443) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Goblin Rabblemaster (238), Sol Ring (288) and Mox Diamond (259).
+STACK_RESOLVE: Brain Freeze (444) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Archon of Emeria (209), Ancient Tomb (204) and Glowrider (237).
+STACK_RESOLVE: Brain Freeze (445) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Talisman of Conviction (293), Witch Enchanter (300) and Port Razer (274).
+STACK_RESOLVE: Brain Freeze (446) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Flooded Strand (233), Myrel, Shield of Argive (261) and Blood Moon (215).
+STACK_RESOLVE: Brain Freeze (447) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Sacred Foundry (283), Ranger-Captain of Eos (278) and Rest in Peace (281).
+STACK_RESOLVE: Brain Freeze (448) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Bloodstained Mire (216), Hope of Ghirapur (241) and Mana Confluence (252).
+STACK_RESOLVE: Brain Freeze (449) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Needleverge Pathway (262), Mountain (256) and Plains (270).
+STACK_RESOLVE: Brain Freeze (450) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Grand Abolisher (239), Deflecting Swat (226) and Angrath's Marauders (206).
+STACK_RESOLVE: Brain Freeze (451) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Deafening Silence (225), Inspiring Vantage (244) and Marsh Flats (254).
+STACK_RESOLVE: Brain Freeze (452) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Esper Sentinel (231), Legion Warboss (247) and Wheel of Fortune (298).
+STACK_RESOLVE: Brain Freeze (453) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Mountain (255), Spirit of the Labyrinth (291) and Gemstone Caverns (235).
+STACK_RESOLVE: Brain Freeze (454) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Soulless Jailer (289), Signal Pest (285) and City of Traitors (221).
+STACK_RESOLVE: Brain Freeze (455) - Winota mills three cards.
+ZONE_CHANGE: Winota milled Gamble (234).
+STACK_RESOLVE: Brain Freeze (456) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (457) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (458) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (459) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (460) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (461) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (462) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (463) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (464) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (465) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (466) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (467) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (468) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (469) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (470) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (471) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (472) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (473) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (474) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (475) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (476) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (477) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (478) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (479) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (480) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (481) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (482) - Winota mills three cards.
+ZONE_CHANGE: Winota milled .
+STACK_RESOLVE: Brain Freeze (483) - Winota mills three cards.
+ZONE_CHANGE: Yuriko milled Thassa's Oracle (90), Insidious Dreams (42) and Disrupting Shoal (18).
+STACK_RESOLVE: Brain Freeze (484) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Changeling Outcast (5), Force of Despair (31) and Thousand-Faced Shadow (91).
+STACK_RESOLVE: Brain Freeze (485) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Yuriko, Hope from the Shadows (99), Snuff Out (81) and Wingcrafter (97).
+STACK_RESOLVE: Brain Freeze (486) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Skullsnatcher (78), Grafdigger's Cage (36) and Misty Rainforest (53).
+STACK_RESOLVE: Brain Freeze (487) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Snow-Covered Swamp (80), Sea Gate Restoration (72) and Doomsday (19).
+STACK_RESOLVE: Brain Freeze (488) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Splinter, Hamato Yoshi (84), Bloodstained Mire (2) and Signal Pest (75).
+STACK_RESOLVE: Brain Freeze (489) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Vampiric Tutor (94), Mausoleum Wanderer (49) and Samut, Tyrant of Naktamun (70).
+STACK_RESOLVE: Brain Freeze (490) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Sol Ring (82), Splinter's Technique (83) and Cursed Totem (12).
+STACK_RESOLVE: Brain Freeze (491) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Crippling Fear (11), Watery Grave (96) and Dismember (17).
+STACK_RESOLVE: Brain Freeze (492) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Command Tower (8), Morphic Pool (56) and City of Brass (7).
+STACK_RESOLVE: Brain Freeze (493) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Mystical Tutor (60), Fierce Guardianship (26) and Enter the Infinite (20).
+STACK_RESOLVE: Brain Freeze (494) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Fell the Profane (25), Mox Amber (58) and Rhystic Study (68).
+STACK_RESOLVE: Brain Freeze (495) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Lotus Petal (47), Brainstorm (4) and Marsh Flats (48).
+STACK_RESOLVE: Brain Freeze (496) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Misdirection (52), Wonder (98) and Demonic Tutor (16).
+STACK_RESOLVE: Brain Freeze (497) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Fourth Bridge Prowler (34), Flare of Denial (27) and Prosperous Thief (67).
+STACK_RESOLVE: Brain Freeze (498) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Harrier Strix (38), Tainted Pact (88) and Demonic Consultation (15).
+STACK_RESOLVE: Brain Freeze (499) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Otawara, Soaring City (64), Mothdust Changeling (57) and Gush (37).
+STACK_RESOLVE: Brain Freeze (500) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Snow-Covered Island (79), Swamp (87) and Force of Negation (32).
+STACK_RESOLVE: Brain Freeze (501) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Ingenious Infiltrator (41), Fblthp, Impossibly Lost (24) and Irma, Part-Time Mutant (43).
+STACK_RESOLVE: Brain Freeze (502) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Mystic Remora (59), Mental Misstep (50) and Temporal Trespass (89).
+STACK_RESOLVE: Brain Freeze (503) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Shizo, Death's Storehouse (74), Gemstone Caverns (35) and Chrome Mox (6).
+STACK_RESOLVE: Brain Freeze (504) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Polluted Delta (65), Submerge (86) and Ornithopter (63).
+STACK_RESOLVE: Brain Freeze (505) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Sakashima's Student (69), Hydroelectric Specimen (39) and Mockingbird (54).
+STACK_RESOLVE: Brain Freeze (506) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Sink into Stupor (77), Dark Ritual (13) and Moon-Circuit Hacker (55).
+STACK_RESOLVE: Brain Freeze (507) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Entomb (21), Prismatic Vista (66) and Contagion (10).
+STACK_RESOLVE: Brain Freeze (508) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled Underground River (92) and Faerie Seer (23).
+STACK_RESOLVE: Brain Freeze (509) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (510) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (511) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (512) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (513) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (514) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (515) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (516) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (517) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (518) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (519) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (520) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (521) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (522) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (523) - Yuriko mills three cards.
+ZONE_CHANGE: Yuriko milled .
+STACK_RESOLVE: Brain Freeze (108) - Yuriko mills three cards.
+MANA: Minamo, School at Water's Edge (156) - {T}: Add {U}.
+STACK_ADD: RogThras activated Faerie Mastermind
+STACK_RESOLVE: Faerie Mastermind (130) - RogThras, Winota and Yuriko each draw a card.
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: Winota has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+GAME_OUTCOME: Match Duration 31m : 17s
+GAME_OUTCOME: Turn 10
+GAME_OUTCOME: Yuriko has lost trying to draw cards from empty library
+GAME_OUTCOME: RogThras has won because all opponents have lost
+GAME_OUTCOME: Winota has lost trying to draw cards from empty library
+GAME_OUTCOME: Kinnan has lost because life total reached 0
+MATCH_RESULTS: Yuriko: 0 RogThras: 1 Winota: 0 Kinnan: 0

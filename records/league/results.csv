@@ -1,0 +1,15 @@
+game,seat1,seat2,seat3,seat4,sits_out,winner,winner_seat,turn,how,minutes,fable_deck,kilotokens
+26,rog-thras,rog-si,kinnan,yuriko,blue-farm,rog-si,2,10,Thassa's Oracle and Demonic Consultation off three lands,9,,497
+27,rog-si,rog-thras,blue-farm,kinnan,yuriko,rog-si,1,10,Turn 1 Necropotence then Final Fortune into Thassa's Oracle and Demonic Consultation,18,,679
+28,kinnan,rog-thras,yuriko,blue-farm,rog-si,rog-thras,2,14,Infinite mana with Oboro Breezecaller then Finale of Devastation,22,,809
+29,blue-farm,kinnan,rog-thras,rog-si,yuriko,kinnan,2,18,Infinite mana with Pili-Pala then combat,21,,796
+30,rog-thras,blue-farm,yuriko,kinnan,rog-si,blue-farm,2,22,Brain Freeze and Sevinne's Reclamation into Thassa's Oracle,41,,990
+31,yuriko,blue-farm,rog-thras,kinnan,rog-si,blue-farm,2,11,Intuition and Final Fortune into Breach and Brain Freeze then Thassa's Oracle,16,,669
+32,rog-si,blue-farm,yuriko,rog-thras,kinnan,blue-farm,2,10,Hexing Squelcher then Intuition into Breach and Brain Freeze with Thassa's Oracle,22,yuriko,845
+33,yuriko,rog-thras,rog-si,blue-farm,kinnan,rog-thras,2,22,Infinite mana with Oboro Breezecaller then Faerie Mastermind draws,45,yuriko,1153
+36,blue-farm,winota,yuriko,kinnan,rog-si+rog-thras,kinnan,4,12,Infinite mana with Leech Bonder and Enduring Vitality then combat,12,winota+yuriko,558
+37,blue-farm,winota,rog-thras,rog-si,kinnan+yuriko,blue-farm,1,17,Intuition then Sevinne's Reclamation for Breach and Abolisher; Brain Freeze and Wheel of Fortune,33,winota,807
+38,blue-farm,kinnan,yuriko,winota,rog-si+rog-thras,yuriko,3,11,Doomsday then Gush and Thassa's Oracle,12,yuriko+winota,561
+39,winota,rog-si,yuriko,rog-thras,blue-farm+kinnan,draw,0,27,Draw by agreement after time was called,82,winota+yuriko,1014
+40,rog-si,kinnan,blue-farm,rog-thras,winota+yuriko,rog-thras,4,16,Infinite mana with Oboro Breezecaller and Talon Gates then Squirrel Girl tokens,75,none,750
+41,yuriko,kinnan,rog-si,rog-thras,blue-farm+winota,rog-thras,4,18,Infinite mana with Oboro Breezecaller and Talon Gates then Finale of Devastation,43,yuriko,1156

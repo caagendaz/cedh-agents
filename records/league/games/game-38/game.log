@@ -1,0 +1,345 @@
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: Winota has kept a hand of 7 cards
+TURN: Turn 1 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Scalding Tarn (74)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 2 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Windswept Heath (196)
+LIFE: Life: Kinnan 40 > 39
+ZONE_CHANGE: Windswept Heath (196) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Windswept Heath
+STACK_RESOLVE: Windswept Heath (196) - Kinnan searches their library for a Forest or Plains card, puts it onto the battlefield, then shuffles.
+MANA: Tropical Island (191) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Saruli Caretaker
+STACK_RESOLVE: Saruli Caretaker - Creature 0 / 3
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 3 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Underground Sea (295)
+MANA: Underground Sea (295) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Thousand-Faced Shadow
+STACK_RESOLVE: Thousand-Faced Shadow - Creature 1 / 1
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 4 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+LAND: Winota played Bloodstained Mire (317)
+LIFE: Life: Winota 40 > 39
+ZONE_CHANGE: Bloodstained Mire (317) was put into Graveyard from Battlefield.
+STACK_ADD: Winota activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (317) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+PHASE: Winota's Declare Blockers Step
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+PHASE: Winota's Cleanup step
+TURN: Turn 5 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Scalding Tarn (74) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (74) - BlueFarm searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+LAND: BlueFarm played Marsh Flats (50)
+LIFE: Life: BlueFarm 39 > 38
+ZONE_CHANGE: Marsh Flats (50) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Marsh Flats
+STACK_RESOLVE: Marsh Flats (50) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (89) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (19) - BlueFarm adds {B}{B}{B}.
+MANA: Tundra (88) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Smothering Tithe
+INFORMATION: TALK P1 Kinnan opens a conversation (turn 5, Main phase, precombat, Smothering Tithe on the stack).
+INFORMATION: TALK P1 Kinnan: "Smothering Tithe on turn two is three extra mana for Blue Farm by its next turn, and it wins from there. Yuriko, if you have a free counter this is worth it, Blue Farm is tapped out."
+INFORMATION: TALK P0 BlueFarm: "Tithe is an engine, not a win, and it feeds the player who fights Kinnan and Winota with you, Yuriko. Kinnan asks because Kinnan wants your counter gone before Kinnan lands next turn."
+INFORMATION: TALK P3 Winota: "Agreed, I can't touch it with one land. Yuriko or Kinnan, a free counter here is well spent."
+INFORMATION: TALK P2 Yuriko: "Not the spell I'm spending on. Kinnan, you have Force of Vigor in your list if it sticks."
+INFORMATION: TALK The conversation ends (nobody has more to say). P1 now has to decide.
+STACK_RESOLVE: Smothering Tithe
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+STACK_ADD: Kinnan cast Force of Vigor targeting [Smothering Tithe (79)]
+ZONE_CHANGE: Smothering Tithe (79) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Force of Vigor (137) - Destroy Smothering Tithe (79).
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 6 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Gaea's Cradle (141)
+MANA: Tropical Island (191) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Loam Dryad
+STACK_RESOLVE: Loam Dryad - Creature 1 / 2
+MANA: Gaea's Cradle (141) - {T}: Add {G} for each creature you control.
+STACK_ADD: Kinnan cast Badgermole Cub
+STACK_RESOLVE: Badgermole Cub - Creature 2 / 2
+STACK_ADD: Kinnan triggered Badgermole Cub targeting [Tropical Island (191)]
+STACK_RESOLVE: When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.) (Targeting: [[Tropical Island (191)]]) [Zone Changer: Badgermole Cub (105)]
+LAND: Saruli Caretaker (178) picked {U}
+LAND: Saruli Caretaker (178) picked {U}
+LAND: Saruli Caretaker (178) picked {U}
+MANA: Saruli Caretaker (178) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 7 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Scalding Tarn (273)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Scalding Tarn (273) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Scalding Tarn
+LIFE: Life: Yuriko 39 > 37
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Scalding Tarn (273) - Yuriko searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+STACK_ADD: Yuriko cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: Yuriko triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (208)]
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Thousand-Faced Shadow (293) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: BlueFarm didn't block Thousand-Faced Shadow (293).
+MANA: Underground Sea (295) - {T}: Add {U}.
+MANA: Watery Grave (298) - {T}: Add {B}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (302) - Put Yuriko, the Tiger's Shadow (302) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (302) deals 1 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 38 > 37
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (302), Damaged: BlueFarm, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+MANA: Chrome Mox (208) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Yuriko cast Thousand-Faced Shadow
+STACK_RESOLVE: Thousand-Faced Shadow - Creature 1 / 1
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 8 (Winota)
+PHASE: Winota's Untap step
+PHASE: Winota's Upkeep step
+PHASE: Winota's Draw step
+PHASE: Winota's Main phase, precombat
+LAND: Winota played Mountain (356)
+MANA: Mountain (356) - {T}: Add {R}.
+MANA: Plateau (374) - {T}: Add {R}.
+STACK_ADD: Winota cast Cursed Totem
+STACK_RESOLVE: Cursed Totem
+PHASE: Winota's Beginning of Combat Step
+PHASE: Winota's Declare Attackers Step
+PHASE: Winota's Declare Blockers Step
+PHASE: Winota's First Strike Damage Step
+PHASE: Winota's Combat Damage Step
+PHASE: Winota's End of Combat Step
+PHASE: Winota's Main phase, postcombat
+PHASE: Winota's End step
+PHASE: Winota's Cleanup step
+TURN: Turn 9 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Badlands (6)
+MANA: Simian Spirit Guide (78) - Exile Simian Spirit Guide from your hand: Add {R}.
+MANA: Badlands (6) - {T}: Add {B}.
+MANA: Tundra (88) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Tymna the Weaver
+STACK_RESOLVE: Tymna the Weaver - Creature 2 / 2
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+STACK_ADD: BlueFarm triggered Tymna the Weaver
+STACK_RESOLVE: At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards. [Phase: BlueFarm]
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 10 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Tarnished Citadel (190)
+MANA: Gaea's Cradle (141) - {T}: Add {G} for each creature you control.
+STACK_ADD: Kinnan cast Gene Pollinator
+STACK_RESOLVE: Gene Pollinator - Creature 1 / 2
+LAND: Tarnished Citadel (190) picked {U}
+LAND: Tarnished Citadel (190) picked {U}
+LAND: Tarnished Citadel (190) picked {U}
+DAMAGE: Tarnished Citadel (190) deals 3 non-combat damage to Kinnan.
+LIFE: Life: Kinnan 39 > 36
+MANA: Tarnished Citadel (190) - {T}: Add one mana of any color. Tarnished Citadel deals 3 damage to you.
+STACK_ADD: Kinnan cast Knacksaw Clique
+STACK_RESOLVE: Knacksaw Clique - Creature 1 / 4
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+COMBAT: Kinnan assigned Tropical Island (191), Loam Dryad (155), Badgermole Cub (105) and Kinnan, Bonder Prodigy (201) to attack Winota.
+PHASE: Kinnan's Declare Blockers Step
+COMBAT: Winota didn't block Tropical Island (191). / Winota didn't block Loam Dryad (155). / Winota didn't block Badgermole Cub (105). / Winota didn't block Kinnan, Bonder Prodigy (201).
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+DAMAGE: Tropical Island (191) deals 1 combat damage to Winota.
+DAMAGE: Loam Dryad (155) deals 1 combat damage to Winota.
+DAMAGE: Badgermole Cub (105) deals 2 combat damage to Winota.
+DAMAGE: Kinnan, Bonder Prodigy (201) deals 2 combat damage to Winota.
+LIFE: Life: Winota 39 > 33
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 11 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played City of Brass (209)
+MANA: Chrome Mox (208) - {T}: Add one mana of any of the exiled card's colors.
+LAND: City of Brass (209) picked {B}
+LAND: City of Brass (209) picked {B}
+LAND: City of Brass (209) picked {B}
+MANA: City of Brass (209) - {T}: Add one mana of any color.
+MANA: Underground Sea (295) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Doomsday
+STACK_ADD: Yuriko triggered City of Brass
+INFORMATION: TALK P0 BlueFarm opens a conversation (turn 11, Main phase, precombat, City of Brass on the stack).
+INFORMATION: TALK P0 BlueFarm: "Take Doomsday back, Yuriko. Tymna is in play, so Fierce Guardianship costs me nothing, and I also have a blue open. I am happy to let this resolve and hit Gush instead: then you sit at half life with two or three cards in library and nothing left. Take it back and you get to keep playing."
+INFORMATION: TALK P0 ASKS P2 TO TAKE BACK Doomsday. Only P2 decides.
+INFORMATION: TALK P3 Winota: "I'm tapped out, so this is on Blue Farm. If Doomsday resolves please do hit the pile, don't wait."
+INFORMATION: TALK P1 Kinnan: "Blue Farm, don't wait for Gush. The damage pile is Shadow of Mortality, Enter the Infinite and Temporal Trespass, 38 to each of us from ninja triggers that no counterspell touches. If you have Fierce Guardianship, Doomsday itself is the target. I have no hand and Totem holds my whole board."
+INFORMATION: TALK P2 Yuriko: "No. You didn't show it, and I'm not alone in this fight."
+INFORMATION: TALK P2 REFUSES P0's request that P2 take back Doomsday.
+INFORMATION: TALK NO DEAL: P0's request that P2 take back Doomsday fails, because P2 did not agree. The game goes on.
+INFORMATION: TALK P0 BlueFarm: "Fair point, Kinnan: ninja triggers are the one thing I can't counter. But the Oracle pile needs Gush to resolve off one untapped land, and that is where my Guardianship is worth a whole player. I'm keeping it for that."
+INFORMATION: TALK P1 Kinnan: "It doesn't need Gush at all. Winota has no blockers, so Yuriko and Thousand-Faced Shadow both connect this turn: 15 plus 12 puts you at 10, me at 9 and Winota at 6, and Temporal Trespass on top for the next hit is 11. You would hold a Guardianship with nothing to aim it at. Doomsday is the only castable card in that line."
+INFORMATION: TALK P3 Winota: "Kinnan is right: two ninjas connect on me this turn and the flips are not spells. Blue Farm, Doomsday is the only thing your Guardianship can ever hit in the damage line; after it you still have the blue open for Gush."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+DAMAGE: City of Brass (209) deals 1 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 37 > 36
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (209)]
+LIFE: Life: Yuriko 36 > 18
+STACK_RESOLVE: Doomsday (221) - Yuriko puts five cards from their graveyard or their library into their library. Look at the top 5 cards of Yuriko's library. Then put them back in any order. Yuriko loses 9 life.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Yuriko, the Tiger's Shadow (302) and Thousand-Faced Shadow (293) to attack Winota.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: Winota didn't block Yuriko, the Tiger's Shadow (302). / Winota didn't block Thousand-Faced Shadow (293).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (302) deals 1 combat damage to Winota.
+DAMAGE: Thousand-Faced Shadow (293) deals 1 combat damage to Winota.
+LIFE: Life: Winota 33 > 31
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: Winota 31 > 26
+LIFE: Life: BlueFarm 37 > 32
+LIFE: Life: Kinnan 36 > 31
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (302), Damaged: Winota, Amount: 1]
+INFORMATION: TALK P0 BlueFarm opens a conversation (turn 11, Combat Damage Step, Yuriko, the Tiger's Shadow on the stack).
+INFORMATION: TALK P0 BlueFarm: "So Gush it is. My blue and my Guardianship are both still here for it. Cast it this turn off one land and a lost Gush leaves you two lands down with three cards in library, Yuriko."
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+LIFE: Life: Winota 26 > 24
+LIFE: Life: BlueFarm 32 > 30
+LIFE: Life: Kinnan 31 > 29
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Thousand-Faced Shadow (293), Damaged: Winota, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+MANA: Watery Grave (298) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Gush
+INFORMATION: TALK P0 BlueFarm opens a conversation (turn 11, Main phase, postcombat, Gush on the stack).
+INFORMATION: TALK P0 BlueFarm: "Last chance to take Gush back, Yuriko. Winota: Simian Spirit Guide or Lotus Petal pays for Pyroblast or Red Blast on Oracle, or Petal for Angel's Grace on its trigger. If you have any of that, it's now."
+INFORMATION: TALK P0 ASKS P2 TO TAKE BACK Gush. Only P2 decides.
+INFORMATION: TALK P3 Winota: "I have no free mana and no free spell. Blue Farm, you said Guardianship and a blue: Gush is the spell, counter it now."
+INFORMATION: TALK P2 Yuriko: "No."
+INFORMATION: TALK P2 REFUSES P0's request that P2 take back Gush.
+INFORMATION: TALK P1 Kinnan: "Blue Farm, this is the spell you said you were saving the Guardianship for. Library is three, Gush draws two, Oracle wins. If you have any counter, on Gush now, not later. Winota, same to you for Oracle: Petal or Spirit Guide into a red blast or Angel's Grace."
+INFORMATION: TALK NO DEAL: P0's request that P2 take back Gush fails, because P2 did not agree. The game goes on.
+INFORMATION: TALK The conversation ends (nobody has more to say). P0 now has to decide.
+STACK_RESOLVE: Gush (239) - Yuriko draws two cards.
+STACK_ADD: Yuriko cast Mox Amber
+STACK_RESOLVE: Mox Amber
+STACK_ADD: Yuriko cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+MANA: Mox Amber (260) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Yuriko cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: Yuriko triggered Thassa's Oracle
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: Winota has restored control over themself
+GAME_OUTCOME: Match Duration 11m : 21s
+GAME_OUTCOME: Turn 6
+GAME_OUTCOME: BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Yuriko has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: Winota has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: BlueFarm: 0 Kinnan: 0 Yuriko: 1 Winota: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (292)]

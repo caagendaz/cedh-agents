@@ -1,0 +1,10 @@
+Winner: Kinnan Turn 13.
+Kinnan has won because all opponents have lost
+RogThras has lost because life total reached 0
+RogSi has lost because life total reached 0
+BlueFarm has lost because life total reached 0
+
+P0 Kinnan: decisions 113, tokens executed 1500, timeouts 0
+P1 RogThras: decisions 74, tokens executed 76, timeouts 0
+P2 RogSi: decisions 106, tokens executed 165, timeouts 0
+P3 BlueFarm: decisions 59, tokens executed 66, timeouts 0

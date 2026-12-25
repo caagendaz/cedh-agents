@@ -1,0 +1,1547 @@
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+TURN: Turn 1 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+STACK_ADD: Yuriko cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: Yuriko triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (6)]
+LAND: Yuriko played Polluted Delta (65)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Polluted Delta (65) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (65) - Yuriko searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Chrome Mox (6) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Yuriko cast Changeling Outcast
+STACK_RESOLVE: Changeling Outcast - Creature 1 / 1
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Tropical Island (191)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogThras cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+MANA: Tropical Island (191) - {T}: Add {G}.
+ZONE_CHANGE: Lotus Petal (149) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (149) picked {U}
+LAND: Lotus Petal (149) picked {U}
+LAND: Lotus Petal (149) picked {U}
+MANA: Lotus Petal (149) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogThras cast Badgermole Cub
+STACK_RESOLVE: Badgermole Cub - Creature 2 / 2
+STACK_ADD: RogThras triggered Badgermole Cub targeting [Tropical Island (191)]
+STACK_RESOLVE: When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.) (Targeting: [[Tropical Island (191)]]) [Zone Changer: Badgermole Cub (103)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Polluted Delta (267)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Polluted Delta (267) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (267) - BlueFarm searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Volcanic Island (297) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Sol Ring
+STACK_RESOLVE: Sol Ring
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 4 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LIFE: Life: RogSi 40 > 38
+EFFECT_REPLACED: As Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogSi played Blood Crypt (312)
+MANA: Blood Crypt (312) - {T}: Add {B}.
+STACK_ADD: RogSi cast Imperial Seal
+LIFE: Life: RogSi 38 > 36
+STACK_RESOLVE: Imperial Seal (348) - RogSi searches their library for a card, reveals it, puts it, then shuffles. RogSi loses 2 life.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 5 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Scalding Tarn (71)
+LIFE: Life: Yuriko 39 > 38
+ZONE_CHANGE: Scalding Tarn (71) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (71) - Yuriko searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Changeling Outcast (5) to attack RogSi.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogSi didn't block Changeling Outcast (5).
+MANA: Island (44) - {T}: Add {U}.
+MANA: Chrome Mox (6) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (100) - Put Yuriko, the Tiger's Shadow (100) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 36 > 35
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 40 > 25
+LIFE: Life: BlueFarm 39 > 24
+LIFE: Life: RogSi 35 > 20
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (100), Damaged: RogSi, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+MANA: Underground Sea (93) - {T}: Add {B}.
+STACK_ADD: Yuriko cast Changeling Outcast
+STACK_RESOLVE: Changeling Outcast - Creature 1 / 1
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 6 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Tropical Island (191) - {T}: Add {G}.
+ZONE_CHANGE: Tropical Island (191) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Crop Rotation
+STACK_ADD: RogThras triggered Badgermole Cub
+STACK_ADD: BlueFarm cast Force of Negation targeting [As an additional cost to cast this spell, sacrifice a land. / Search your library for a land card, put that card onto the battlefield, then shuffle.]
+STACK_ADD: RogThras cast Fierce Guardianship targeting [Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.) ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (131) - Counter Force of Negation (235).
+STACK_RESOLVE: When it dies or is exiled, return it to the battlefield tapped. ([Tropical Island (191)]) [Zone Changer: Tropical Island (191)]
+STACK_RESOLVE: Crop Rotation (119) - RogThras searches their library for a land card, puts it onto the battlefield, then shuffles.
+LAND: RogThras played Misty Rainforest (158)
+LIFE: Life: RogThras 25 > 24
+ZONE_CHANGE: Misty Rainforest (158) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (158) - RogThras searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Marwyn, the Preserver
+STACK_RESOLVE: Marwyn, the Preserver - Creature 3 / 2
+STACK_ADD: RogThras cast Chord of Calling
+STACK_RESOLVE: Chord of Calling (114) - Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. (X=3)
+STACK_ADD: RogThras triggered Formidable Speaker
+DISCARD: RogThras discards Brain Freeze (108).
+STACK_RESOLVE: When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle. [Zone Changer: Formidable Speaker (138)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 7 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+MANA: Volcanic Island (297) - {T}: Add {R}.
+MANA: Sol Ring (283) - {T}: Add {C}{C}.
+STACK_ADD: BlueFarm cast Wheel of Fortune
+STACK_ADD: RogSi cast Snapback targeting [Formidable Speaker (138)]
+LIFE: Life: Yuriko 38 > 34
+STACK_ADD: Yuriko cast Snuff Out targeting [Badgermole Cub (103)]
+ZONE_CHANGE: Badgermole Cub (103) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Snuff Out (81) - Destroy Badgermole Cub (103). It can't be regenerated.
+STACK_RESOLVE: Snapback (382) - Return Formidable Speaker (138) to its owner's hand.
+DISCARD: Yuriko discards Misdirection (52).
+DISCARD: Yuriko discards Fblthp, Impossibly Lost (24).
+DISCARD: Yuriko discards Silver-Fur Master (76).
+DISCARD: Yuriko discards Shadow of Mortality (73).
+DISCARD: RogThras discards Eternal Witness (128).
+DISCARD: RogThras discards Formidable Speaker (138).
+DISCARD: BlueFarm discards Red Elemental Blast (271).
+DISCARD: BlueFarm discards An Offer You Can't Refuse (204).
+DISCARD: BlueFarm discards Flusterstorm (234).
+DISCARD: BlueFarm discards Mnemonic Betrayal (255).
+DISCARD: RogSi discards Culling the Weak (323).
+DISCARD: RogSi discards Mox Opal (363).
+DISCARD: RogSi discards Disrupting Shoal (331).
+DISCARD: RogSi discards Pact of Negation (369).
+STACK_RESOLVE: Wheel of Fortune (298) - BlueFarm, RogSi, Yuriko and RogThras discard their hands. BlueFarm, RogSi, Yuriko and RogThras each draw seven cards.
+LAND: BlueFarm played Misty Rainforest (254)
+LIFE: Life: BlueFarm 24 > 23
+ZONE_CHANGE: Misty Rainforest (254) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (254) - BlueFarm searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 8 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played City of Traitors (320)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 9 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Changeling Outcast (5) to attack RogThras. / Yuriko assigned Yuriko, the Tiger's Shadow (100) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogThras didn't block Changeling Outcast (5).
+COMBAT: BlueFarm didn't block Yuriko, the Tiger's Shadow (100).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 1 combat damage to BlueFarm.
+DAMAGE: Changeling Outcast (5) deals 1 combat damage to RogThras.
+LIFE: Life: RogThras 24 > 23
+LIFE: Life: BlueFarm 23 > 22
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogThras 23 > 19
+LIFE: Life: BlueFarm 22 > 18
+LIFE: Life: RogSi 20 > 16
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (100), Damaged: BlueFarm, Amount: 1]
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Changeling Outcast (5), Damaged: RogThras, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+LAND: Yuriko played Marsh Flats (48)
+LIFE: Life: Yuriko 34 > 33
+ZONE_CHANGE: Marsh Flats (48) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Marsh Flats
+MANA: Blood Crypt (312) - {T}: Add {B}.
+MANA: City of Traitors (320) - {T}: Add {C}{C}.
+STACK_ADD: RogSi cast Opposition Agent
+STACK_RESOLVE: Opposition Agent - Creature 3 / 2
+PLAYER_CONTROL: Yuriko is controlled by RogSi
+EFFECT_REPLACED: While an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them.
+STACK_RESOLVE: Marsh Flats (48) - Yuriko searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+STACK_ADD: Yuriko cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+MANA: Island (44) - {T}: Add {U}.
+MANA: Chrome Mox (6) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Underground Sea (93) - {T}: Add {B}.
+ZONE_CHANGE: Lotus Petal (47) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (47) picked {B}
+LAND: Lotus Petal (47) picked {B}
+LAND: Lotus Petal (47) picked {B}
+MANA: Lotus Petal (47) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: Yuriko cast Kaito, Bane of Nightmares
+EFFECT_REPLACED: Kaito, Bane of Nightmares enters with four loyalty counters on it.
+STACK_RESOLVE: Kaito, Bane of Nightmares
+STACK_ADD: Yuriko activated Kaito, Bane of Nightmares
+STACK_RESOLVE: Yuriko surveiled 2 card(s) to the top of the library
+STACK_RESOLVE: Kaito, Bane of Nightmares (45) - Yuriko surveils (2). Yuriko draws a card for each opponent who lost life this turn.
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Flooded Strand (29).
+DISCARD: Yuriko discards Gemstone Caverns (35).
+DISCARD: Yuriko discards Fell the Profane (25).
+TURN: Turn 10 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Scalding Tarn (174)
+MANA: Tropical Island (191) - {T}: Add {U}.
+STACK_ADD: RogThras cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+LAND: Springleaf Drum (183) picked {U}
+LAND: Springleaf Drum (183) picked {U}
+LAND: Springleaf Drum (183) picked {U}
+MANA: Springleaf Drum (183) - {T}, Tap an untapped creature you control: Add one mana of any color.
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+STACK_ADD: RogThras cast Expedition Map
+STACK_RESOLVE: Expedition Map
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Dryad Arbor (123) and Marwyn, the Preserver (154) to attack Kaito, Bane of Nightmares (45).
+STACK_ADD: Yuriko cast Submerge targeting [Marwyn, the Preserver (154)]
+STACK_RESOLVE: Submerge (86) - Put Marwyn, the Preserver (154) on top of its owner's library.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: Yuriko didn't block Dryad Arbor (123).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 11 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played City of Brass (218)
+MANA: Volcanic Island (297) - {T}: Add {R}.
+MANA: Sol Ring (283) - {T}: Add {C}{C}.
+STACK_ADD: BlueFarm cast Birgi, God of Storytelling
+STACK_RESOLVE: Birgi, God of Storytelling - Creature 3 / 3
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Lion's Eye Diamond (247), Activator: BlueFarm, SpellAbility: Lion's Eye Diamond]
+STACK_RESOLVE: Lion's Eye Diamond
+MANA: Underground Sea (291) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Snapback targeting [Opposition Agent (367)]
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Snapback (282), Activator: BlueFarm, SpellAbility: Return target creature to its owner's hand.]
+STACK_RESOLVE: Snapback (282) - Return Opposition Agent (367) to its owner's hand.
+LAND: City of Brass (218) picked {B}
+LAND: City of Brass (218) picked {B}
+LAND: City of Brass (218) picked {B}
+MANA: City of Brass (218) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Wishclaw Talisman
+STACK_ADD: BlueFarm triggered City of Brass
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Wishclaw Talisman (300), Activator: BlueFarm, SpellAbility: Wishclaw Talisman]
+DAMAGE: City of Brass (218) deals 1 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 18 > 17
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (218)]
+STACK_ADD: Yuriko cast Force of Negation targeting [Wishclaw Talisman]
+ZONE_CHANGE: Send countered spell to Exile
+STACK_RESOLVE: Force of Negation (32) - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (Targeting: Wishclaw Talisman (300))
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+LIFE: Life: RogThras 19 > 18
+ZONE_CHANGE: Scalding Tarn (174) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (174) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Elvish Spirit Guide (125) - Exile Elvish Spirit Guide from your hand: Add {G}.
+MANA: Island (145) - {T}: Add {U}.
+ZONE_CHANGE: Expedition Map (129) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Expedition Map
+STACK_RESOLVE: Expedition Map (129) - RogThras searches their library for a land card, reveals it, puts it into their hand, then shuffles.
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 12 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+MANA: City of Traitors (320) - {T}: Add {C}{C}.
+STACK_ADD: RogSi cast Arcane Signet
+STACK_RESOLVE: Arcane Signet
+LIFE: Life: RogSi 16 > 14
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogSi played Watery Grave (96)
+STACK_ADD: RogSi triggered City of Traitors
+ZONE_CHANGE: City of Traitors (320) was put into Graveyard from Battlefield.
+STACK_RESOLVE: When you play another land, sacrifice City of Traitors. [Land played: Watery Grave (96)]
+MANA: Blood Crypt (312) - {T}: Add {B}.
+MANA: Watery Grave (96) - {T}: Add {B}.
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+LAND: RogSi picked {B}
+MANA: Arcane Signet (307) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogSi cast Necropotence
+STACK_RESOLVE: Necropotence
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 12 > 11
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 11 > 10
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 10 > 9
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 9 > 8
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (366) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Geist of Saint Thalia (343).
+DISCARD: RogSi discards Opposition Agent (367).
+DISCARD: RogSi discards Pyroblast (373).
+DISCARD: RogSi discards Valley Floodcaller (393).
+DISCARD: RogSi discards Flash Photography (337).
+DISCARD: RogSi discards Beseech the Mirror (310).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Geist of Saint Thalia (343), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Opposition Agent (367), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pyroblast (373), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Valley Floodcaller (393), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Flash Photography (337), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Beseech the Mirror (310), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 13 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Underground River (92)
+MANA: Underground River (92) - {T}: Add {C}.
+LIFE: Life: Yuriko 33 > 29
+STACK_ADD: Yuriko cast Dismember targeting [Rograkh, Son of Rohgahh (404)]
+STACK_ADD: RogSi cast Deflecting Swat targeting [Target creature gets -5/-5 until end of turn.]
+MANA: Island (44) - {T}: Add {U}.
+MANA: Underground Sea (93) - {T}: Add {U}.
+MANA: Chrome Mox (6) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: Yuriko cast Flare of Denial targeting [You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+LIFE: Life: RogSi 7 > 6
+STACK_ADD: RogSi cast Force of Will targeting [Counter target spell.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (341) - Counter Flare of Denial (27).
+STACK_RESOLVE: Deflecting Swat (327) - You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.)
+STACK_RESOLVE: Dismember (17) - Yuriko, the Tiger's Shadow (100) gets -5/-5 until end of turn.
+ZONE_CHANGE: Yuriko, the Tiger's Shadow (100) was put into Graveyard from Battlefield.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Changeling Outcast (5) to attack RogThras. / Yuriko assigned Kaito, Bane of Nightmares (45) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogThras didn't block Changeling Outcast (5).
+COMBAT: BlueFarm didn't block Kaito, Bane of Nightmares (45).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Changeling Outcast (5) deals 1 combat damage to RogThras.
+DAMAGE: Kaito, Bane of Nightmares (45) deals 3 combat damage to BlueFarm.
+LIFE: Life: RogThras 18 > 17
+LIFE: Life: BlueFarm 17 > 14
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+STACK_ADD: Yuriko activated Kaito, Bane of Nightmares
+STACK_RESOLVE: Yuriko surveiled 1 card(s) to the top of the library and 1 card(s) to the graveyard
+STACK_RESOLVE: Kaito, Bane of Nightmares (45) - Yuriko surveils (2). Yuriko draws a card for each opponent who lost life this turn.
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 14 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+MANA: Tropical Island (191) - {T}: Add {G}.
+STACK_ADD: RogThras cast Wild Growth targeting [Island (145)]
+STACK_RESOLVE: Wild Growth (198) - Attach Wild Growth (198) to Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Earthcraft
+STACK_RESOLVE: Earthcraft
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Marwyn, the Preserver
+STACK_RESOLVE: Marwyn, the Preserver - Creature 3 / 2
+LAND: RogThras played Minamo, School at Water's Edge (156)
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras activated Minamo, School at Water's Edge targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Minamo, School at Water's Edge (156) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Magus of the Candelabra targeting [Gaea's Cradle (139), Island (145), Minamo, School at Water's Edge (156)]
+STACK_RESOLVE: Magus of the Candelabra (151) - Untap Gaea's Cradle (139), Island (145) and Minamo, School at Water's Edge (156). (X=3)
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Springheart Nantuko
+STACK_RESOLVE: Springheart Nantuko - Creature 1 / 1
+STACK_ADD: RogThras activated Minamo, School at Water's Edge targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Minamo, School at Water's Edge (156) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras cast Candelabra of Tawnos
+STACK_RESOLVE: Candelabra of Tawnos
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Candelabra of Tawnos targeting [Gaea's Cradle (139), Island (145), Minamo, School at Water's Edge (156)]
+STACK_RESOLVE: Candelabra of Tawnos (110) - Untap Gaea's Cradle (139), Island (145) and Minamo, School at Water's Edge (156). (X=3)
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Otawara, Soaring City (165)]
+LAND: Springleaf Drum (183) picked {R}
+LAND: Springleaf Drum (183) picked {R}
+LAND: Springleaf Drum (183) picked {R}
+MANA: Springleaf Drum (183) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Samut, Hazoret's Champion
+STACK_RESOLVE: Samut, Hazoret's Champion - Creature 2 / 2
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: Shifting Woodland enters tapped unless you control a Forest.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Shifting Woodland (176)]
+STACK_ADD: RogThras activated Minamo, School at Water's Edge targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Minamo, School at Water's Edge (156) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+EFFECT_REPLACED: As Cavern of Souls enters, choose a creature type.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Cavern of Souls (112)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Volcanic Island (197)]
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Cloud of Faeries
+STACK_RESOLVE: Cloud of Faeries - Creature 1 / 1
+STACK_ADD: RogThras triggered Cloud of Faeries
+STACK_RESOLVE: When Cloud of Faeries enters, untap up to two lands. [Zone Changer: Cloud of Faeries (117)]
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Ancient Tomb (102)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Deserted Temple (122)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Verdant Catacombs (195)]
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Sowing Mycospawn
+STACK_ADD: RogThras triggered Sowing Mycospawn
+STACK_RESOLVE: When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle. [Card: Sowing Mycospawn (180), Activator: RogThras, SpellAbility: Sowing Mycospawn - Creature 3 / 3]
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Wooded Foothills (199)]
+STACK_RESOLVE: Sowing Mycospawn - Creature 3 / 3
+LIFE: Life: RogThras 17 > 16
+ZONE_CHANGE: Wooded Foothills (199) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Wooded Foothills
+STACK_RESOLVE: Wooded Foothills (199) - RogThras searches their library for a Mountain or Forest card, puts it onto the battlefield, then shuffles.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Taiga (187)]
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the bottom of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+MANA: Taiga (187) - {T}: Add {G}.
+STACK_ADD: RogThras cast Six
+STACK_RESOLVE: Six - Creature 2 / 4
+STACK_ADD: RogThras activated Minamo, School at Water's Edge targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Minamo, School at Water's Edge (156) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Sylvan Scrying
+STACK_RESOLVE: Sylvan Scrying (186) - RogThras searches their library for a land card, reveals it, puts it into their hand, then shuffles.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Formidable Speaker
+STACK_RESOLVE: Formidable Speaker - Creature 2 / 4
+STACK_ADD: RogThras triggered Formidable Speaker
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_RESOLVE: When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle. [Zone Changer: Formidable Speaker (138)]
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+STACK_ADD: RogThras cast Oboro Breezecaller
+STACK_RESOLVE: Oboro Breezecaller - Creature 1 / 1
+STACK_ADD: RogThras activated Formidable Speaker targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Formidable Speaker (138) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Rograkh, Son of Rohgahh (404)]
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Rograkh, Son of Rohgahh (404)]]) [Zone Changer: Talon Gates of Madara (188)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+STACK_ADD: RogThras activated Earthcraft targeting [Island (145)]
+STACK_RESOLVE: Earthcraft (124) - Untap Island (145).
+MANA: Island (145) - {T}: Add {U}.
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: As Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Breeding Pool (109)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Command Tower (118)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Forest (137)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Gemstone Caverns (141)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Boseiju, Who Endures (107)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: Emergence Zone (126)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras triggered Springheart Nantuko
+STACK_RESOLVE: Landfall — Whenever a land you control enters, you may pay {1}{G} if Springheart Nantuko is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token. [Zone Changer: City of Brass (116)]
+STACK_ADD: RogThras cast Enduring Vitality
+STACK_RESOLVE: Enduring Vitality - Creature 3 / 3
+LAND: Insect Token (438) picked {R}
+LAND: Insect Token (438) picked {R}
+LAND: Insect Token (438) picked {R}
+MANA: Insect Token (438) - {T}: Add one mana of any color.
+LAND: Insect Token (441) picked {R}
+LAND: Insect Token (441) picked {R}
+LAND: Insect Token (441) picked {R}
+MANA: Insect Token (441) - {T}: Add one mana of any color.
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [RogSi]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to RogSi.
+LIFE: Life: RogSi 6 > 3
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[RogSi]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (444) picked {R}
+LAND: Insect Token (444) picked {R}
+LAND: Insect Token (444) picked {R}
+MANA: Insect Token (444) - {T}: Add one mana of any color.
+LAND: Insect Token (447) picked {R}
+LAND: Insect Token (447) picked {R}
+LAND: Insect Token (447) picked {R}
+MANA: Insect Token (447) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [RogSi]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to RogSi.
+LIFE: Life: RogSi 3 > 0
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[RogSi]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Watery Grave (96) was put into Exile from Battlefield.
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (450) picked {R}
+LAND: Insect Token (450) picked {R}
+MANA: Insect Token (450) - {T}: Add one mana of any color.
+LAND: Insect Token (453) picked {R}
+LAND: Insect Token (453) picked {R}
+MANA: Insect Token (453) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [BlueFarm]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 14 > 11
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[BlueFarm]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (456) picked {R}
+LAND: Insect Token (456) picked {R}
+MANA: Insect Token (456) - {T}: Add one mana of any color.
+LAND: Insect Token (459) picked {R}
+LAND: Insect Token (459) picked {R}
+MANA: Insect Token (459) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [BlueFarm]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 11 > 8
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[BlueFarm]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (462) picked {R}
+LAND: Insect Token (462) picked {R}
+MANA: Insect Token (462) - {T}: Add one mana of any color.
+LAND: Insect Token (465) picked {R}
+LAND: Insect Token (465) picked {R}
+MANA: Insect Token (465) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [BlueFarm]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 8 > 5
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[BlueFarm]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (468) picked {R}
+LAND: Insect Token (468) picked {R}
+MANA: Insect Token (468) - {T}: Add one mana of any color.
+LAND: Insect Token (471) picked {R}
+LAND: Insect Token (471) picked {R}
+MANA: Insect Token (471) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [BlueFarm]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 5 > 2
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[BlueFarm]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (474) picked {R}
+LAND: Insect Token (474) picked {R}
+MANA: Insect Token (474) - {T}: Add one mana of any color.
+LAND: Insect Token (477) picked {R}
+LAND: Insect Token (477) picked {R}
+MANA: Insect Token (477) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [BlueFarm]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 2 > -1
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[BlueFarm]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (480) picked {R}
+MANA: Insect Token (480) - {T}: Add one mana of any color.
+LAND: Insect Token (483) picked {R}
+MANA: Insect Token (483) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 29 > 26
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (486) picked {R}
+MANA: Insect Token (486) - {T}: Add one mana of any color.
+LAND: Insect Token (489) picked {R}
+MANA: Insect Token (489) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 26 > 23
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (492) picked {R}
+MANA: Insect Token (492) - {T}: Add one mana of any color.
+LAND: Insect Token (495) picked {R}
+MANA: Insect Token (495) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 23 > 20
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (498) picked {R}
+MANA: Insect Token (498) - {T}: Add one mana of any color.
+LAND: Insect Token (501) picked {R}
+MANA: Insect Token (501) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 20 > 17
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (504) picked {R}
+MANA: Insect Token (504) - {T}: Add one mana of any color.
+LAND: Insect Token (507) picked {R}
+MANA: Insect Token (507) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 17 > 14
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (510) picked {R}
+MANA: Insect Token (510) - {T}: Add one mana of any color.
+LAND: Insect Token (513) picked {R}
+MANA: Insect Token (513) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 14 > 11
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (516) picked {R}
+MANA: Insect Token (516) - {T}: Add one mana of any color.
+LAND: Insect Token (519) picked {R}
+MANA: Insect Token (519) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 11 > 8
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (522) picked {R}
+MANA: Insect Token (522) - {T}: Add one mana of any color.
+LAND: Insect Token (525) picked {R}
+MANA: Insect Token (525) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 8 > 5
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (528) picked {R}
+MANA: Insect Token (528) - {T}: Add one mana of any color.
+LAND: Insect Token (531) picked {R}
+MANA: Insect Token (531) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 5 > 2
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+ZONE_CHANGE: Vibrance (196) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) [Zone Changer: Vibrance (196)]
+STACK_ADD: RogThras activated Marwyn, the Preserver targeting [Polluted Delta (168)]
+STACK_RESOLVE: Marwyn, the Preserver (154) - Return Polluted Delta (168) from the graveyard to its owner's hand.
+LAND: Insect Token (534) picked {R}
+MANA: Insect Token (534) - {T}: Add one mana of any color.
+LAND: Insect Token (537) picked {R}
+MANA: Insect Token (537) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Polluted Delta (168).
+STACK_ADD: RogThras cast Vibrance
+STACK_RESOLVE: Vibrance (Evoked)
+STACK_ADD: RogThras triggered Vibrance
+STACK_ADD: RogThras triggered Vibrance targeting [Yuriko]
+DAMAGE: Vibrance (196) deals 3 non-combat damage to Yuriko.
+LIFE: Life: Yuriko 2 > -1
+STACK_RESOLVE: When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target. (Targeting: [[Yuriko]]) [Zone Changer: Vibrance (196)]
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+GAME_OUTCOME: Match Duration 39m : 41s
+GAME_OUTCOME: Turn 7
+GAME_OUTCOME: Yuriko has lost because life total reached 0
+GAME_OUTCOME: RogThras has won because all opponents have lost
+GAME_OUTCOME: BlueFarm has lost because life total reached 0
+GAME_OUTCOME: RogSi has lost because life total reached 0
+MATCH_RESULTS: Yuriko: 0 RogThras: 1 BlueFarm: 0 RogSi: 0

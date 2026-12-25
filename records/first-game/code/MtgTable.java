@@ -1,0 +1,295 @@
+import com.sun.net.httpserver.*;
+import forge.*; import forge.ai.*; import forge.card.*; import forge.card.mana.*; import forge.deck.*; import forge.game.*; import forge.game.card.*;
+import forge.game.combat.*; import forge.game.event.*; import forge.game.phase.*; import forge.game.player.*; import forge.game.spellability.*; import forge.game.zone.*;
+import forge.gamemodes.match.*; import forge.gamemodes.match.input.*; import forge.gui.*; import forge.interfaces.*; import forge.item.*;
+import forge.localinstance.properties.ForgePreferences.FPref; import forge.localinstance.skin.FSkinProp; import forge.model.FModel; import forge.player.*;
+import forge.trackable.*; import forge.util.*;
+import java.io.*; import java.net.*; import java.nio.charset.StandardCharsets; import java.nio.file.*; import java.util.*; import java.util.concurrent.*; import java.util.stream.*;
+
+/** Four-seat Commander table. Each seat is driven over local HTTP with a secret token and is shown only what that player may see. */
+public class MtgTable {
+  static final Map<String,Seat> SEATS = new LinkedHashMap<>();   // token -> seat
+  static volatile Game game; static volatile String over = null; static Path out; static final long START = System.currentTimeMillis();
+  static long seatTimeoutMs = 25*60_000L; static int maxTurns = 60;
+
+  static synchronized void log(String s) {
+    try { Files.writeString(out.resolve("transcript.log"), String.format("[%6.1f] %s%n",(System.currentTimeMillis()-START)/1000.0,s), StandardOpenOption.CREATE, StandardOpenOption.APPEND); } catch (IOException e) { e.printStackTrace(); }
+  }
+  static String clean(Object o) { return o == null ? "" : String.valueOf(o).replaceAll("<[^>]+>","").replace("\\r\\n"," ").replaceAll("[\\r\\n]+"," / ").trim(); }
+
+  /** A question that blocks the engine until answered. */
+  static class Ask { String msg; List<String> opts; int min, max; boolean ordered, text, integer; final CompletableFuture<List<Integer>> ans = new CompletableFuture<>(); String textAns; Runnable note; }
+
+  static class Seat extends AbstractGuiGame {
+    final int idx; final String deckName, token; PlayerControllerHuman pc; Player me;
+    volatile Ask ask; volatile Future<?> edt = CompletableFuture.completedFuture(null);
+    volatile String prompt = ""; String okL="OK", caL="Cancel"; boolean okE, caE;
+    final List<String> notes = new ArrayList<>(); int logSeen = 0; String lastBoard = ""; final Set<String> seenText = new HashSet<>();
+    // exchange with the client
+    final Object mon = new Object(); String published; Deque<String> queue = new ArrayDeque<>(); String err; long publishedAt; int decisions=0, timeouts=0; int decisionNo=0;
+    // passing policy
+    String mode = ""; PhaseType modePhase; int modeTurn=-1, stackMark=0; final Set<String> ignored = new HashSet<>(); int ignoredTurn=-1; int seqMark=0, seqLen=1;
+    Seat(int i, String d, String t) { idx=i; deckName=d; token=t; }
+
+    // ---- dialogs ----
+    List<Integer> ask(Ask a) {
+      if (over != null) return defaults(a);
+      ask = a;
+      try { return a.ans.get(); } catch (Exception e) { return defaults(a); } finally { ask = null; }
+    }
+    static List<Integer> defaults(Ask a) { List<Integer> r = new ArrayList<>(); if (a.integer) { r.add(a.min); return r; } for (int i=0;i<a.min && i<a.opts.size();i++) r.add(i); return r; }
+    String str(Object o) {
+      if (o instanceof CardView c) return cv(c);
+      if (o instanceof PaperCard c) return c.getName();
+      if (o instanceof ICardFace c) return c.getName();
+      if (o instanceof SpellAbilityView s) return clean((s.getHostCard()==null?"":s.getHostCard().getName()+": ")+s.getDescription());
+      return clean(o);
+    }
+    String cv(CardView c) { String n = c.canBeShownTo(me.getView()) || c.getCurrentState()!=null && !c.getCurrentState().getName().isEmpty() ? c.getCurrentState().getName() : "face-down card"; need(c.getId(), n); return n+" #"+c.getId()+(c.getZone()!=null && c.getController()!=null && c.getZone()!=ZoneType.Library ? " ("+c.getZone()+(c.getController().equals(me.getView())?"":", "+c.getController().getName())+")" : ""); }
+    void need(int id, String name) { }
+    <T> List<T> pick(String msg, int min, int max, List<T> l, boolean ordered, FSerializableFunction<T,String> d) {
+      if (l == null || l.isEmpty()) return new ArrayList<>();
+      if (max < 0 || max > l.size()) max = l.size(); if (min < 0) min = 0; if (min > max) min = max;
+      if (min == l.size() && (!ordered || l.size() == 1)) return new ArrayList<>(l);
+      Ask a = new Ask(); a.msg = clean(msg); a.min=min; a.max=max; a.ordered=ordered;
+      a.opts = l.stream().map(x -> { String s = null; try { if (d != null) s = clean(d.apply(x)); } catch (RuntimeException e) { } return s == null || s.isEmpty() ? str(x) : s; }).collect(Collectors.toList());
+      List<T> r = new ArrayList<>(); for (int i : ask(a)) r.add(l.get(i)); return r;
+    }
+    boolean yes(String msg, String y, String n) { Ask a=new Ask(); a.msg=clean(msg); a.min=a.max=1; a.opts=List.of(y,n); return ask(a).get(0)==0; }
+    void note(String s) { synchronized (notes) { notes.add(clean(s)); } }
+
+    @Override public void setOriginalGameController(PlayerView p, IGameController c) { pc=(PlayerControllerHuman)c; me=pc.getPlayer(); super.setOriginalGameController(p,c); }
+    protected void updateCurrentPlayer(PlayerView p) {}
+    public void openView(TrackableCollection<PlayerView> p) {} public void afterGameEnd() {} public void showCombat() {} public void finishGame() {}
+    public void showPromptMessage(PlayerView o, String m, CardView c) { prompt = clean(m); }
+    public void updateButtons(PlayerView o, String l1, String l2, boolean e1, boolean e2, boolean f) { okL=l1; caL=l2; okE=e1; caE=e2; }
+    public void flashIncorrectAction() { err = "The engine rejected that selection."; } public void alertUser() {}
+    public void handleGameEvent(GameEvent e) {} public void setPanelSelection(CardView c) {}
+    public SpellAbilityView getAbilityToPlay(CardView h, List<SpellAbilityView> l, ITriggerEvent t) { if (l.isEmpty()) return null; if (l.size()==1) return l.get(0); List<SpellAbilityView> r = pick("Choose an ability of "+h,0,1,l,false,null); return r.isEmpty()?null:r.get(0); }
+    public Map<CardView,Integer> assignCombatDamage(CardView a, List<CardView> b, int dmg, GameEntityView def, boolean ov, boolean skip) {
+      Map<CardView,Integer> r = new LinkedHashMap<>(); int left=dmg; for (CardView c : b) { int l=Math.min(left,Math.max(0,c.getLethalDamage())); r.put(c,l); left-=l; }
+      if (left>0) { if (def!=null) r.put(null,left); else r.merge(b.get(b.size()-1),left,Integer::sum); } note("Combat damage was assigned automatically (lethal to each blocker in order)."); return r; }
+    public Map<Object,Integer> assignGenericAmount(CardView src, Map<Object,Integer> t, int amount, boolean one, String label) {
+      Map<Object,Integer> r = new LinkedHashMap<>(); List<Object> ks = new ArrayList<>(t.keySet()); int left=amount;
+      for (int i=0;i<ks.size();i++) { if (i==ks.size()-1) { r.put(ks.get(i),left); break; } int rest = one ? ks.size()-1-i : 0; Integer v = getInteger("Distribute "+amount+" "+label+": how many to "+str(ks.get(i))+" ("+left+" left)", one?1:0, left-rest, false); r.put(ks.get(i),v); left-=v; } return r; }
+    public void message(String m, String t) { note(m); } public void showErrorDialog(String m, String t) { note("ERROR: "+m); }
+    public boolean showConfirmDialog(String m, String t, String y, String n, boolean d) { return yes(m,y,n); }
+    public int showOptionDialog(String m, String t, FSkinProp i, List<String> o, int d) { Ask a=new Ask(); a.msg=clean(t+": "+m); a.min=a.max=1; a.opts=o; return ask(a).get(0); }
+    public String showInputDialog(String m, String t, FSkinProp i, String init, List<String> o, boolean num) {
+      if (o!=null && !o.isEmpty()) return o.get(showOptionDialog(m,t,i,o,0)); Ask a=new Ask(); a.msg=clean(m); a.opts=List.of(); a.text=true; ask(a); return a.textAns==null?init:a.textAns; }
+    public boolean confirm(CardView c, String q, boolean d, List<String> o) { return yes((c==null?"":cv(c)+" - ")+q, o!=null&&o.size()>1?o.get(0):"Yes", o!=null&&o.size()>1?o.get(1):"No"); }
+    public <T> List<T> getChoices(String m, int min, int max, List<T> c, List<T> sel, FSerializableFunction<T,String> d) { return pick(m,min,max,c,false,d); }
+    public Integer getInteger(String m, int min, int max, boolean desc) { if (min>=max) return min; Ask a=new Ask(); a.msg=clean(m); a.min=min; a.max=max; a.integer=true; a.opts=List.of(); return ask(a).get(0); }
+    public Integer getInteger(String m, int min, int max, int cut) { return getInteger(m,min,max,false); }
+    public <T> T one(String m, List<T> c, FSerializableFunction<T,String> d) { List<T> r=pick(m,1,1,c,false,d); return r.isEmpty()?null:r.get(0); }
+    public <T> void reveal(String m, List<T> items) { note("REVEALED to you: "+m+" -> "+(items==null?"":items.stream().map(this::str).collect(Collectors.joining(", ")))); }
+    public <T> List<T> many(String t, String top, int min, int max, List<T> src, List<T> dest, CardView c) { List<T> r = dest==null?new ArrayList<>():new ArrayList<>(dest); r.addAll(pick(t+(top==null?"":" ["+top+"]")+(c==null?"":" (for "+cv(c)+")"),min,max,src,false,null)); return r; }
+    public <T> forge.gui.interfaces.IGuiGame.OrderResult<T> order(String t, String top, int rmin, int rmax, List<T> src, List<T> dest, CardView c, boolean sb, boolean rem) {
+      int n = src==null?0:src.size(); if (rmin==0 && rmax==0 && dest==null && t!=null && t.toLowerCase().matches(".*(exile|graveyard).*")) return new forge.gui.interfaces.IGuiGame.OrderResult<>(new ArrayList<>(src),false); List<T> r = dest==null?new ArrayList<>():new ArrayList<>(dest);
+      r.addAll(pick(t+(top==null?"":" [first in your list = "+top+"]")+(c==null?"":" (for "+cv(c)+")"), rmax<0?0:n-rmax, n-Math.max(0,rmin), src, true, null)); return new forge.gui.interfaces.IGuiGame.OrderResult<>(r,false); }
+    public <T> List<T> insertInList(String t, T n, List<T> old) { int i = old.isEmpty()?0:getInteger(t+": position for "+str(n)+" (0=first) among "+old.stream().map(this::str).collect(Collectors.joining(", ")),0,old.size(),false); List<T> r=new ArrayList<>(old); r.add(i,n); return r; }
+    public List<PaperCard> sideboard(CardPool s, CardPool m, String g) { return null; }
+    public GameEntityView chooseSingleEntityForEffect(String t, List<? extends GameEntityView> o, DelayedReveal dr, boolean opt) { List<GameEntityView> r=chooseEntitiesForEffect(t,o,opt?0:1,1,dr); return r.isEmpty()?null:r.get(0); }
+    public List<GameEntityView> chooseEntitiesForEffect(String t, List<? extends GameEntityView> o, int min, int max, DelayedReveal dr) { return pick(t,min,max,new ArrayList<GameEntityView>(o),false,null); }
+    public List<CardView> manipulateCardList(String t, Iterable<CardView> cards, Iterable<CardView> man, ZoneType z) {
+      List<CardView> m = new ArrayList<>(); man.forEach(m::add); List<CardView> rest = new ArrayList<>(); cards.forEach(x->{ if(!m.contains(x)) rest.add(x); });
+      List<CardView> top = pick(t+": list the cards to keep on TOP in order (first = top); the others go to "+z,0,m.size(),m,true,null); List<CardView> r=new ArrayList<>(top); r.addAll(rest); for (CardView x:m) if(!top.contains(x)) r.add(x); return r; }
+    public void setCard(CardView c) {} public void setPlayerAvatar(LobbyPlayer p, IHasIcon i) {}
+    public boolean isUiSetToSkipPhase(PlayerView p, PhaseType ph) { return false; } public boolean canPickStackTargets() { return true; }
+    public void showRevealedCards(Iterable<CardView> c) { }
+
+    // ---- what this player may see ----
+    boolean sees(Card c) { return c.getView().canBeShownTo(me.getView()); }
+    String nm(Card c) { return sees(c) || !c.isFaceDown() && c.isInZone(ZoneType.Battlefield) ? c.getName() : "(hidden)"; }
+    String brief(Card c) {
+      StringBuilder s = new StringBuilder(nm(c)).append("#").append(c.getId());
+      if (c.isInZone(ZoneType.Battlefield)) {
+        if (c.isCreature()) s.append(" ").append(c.getNetPower()).append("/").append(c.getNetToughness());
+        List<String> f = new ArrayList<>(); if (c.isTapped()) f.add("T"); if (c.isCreature() && c.isSick()) f.add("sick"); if (c.isToken()) f.add("token"); if (c.getDamage()>0) f.add("dmg"+c.getDamage());
+        if (c.isCloned()) f.add("copy"); c.getCounters().entrySet().forEach(e->{ if (e.getCount()>0) f.add(e.getCount()+" "+((CounterType)e.getElement()).getName()); }); if (c.getAttachedTo()!=null) f.add("on #"+c.getAttachedTo().getId()); if (c.isPhasedOut()) f.add("phased out");
+        if (c.getChosenColors()!=null && c.getChosenColors().iterator().hasNext()) f.add("chosen "+c.getChosenColors()); if (c.getOwner()!=c.getController()) f.add("owner P"+pi(c.getOwner()));
+        if (!f.isEmpty()) s.append("[").append(String.join(",",f)).append("]"); }
+      return s.toString(); }
+    int pi(Player p) { return game.getRegisteredPlayers().indexOf(p); }
+    String text(Card c) { StringBuilder s=new StringBuilder(); String mc=c.getManaCost()==null||c.getManaCost().isNoCost()?"":" "+c.getManaCost(); s.append(c.getName()).append(mc).append(" | ").append(c.getType()); if (c.isCreature()) s.append(" ").append(c.getNetPower()).append("/").append(c.getNetToughness());
+      String o = c.getRules()==null?"":clean(c.getRules().getOracleText()); return s.append(" | ").append(o).toString(); }
+    void learn(Collection<Card> cs, StringBuilder b) { for (Card c : cs) if ((sees(c)) && !c.isToken() && !c.isBasicLand() && seenText.add(c.getName())) b.append("  ").append(text(c)).append("\n"); }
+    String board() {
+      StringBuilder s = new StringBuilder(); PhaseHandler ph = game.getPhaseHandler();
+      s.append("TURN ").append(ph.getTurn()).append(" - active: P").append(pi(ph.getPlayerTurn())).append(" - ").append(ph.getPhase()==null?"pregame":ph.getPhase().nameForUi).append("\n");
+      for (Player p : game.getRegisteredPlayers()) {
+        s.append("P").append(pi(p)).append(p==me?" (YOU) ":" ").append(p.getName()); if (!p.isInGame()) { s.append(" - OUT\n"); continue; }
+        s.append(" | life ").append(p.getLife()).append(" | hand ").append(p.getCardsIn(ZoneType.Hand).size()).append(" | library ").append(p.getCardsIn(ZoneType.Library).size());
+        if (p.getManaPool().totalMana()>0) s.append(" | floating ").append(pool(p));
+        for (Card c : p.getCardsIn(ZoneType.Command)) if (c.isCommander()) s.append(" | command zone: ").append(c.getName()).append("#").append(c.getId()).append(p.getCommanderCast(c)>0?" (tax "+2*p.getCommanderCast(c)+")":"");
+        for (Map.Entry<Card,Integer> e : p.getCommanderDamage()) if (e.getValue()>0) s.append(" | cmdr dmg ").append(e.getValue()).append(" from ").append(e.getKey().getName());
+        s.append("\n"); List<Card> bf = new ArrayList<>(); p.getCardsIn(ZoneType.Battlefield).forEach(bf::add);
+        String l = bf.stream().filter(Card::isLand).map(this::brief).collect(Collectors.joining(", ")), nl = bf.stream().filter(c->!c.isLand()).map(this::brief).collect(Collectors.joining(", "));
+        if (!nl.isEmpty()) s.append("   board: ").append(nl).append("\n"); if (!l.isEmpty()) s.append("   lands: ").append(l).append("\n");
+        String gy = names(p,ZoneType.Graveyard), ex = names(p,ZoneType.Exile); if (!gy.isEmpty()) s.append("   graveyard: ").append(gy).append("\n"); if (!ex.isEmpty()) s.append("   exile: ").append(ex).append("\n");
+        if (!p.getCardsIn(ZoneType.Library).isEmpty() && sees(p.getCardsIn(ZoneType.Library).get(0))) s.append("   library top (visible to you): ").append(p.getCardsIn(ZoneType.Library).get(0).getName()).append("\n");
+        if (p!=me) { String h = StreamSupport.stream(p.getCardsIn(ZoneType.Hand).spliterator(),false).filter(this::sees).map(this::brief).collect(Collectors.joining(", ")); if (!h.isEmpty()) s.append("   hand cards you can see: ").append(h).append("\n"); }
+      }
+      if (!game.getStack().isEmpty()) { s.append("STACK (top first):\n"); for (SpellAbilityStackInstance si : game.getStack()) s.append("   s").append(si.getId()).append(" [P").append(pi(si.getActivatingPlayer())).append("] ").append(clean(si.getStackDescription())).append("\n"); }
+      Combat cb = game.getCombat(); if (cb!=null && !cb.getAttackers().isEmpty()) { s.append("COMBAT: "); for (Card a : cb.getAttackers()) s.append(brief(a)).append(" -> ").append(cb.getDefenderByAttacker(a)).append(cb.getBlockers(a).isEmpty()?"":" blocked by "+cb.getBlockers(a)).append("; "); s.append("\n"); }
+      s.append("YOUR HAND: ").append(StreamSupport.stream(me.getCardsIn(ZoneType.Hand).spliterator(),false).map(c->c.getName()+"#"+c.getId()+(c.isLand()?"":" "+c.getManaCost())).collect(Collectors.joining(", "))).append("\n");
+      return s.toString(); }
+    String names(Player p, ZoneType z) { return StreamSupport.stream(p.getCardsIn(z).spliterator(),false).map(c->nm(c)+"#"+c.getId()).collect(Collectors.joining(", ")); }
+    String pool(Player p) { StringBuilder s=new StringBuilder(); for (byte c : ManaAtom.MANATYPES) { int n=p.getManaPool().getAmountOfColor(c); if (n>0) s.append(n).append(MagicColor.toShortString(c)).append(" "); } return s.toString().trim(); }
+
+    // ---- actions ----
+    List<SpellAbility> all(Card c) { return c.getAllPossibleAbilities(me,true); }
+    List<Card> actionCards() { LinkedHashSet<Card> r=new LinkedHashSet<>(); for (ZoneType z : new ZoneType[]{ZoneType.Hand,ZoneType.Command,ZoneType.Battlefield,ZoneType.Flashback}) for (Card c : me.getCardsIn(z)) r.add(c);
+      for (Player p : game.getPlayers()) if (p!=me) for (Card c : p.getCardsIn(ZoneType.Battlefield)) r.add(c); for (Player p : game.getPlayers()) { for (Card c : p.getCardsIn(ZoneType.Exile)) r.add(c); for (Card c : p.getCardsIn(ZoneType.Graveyard)) r.add(c); if (p==me && !p.getCardsIn(ZoneType.Library).isEmpty()) r.add(p.getCardsIn(ZoneType.Library).get(0)); } return new ArrayList<>(r); }
+    boolean affordable(SpellAbility sa) { boolean[] r={true}; try { me.runWithController(() -> { r[0] = (sa.getPayCosts()==null || !sa.getPayCosts().hasManaCost() || ComputerUtilMana.canPayManaCost(sa,me,0,false)) && ComputerUtilAbility.isFullyTargetable(sa); }, new PlayerControllerAi(game,me,me.getOriginalLobbyPlayer())); } catch (RuntimeException e) { } return r[0]; }
+    record Act(String tok, SpellAbility sa, boolean mana, boolean can) {}
+    List<Act> acts() { List<Act> r = new ArrayList<>(); for (Card c : actionCards()) { int k=0, mk=0; List<SpellAbility> l; try { l = all(c); } catch (RuntimeException e) { continue; } for (SpellAbility sa : l) { boolean m = sa.isManaAbility(); r.add(new Act("#"+c.getId()+"."+(m?"m"+(mk++):""+(k++)),sa,m,m||affordable(sa))); } } return r; }
+    static String costOf(SpellAbility sa) { return sa.getPayCosts()==null?"":clean(sa.getPayCosts().toSimpleString()).replace("CARDNAME","this").replace("NICKNAME","this"); }
+    String key(SpellAbilityStackInstance si) { return si.getActivatingPlayer().getName()+"|"+(si.isSpell()?"spell":si.isTrigger()?"trigger":"ability")+"|"+si.getSourceCard().getName(); }
+    int oppStackMax() { int m=0; for (SpellAbilityStackInstance si : game.getStack()) if (si.getActivatingPlayer()!=me) m=Math.max(m,si.getId()); return m; }
+
+    /** Null if this priority should be passed without asking; otherwise the actions on offer. */
+    List<Act> priorityActions() {
+      PhaseHandler ph=game.getPhaseHandler(); int turn=ph.getTurn(); if (ignoredTurn!=turn) { ignored.clear(); ignoredTurn=turn; } boolean mine = ph.getPlayerTurn()==me, empty = game.getStack().isEmpty();
+      if (mode.equals("yield") && mine && empty && ph.getPhase()==PhaseType.MAIN1 && modePhase!=null && modePhase.isBefore(PhaseType.MAIN1)) mode=""; if (mode.equals("yield") && modeTurn!=turn || mode.equals("resolve") && empty) mode="";
+      if (mode.equals("yield") && (empty || oppStackMax()<=stackMark)) return null;
+      if (mode.equals("resolve") && oppStackMax()<=stackMark) return null;
+      if (!empty && ignored.contains(key(game.getStack().peek()))) return null;
+      if (empty) { PhaseType p=ph.getPhase(); if (mine) { if (p!=PhaseType.UPKEEP && p!=PhaseType.MAIN1 && p!=PhaseType.MAIN2 && p!=PhaseType.END_OF_TURN && p!=PhaseType.COMBAT_DECLARE_BLOCKERS) return null; } else if (p!=PhaseType.UPKEEP && p!=PhaseType.END_OF_TURN && !(p==PhaseType.COMBAT_DECLARE_ATTACKERS && attacked())) return null; }
+      List<Act> a = acts(); boolean main = mine && empty && ph.getPhase()==PhaseType.MAIN1;
+      boolean any = a.stream().anyMatch(x -> !x.mana && (main || x.can));
+      if (!any) return null; mode=""; return a; }
+    boolean attacked() { Combat c=game.getCombat(); if (c==null) return false; for (Card a : c.getAttackers()) if (c.getDefenderPlayerByAttacker(a)==me) return true; return false; }
+
+    // ---- rendering ----
+    String render(Input in, List<Act> acts) {
+      StringBuilder s = new StringBuilder(); List<GameLogEntry> le = game.getGameLog().getAllEntries(); List<GameLogEntry> l = new ArrayList<>(le); Collections.sort(l,(x,y)->0);
+      int n=l.size(); if (n>logSeen) { StringBuilder e=new StringBuilder(); for (GameLogEntry g : chron(l).subList(Math.min(logSeen,n),n)) if (g.type()!=GameLogEntryType.PHASE && g.type()!=GameLogEntryType.MANA) e.append("  ").append(clean(g.message())).append("\n"); if (e.length()>0) s.append("SINCE YOUR LAST DECISION:\n").append(e.length()>6000?"  ...\n"+e.substring(e.length()-6000):e); logSeen=n; }
+      synchronized (notes) { for (String x : notes) s.append("NOTE: ").append(x).append("\n"); notes.clear(); }
+      Ask a = ask; boolean paying = a==null && in instanceof InputPayMana;
+      if (!paying) { String b=board(); if (!b.equals(lastBoard)) { s.append(boardDiff(b)); lastBoard=b; }
+        StringBuilder t=new StringBuilder(); List<Card> cs=new ArrayList<>(); me.getCardsIn(ZoneType.Hand).forEach(cs::add); for (Player p:game.getRegisteredPlayers()) { p.getCardsIn(ZoneType.Command).forEach(c->{ if (c.isCommander()) cs.add(c); }); p.getCardsIn(ZoneType.Battlefield).forEach(cs::add);} for (SpellAbilityStackInstance si:game.getStack()) cs.add(si.getSourceCard()); learn(cs,t); if (t.length()>0) s.append("CARD TEXT (first time seen):\n").append(t); }
+      if (err!=null) { s.append("!! ").append(err).append("\n"); err=null; }
+      s.append("--- DECISION ").append(++decisionNo).append(" ---\n");
+      if (a!=null) { s.append(a.msg).append("\n");
+        if (a.integer) s.append("Answer with one whole number from ").append(a.min).append(" to ").append(a.max).append(".\n"); else if (a.text) s.append("Answer with =your text\n");
+        else { if (a.opts.size()>25 && a.opts.size()<=130) { for (int i=0;i<a.opts.size();i++) s.append(i==0?"  ":"; ").append(i).append(" ").append(a.opts.get(i).replaceAll(" #\\d+( \\(.*\\))?$","")); s.append("\n"); } else if (a.opts.size()<=25) for (int i=0;i<a.opts.size();i++) s.append("  ").append(i).append(": ").append(a.opts.get(i)).append("\n"); else s.append("  (").append(a.opts.size()).append(" options, too many to list: answer '=Exact Name')\n");
+          s.append(a.max==1?(a.min==0?"Answer with one number, or none.\n":"Answer with one number.\n"):"Answer with "+(a.min==a.max?""+a.min:a.min+" to "+a.max)+" numbers joined by commas, no spaces (e.g. 0,2)"+(a.ordered?"; ORDER MATTERS; ok = keep the order shown":"")+(a.min==0?", or none":"")+".\n"); }
+        return s.toString(); }
+      s.append(in instanceof InputPassPriority?"You have priority.":prompt).append("\n");
+      if (in instanceof InputPassPriority) {
+        for (Act x : acts) if (!x.mana && x.can) s.append("  ").append(x.tok).append("  ").append(label(x.sa)).append("\n");
+        String no = acts.stream().filter(x->!x.mana&&!x.can).map(x->x.tok+" "+x.sa.getHostCard().getName()+" {"+costOf(x.sa)+"}").collect(Collectors.joining("; ")); if (!no.isEmpty()) s.append("  Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): ").append(no).append("\n");
+        String m = acts.stream().filter(x->x.mana).map(x->x.tok+" "+x.sa.getHostCard().getName()+" ("+shortMana(x.sa)+")").collect(Collectors.joining("; ")); if (!m.isEmpty()) s.append("  Mana abilities (usually not needed; costs are paid after you choose a spell): ").append(m).append("\n");
+        s.append("  pass = pass priority once").append(game.getStack().isEmpty()?" (moves to the next step)":" (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source").append(" | yield = pass for the rest of this turn (never skips your own main phase from upkeep) unless an opponent adds to the stack\n");
+      } else if (in instanceof InputPayMana pm) {
+        s.append("  Floating: ").append(me.getManaPool().totalMana()>0?pool(me)+" (spend with w u b r g c)":"none").append("\n  Sources: "); List<String> src=new ArrayList<>();
+        for (Card c : payCards()) { List<SpellAbility> ma=InputPayMana.getAllManaAbilities(c,me); for (int i=0;i<ma.size();i++) src.add((ma.size()==1?"#"+c.getId():"#"+c.getId()+".m"+i)+" "+c.getName()+" ("+shortMana(ma.get(i))+")"); } s.append(String.join("; ",src)).append("\n");
+        if (okE) { Set<String> auto=new LinkedHashSet<>(); for (CardView v : getSelection().actionable()) if (getActionableStrength(v)>1) auto.add(v.getCurrentState().getName()+"#"+v.getId()); s.append("  ok = pay automatically").append(auto.isEmpty()?"":" using "+auto).append("\n"); } if (caE) s.append("  cancel = take it back\n");
+      } else {
+        Selection sel=getSelection(); Set<String> seen=new LinkedHashSet<>(); for (CardView c : sel.cards()) seen.add("#"+c.getId()+" "+cv(c)); for (TrackableObject o : sel.targets()) if (o instanceof PlayerView p) seen.add("p"+pidx(p)+" "+p.getName()); else if (o instanceof StackItemView v) seen.add("s"+v.getId()+" "+clean(v.getText()));
+        if (in instanceof InputLondonMulligan) me.getCardsIn(ZoneType.Hand).forEach(c->seen.add("#"+c.getId()+" "+c.getName()));
+        if (in instanceof InputAttack) { for (GameEntity g : game.getCombat().getDefenders()) seen.add(g instanceof Player p ? "p"+pi(p)+" attack "+p.getName()+" with the creatures you name next" : "#"+g.getId()+" attack "+g.getName()+" with the creatures you name next"); for (CardView c : sel.actionable()) seen.add("#"+c.getId()+" declare "+c.getCurrentState().getName()+" as attacker"); }
+        if (in instanceof InputBlock) { for (Card c : game.getCombat().getAttackers()) seen.add("#"+c.getId()+" choose attacker "+c.getName()+" to block"); for (CardView c : sel.actionable()) seen.add("#"+c.getId()+" block with "+c.getCurrentState().getName()); }
+        if (!(in instanceof InputLondonMulligan||in instanceof InputAttack||in instanceof InputBlock)) for (CardView c : sel.actionable()) seen.add("#"+c.getId()+" "+cv(c));
+        for (String x : seen) s.append("  ").append(x).append("\n"); if (!sel.chosen().isEmpty()) s.append("  chosen so far: ").append(sel.chosen().stream().map(o->o instanceof CardView c?cv(c):clean(o)).collect(Collectors.joining(", "))).append("\n");
+        if (okE) s.append("  ok = ").append(in instanceof InputAttack?"finish declaring attackers (attack with nothing if none declared)":in instanceof InputBlock?"finish declaring blockers":okL).append("\n"); if (caE && !(in instanceof InputAttack)) s.append("  cancel = ").append(caL).append("\n"); }
+      return s.toString(); }
+    int fullAt=-99;
+    static List<String> blocks(String b) { List<String> r=new ArrayList<>(); StringBuilder c=new StringBuilder(); for (String l : b.split("\n")) { if (!l.startsWith("   ") && c.length()>0) { r.add(c.toString()); c.setLength(0); } c.append(l).append("\n"); } r.add(c.toString()); return r; }
+    String boardDiff(String b) { int t=game.getPhaseHandler().getTurn(); if (lastBoard.isEmpty() || t!=fullAt) { fullAt=t; return "--- TABLE ---\n"+b; }
+      Set<String> old=new HashSet<>(blocks(lastBoard)); StringBuilder s=new StringBuilder("--- TABLE (changed parts only) ---\n"); int same=0; for (String x : blocks(b)) if (old.contains(x) && !x.startsWith("TURN") && !x.startsWith("STACK")) same++; else s.append(x); return s.toString(); }
+    static List<GameLogEntry> chron(List<GameLogEntry> l) { return l; }
+    int pidx(PlayerView p) { for (Player q : game.getRegisteredPlayers()) if (q.getId()==p.getId()) return pi(q); return -1; }
+    Collection<Card> payCards() { LinkedHashSet<Card> r=new LinkedHashSet<>(); for (ZoneType z : new ZoneType[]{ZoneType.Battlefield,ZoneType.Hand,ZoneType.Graveyard,ZoneType.Exile}) me.getCardsIn(z).forEach(r::add); return r; }
+    static String shortMana(SpellAbility sa) { String c=costOf(sa); String p=sa.getAllManaParts().stream().map(m->{ try { return m.isAnyMana()?"any color":m.getOrigProduced(); } catch (RuntimeException e) { return "mana"; } }).collect(Collectors.joining("+")); String n = sa.hasParam("Amount")?"x"+sa.getParam("Amount"):""; return (c.equals("Tap")||c.isEmpty()?"":c+": ")+p+n; }
+    String label(SpellAbility sa) { Card h=sa.getHostCard(); String where = h.isInZone(ZoneType.Hand)||h.isInZone(ZoneType.Battlefield)?"":" [from "+(h.getZone()==null?"?":h.getZone().getZoneType())+"]"; if (sa.isLandAbility()) return "Play land "+h.getName()+where; String d=clean(sa.toString()); if (d.length()>260) d=d.substring(0,260)+"..."; return (sa.isSpell()?"Cast ":"Activate ")+h.getName()+where+" {cost: "+costOf(sa)+"}"+(sa.isSpell()&&sa.isBasicSpell()?"":" - "+d); }
+
+    // ---- executing one token; returns an error or null ----
+    void onEdt(Runnable r) { CompletableFuture<Void> f=new CompletableFuture<>(); edt=f; FThreads.invokeInEdtLater(()->{ try { r.run(); } catch (Throwable t) { t.printStackTrace(); err="Engine error: "+t; } finally { f.complete(null); } }); }
+    String exec(Input in, List<Act> acts, String t) {
+      Ask a=ask;
+      if (a!=null) {
+        if (a.text) { a.textAns=t.startsWith("=")?t.substring(1):t; a.ans.complete(List.of()); return null; }
+        List<Integer> r=new ArrayList<>(); try {
+          if (t.equalsIgnoreCase("none")) { } else if (t.equals("ok") && a.ordered) { for (int i=0;i<Math.max(a.min,1)&&i<a.opts.size();i++) r.add(i); }
+          else if (t.startsWith("=")) { String w=t.substring(1).trim(); int f=-1; for (int i=0;i<a.opts.size();i++) if (a.opts.get(i).equalsIgnoreCase(w) || a.opts.get(i).toLowerCase().startsWith(w.toLowerCase()+" #")) f=i; if (f<0) return "No option is named '"+w+"'."; r.add(f); }
+          else if ((t.equals("yes")||t.equals("ok")) && a.opts.size()==2) r.add(0); else if ((t.equals("no")||t.equals("cancel")) && a.opts.size()==2) r.add(1);
+          else for (String x : t.split(",")) r.add(Integer.parseInt(x.trim())); } catch (NumberFormatException e) { return "This decision needs numbers, not '"+t+"'."; }
+        if (a.integer) { if (r.size()!=1||r.get(0)<a.min||r.get(0)>a.max) return "Give one number from "+a.min+" to "+a.max+"."; }
+        else if (r.size()<a.min||r.size()>a.max||new HashSet<>(r).size()!=r.size()||r.stream().anyMatch(i->i<0||i>=a.opts.size())) return "Pick "+a.min+" to "+a.max+" different options from the list.";
+        a.ans.complete(r); return null; }
+      if (in instanceof InputPassPriority pp) {
+        SpellAbilityStackInstance top = game.getStack().isEmpty()?null:game.getStack().peek();
+        if (top==null && (t.equals("resolve")||t.equals("ignore"))) return seqLen>1 ? null : "The stack is already empty. Use pass or yield to move on.";
+        if (top==null && seqLen>1 && (t.equals("pass")||t.equals("ok"))) return "Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that.";
+        switch (t) { case "pass": case "ok": break; case "resolve": mode="resolve"; stackMark=oppStackMax(); break; case "yield": mode="yield"; modePhase=game.getPhaseHandler().getPhase(); modeTurn=game.getPhaseHandler().getTurn(); stackMark=oppStackMax(); break; case "ignore": if (top!=null) ignored.add(key(top)); break;
+          default: List<Act> m=acts.stream().filter(x->x.tok.equals(t)||x.tok.startsWith(t+".")).toList(); if (m.size()>1) { List<Act> nm=m.stream().filter(x->!x.mana).toList(); if (nm.size()==1) m=nm; } if (m.isEmpty()) return "'"+t+"' is not an available action now."; if (m.size()>1) return t+" has several abilities: use "+m.stream().map(Act::tok).collect(Collectors.joining(" or "))+".";
+            SpellAbility sa=m.get(0).sa; onEdt(()->pp.selectAbility(sa)); return null; }
+        onEdt(pp::passPriority); return null; }
+      if (t.equals("ok")||t.equals("yes")||t.equals("auto")) { if (!okE) return "'ok' is not available now."; onEdt(in::selectButtonOK); return null; }
+      if (t.equals("cancel")||t.equals("no")) { if (!caE) return "'cancel' is not available now."; onEdt(in::selectButtonCancel); return null; }
+      if (in instanceof InputPayMana pm) {
+        if (t.length()==1 && "wubrgc".contains(t)) { byte c=t.equals("c")?(byte)ManaAtom.COLORLESS:MagicColor.fromName(t); if (me.getManaPool().getAmountOfColor(c)==0) return "No "+t+" mana is floating."; onEdt(()->pm.useManaFromPool(c)); return null; }
+        for (Card c : payCards()) { List<SpellAbility> ma=InputPayMana.getAllManaAbilities(c,me); for (int i=0;i<ma.size();i++) if (t.equals("#"+c.getId()+".m"+i)||ma.size()==1&&t.equals("#"+c.getId())) { SpellAbility sa=ma.get(i); onEdt(()->{ if (!pm.selectAbility(sa)) err=c.getName()+" cannot pay for this cost."; }); return null; } }
+        return "'"+t+"' is not a usable mana source. Use one of the listed codes, such as #12 or #12.m1."; }
+      try {
+        if (t.matches("p\\d")) { Player p=game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1))); onEdt(()->in.selectPlayer(p,null)); return null; }
+        if (t.matches("s\\d+")) { int id=Integer.parseInt(t.substring(1)); for (SpellAbilityStackInstance si : game.getStack()) if (si.getId()==id) { SpellAbility sa=si.getSpellAbility(); onEdt(()->{ if(!in.selectAbility(sa)) err="That stack item cannot be chosen."; }); return null; } return "No stack item "+t+"."; }
+        if (t.matches("#\\d+")) { int id=Integer.parseInt(t.substring(1)); Card c=null; for (Card x : game.getCardsInGame()) if (x.getId()==id) c=x; if (c==null) c=game.findById(id); if (c==null) return "No card "+t+"."; Card f=c;
+          boolean listed = getSelection().cards().stream().anyMatch(v->v.getId()==id) || getSelection().actionable().stream().anyMatch(v->v.getId()==id) || in instanceof InputAttack || in instanceof InputBlock || in instanceof InputLondonMulligan; if (!listed) return t+" is not one of the choices.";
+          onEdt(()->in.selectCard(f,null,null)); return null; }
+      } catch (RuntimeException e) { return "Could not use '"+t+"': "+e; }
+      return "'"+t+"' is not a valid answer here."; }
+
+    // ---- pump: turns engine prompts into published decisions ----
+    void pump() { while (over==null) { try { step(); } catch (InterruptedException e) { return; } catch (Throwable t) { t.printStackTrace(); log("HARNESS ERROR P"+idx+": "+t); try { Thread.sleep(500); } catch (InterruptedException e) { return; } } } synchronized (mon) { mon.notifyAll(); } }
+    Input settled() throws InterruptedException { if (!edt.isDone()) return null; Input in=pc.getInputQueue().getInput(); if (in==null) return null; if (in instanceof InputPayMana pm && pm.isActivatingManaAbility()) return null;
+      for (int i=0;i<2;i++) { CompletableFuture<Void> f=new CompletableFuture<>(); FThreads.invokeInEdtLater(()->f.complete(null)); while (!f.isDone()) { if (ask!=null) return null; Thread.sleep(1); } Thread.sleep(1); }
+      if (pc.getInputQueue().getInput()!=in || in instanceof InputPayMana pm && pm.isActivatingManaAbility() || ask!=null) return null; return in; }
+    void step() throws InterruptedException {
+      Ask a=ask; Input in=null; List<Act> acts=null;
+      if (a==null) { in=settled(); if (in==null) { Thread.sleep(3); return; } if (in instanceof InputPassPriority pp) { acts=priorityActions(); if (acts==null) { onEdt(pp::passPriority); while(!edt.isDone()) Thread.sleep(1); return; } } }
+      else if (a.ans.isDone()) { Thread.sleep(2); return; }
+      if (!queue.isEmpty() && oppActs.get()!=null && seqMark!=oppCount()) { err="An opponent acted, so the rest of your sequence was dropped: "+String.join(" ",queue); queue.clear(); }
+      if (!queue.isEmpty()) { String t=queue.poll(); String e=exec(in,acts,t); if (e!=null) { err=e+(queue.isEmpty()?"":" Dropped the rest of your sequence: "+String.join(" ",queue)); queue.clear(); } else { waitDone(); if (err!=null) queue.clear(); decisions++; return; } }
+      String txt=render(in,acts); log("P"+idx+" ASKED ("+deckName+")\n"+txt.indent(4));
+      synchronized (mon) { published=txt; publishedAt=System.currentTimeMillis(); mon.notifyAll(); while (queue.isEmpty() && over==null) { mon.wait(1000); if (System.currentTimeMillis()-publishedAt>seatTimeoutMs) { timeouts++; log("P"+idx+" TIMED OUT; harness gave the default answer"); note("You took too long, so the harness answered for you."); queue.add(fallback(in)); } } published=null; seqMark=oppCount(); seqLen=queue.size(); } }
+    String fallback(Input in) { Ask a=ask; if (a!=null) return a.integer?""+a.min:a.text?"=":a.min==0?"none":IntStream.range(0,a.min).mapToObj(String::valueOf).collect(Collectors.joining(",")); return in instanceof InputPassPriority?"yield":okE?"ok":caE?"cancel":getSelection().cards().isEmpty()?"p0":"#"+getSelection().cards().get(0).getId(); }
+    void waitDone() throws InterruptedException { long t=System.currentTimeMillis(); while (!edt.isDone() && ask==null && System.currentTimeMillis()-t<5000) Thread.sleep(1); }
+    final ThreadLocal<Object> oppActs = ThreadLocal.withInitial(Object::new);
+    int oppCount() { int n=0; for (int i=0;i<castBy.length;i++) if (i!=idx) n+=castBy[i]; return n; }
+
+    String await(long ms) throws InterruptedException { long end=System.currentTimeMillis()+ms; synchronized (mon) { while (published==null && over==null) { long w=end-System.currentTimeMillis(); if (w<=0) return "STILL WAITING for other players. Run wait again.\n"; mon.wait(Math.min(w,1000)); } if (over!=null) return "GAME OVER\n"+over+"\n"; return published; } }
+    String act(List<String> toks) throws InterruptedException { synchronized (mon) { if (over!=null) return "GAME OVER\n"+over+"\n"; if (published==null) return "It is not your decision right now. Run wait.\n"; List<String> q=expand(toks); if (q.isEmpty()) return "Give at least one answer.\n"; log("P"+idx+" ANSWERED "+String.join(" ",toks)); published=null; queue.addAll(q); mon.notifyAll(); } Thread.sleep(20); return await(540_000); }
+    static List<String> expand(List<String> t) { List<String> r=new ArrayList<>(); for (int i=0;i<t.size();i++) { if (t.get(i).matches("x\\d+")) { int n=Math.min(200,Integer.parseInt(t.get(i).substring(1))); List<String> rest=t.subList(i+1,t.size()); for (int k=0;k<n;k++) r.addAll(rest); return r; } r.add(t.get(i)); } return r; }
+  }
+  static final int[] castBy = new int[4];
+
+  static class Watcher { @com.google.common.eventbus.Subscribe public void on(GameEventSpellAbilityCast e) { try { SpellAbilityStackInstance si=game.getStack().peek(); if (si!=null) castBy[game.getRegisteredPlayers().indexOf(si.getActivatingPlayer())]++; } catch (RuntimeException x) { } } }
+
+  static Deck deck(Path f) throws IOException { Deck d=new Deck(f.getFileName().toString().replace(".txt","")); DeckSection s=DeckSection.Main; for (String l : Files.readAllLines(f)) { l=l.trim(); if (l.isEmpty()||l.startsWith("#")) continue; if (l.equals("[Commander]")) { s=DeckSection.Commander; continue; } if (l.equals("[Main]")) { s=DeckSection.Main; continue; } int n=Integer.parseInt(l.substring(0,l.indexOf(' '))); PaperCard c=FModel.getMagicDb().getCommonCards().getCard(l.substring(l.indexOf(' ')+1)); if (c==null) throw new IOException("Unknown card "+l); d.getOrCreate(s).add(c,n); } return d; }
+
+  public static void main(String[] a) throws Exception { // port outDir decksDir deck:name:token x4 (seat order)
+    int port=Integer.parseInt(a[0]); out=Path.of(a[1]); Files.createDirectories(out); Path dd=Path.of(a[2]);
+    if (System.getProperty("seatTimeoutMin")!=null) seatTimeoutMs=Long.getLong("seatTimeoutMin")*60_000L; if (System.getProperty("maxTurns")!=null) maxTurns=Integer.getInteger("maxTurns");
+    GuiBase.setInterface(new GuiDesktop());
+    FModel.initialize(null, p->{ p.setPref(FPref.LOAD_CARD_SCRIPTS_LAZILY,true); p.setPref(FPref.UI_LANGUAGE,"en-US"); p.setPref(FPref.UI_ENABLE_SOUNDS,false); p.setPref(FPref.UI_ENABLE_MUSIC,false); p.setPref(FPref.UI_UNDO_MODE,forge.localinstance.properties.ForgeConstants.UNDO_MODE_OFF);
+      p.setPref(FPref.UI_RECORD_REPLAYS,false); p.setPref(FPref.UI_SELECT_FROM_CARD_DISPLAYS,false); p.setPref(FPref.UI_SHOW_ACTIONABLE_HIGHLIGHTS,true); p.setPref(FPref.UI_SHOW_AUTOTAP_PREVIEW,true); p.setPref(FPref.PLAYER_NAME,"table"); return null; });
+    List<RegisteredPlayer> ps=new ArrayList<>(); Map<RegisteredPlayer,forge.gui.interfaces.IGuiGame> guis=new LinkedHashMap<>(); int i=0;
+    for (int k=3;k<a.length;k++) { String[] x=a[k].split(":"); Seat s=new Seat(i++,x[1],x[2]); RegisteredPlayer rp=RegisteredPlayer.forCommander(deck((x[0].startsWith("/")?Path.of(x[0]):dd.resolve(x[0]+".txt")))).setPlayer(new LobbyPlayerHuman(x[1])); ps.add(rp); guis.put(rp,s); SEATS.put(x[2],s); }
+    HostedMatch hm=new HostedMatch(); GameRules r=new GameRules(GameType.Commander); r.setGamesPerMatch(1); r.setManaBurn(false); r.setAppliedVariants(EnumSet.of(GameType.Commander));
+    CountDownLatch done=new CountDownLatch(1); hm.setEndGameHook(done::countDown);
+    HttpServer h=HttpServer.create(new InetSocketAddress("127.0.0.1",port),0); h.setExecutor(Executors.newCachedThreadPool()); h.createContext("/",MtgTable::http); h.start();
+    FThreads.invokeInEdtLater(()->{ hm.startMatch(r,EnumSet.of(GameType.Commander),ps,guis,null); game=hm.getGame(); game.subscribeToEvents(new Watcher()); for (Seat s : SEATS.values()) { Thread t=new Thread(s::pump,"seat"+s.idx); t.setDaemon(true); t.start(); } }); System.out.println("table open");
+    while (!done.await(2,TimeUnit.SECONDS)) if (game!=null && game.getPhaseHandler().getTurn()>maxTurns) { over="Turn limit reached: draw."; break; }
+    if (over==null) { GameOutcome o=game.getOutcome(); StringBuilder s=new StringBuilder(); if (o!=null) { s.append(o.isDraw()?"Draw.":"Winner: "+(o.getWinningLobbyPlayer()==null?"?":o.getWinningLobbyPlayer().getName())).append(" Turn ").append(game.getPhaseHandler().getTurn()).append(".\n"); for (String x : o.getOutcomeStrings()) s.append(x).append("\n"); } over=s.toString(); }
+    Files.write(out.resolve("game.log"), game.getGameLog().getAllEntries().stream().map(e->e.type()+": "+clean(e.message())).toList());
+    StringBuilder st=new StringBuilder(over).append("\n"); for (Seat s : SEATS.values()) st.append("P"+s.idx+" "+s.deckName+": decisions "+s.decisionNo+", tokens executed "+s.decisions+", timeouts "+s.timeouts+"\n"); Files.writeString(out.resolve("result.txt"),st); log("GAME OVER "+st); System.out.println(st);
+    Thread.sleep(Long.getLong("linger",3600_000L)); System.exit(0); }
+
+  static void http(HttpExchange x) throws IOException { String resp; try { String[] p=x.getRequestURI().getPath().split("/"); Seat s=SEATS.get(p[1]); String body=new String(x.getRequestBody().readAllBytes(),StandardCharsets.UTF_8);
+      if (s==null) resp="Unknown token.\n"; else if (over==null && (game==null||s.me==null) && !p[2].equals("card")) { Thread.sleep(3000); resp="STILL WAITING: the table is being set up. Run wait again.\n"; } else resp=switch (p[2]) { case "wait" -> s.await(540_000); case "act" -> s.act(Arrays.stream(body.split("\n")).map(String::trim).filter(t->!t.isEmpty()).toList()); case "table" -> s.published==null?"Not your decision; run wait.\n":s.board();
+        case "card" -> { PaperCard c=FModel.getMagicDb().getCommonCards().getCard(body.trim()); yield c==null?"No such card.\n":c.getName()+" "+c.getRules().getManaCost()+" | "+c.getRules().getType()+" | "+clean(c.getRules().getOracleText())+"\n"; } default -> "Unknown command.\n"; };
+    } catch (Throwable t) { t.printStackTrace(); resp="Server error: "+t+"\n"; } byte[] b=resp.getBytes(StandardCharsets.UTF_8); x.sendResponseHeaders(200,b.length); x.getResponseBody().write(b); x.close(); }
+}

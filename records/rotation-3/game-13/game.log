@@ -1,0 +1,365 @@
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 6 cards.
+MULLIGAN: BlueFarm has mulliganed down to 6 cards.
+MULLIGAN: RogThras has mulliganed down to 5 cards.
+MULLIGAN: BlueFarm has mulliganed down to 5 cards.
+MULLIGAN: BlueFarm has mulliganed down to 4 cards.
+MULLIGAN: RogThras has kept a hand of 5 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 4 cards
+TURN: Turn 1 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogThras played Verdant Catacombs (94)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 2 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Tropical Island (191)
+MANA: Tropical Island (191) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Elvish Mystic
+STACK_RESOLVE: Elvish Mystic - Creature 1 / 1
+STACK_ADD: Kinnan cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 3 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Bloodstained Mire (212)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Bloodstained Mire (212) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (212) - RogSi searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 4 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Polluted Delta (368)
+MANA: Gemstone Caverns (339) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Mana Vault
+STACK_RESOLVE: Mana Vault
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+LIFE: Life: RogThras 40 > 39
+ZONE_CHANGE: Verdant Catacombs (94) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (94) - RogThras searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 5 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Flooded Strand (33)
+LIFE: Life: RogThras 39 > 38
+ZONE_CHANGE: Flooded Strand (33) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Flooded Strand
+STACK_RESOLVE: Flooded Strand (33) - RogThras searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+MANA: Dryad Arbor (22) - {T}: Add {G}.
+MANA: Tropical Island (90) - {T}: Add {G}.
+STACK_ADD: RogThras cast Sylvan Scrying
+STACK_RESOLVE: Sylvan Scrying (85) - RogThras searches their library for a land card, reveals it, puts it into their hand, then shuffles.
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 6 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Otawara, Soaring City (168)
+MANA: Tropical Island (191) - {T}: Add {G}.
+MANA: Otawara, Soaring City (168) - {T}: Add {U}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+ZONE_CHANGE: Lotus Petal (156) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (156) picked {U}
+LAND: Lotus Petal (156) picked {U}
+LAND: Lotus Petal (156) picked {U}
+MANA: Lotus Petal (156) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: Kinnan cast Flesh Duplicate
+EFFECT_REPLACED: You may have Elvish Mystic enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+EFFECT_REPLACED: Vanishing 3 (This permanent enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+STACK_RESOLVE: Flesh Duplicate - Creature 0 / 0
+MANA: Elvish Mystic (128) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Collector Ouphe
+STACK_ADD: RogSi cast Mindbreak Trap targeting [Collector Ouphe - Creature 2 / 2]
+STACK_RESOLVE: Mindbreak Trap (256) - Exile any number of target spells. (Targeting: Collector Ouphe (121))
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 7 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Misty Rainforest (258)
+LIFE: Life: RogSi 39 > 38
+ZONE_CHANGE: Misty Rainforest (258) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (258) - RogSi searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Badlands (208) - {T}: Add {R}.
+ZONE_CHANGE: Rograkh, Son of Rohgahh (303) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Infernal Plunge
+STACK_RESOLVE: Infernal Plunge (248) - RogSi adds {R}{R}{R}.
+MANA: Underground Sea (290) - {T}: Add {B}.
+MANA: Gemstone Caverns (243) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: RogSi cast Ad Nauseam
+LIFE: Life: RogSi 38 > 36
+LIFE: Life: RogSi 36 > 32
+LIFE: Life: RogSi 32 > 31
+LIFE: Life: RogSi 31 > 29
+LIFE: Life: RogSi 29 > 25
+LIFE: Life: RogSi 25 > 24
+LIFE: Life: RogSi 24 > 23
+LIFE: Life: RogSi 23 > 21
+LIFE: Life: RogSi 21 > 19
+LIFE: Life: RogSi 19 > 16
+LIFE: Life: RogSi 16 > 14
+LIFE: Life: RogSi 14 > 11
+LIFE: Life: RogSi 11 > 8
+STACK_RESOLVE: Ad Nauseam (203) - Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Grim Monolith (244).
+DISCARD: RogSi discards Storm-Kiln Artist (285).
+DISCARD: RogSi discards Flooded Strand (237).
+DISCARD: RogSi discards Flash Photography (236).
+DISCARD: RogSi discards Blood Crypt (211).
+DISCARD: RogSi discards Pyroblast (272).
+DISCARD: RogSi discards Mnemonic Betrayal (259).
+DISCARD: RogSi discards Fellwar Stone (232).
+DISCARD: RogSi discards Birgi, God of Storytelling (210).
+DISCARD: RogSi discards Fierce Guardianship (233).
+TURN: Turn 8 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+STACK_ADD: BlueFarm triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: BlueFarm]
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Polluted Delta (368) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (368) - BlueFarm searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (392) - {T}: Add {B}.
+MANA: Gemstone Caverns (339) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+MANA: Mana Vault (352) - {T}: Add {C}{C}{C}.
+STACK_ADD: BlueFarm cast Mnemonic Betrayal
+STACK_RESOLVE: Mnemonic Betrayal (356) - Exile all card from all opponents' graveyards. At the beginning of the next end step, if any of those cards remain exiled, return them to their owner's graveyards. Exile Mnemonic Betrayal (356).
+STACK_ADD: BlueFarm cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+STACK_ADD: BlueFarm cast Grim Monolith
+STACK_RESOLVE: Grim Monolith
+MANA: Grim Monolith (244) - {T}: Add {C}{C}{C}.
+ZONE_CHANGE: Lotus Petal (156) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (156) picked {R}
+LAND: Lotus Petal (156) picked {R}
+LAND: Lotus Petal (156) picked {R}
+MANA: Lotus Petal (156) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: BlueFarm cast Wheel of Fortune
+DISCARD: RogThras discards Sowing Mycospawn (79).
+DISCARD: RogThras discards Rhystic Study (70).
+DISCARD: RogThras discards Mana Confluence (51).
+DISCARD: RogThras discards Enduring Vitality (26).
+DISCARD: RogThras discards Gaea's Cradle (38).
+DISCARD: Kinnan discards Into the Flood Maw (149).
+DISCARD: Kinnan discards Faerie Mastermind (131).
+DISCARD: Kinnan discards Chain of Vapor (114).
+DISCARD: RogSi discards Pact of Negation (268).
+DISCARD: RogSi discards Polluted Delta (271).
+DISCARD: RogSi discards Rain of Filth (274).
+DISCARD: RogSi discards Defense Grid (225).
+DISCARD: RogSi discards Dark Ritual (223).
+DISCARD: RogSi discards Demonic Tutor (228).
+DISCARD: RogSi discards Tainted Pact (288).
+STACK_RESOLVE: Wheel of Fortune (399) - BlueFarm, RogThras, Kinnan and RogSi discard their hands. BlueFarm, RogThras, Kinnan and RogSi each draw seven cards.
+LAND: BlueFarm played Tarnished Citadel (387)
+LAND: Tarnished Citadel (387) picked {B}
+LAND: Tarnished Citadel (387) picked {B}
+LAND: Tarnished Citadel (387) picked {B}
+DAMAGE: Tarnished Citadel (387) deals 3 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 39 > 36
+MANA: Tarnished Citadel (387) - {T}: Add one mana of any color. Tarnished Citadel deals 3 damage to you.
+STACK_ADD: BlueFarm cast Demonic Tutor
+ZONE_CHANGE: Rograkh, Son of Rohgahh (99) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras cast Flare of Duplication targeting [Search your library for a card, put that card into your hand, then shuffle.]
+STACK_ADD: RogThras cast Demonic Tutor
+STACK_RESOLVE: Flare of Duplication (32) - Copy Demonic Tutor (325).
+STACK_RESOLVE: Demonic Tutor (406) - Search your library for a card, put that card into your hand, then shuffle.
+STACK_RESOLVE: Demonic Tutor (325) - Search your library for a card, put that card into your hand, then shuffle.
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond
+DISCARD: BlueFarm discards Underworld Breach (393).
+DISCARD: BlueFarm discards Hexing Squelcher (342).
+DISCARD: BlueFarm discards Tainted Pact (386).
+DISCARD: BlueFarm discards Beseech the Mirror (310).
+DISCARD: BlueFarm discards Mystical Tutor (362).
+ZONE_CHANGE: Lion's Eye Diamond (348) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (348) picked {B}
+LAND: Lion's Eye Diamond (348) picked {B}
+LAND: Lion's Eye Diamond (348) picked {B}
+MANA: Lion's Eye Diamond (348) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Mnemonic Betrayal
+STACK_RESOLVE: Mnemonic Betrayal (259) - Exile all card from all opponents' graveyards. At the beginning of the next end step, if any of those cards remain exiled, return them to their owner's graveyards. Exile Mnemonic Betrayal (259).
+STACK_ADD: BlueFarm cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+ZONE_CHANGE: Lotus Petal (156) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (156) picked {B}
+LAND: Lotus Petal (156) picked {B}
+LAND: Lotus Petal (156) picked {B}
+MANA: Lotus Petal (156) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: BlueFarm cast Rain of Filth
+LIFE: Life: Kinnan 40 > 38
+STACK_ADD: Kinnan cast Mental Misstep targeting [Until end of turn, lands you control gain "Sacrifice this land: Add {B}." by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)]
+STACK_ADD: BlueFarm cast Pact of Negation targeting [Counter target spell with mana value 1.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Pact of Negation (268) - Counter Mental Misstep (160). At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
+STACK_RESOLVE: Rain of Filth (274) - Until end of turn, lands you control gain "Sacrifice this land: Add {B}."
+ZONE_CHANGE: Tarnished Citadel (387) was put into Graveyard from Battlefield.
+MANA: Tarnished Citadel (387) - Sacrifice Tarnished Citadel: Add {B}.
+STACK_ADD: BlueFarm cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (223) - BlueFarm adds {B}{B}{B}.
+STACK_ADD: BlueFarm cast Birgi, God of Storytelling
+STACK_RESOLVE: Birgi, God of Storytelling - Creature 3 / 3
+ZONE_CHANGE: Gemstone Caverns (339) was put into Graveyard from Battlefield.
+MANA: Gemstone Caverns (339) - Sacrifice Gemstone Caverns: Add {B}.
+ZONE_CHANGE: Underground Sea (392) was put into Graveyard from Battlefield.
+MANA: Underground Sea (392) - Sacrifice Underground Sea: Add {B}.
+STACK_ADD: BlueFarm cast Defense Grid
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Defense Grid (225), Activator: BlueFarm, SpellAbility: Defense Grid by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)]
+STACK_RESOLVE: Defense Grid
+STACK_ADD: BlueFarm cast Chain of Vapor targeting [Mana Vault (352)]
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Chain of Vapor (114), Activator: BlueFarm, SpellAbility: Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it) ]
+STACK_RESOLVE: Chain of Vapor (114) - Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. (Targeting: Mana Vault (352))
+STACK_ADD: BlueFarm cast Mana Vault
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Mana Vault (352), Activator: BlueFarm, SpellAbility: Mana Vault]
+STACK_RESOLVE: Mana Vault
+MANA: Mana Vault (352) - {T}: Add {C}{C}{C}.
+STACK_ADD: BlueFarm cast Storm-Kiln Artist
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Storm-Kiln Artist (285), Activator: BlueFarm, SpellAbility: Storm-Kiln Artist - Creature 2 / 2 by Mnemonic Betrayal (356) (may spend mana as though it were mana of any type to cast it)]
+STACK_RESOLVE: Storm-Kiln Artist - Creature 2 / 2
+STACK_ADD: BlueFarm cast Pyroblast
+STACK_ADD: BlueFarm triggered Storm-Kiln Artist
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Pyroblast (272), Activator: BlueFarm, SpellAbility: Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  by Mnemonic Betrayal (356) (may spend mana as though it were mana of any type to cast it) Destroy target permanent if it's blue.]
+STACK_RESOLVE: Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. [Card: Pyroblast (272), Activator: BlueFarm, SpellAbility: Choose one — / • Counter target spell if it's blue. / • Destroy target permanent if it's blue. /  by Mnemonic Betrayal (356) (may spend mana as though it were mana of any type to cast it) Destroy target permanent if it's blue.]
+ZONE_CHANGE: Kinnan, Bonder Prodigy (201) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Pyroblast (272) - Destroy target permanent if it's blue. (Targeting: Kinnan, Bonder Prodigy (201))
+STACK_ADD: BlueFarm cast Into the Flood Maw targeting [Dryad Arbor (22)] []
+STACK_ADD: BlueFarm triggered Storm-Kiln Artist
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Into the Flood Maw (149), Activator: BlueFarm, SpellAbility: Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it) ]
+STACK_RESOLVE: Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. [Card: Into the Flood Maw (149), Activator: BlueFarm, SpellAbility: Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it) ]
+STACK_RESOLVE: Into the Flood Maw (149) - Return Dryad Arbor (22) to its owner's hand.
+ZONE_CHANGE: Treasure Token (409) was put into Graveyard from Battlefield.
+LAND: Treasure Token (409) picked {B}
+LAND: Treasure Token (409) picked {B}
+LAND: Treasure Token (409) picked {B}
+MANA: Treasure Token (409) - {T}, Sacrifice this token: Add one mana of any color.
+STACK_ADD: BlueFarm cast Demonic Tutor
+STACK_ADD: BlueFarm triggered Storm-Kiln Artist
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Demonic Tutor (228), Activator: BlueFarm, SpellAbility: Search your library for a card, put that card into your hand, then shuffle. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)]
+STACK_RESOLVE: Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. [Card: Demonic Tutor (228), Activator: BlueFarm, SpellAbility: Search your library for a card, put that card into your hand, then shuffle. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)]
+STACK_RESOLVE: Demonic Tutor (228) - Search your library for a card, put that card into your hand, then shuffle.
+ZONE_CHANGE: Treasure Token (411) was put into Graveyard from Battlefield.
+LAND: Treasure Token (411) picked {U}
+LAND: Treasure Token (411) picked {U}
+LAND: Treasure Token (411) picked {U}
+MANA: Treasure Token (411) - {T}, Sacrifice this token: Add one mana of any color.
+ZONE_CHANGE: Treasure Token (413) was put into Graveyard from Battlefield.
+LAND: Treasure Token (413) picked {U}
+LAND: Treasure Token (413) picked {U}
+LAND: Treasure Token (413) picked {U}
+MANA: Treasure Token (413) - {T}, Sacrifice this token: Add one mana of any color.
+STACK_ADD: BlueFarm cast Thassa's Oracle
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Thassa's Oracle (389), Activator: BlueFarm, SpellAbility: Thassa's Oracle - Creature 1 / 3]
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: BlueFarm triggered Thassa's Oracle
+STACK_ADD: BlueFarm cast Tainted Pact
+STACK_ADD: BlueFarm triggered Storm-Kiln Artist
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Tainted Pact (288), Activator: BlueFarm, SpellAbility: Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)  ]
+STACK_RESOLVE: Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. [Card: Tainted Pact (288), Activator: BlueFarm, SpellAbility: Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first. by Mnemonic Betrayal (259) (may spend mana as though it were mana of any type to cast it)  ]
+STACK_RESOLVE: Tainted Pact (288) - Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+GAME_OUTCOME: Match Duration 12m : 23s
+GAME_OUTCOME: Turn 4
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogSi has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has won due to effect of 'Thassa's Oracle'
+MATCH_RESULTS: RogThras: 0 Kinnan: 0 RogSi: 0 BlueFarm: 1
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (389)]

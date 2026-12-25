@@ -1,0 +1,1379 @@
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: Yuriko has kept a hand of 7 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Badlands (6)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: RogSi cast Gamble
+LIFE: Life: BlueFarm 40 > 38
+STACK_ADD: BlueFarm cast Mental Misstep targeting [Search your library for a card, put that card into your hand, discard a card at random, then shuffle.  ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Mental Misstep (253) - Counter Gamble (39).
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LIFE: Life: RogThras 40 > 38
+EFFECT_REPLACED: As Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogThras played Breeding Pool (109)
+MANA: Breeding Pool (109) - {T}: Add {G}.
+STACK_ADD: RogThras cast Llanowar Elves
+STACK_RESOLVE: Llanowar Elves - Creature 1 / 1
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Ancient Tomb (205)
+DAMAGE: Ancient Tomb (205) deals 2 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 38 > 36
+MANA: Ancient Tomb (205) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: BlueFarm cast Fellwar Stone
+STACK_RESOLVE: Fellwar Stone
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 4 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Bloodstained Mire (305)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Bloodstained Mire (305) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (305) - Yuriko searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (396) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Faerie Seer
+STACK_RESOLVE: Faerie Seer - Creature 1 / 1
+STACK_ADD: Yuriko triggered Faerie Seer
+STACK_RESOLVE: Yuriko scried 1 card(s) to the top of the library and 1 card(s) to the bottom of the library
+STACK_RESOLVE: When Faerie Seer enters, scry 2. [Zone Changer: Faerie Seer (326)]
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+MANA: Badlands (6) - {T}: Add {B}.
+STACK_ADD: RogSi cast Scheming Symmetry targeting [RogSi, Yuriko]
+STACK_RESOLVE: Scheming Symmetry (77) - Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top. (Targeting: RogSi and Yuriko)
+EFFECT_REPLACED: As Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogSi played Blood Crypt (9)
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 6 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Breeding Pool (109) - {T}: Add {U}.
+MANA: Llanowar Elves (148) - {T}: Add {G}.
+STACK_ADD: RogThras cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+LAND: RogThras played Deserted Temple (122)
+STACK_ADD: RogThras cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+ZONE_CHANGE: Lotus Petal (149) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (149) picked {U}
+LAND: Lotus Petal (149) picked {U}
+LAND: Lotus Petal (149) picked {U}
+MANA: Lotus Petal (149) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogThras cast Mana Vault
+STACK_RESOLVE: Mana Vault
+MANA: Mana Vault (153) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogThras activated Deserted Temple targeting [Breeding Pool (109)]
+STACK_RESOLVE: Deserted Temple (122) - Untap Breeding Pool (109).
+MANA: Breeding Pool (109) - {T}: Add {G}.
+STACK_ADD: RogThras cast Six
+STACK_RESOLVE: Six - Creature 2 / 4
+STACK_ADD: RogThras cast Brain Freeze targeting [RogSi]
+STACK_ADD: RogThras triggered Brain Freeze
+STACK_ADD: RogThras cast Brain Freeze targeting [Yuriko]
+STACK_ADD: RogThras cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogThras cast Brain Freeze targeting [RogThras]
+STACK_ADD: RogThras cast Brain Freeze targeting [RogThras]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (108), Activator: RogThras, SpellAbility: Target player mills three cards.]
+ZONE_CHANGE: RogThras milled Badgermole Cub (103), Gemstone Caverns (141) and Misty Rainforest (158).
+STACK_RESOLVE: Brain Freeze (405) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Deflecting Swat (120), Fierce Guardianship (131) and Otawara, Soaring City (165).
+STACK_RESOLVE: Brain Freeze (406) - RogThras mills three cards.
+ZONE_CHANGE: RogThras milled Sowing Mycospawn (180), Mental Misstep (155) and Louisoix's Sacrifice (150).
+STACK_RESOLVE: Brain Freeze (407) - RogThras mills three cards.
+ZONE_CHANGE: Yuriko milled Thassa's Oracle (393), City of Brass (310) and Splinter, Hamato Yoshi (387).
+STACK_RESOLVE: Brain Freeze (408) - Yuriko mills three cards.
+ZONE_CHANGE: RogSi milled Necropotence (63), Mental Misstep (53) and Defense Grid (23).
+STACK_RESOLVE: Brain Freeze (108) - RogSi mills three cards.
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 7 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Volcanic Island (297)
+DAMAGE: Ancient Tomb (205) deals 2 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 36 > 34
+MANA: Ancient Tomb (205) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+MANA: Volcanic Island (297) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Birgi, God of Storytelling
+STACK_RESOLVE: Birgi, God of Storytelling - Creature 3 / 3
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 8 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LIFE: Life: Yuriko 39 > 36
+EFFECT_REPLACED: As Hydroelectric Laboratory enters, you may pay 3 life. If you don't, it enters tapped.
+LAND: Yuriko played Hydroelectric Laboratory (342)
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Faerie Seer (326) to attack RogSi.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogSi didn't block Faerie Seer (326).
+MANA: Underground Sea (396) - {T}: Add {B}.
+MANA: Hydroelectric Laboratory (342) - {T}: Add {U}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (403) - Put Yuriko, the Tiger's Shadow (403) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (403) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 40 > 39
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: RogSi 39 > 28
+LIFE: Life: RogThras 38 > 27
+LIFE: Life: BlueFarm 34 > 23
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (403), Damaged: RogSi, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Temporal Trespass (392).
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+MANA: Badlands (6) - {T}: Add {B}.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (21) - RogSi adds {B}{B}{B}.
+STACK_ADD: RogSi cast Yawgmoth's Will
+STACK_RESOLVE: Yawgmoth's Will (98) - Until end of turn, you may play lands and cast spells from your graveyard. If a card would be put into your graveyard from anywhere this turn, exile that card instead.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+MANA: Blood Crypt (9) - {T}: Add {B}.
+STACK_ADD: RogSi cast Dark Ritual
+STACK_RESOLVE: Dark Ritual (21) - RogSi adds {B}{B}{B}.
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+STACK_ADD: RogSi cast Necropotence
+STACK_RESOLVE: Necropotence
+LIFE: Life: RogSi 28 > 27
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 27 > 26
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 26 > 25
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 25 > 24
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 24 > 23
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 23 > 22
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 22 > 21
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 21 > 20
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 20 > 19
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 19 > 18
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 18 > 17
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 17 > 16
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 16 > 15
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 15 > 14
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Flusterstorm (36).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Daze (22).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Opposition Agent (64).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Otawara, Soaring City (65).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Marsh Flats (52).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Rite of Flame (75).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Scalding Tarn (76).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Fellwar Stone (30).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Valley Floodcaller (90).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Geist of Saint Thalia (40).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Flash Photography (34).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Deflecting Swat (24).
+EFFECT_REPLACED: If a card would be put into your graveyard from anywhere, exile it instead.
+DISCARD: RogSi discards Arid Mesa (5).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Flusterstorm (36), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Daze (22), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Opposition Agent (64), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Otawara, Soaring City (65), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Marsh Flats (52), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Rite of Flame (75), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Scalding Tarn (76), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Fellwar Stone (30), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Valley Floodcaller (90), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Geist of Saint Thalia (40), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Flash Photography (34), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Deflecting Swat (24), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arid Mesa (5), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 10 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogThras]
+PHASE: RogThras' Draw step
+STACK_ADD: RogThras triggered Mana Vault
+DAMAGE: Mana Vault (153) deals 1 non-combat damage to RogThras.
+LIFE: Life: RogThras 27 > 26
+STACK_RESOLVE: At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you. [Phase: RogThras]
+PHASE: RogThras' Main phase, precombat
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Kinnan, Bonder Prodigy (146) and Six (177) to attack RogSi.
+STACK_ADD: RogThras triggered Six
+ZONE_CHANGE: RogThras milled Lion's Eye Diamond (147), Gamble (140) and Springheart Nantuko (182).
+STACK_RESOLVE: Whenever Six attacks, mill three cards. You may put a land card from among them into your hand. [Attacker: Six (177)]
+PHASE: RogThras' Declare Blockers Step
+COMBAT: RogSi didn't block Kinnan, Bonder Prodigy (146). / RogSi didn't block Six (177).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Kinnan, Bonder Prodigy (146) deals 2 combat damage to RogSi.
+DAMAGE: Six (177) deals 2 combat damage to RogSi.
+LIFE: Life: RogSi 12 > 8
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+MANA: Breeding Pool (109) - {T}: Add {U}.
+MANA: Llanowar Elves (148) - {T}: Add {G}.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+STACK_ADD: RogThras activated Deserted Temple targeting [Breeding Pool (109)]
+STACK_RESOLVE: Deserted Temple (122) - Untap Breeding Pool (109).
+PHASE: RogThras' End step
+MANA: Fellwar Stone (229) - {T}: Add one mana of any color that a land an opponent controls could produce.
+STACK_ADD: BlueFarm cast Mystical Tutor
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Mystical Tutor (261), Activator: BlueFarm, SpellAbility: Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top.]
+STACK_RESOLVE: Mystical Tutor (261) - BlueFarm searches their library for an instant or sorcery card, reveals it, puts it, then shuffles.
+PHASE: RogThras' Cleanup step
+TURN: Turn 11 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+DAMAGE: Ancient Tomb (205) deals 2 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 23 > 21
+MANA: Ancient Tomb (205) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+MANA: Volcanic Island (297) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Hexing Squelcher
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Hexing Squelcher (241), Activator: BlueFarm, SpellAbility: Hexing Squelcher - Creature 2 / 2]
+STACK_RESOLVE: Hexing Squelcher - Creature 2 / 2
+MANA: Fellwar Stone (229) - {T}: Add one mana of any color that a land an opponent controls could produce.
+STACK_ADD: BlueFarm cast Wheel of Fortune
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Wheel of Fortune (298), Activator: BlueFarm, SpellAbility: Each player discards their hand, then draws seven cards. ]
+DISCARD: RogSi discards Storm-Kiln Artist (83).
+DISCARD: RogSi discards Command Tower (18).
+DISCARD: RogSi discards Demonic Tutor (26).
+DISCARD: RogSi discards Culling the Weak (20).
+DISCARD: RogSi discards Mana Vault (51).
+DISCARD: RogSi discards Brain Freeze (12).
+DISCARD: RogSi discards Pact of Negation (66).
+DISCARD: RogThras discards Samut, Hazoret's Champion (172).
+DISCARD: RogThras discards Valley Floodcaller (193).
+DISCARD: BlueFarm discards Esper Sentinel (227).
+DISCARD: BlueFarm discards Mockingbird (256).
+DISCARD: Yuriko discards Fourth Bridge Prowler (337).
+DISCARD: Yuriko discards Demonic Consultation (318).
+DISCARD: Yuriko discards Sink into Stupor (380).
+DISCARD: Yuriko discards Kaito, Bane of Nightmares (348).
+DISCARD: Yuriko discards Ingenious Infiltrator (344).
+DISCARD: Yuriko discards Cursed Totem (315).
+DISCARD: Yuriko discards Faerie Seer (326).
+STACK_RESOLVE: Wheel of Fortune (298) - BlueFarm, Yuriko, RogSi and RogThras discard their hands. BlueFarm, Yuriko, RogSi and RogThras each draw seven cards.
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Storm-Kiln Artist (83), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Command Tower (18), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Demonic Tutor (26), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Culling the Weak (20), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mana Vault (51), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Brain Freeze (12), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pact of Negation (66), Cause: Each player discards their hand, then draws seven cards. ]
+LAND: BlueFarm played Underground Sea (291)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+COMBAT: BlueFarm assigned Birgi, God of Storytelling (210) to attack RogSi.
+PHASE: BlueFarm's Declare Blockers Step
+COMBAT: RogSi assigned Rograkh, Son of Rohgahh (101) to block Birgi, God of Storytelling (210).
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+DAMAGE: Birgi, God of Storytelling (210) deals 3 damage to Rograkh, Son of Rohgahh (101).
+ZONE_CHANGE: Rograkh, Son of Rohgahh (101) was put into Graveyard from Battlefield.
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 12 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+STACK_ADD: Yuriko cast Ornithopter
+STACK_RESOLVE: Ornithopter - Creature 0 / 2
+LAND: Yuriko played Shizo, Death's Storehouse (377)
+STACK_ADD: Yuriko cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: Yuriko triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (309)]
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Yuriko, the Tiger's Shadow (403) to attack RogSi.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: RogSi didn't block Yuriko, the Tiger's Shadow (403).
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (403) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+MANA: Underground Sea (396) - {T}: Add {B}.
+MANA: Hydroelectric Laboratory (342) - {T}: Add {U}.
+MANA: Shizo, Death's Storehouse (377) - {T}: Add {B}.
+MANA: Chrome Mox (309) - {T}: Add one mana of any of the exiled card's colors.
+DISCARD: Yuriko discards Verdant Catacombs (398).
+DISCARD: Yuriko discards Watery Grave (399).
+STACK_ADD: Yuriko cast Insidious Dreams
+STACK_RESOLVE: Insidious Dreams (345) - Yuriko searches their library for up to two cards, reveals them, puts them, then shuffles.
+LIFE: Life: RogSi 7 > -8
+LIFE: Life: RogThras 26 > 11
+LIFE: Life: BlueFarm 21 > 6
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (403), Damaged: RogSi, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 13 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogThras]
+PHASE: RogThras' Draw step
+STACK_ADD: RogThras triggered Mana Vault
+DAMAGE: Mana Vault (153) deals 1 non-combat damage to RogThras.
+LIFE: Life: RogThras 11 > 10
+STACK_RESOLVE: At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you. [Phase: RogThras]
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+MANA: Breeding Pool (109) - {T}: Add {U}.
+STACK_ADD: RogThras cast Expedition Map
+STACK_RESOLVE: Expedition Map
+MANA: Llanowar Elves (148) - {T}: Add {G}.
+ZONE_CHANGE: Expedition Map (129) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Expedition Map
+STACK_RESOLVE: Expedition Map (129) - RogThras searches their library for a land card, reveals it, puts it into their hand, then shuffles.
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras cast Shang-Chi, Master of Kung Fu
+STACK_RESOLVE: Shang-Chi, Master of Kung Fu - Creature 2 / 2
+LAND: RogThras played Gaea's Cradle (139)
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Birds of Paradise
+STACK_RESOLVE: Birds of Paradise - Creature 0 / 1
+LAND: Birds of Paradise (105) picked {U}
+LAND: Birds of Paradise (105) picked {U}
+MANA: Birds of Paradise (105) - {T}: Add one mana of any color.
+STACK_ADD: RogThras cast Cloud of Faeries
+STACK_ADD: RogThras activated Deserted Temple targeting [Gaea's Cradle (139)]
+MANA: Underground Sea (291) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Demonic Consultation
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_ADD: RogThras cast Summoner's Pact
+STACK_RESOLVE: Summoner's Pact (185) - RogThras searches their library for a green creature card you own, reveals it, puts it into their hand, then shuffles. At the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game.
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Demonic Consultation (223), Activator: BlueFarm, SpellAbility: Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.  ]
+STACK_RESOLVE: BlueFarm names Red Elemental Blast (Demonic Consultation (223)).
+STACK_RESOLVE: Demonic Consultation (223) - BlueFarm names a card. BlueFarm exiles the top six cards of their library. BlueFarm exiles cards from their library until they exile a named card. Put that card into their hand and exile all other cards revealed this way.
+STACK_ADD: BlueFarm cast Red Elemental Blast
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+STACK_RESOLVE: Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end. [Card: Red Elemental Blast (271), Activator: BlueFarm, SpellAbility: Choose one — / • Counter target blue spell. / • Destroy target blue permanent. /  Counter target blue spell.]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Red Elemental Blast (271) - Counter target blue spell. (Targeting: Cloud of Faeries (117))
+STACK_RESOLVE: Deserted Temple (122) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+DISCARD: RogThras discards Volcanic Island (197).
+STACK_ADD: RogThras cast Sowing Mycospawn
+STACK_ADD: RogThras triggered Sowing Mycospawn
+STACK_RESOLVE: When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle. [Card: Sowing Mycospawn (180), Activator: RogThras, SpellAbility: Sowing Mycospawn - Creature 3 / 3]
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Birgi, God of Storytelling (210)]
+STACK_ADD: BlueFarm triggered Birgi, God of Storytelling
+LIFE: Life: RogThras 10 > 8
+STACK_RESOLVE: Ward—Pay 2 life. (Whenever this permanent becomes the target of a spell or ability an opponent controls, counter it unless that player pays 2 life.) [Source: Talon Gates of Madara (188), Target: Birgi, God of Storytelling (210)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Birgi, God of Storytelling (210)]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: Sowing Mycospawn - Creature 3 / 3
+STACK_ADD: RogThras cast Formidable Speaker
+STACK_RESOLVE: Formidable Speaker - Creature 2 / 4
+STACK_ADD: RogThras triggered Formidable Speaker
+STACK_RESOLVE: When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle. [Zone Changer: Formidable Speaker (138)]
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Formidable Speaker targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Formidable Speaker (138) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras cast Invasion of Ikoria
+EFFECT_REPLACED: (As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)
+EFFECT_REPLACED: Invasion of Ikoria enters with six defense counters on it.
+STACK_RESOLVE: Invasion of Ikoria (X=2)
+STACK_ADD: RogThras triggered Invasion of Ikoria
+STACK_RESOLVE: When Invasion of Ikoria enters, search your library and/or graveyard for a non-Human creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. [Zone Changer: Invasion of Ikoria (144)]
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Ornithopter (366)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Ornithopter (366)]]) [Zone Changer: Talon Gates of Madara (188)]
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Yuriko, the Tiger's Shadow (403)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Yuriko, the Tiger's Shadow (403)]]) [Zone Changer: Talon Gates of Madara (188)]
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+MANA: Talon Gates of Madara (188) - {T}: Add {C}.
+STACK_ADD: RogThras activated Oboro Breezecaller targeting [Gaea's Cradle (139)]
+STACK_RESOLVE: Oboro Breezecaller (164) - Untap Gaea's Cradle (139).
+MANA: Gaea's Cradle (139) - {T}: Add {G} for each creature you control.
+STACK_ADD: RogThras activated Talon Gates of Madara
+STACK_RESOLVE: Talon Gates of Madara (188) - RogThras puts Talon Gates of Madara (188) from their hand onto the battlefield.
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting []
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[]]) [Zone Changer: Talon Gates of Madara (188)]
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: As Cavern of Souls enters, choose a creature type.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+EFFECT_REPLACED: Shifting Woodland enters tapped unless you control a Forest.
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (202) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+STACK_ADD: RogThras cast Veil of Summer
+STACK_RESOLVE: Veil of Summer (194) - Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. Rograkh, Son of Rohgahh (200), Breeding Pool (109), Llanowar Elves (148), Kinnan, Bonder Prodigy (146), Deserted Temple (122), Mana Vault (153), Six (177), Thrasios, Triton Hero (202), Mox Amber (160), Shang-Chi, Master of Kung Fu (175), Gaea's Cradle (139), Birds of Paradise (105), Sowing Mycospawn (180), Formidable Speaker (138), Invasion of Ikoria (144), Oboro Breezecaller (164), Talon Gates of Madara (188), Boseiju, Who Endures (107), Verdant Catacombs (195), Cavern of Souls (112), Minamo, School at Water's Edge (156), Tropical Island (191), Ancient Tomb (102), Shifting Woodland (176), City of Brass (116), Command Tower (118), Polluted Delta (168) and RogThras gain hexproof black and hexproof blue until end of turn.
+STACK_ADD: RogThras cast Samut, Tyrant of Naktamun
+STACK_RESOLVE: Samut, Tyrant of Naktamun - Creature 2 / 1
+STACK_ADD: RogThras cast Finale of Devastation
+STACK_RESOLVE: Finale of Devastation (132) - RogThras searches their library and/or graveyard for a creature card, puts it onto the battlefield, then shuffles if they searched their library. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn. (X=100)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Rograkh, Son of Rohgahh (200), Six (177), Oboro Breezecaller (164) and Samut, Tyrant of Naktamun (173) to attack BlueFarm. / RogThras assigned Kinnan, Bonder Prodigy (146), Thrasios, Triton Hero (202), Shang-Chi, Master of Kung Fu (175), Sowing Mycospawn (180) and Samut, Hazoret's Champion (172) to attack Yuriko.
+STACK_ADD: RogThras triggered Six
+ZONE_CHANGE: RogThras milled Flare of Duplication (133), Green Sun's Zenith (143) and Scalding Tarn (174).
+STACK_RESOLVE: Whenever Six attacks, mill three cards. You may put a land card from among them into your hand. [Attacker: Six (177)]
+PHASE: RogThras' Declare Blockers Step
+COMBAT: BlueFarm didn't block Rograkh, Son of Rohgahh (200). / BlueFarm didn't block Six (177). / BlueFarm didn't block Oboro Breezecaller (164). / BlueFarm didn't block Samut, Tyrant of Naktamun (173).
+COMBAT: Yuriko didn't block Kinnan, Bonder Prodigy (146). / Yuriko didn't block Thrasios, Triton Hero (202). / Yuriko didn't block Shang-Chi, Master of Kung Fu (175). / Yuriko didn't block Sowing Mycospawn (180). / Yuriko didn't block Samut, Hazoret's Champion (172).
+PHASE: RogThras' First Strike Damage Step
+DAMAGE: Rograkh, Son of Rohgahh (200) deals 100 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 6 > -94
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Kinnan, Bonder Prodigy (146) deals 102 combat damage to Yuriko.
+DAMAGE: Thrasios, Triton Hero (202) deals 101 combat damage to Yuriko.
+DAMAGE: Shang-Chi, Master of Kung Fu (175) deals 102 combat damage to Yuriko.
+DAMAGE: Sowing Mycospawn (180) deals 103 combat damage to Yuriko.
+DAMAGE: Samut, Hazoret's Champion (172) deals 102 combat damage to Yuriko.
+LIFE: Life: Yuriko 36 > -474
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Yuriko has restored control over themself
+GAME_OUTCOME: Match Duration 19m : 48s
+GAME_OUTCOME: Turn 7
+GAME_OUTCOME: RogSi has lost because life total reached 0
+GAME_OUTCOME: RogThras has won because all opponents have lost
+GAME_OUTCOME: BlueFarm has lost because life total reached 0
+GAME_OUTCOME: Yuriko has lost because life total reached 0
+MATCH_RESULTS: RogSi: 0 RogThras: 1 BlueFarm: 0 Yuriko: 0

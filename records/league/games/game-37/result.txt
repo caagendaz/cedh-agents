@@ -1,0 +1,14 @@
+Winner: BlueFarm Turn 17.
+BlueFarm has won because all opponents have lost
+Winota has lost trying to draw cards from empty library
+RogThras has lost trying to draw cards from empty library
+RogSi has lost trying to draw cards from empty library
+OUTCOME P0 BlueFarm: win
+OUTCOME P1 Winota: loss
+OUTCOME P2 RogThras: loss
+OUTCOME P3 RogSi: loss
+
+P0 BlueFarm: decisions 134, tokens executed 358, timeouts 0
+P1 Winota: decisions 51, tokens executed 62, timeouts 0
+P2 RogThras: decisions 71, tokens executed 83, timeouts 0
+P3 RogSi: decisions 62, tokens executed 78, timeouts 0

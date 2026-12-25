@@ -1,0 +1,7 @@
+#!/bin/bash
+# usage: mtg TOKEN wait | act ANSWER... | say "TEXT" [show="Card"] [draw|pact=p1|agree|refuse|nothing|leave] | note REASON | table | card NAME
+T=$1; C=$2; shift 2; P=${MTG_PORT:-8099}; [[ $T == *-2 ]] && P=8100
+if [ "$C" = act ] || [ "$C" = say ]; then B=$(for a in "$@"; do printf '%s\n' "${a//$'\n'/ }"; done); else B="$*"; fi
+# identifies the shell command this runs in, so the table can tell chained answers from ones sent after reading the last reply
+G=$(cut -d" " -f6 /proc/$$/stat); S="$G-$(cut -d' ' -f22 /proc/$G/stat 2>/dev/null)"
+curl -sS -H "X-Shell: $S" --noproxy '*' --max-time 590 --data-binary "$B" "http://127.0.0.1:$P/$T/$C"

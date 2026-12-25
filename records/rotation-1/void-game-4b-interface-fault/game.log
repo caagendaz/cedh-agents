@@ -1,0 +1,418 @@
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+STACK_ADD: RogSi cast Paradise Mantle
+STACK_RESOLVE: Paradise Mantle
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogSi played Scalding Tarn (76)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Scalding Tarn (76) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Scalding Tarn
+STACK_RESOLVE: Scalding Tarn (76) - RogSi searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: RogSi cast Rite of Flame
+STACK_RESOLVE: Rite of Flame (75) - RogSi adds {R}{R}. RogSi adds mana.
+STACK_ADD: RogSi cast Gamble
+DISCARD: RogSi discards Starting Town (82).
+STACK_RESOLVE: Gamble (39) - RogSi searches their library for a card, reveals it, puts it into their hand, then shuffles. RogSi discards a card at random. RogSi shuffles their library.
+STACK_ADD: RogSi activated Paradise Mantle targeting [Rograkh, Son of Rohgahh (101)]
+STACK_RESOLVE: Paradise Mantle (67) - Attach Paradise Mantle (67) to Rograkh, Son of Rohgahh (101).
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 2 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LIFE: Life: Kinnan 40 > 38
+EFFECT_REPLACED: As Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: Kinnan played Breeding Pool (112)
+MANA: Breeding Pool (112) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Birds of Paradise
+STACK_RESOLVE: Birds of Paradise - Creature 0 / 1
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 3 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Windswept Heath (299)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Windswept Heath (299) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Windswept Heath
+STACK_RESOLVE: Windswept Heath (299) - BlueFarm searches their library for a Forest or Plains card, puts it onto the battlefield, then shuffles.
+MANA: Scrubland (277) - {T}: Add {W}.
+STACK_ADD: BlueFarm cast Esper Sentinel
+STACK_RESOLVE: Esper Sentinel - Creature 1 / 1
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 4 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogThras played Talon Gates of Madara (390)
+STACK_ADD: RogThras triggered Talon Gates of Madara targeting [Esper Sentinel (227)]
+STACK_RESOLVE: When Talon Gates of Madara enters, up to one target creature phases out. (Targeting: [[Esper Sentinel (227)]]) [Zone Changer: Talon Gates of Madara (390)]
+MANA: Talon Gates of Madara (390) - {T}: Add {C}.
+STACK_ADD: RogThras cast Mana Vault
+STACK_RESOLVE: Mana Vault
+MANA: Mana Vault (355) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogThras cast Relic of Legends
+STACK_RESOLVE: Relic of Legends
+LAND: Relic of Legends (372) picked {G}
+LAND: Relic of Legends (372) picked {G}
+LAND: Relic of Legends (372) picked {G}
+MANA: Relic of Legends (372) - {T}: Add one mana of any color.
+LAND: Relic of Legends (372) picked {U}
+LAND: Relic of Legends (372) picked {U}
+LAND: Relic of Legends (372) picked {U}
+MANA: Relic of Legends (372) - Tap an untapped untapped legendary creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+LAND: Relic of Legends (372) picked {U}
+LAND: Relic of Legends (372) picked {U}
+LAND: Relic of Legends (372) picked {U}
+MANA: Relic of Legends (372) - Tap an untapped untapped legendary creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Mockingbird
+EFFECT_REPLACED: You may have Birds of Paradise enter the battlefield as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast Birds of Paradise, except it's a Bird in addition to its other types and it has flying.
+STACK_RESOLVE: Mockingbird - Creature 1 / 1 (X=0)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: Rograkh, Son of Rohgahh (101) picked {U}
+LAND: Rograkh, Son of Rohgahh (101) picked {U}
+LAND: Rograkh, Son of Rohgahh (101) picked {U}
+MANA: Rograkh, Son of Rohgahh (101) - {T}: Add one mana of any color.
+STACK_ADD: RogSi cast Mystic Remora
+STACK_RESOLVE: Mystic Remora
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 6 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+MANA: Breeding Pool (112) - {T}: Add {U}.
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+MANA: Birds of Paradise (108) - {T}: Add one mana of any color.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 7 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Arid Mesa (207)
+LIFE: Life: BlueFarm 39 > 38
+ZONE_CHANGE: Arid Mesa (207) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Arid Mesa
+STACK_RESOLVE: Arid Mesa (207) - BlueFarm searches their library for a Mountain or Plains card, puts it onto the battlefield, then shuffles.
+MANA: Scrubland (277) - {T}: Add {W}.
+MANA: Badlands (208) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Lotho, Corrupt Shirriff
+STACK_RESOLVE: Lotho, Corrupt Shirriff - Creature 2 / 1
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+COMBAT: BlueFarm assigned Esper Sentinel (227) to attack RogSi.
+PHASE: BlueFarm's Declare Blockers Step
+COMBAT: RogSi didn't block Esper Sentinel (227).
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+DAMAGE: Esper Sentinel (227) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 39 > 38
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 8 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogThras]
+PHASE: RogThras' Draw step
+STACK_ADD: RogThras triggered Mana Vault
+DAMAGE: Mana Vault (355) deals 1 non-combat damage to RogThras.
+LIFE: Life: RogThras 40 > 39
+STACK_RESOLVE: At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you. [Phase: RogThras]
+PHASE: RogThras' Main phase, precombat
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+LAND: RogThras played Dryad Arbor (325)
+MANA: Talon Gates of Madara (390) - {T}: Add {C}.
+LAND: Birds of Paradise (361) picked {G}
+LAND: Birds of Paradise (361) picked {G}
+LAND: Birds of Paradise (361) picked {G}
+MANA: Birds of Paradise (361) - {T}: Add one mana of any color.
+DISCARD: RogThras discards Step Through (386).
+STACK_ADD: RogThras activated Step Through
+STACK_RESOLVE: Step Through (386) - RogThras searches their library for a Wizard card, reveals it, puts it into their hand, then shuffles.
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mystic Remora
+MANA: Badlands (6) - {T}: Add {B}.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogSi]
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Flooded Strand (35)
+LIFE: Life: RogSi 38 > 37
+ZONE_CHANGE: Flooded Strand (35) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Flooded Strand
+STACK_RESOLVE: Flooded Strand (35) - RogSi searches their library for a Plains or Island card, puts it onto the battlefield, then shuffles.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 10 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+MANA: Breeding Pool (112) - {T}: Add {U}.
+STACK_ADD: Kinnan cast Sol Ring
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Sol Ring (182), Activator: Kinnan, SpellAbility: Sol Ring]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Sol Ring (182), Activator: Kinnan, SpellAbility: Sol Ring]
+STACK_RESOLVE: Sol Ring
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+MANA: Birds of Paradise (108) - {T}: Add one mana of any color.
+STACK_ADD: Kinnan cast Cryptolith Rite
+STACK_ADD: BlueFarm triggered Lotho, Corrupt Shirriff
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Cryptolith Rite (123), Activator: Kinnan, SpellAbility: Cryptolith Rite]
+LIFE: Life: BlueFarm 38 > 37
+STACK_RESOLVE: Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.") [Card: Cryptolith Rite (123), Activator: Kinnan, SpellAbility: Cryptolith Rite]
+STACK_RESOLVE: Cryptolith Rite
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+LAND: Kinnan, Bonder Prodigy (201) picked {G}
+LAND: Kinnan, Bonder Prodigy (201) picked {G}
+LAND: Kinnan, Bonder Prodigy (201) picked {G}
+MANA: Kinnan, Bonder Prodigy (201) - {T}: Add one mana of any color.
+STACK_ADD: Kinnan cast Seedborn Muse
+STACK_RESOLVE: Seedborn Muse - Creature 2 / 4
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 11 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Command Tower (219)
+MANA: Scrubland (277) - {T}: Add {B}.
+MANA: Badlands (208) - {T}: Add {B}.
+LAND: BlueFarm picked {B}
+LAND: BlueFarm picked {B}
+LAND: BlueFarm picked {B}
+MANA: Command Tower (219) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: BlueFarm cast Necropotence
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Necropotence (263), Activator: BlueFarm, SpellAbility: Necropotence]
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+MANA: Birds of Paradise (108) - {T}: Add one mana of any color.
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+MANA: Kinnan, Bonder Prodigy (201) - {T}: Add one mana of any color.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Manglehorn targeting [Relic of Legends (372)]
+ZONE_CHANGE: Relic of Legends (372) was put into Graveyard from Battlefield.
+STACK_RESOLVE: When Manglehorn enters, you may destroy target artifact. (Targeting: [[Relic of Legends (372)]]) [Zone Changer: Manglehorn (158)]
+MANA: Breeding Pool (112) - {T}: Add {U}.
+STACK_ADD: Kinnan cast An Offer You Can't Refuse targeting [Necropotence]
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: An Offer You Can't Refuse (102), Activator: Kinnan, SpellAbility: Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")]
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: An Offer You Can't Refuse (102), Activator: Kinnan, SpellAbility: Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")]
+ZONE_CHANGE: Send countered spell to Graveyard
+EFFECT_REPLACED: Artifacts your opponents control enter tapped.
+EFFECT_REPLACED: Artifacts your opponents control enter tapped.
+STACK_RESOLVE: An Offer You Can't Refuse (102) - Counter Necropotence (263). Its controller creates two Treasure tokens.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 12 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+STACK_ADD: RogThras triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogThras]
+PHASE: RogThras' Draw step
+STACK_ADD: RogThras triggered Mana Vault
+DAMAGE: Mana Vault (355) deals 1 non-combat damage to RogThras.
+LIFE: Life: RogThras 39 > 38
+STACK_RESOLVE: At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you. [Phase: RogThras]
+PHASE: RogThras' Main phase, precombat
+LAND: Birds of Paradise (361) picked {U}
+LAND: Birds of Paradise (361) picked {U}
+LAND: Birds of Paradise (361) picked {U}
+MANA: Birds of Paradise (361) - {T}: Add one mana of any color.
+MANA: Dryad Arbor (325) - {T}: Add {G}.
+MANA: Talon Gates of Madara (390) - {T}: Add {C}.
+STACK_ADD: RogThras cast Spellseeker
+STACK_RESOLVE: Spellseeker - Creature 1 / 1
+STACK_ADD: RogThras triggered Spellseeker
+STACK_RESOLVE: When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle. [Zone Changer: Spellseeker (383)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+MANA: Birds of Paradise (108) - {T}: Add one mana of any color.
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+MANA: Kinnan, Bonder Prodigy (201) - {T}: Add one mana of any color.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Formidable Speaker
+DISCARD: Kinnan discards Rok-Tahk, Budding Scientist (177).
+STACK_RESOLVE: When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle. [Zone Changer: Formidable Speaker (139)]
+PHASE: RogThras' Cleanup step
+TURN: Turn 13 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mystic Remora
+ZONE_CHANGE: Mystic Remora (61) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: RogSi]
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Exotic Orchard (29)
+MANA: Underground Sea (88) - {T}: Add {U}.
+MANA: Exotic Orchard (29) - {T}: Add one mana of any color that a land an opponent controls could produce.
+STACK_ADD: RogSi cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3
+STACK_ADD: RogSi triggered Thassa's Oracle
+MANA: Badlands (6) - {T}: Add {B}.
+STACK_ADD: RogSi cast Demonic Consultation
+STACK_ADD: BlueFarm triggered Lotho, Corrupt Shirriff
+STACK_ADD: BlueFarm triggered Esper Sentinel
+STACK_RESOLVE: Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power. [Card: Demonic Consultation (25), Activator: RogSi, SpellAbility: Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.  ]
+LIFE: Life: BlueFarm 37 > 36
+EFFECT_REPLACED: Artifacts your opponents control enter tapped.
+STACK_RESOLVE: Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.") [Card: Demonic Consultation (25), Activator: RogSi, SpellAbility: Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.  ]
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+LAND: Birds of Paradise (108) picked {G}
+MANA: Birds of Paradise (108) - {T}: Add one mana of any color.
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+LAND: Kinnan, Bonder Prodigy (201) picked {U}
+MANA: Kinnan, Bonder Prodigy (201) - {T}: Add one mana of any color.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+EFFECT_REPLACED: Leech Bonder enters with two -1/-1 counters on it.
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_RESOLVE: RogSi names Black Lotus (Demonic Consultation (25)).
+STACK_RESOLVE: Demonic Consultation (25) - RogSi names a card. RogSi exiles the top six cards of their library. RogSi exiles cards from their library until they exile a named card. Put that card into their hand and exile all other cards revealed this way.
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+GAME_OUTCOME: Match Duration 8m : 34s
+GAME_OUTCOME: Turn 7
+GAME_OUTCOME: RogSi has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogSi: 1 Kinnan: 0 BlueFarm: 0 RogThras: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (87)]

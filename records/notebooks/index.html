@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Agents' notebooks</title>
+<meta name="claude:search" content="A browsable notebook of the private notes that four AI players wrote while playing ten games of competitive Commander. Filter by game, deck, opening hands or in-game decisions, and search the text. Each opening note shows the hand it judged and whether it was kept.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1220);--ink:light-dark(#24142a,#f3eaf4);--soft:light-dark(#6a5570,#bfa9c4);--line:light-dark(#e2d8e4,#43304a);--card:light-dark(#f6f0f7,#2c1d31);--mat:#3b1a45;--hit:light-dark(#ffe27a,#7a5b00);
+--BlueFarm:light-dark(#1f5fae,#8fc0ff);--Kinnan:light-dark(#1f7a3f,#82d99b);--RogSi:light-dark(#b3282d,#ff9b94);--RogThras:light-dark(#8a5a00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Verdana,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(5vw,16px)}
+header{background:var(--mat);color:#fff;padding-block:clamp(24px,4vw,44px) 24px}
+header>*,main>*{max-width:1080px;margin-inline:auto}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,50px);font-weight:800}
+header p{margin-block:10px 20px;color:#ecdcf0}header p span{display:block;max-width:68ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:900px){form{grid-template-columns:repeat(4,minmax(0,1fr))}}
+label{font-size:15px;color:#ecdcf0;display:grid;gap:4px}
+select,input{font:16px "Alegreya Sans",sans-serif;height:46px;border:0;border-radius:6px;padding:0 12px;background:#fff;color:#24142a;width:100%;color-scheme:light}
+:focus-visible{outline:3px solid #f2c063;outline-offset:2px}
+main{padding-block:20px 60px}
+#count{color:var(--soft);margin:0 auto 8px}
+section{padding-top:22px}
+h2{font-size:30px}h2+p{margin:4px 0 0;color:var(--soft)}
+h3{font-size:21px;margin-top:26px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px}
+.who b{display:block;font-size:19px;line-height:1.2}.who span{font-size:15px;color:var(--soft)}
+.txt p{margin:0;max-width:70ch;overflow-wrap:anywhere}
+.did{margin-top:6px!important;font-size:15px;color:var(--soft)}
+ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:3px 9px;font-size:15px}
+li.b{text-decoration:line-through;opacity:.65}
+details{margin-top:6px;font-size:15px}summary{cursor:pointer;color:var(--soft);padding:6px 0}
+mark{background:var(--hit);color:inherit}
+.v{font-weight:700;font-size:15px}
+@media(max-width:600px){article{grid-template-columns:1fr}.who{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}}
+</style></head><body>
+<header><h1>Agents' notebooks</h1>
+<p><span>Before every keep or mulligan, at the start of each turn, and when they used or held interaction, the agents wrote a private note. No other player could see them. This is their stated reasoning, in their own shorthand.</span></p>
+<form id="f"><label for="game">Game<select id="game"></select></label>
+<label for="deck">Deck<select id="deck"><option value="">All four decks</option><option value="BlueFarm">Blue Farm</option><option value="Kinnan">Kinnan</option><option value="RogSi">RogSi</option><option value="RogThras">Rog/Thras</option></select></label>
+<label for="kind">Show<select id="kind"><option value="">Hands and turns</option><option value="open">All opening hands</option><option value="Kept">Kept hands</option><option value="Mulligan">Mulligans</option><option value="play">During the game</option></select></label>
+<label for="q">Search<input id="q" type="search" placeholder="A card or word" autocomplete="off"></label></form></header>
+<main><p id="count" role="status">Loading the notes.</p><div id="out"></div></main>
+<script>{
+const G=[{"g": "4", "seats": ["RogSi", "Kinnan", "BlueFarm", "RogThras"], "w": "BlueFarm", "t": 11, "how": "Breach and Brain Freeze into Thassa's Oracle"}, {"g": "5", "seats": ["BlueFarm", "RogSi", "RogThras", "Kinnan"], "w": "RogSi", "t": 10, "how": "Thassa's Oracle and Demonic Consultation"}, {"g": "6", "seats": ["Kinnan", "RogThras", "RogSi", "BlueFarm"], "w": "Kinnan", "t": 13, "how": "repeated Kinnan activations, then combat"}, {"g": "7", "seats": ["RogThras", "BlueFarm", "Kinnan", "RogSi"], "w": "Kinnan", "t": 15, "how": "infinite mana with Leech Bonder, then combat"}, {"g": "8", "seats": ["Kinnan", "RogThras", "BlueFarm", "RogSi"], "w": "Kinnan", "t": 9, "how": "infinite mana, then combat"}, {"g": "9", "seats": ["RogThras", "RogSi", "Kinnan", "BlueFarm"], "w": "RogSi", "t": 13, "how": "milling all three opponents with Brain Freeze"}, {"g": "10", "seats": ["BlueFarm", "Kinnan", "RogSi", "RogThras"], "w": "RogSi", "t": 11, "how": "Thassa's Oracle"}, {"g": "11", "seats": ["RogSi", "BlueFarm", "RogThras", "Kinnan"], "w": "BlueFarm", "t": 10, "how": "Breach and Brain Freeze into Thassa's Oracle"}, {"g": "12", "seats": ["BlueFarm", "RogSi", "Kinnan", "RogThras"], "w": null, "t": 15, "how": ""}, {"g": "13", "seats": ["RogThras", "Kinnan", "RogSi", "BlueFarm"], "w": "BlueFarm", "t": 8, "how": "Thassa's Oracle and Tainted Pact"}];
+const N={BlueFarm:'Blue Farm',Kinnan:'Kinnan',RogSi:'RogSi',RogThras:'Rog/Thras'},$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=[];
+$('game').innerHTML='<option value="">All ten games</option>'+G.slice().reverse().map(g=>`<option value="${g.g}">Game ${g.g}: ${g.w?N[g.w]+' won':'unfinished'}</option>`).join('');
+$('game').value='13';
+const hl=(s,q)=>{if(!q)return esc(s);const l=s.toLowerCase();let o='',i=0,j;while((j=l.indexOf(q,i))>=0){o+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}return o+esc(s.slice(i))};
+const cards=(x,q)=>'<ul>'+(x.h||[]).map(c=>`<li${(x.b||[]).includes(c)?' class="b" title="Put on the bottom of the library"':''}>${hl(c,q)}</li>`).join('')+'</ul>';
+const one=(x,q)=>`<article><div class="who"><b style="color:var(--${x.p})">${N[x.p]}</b><span>Seat ${x.s}</span>${x.v?` <span class="v">${x.v==='Kept'?'Kept':'Sent back'}</span>`:''}</div><div class="txt"><p>${hl(x.n,q)}</p>${x.d?`<p class="did">Then: ${hl(x.d.join(', '),q)}</p>`:''}${x.k==='open'?cards(x,q):x.h?.length?`<details><summary>Hand at the time (${x.h.length})</summary>${cards(x,q)}</details>`:''}</div></article>`;
+const draw=()=>{const g=$('game').value,d=$('deck').value,k=$('kind').value,q=$('q').value.trim().toLowerCase();
+const R=D.filter(x=>(!g||x.g===g)&&(!d||x.p===d)&&(!k||x.k===k||x.v===k)&&(!q||(x.n+' '+(x.h||[]).join(', ')+' '+(x.d||[]).join(', ')).toLowerCase().includes(q)));
+$('count').textContent=R.length?R.length+(R.length===1?' note':' notes'):'No notes match. Try another game or a shorter search.';
+$('out').innerHTML=G.slice().reverse().map(m=>{const r=R.filter(x=>x.g===m.g);if(!r.length)return'';let t=-1,o='';for(const x of r){if(x.t!==t){t=x.t;o+=`<h3>${t?`Turn ${t}${x.a?`, ${N[x.a]}'s turn`:''}`:'Opening hands'}</h3>`}o+=one(x,q)}
+return`<section><h2>Game ${m.g}</h2><p>${m.w?`${N[m.w]} won on turn ${m.t}: ${esc(m.how)}.`:'Stopped on turn 15, with Kinnan in the middle of a winning loop.'} Seats 1 to 4: ${m.seats.map(s=>N[s]).join(', ')}.</p>${o}</section>`}).join('')};
+$('f').addEventListener('submit',e=>e.preventDefault());$('f').addEventListener('input',draw);
+fetch('notes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;draw()}).catch(()=>{$('count').textContent='The notes did not load. Reload the page to try again.'});
+}</script></body></html>

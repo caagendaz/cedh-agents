@@ -1,0 +1,11 @@
+Draw by agreement. Turn 27.
+All four players agreed to a draw proposed by P2.
+OUTCOME P0 Winota: draw
+OUTCOME P1 RogSi: draw
+OUTCOME P2 Yuriko: draw
+OUTCOME P3 RogThras: draw
+
+P0 Winota: decisions 100, tokens executed 131, timeouts 0
+P1 RogSi: decisions 121, tokens executed 148, timeouts 0
+P2 Yuriko: decisions 156, tokens executed 177, timeouts 0
+P3 RogThras: decisions 100, tokens executed 129, timeouts 0

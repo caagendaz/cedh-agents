@@ -1,0 +1,12 @@
+# Yuriko replaces Kinnan. Other decks, guides and brief as in rotation 3.
+game,seat1,seat2,seat3,seat4
+16,BlueFarm,RogThras,RogSi,Yuriko
+17,RogSi,Yuriko,BlueFarm,RogThras
+18,Yuriko,RogThras,BlueFarm,RogSi
+19,RogThras,BlueFarm,Yuriko,RogSi
+20,Yuriko,RogSi,RogThras,BlueFarm
+21,RogSi,RogThras,BlueFarm,Yuriko
+22,BlueFarm,RogSi,Yuriko,RogThras
+23,RogThras,RogSi,Yuriko,BlueFarm
+24,BlueFarm,Yuriko,RogSi,RogThras
+25,Yuriko,BlueFarm,RogThras,RogSi

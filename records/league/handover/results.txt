@@ -1,0 +1,8 @@
+The league counted from game 36: it ended after game 41, with every deck on 4 games. A win is 5 points, an agreed or timed draw 1 point for everyone.
+
+Game 36: seats blue-farm, winota, yuriko, kinnan. Result: kinnan on turn 12 (Infinite mana with Leech Bonder and Enduring Vitality then combat).
+Game 37: seats blue-farm, winota, rog-thras, rog-si. Result: blue-farm on turn 17 (Intuition then Sevinne's Reclamation for Breach and Abolisher; Brain Freeze and Wheel of Fortune).
+Game 38: seats blue-farm, kinnan, yuriko, winota. Result: yuriko on turn 11 (Doomsday then Gush and Thassa's Oracle).
+Game 39: seats winota, rog-si, yuriko, rog-thras. Result: draw on turn 27 (Draw by agreement after time was called).
+Game 41: seats yuriko, kinnan, rog-si, rog-thras. Result: rog-thras on turn 18 (Infinite mana with Oboro Breezecaller and Talon Gates then Finale of Devastation).
+Game 40: seats rog-si, kinnan, blue-farm, rog-thras. Result: rog-thras on turn 16 (Infinite mana with Oboro Breezecaller and Talon Gates then Squirrel Girl tokens).

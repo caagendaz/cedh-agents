@@ -1,0 +1,14 @@
+Winner: Yuriko Turn 11.
+BlueFarm has lost because an opponent has won by spell 'Thassa's Oracle'
+Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+Yuriko has won due to effect of 'Thassa's Oracle'
+Winota has lost because an opponent has won by spell 'Thassa's Oracle'
+OUTCOME P0 BlueFarm: loss
+OUTCOME P1 Kinnan: loss
+OUTCOME P2 Yuriko: win
+OUTCOME P3 Winota: loss
+
+P0 BlueFarm: decisions 37, tokens executed 51, timeouts 0
+P1 Kinnan: decisions 46, tokens executed 56, timeouts 0
+P2 Yuriko: decisions 41, tokens executed 52, timeouts 0
+P3 Winota: decisions 11, tokens executed 13, timeouts 0

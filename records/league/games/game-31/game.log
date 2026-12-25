@@ -1,0 +1,525 @@
+MULLIGAN: Yuriko has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: Yuriko has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+TURN: Turn 1 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Polluted Delta (65)
+LIFE: Life: Yuriko 40 > 39
+ZONE_CHANGE: Polluted Delta (65) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (65) - Yuriko searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Underground Sea (93) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Faerie Seer
+STACK_RESOLVE: Faerie Seer - Creature 1 / 1
+STACK_ADD: Yuriko triggered Faerie Seer
+STACK_RESOLVE: Yuriko scried 2 card(s) to the bottom of the library
+STACK_RESOLVE: When Faerie Seer enters, scry 2. [Zone Changer: Faerie Seer (23)]
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+PHASE: Yuriko's Declare Blockers Step
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+TURN: Turn 2 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Underground Sea (190)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 3 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (261) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer - Creature 2 / 1
+LIFE: Life: RogThras 40 > 38
+EFFECT_REPLACED: As Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogThras played Breeding Pool (210)
+MANA: Breeding Pool (210) - {T}: Add {G}.
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 4 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Mana Confluence (359)
+LIFE: Life: Kinnan 40 > 39
+LAND: Mana Confluence (359) picked {G}
+LAND: Mana Confluence (359) picked {G}
+LAND: Mana Confluence (359) picked {G}
+MANA: Mana Confluence (359) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: Kinnan cast Fyndhorn Elves
+STACK_RESOLVE: Fyndhorn Elves - Creature 1 / 1
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 5 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Verdant Catacombs (95)
+LIFE: Life: Yuriko 39 > 38
+ZONE_CHANGE: Verdant Catacombs (95) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Verdant Catacombs
+LIFE: Life: Yuriko 38 > 36
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+STACK_RESOLVE: Verdant Catacombs (95) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Faerie Seer (23) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: BlueFarm didn't block Faerie Seer (23).
+MANA: Underground Sea (93) - {T}: Add {U}.
+MANA: Watery Grave (96) - {T}: Add {B}.
+STACK_ADD: Yuriko activated Yuriko, the Tiger's Shadow
+STACK_RESOLVE: Yuriko, the Tiger's Shadow (100) - Put Yuriko, the Tiger's Shadow (100) onto the battlefield.
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+DAMAGE: Yuriko, the Tiger's Shadow (100) deals 1 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 40 > 39
+STACK_ADD: Yuriko triggered Yuriko, the Tiger's Shadow
+LIFE: Life: BlueFarm 39 > 35
+LIFE: Life: RogThras 38 > 34
+LIFE: Life: Kinnan 39 > 35
+STACK_RESOLVE: Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value. [Damage Source: Yuriko, the Tiger's Shadow (100), Damaged: BlueFarm, Amount: 1]
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+PHASE: Yuriko's Cleanup step
+DISCARD: Yuriko discards Harrier Strix (38).
+TURN: Turn 6 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played City of Brass (117)
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 7 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Ragavan, Nimble Pilferer (270) to attack BlueFarm.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: BlueFarm didn't block Ragavan, Nimble Pilferer (270).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Ragavan, Nimble Pilferer (270) deals 2 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 35 > 33
+STACK_ADD: RogThras triggered Ragavan, Nimble Pilferer
+STACK_RESOLVE: Whenever Ragavan, Nimble Pilferer deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card. [Damage Source: Ragavan, Nimble Pilferer (270), Damaged: BlueFarm, Amount: 2]
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+LAND: RogThras played Ancient Tomb (203)
+MANA: Breeding Pool (210) - {T}: Add {G}.
+DAMAGE: Ancient Tomb (203) deals 2 non-combat damage to RogThras.
+LIFE: Life: RogThras 34 > 32
+MANA: Ancient Tomb (203) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: RogThras activated Magus of the Candelabra targeting [Breeding Pool (210)]
+STACK_RESOLVE: Magus of the Candelabra (252) - Untap Breeding Pool (210). (X=1)
+MANA: Breeding Pool (210) - {T}: Add {U}.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+STACK_ADD: RogThras cast Candelabra of Tawnos
+STACK_RESOLVE: Candelabra of Tawnos
+STACK_ADD: RogThras cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: RogThras triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (216)]
+MANA: Mox Amber (261) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras activated Candelabra of Tawnos targeting [Ancient Tomb (203)]
+STACK_RESOLVE: Candelabra of Tawnos (211) - Untap Ancient Tomb (203). (X=1)
+DAMAGE: Ancient Tomb (203) deals 2 non-combat damage to RogThras.
+LIFE: Life: RogThras 32 > 30
+MANA: Ancient Tomb (203) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+MANA: Chrome Mox (216) - {T}: Add one mana of any of the exiled card's colors.
+ZONE_CHANGE: Treasure Token (406) was put into Graveyard from Battlefield.
+LAND: Treasure Token (406) picked {R}
+LAND: Treasure Token (406) picked {R}
+LAND: Treasure Token (406) picked {R}
+MANA: Treasure Token (406) - {T}, Sacrifice this token: Add one mana of any color.
+STACK_ADD: RogThras activated Thrasios, Triton Hero
+STACK_RESOLVE: RogThras scried 1 card(s) to the top of the library
+STACK_RESOLVE: Thrasios, Triton Hero (303) - RogThras scries 1. RogThras reveals the top card of their library. RogThras draws a card.
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 8 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LIFE: Life: Kinnan 35 > 34
+LAND: Mana Confluence (359) picked {U}
+LAND: Mana Confluence (359) picked {U}
+LAND: Mana Confluence (359) picked {U}
+MANA: Mana Confluence (359) - {T}, Pay 1 life: Add one mana of any color.
+MANA: Fyndhorn Elves (342) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+STACK_ADD: Kinnan cast Mox Amber
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (365) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Arcane Signet
+STACK_RESOLVE: Arcane Signet
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+MANA: Arcane Signet (305) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: Kinnan cast Loam Dryad
+STACK_RESOLVE: Loam Dryad - Creature 1 / 2
+STACK_ADD: Kinnan cast Gene Pollinator
+STACK_RESOLVE: Gene Pollinator - Creature 1 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 9 (Yuriko)
+PHASE: Yuriko's Untap step
+PHASE: Yuriko's Upkeep step
+PHASE: Yuriko's Draw step
+PHASE: Yuriko's Main phase, precombat
+LAND: Yuriko played Marsh Flats (48)
+LIFE: Life: Yuriko 36 > 35
+ZONE_CHANGE: Marsh Flats (48) was put into Graveyard from Battlefield.
+STACK_ADD: Yuriko activated Marsh Flats
+INFORMATION: TALK P2 RogThras opens a conversation (turn 9, Main phase, precombat, Marsh Flats on the stack).
+INFORMATION: TALK P2 RogThras: "Kinnan untaps with about ten mana next turn: a creature every spin, and counterspells won't touch it. Yuriko, if you have removal or a Cursed Totem type card, Kinnan is the target this turn cycle. I'm tapped out."
+INFORMATION: TALK P1 BlueFarm: "Agreed. Kinnan is the clock at this table. Yuriko, if you can kill or shut off Kinnan with your mana this turn, please do. I will keep my counters up."
+INFORMATION: TALK P3 Kinnan: "I have one land and small creatures. RogThras has Thrasios, Magus, Candelabra and Ancient Tomb and untaps before me with real card flow. That is who removal should slow, not a player on one land."
+INFORMATION: TALK P0 Yuriko: "Agreed Kinnan is the problem. I have no removal in hand, I'm digging for it this turn. Blue Farm, you're the one with open mana: a Red Blast or bounce on Kinnan before that untap would save the table."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Marsh Flats (48) - Yuriko searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Watery Grave (96) - {T}: Add {U}.
+STACK_ADD: Yuriko cast Mausoleum Wanderer
+LIFE: Life: BlueFarm 33 > 31
+STACK_ADD: BlueFarm cast Mental Misstep targeting [Mausoleum Wanderer - Creature 1 / 1]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Mental Misstep (152) - Counter Mausoleum Wanderer (49).
+PHASE: Yuriko's Beginning of Combat Step
+PHASE: Yuriko's Declare Attackers Step
+COMBAT: Yuriko assigned Yuriko, the Tiger's Shadow (100) to attack BlueFarm.
+PHASE: Yuriko's Declare Blockers Step
+COMBAT: BlueFarm didn't block Yuriko, the Tiger's Shadow (100).
+MANA: Snow-Covered Swamp (80) - {T}: Add {B}.
+MANA: Underground Sea (93) - {T}: Add {B}.
+EFFECT_REPLACED: If a commander would be put into its owner's hand or library from anywhere, its owner may put it into the command zone instead.
+STACK_ADD: Yuriko cast Splinter's Technique
+STACK_RESOLVE: Splinter's Technique (Sneak)
+PHASE: Yuriko's First Strike Damage Step
+PHASE: Yuriko's Combat Damage Step
+PHASE: Yuriko's End of Combat Step
+PHASE: Yuriko's Main phase, postcombat
+PHASE: Yuriko's End step
+MANA: Underground Sea (190) - {T}: Add {U}.
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+MANA: City of Brass (117) - {T}: Add one mana of any color.
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Intuition
+STACK_ADD: BlueFarm triggered City of Brass
+INFORMATION: TALK P2 RogThras opens a conversation (turn 9, End step, City of Brass on the stack).
+INFORMATION: TALK P2 RogThras: "Kinnan, you choose the pile, so think it through: Blue Farm untaps next with this. If it's Breach, Lion's Eye Diamond and Sevinne's, never give the LED, and Sevinne's costs them the most mana. Yuriko, please hold your free counters for Breach or Sevinne's next turn."
+INFORMATION: TALK P3 Kinnan: "I'll give them whatever is slowest, and I have nothing to counter with. Yuriko and RogThras, whatever free counters you hold are for Blue Farm's turn now."
+INFORMATION: TALK P0 Yuriko: "Tapped out doesn't mean empty: my free counters are for Breach, Sevinne's or whatever the payoff is, and I will use one. Kinnan, never hand over the piece that gives mana. RogThras, Kinnan: keep whatever you have too."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+DAMAGE: City of Brass (117) deals 1 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 31 > 30
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (117)]
+STACK_RESOLVE: Intuition (143) - BlueFarm searches their library for three cards reveals them. Kinnan chooses one. BlueFarm puts that card into their hand and the rest into their graveyard. Then BlueFarm shuffles.
+PHASE: Yuriko's Cleanup step
+TURN: Turn 10 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+MANA: City of Brass (117) - {T}: Add one mana of any color.
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Final Fortune
+STACK_ADD: BlueFarm triggered City of Brass
+INFORMATION: TALK P2 RogThras opens a conversation (turn 10, Main phase, precombat, City of Brass on the stack).
+INFORMATION: TALK P2 RogThras: "Blue Farm loses at the end of the extra turn if it doesn't get there. Its hand has Sevinne's Reclamation, and that is its only cheap way to Breach. Yuriko, I'd save free counters for Sevinne's rather than this: one good counter there and Blue Farm is out of the game."
+INFORMATION: TALK P3 Kinnan: "Agreed. Let Final Fortune go and counter Sevinne's Reclamation on the extra turn. It's their only cheap route, and if it fails they lose on the spot. Yuriko, that's the best counter you'll ever cast."
+INFORMATION: TALK P0 Yuriko: "Fine, Final Fortune can resolve. Sevinne's is the one I'm waiting for, and then Blue Farm dies to its own card. RogThras, if you have a second answer keep it for the counter war."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+DAMAGE: City of Brass (117) deals 1 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 30 > 29
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (117)]
+STACK_RESOLVE: Final Fortune (130) - BlueFarm takes an extra turn after this one.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 11 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+LAND: City of Brass (117) picked {R}
+MANA: City of Brass (117) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Rite of Flame
+STACK_ADD: BlueFarm triggered City of Brass
+DAMAGE: City of Brass (117) deals 1 non-combat damage to BlueFarm.
+LIFE: Life: BlueFarm 29 > 28
+STACK_RESOLVE: Whenever City of Brass becomes tapped, it deals 1 damage to you. [Tapped: City of Brass (117)]
+STACK_RESOLVE: Rite of Flame (172) - BlueFarm adds {R}{R}. BlueFarm adds mana.
+MANA: Underground Sea (190) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Jeska's Will
+STACK_ADD: RogThras cast Deflecting Swat targeting [Choose one If you control a commander as you cast this spell, you may choose both. / • Add {R} for each card in target opponent's hand. / • Exile the top three cards of your library. You may play them this turn. /  Add {R} for each card in target opponent's hand.]
+LIFE: Life: BlueFarm 28 > 27
+STACK_ADD: BlueFarm cast Force of Will targeting [You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (135) - Counter Deflecting Swat (221).
+STACK_RESOLVE: Jeska's Will (144) - Add {R} for each card in target opponent's hand. (Targeting: Yuriko)
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Sevinne's Reclamation targeting [Underworld Breach (191)]
+STACK_RESOLVE: Sevinne's Reclamation (177) - Return Underworld Breach (191) from the graveyard to the battlefield. Copy Sevinne's Reclamation (177).
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Intuition
+INFORMATION: TALK P2 RogThras opens a conversation (turn 11, Main phase, precombat, Intuition on the stack).
+INFORMATION: TALK P2 RogThras: "This Intuition is the win: hand is empty, only the Lion's Eye Diamond is in the graveyard, so countering this ends Blue Farm on the spot. Yuriko, if you have anything at all, it's now. Kinnan, if it resolves, do not hand over Brain Freeze: put it in the graveyard, so escaping it costs them the LED and Intuition as fuel."
+INFORMATION: TALK P3 Kinnan: "Yuriko, this is the last clean stop. You said you had a free counter; Blue Farm has no hand and no protection. Counter this Intuition and it dies at end of turn. I cannot stop it."
+INFORMATION: TALK P0 Yuriko: "I was digging and tapped out, so mine isn't guaranteed to hit this one. Kinnan, count Blue Farm's graveyard: it needs three other cards per escape and has almost none. Give it the card that leaves it unable to refill, and make it escape Brain Freeze from the yard."
+INFORMATION: TALK The conversation ends (nobody has more to say). P2 now has to decide.
+STACK_RESOLVE: Intuition (143) - BlueFarm searches their library for three cards reveals them. Kinnan chooses one. BlueFarm puts that card into their hand and the rest into their graveyard. Then BlueFarm shuffles.
+STACK_ADD: BlueFarm cast Red Elemental Blast
+ZONE_CHANGE: Kinnan, Bonder Prodigy (403) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Red Elemental Blast (170) - Destroy target blue permanent. (Targeting: Kinnan, Bonder Prodigy (403))
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+INFORMATION: TALK P3 Kinnan opens a conversation (turn 11, Main phase, precombat, Brain Freeze on the stack).
+INFORMATION: TALK P3 Kinnan: "Yuriko, Mindbreak Trap exiles the whole storm, and a plain counter on the trigger's original won't do it. After this it's over, so if you have anything, now."
+INFORMATION: TALK P2 RogThras: "Agreed, this is the last moment before the graveyard refills. Yuriko, a Trap or anything that hits the storm now means Blue Farm dies this turn."
+INFORMATION: TALK P0 Yuriko: "I have nothing that can hit the storm. Let it resolve and see what it mills."
+INFORMATION: TALK The conversation ends (nobody has more to say). P3 now has to decide.
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Mana Confluence (149), Misty Rainforest (153) and Esper Sentinel (126).
+STACK_RESOLVE: Brain Freeze (408) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Exotic Orchard (127), Windswept Heath (198) and Beseech the Mirror (108).
+STACK_RESOLVE: Brain Freeze (409) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Silence (178), Chrome Mox (116) and Polluted Delta (166).
+STACK_RESOLVE: Brain Freeze (410) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Force of Negation (134), Flare of Duplication (131) and Snapback (181).
+STACK_RESOLVE: Brain Freeze (411) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Pact of Negation (164), Mana Vault (150) and Ad Nauseam (102).
+STACK_RESOLVE: Brain Freeze (412) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Borne Upon a Wind (111), Plateau (165) and Spire of Industry (183).
+STACK_RESOLVE: Brain Freeze (413) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Flooded Strand (132), Tarnished Citadel (185) and Flusterstorm (133).
+STACK_RESOLVE: Brain Freeze (414) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Wheel of Fortune (197), Ranger-Captain of Eos (169) and Mox Amber (156).
+STACK_RESOLVE: Brain Freeze (415) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Bloodstained Mire (110), Demonic Tutor (123) and Into the Flood Maw (142).
+STACK_RESOLVE: Brain Freeze (112) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Smothering Tithe (180), Tainted Pact (184) and Wishclaw Talisman (199).
+STACK_RESOLVE: Brain Freeze (416) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Dark Ritual (120), Cavern of Souls (114) and Necropotence (162).
+STACK_RESOLVE: Brain Freeze (417) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Scalding Tarn (175), Hexing Squelcher (140) and Command Tower (118).
+STACK_RESOLVE: Brain Freeze (418) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Verdant Catacombs (194), Cabal Ritual (113) and Tataru Taru (186).
+STACK_RESOLVE: Brain Freeze (419) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Arid Mesa (106), Valley Floodcaller (192) and Mystic Remora (159).
+STACK_RESOLVE: Brain Freeze (420) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Volcanic Island (196), Culling the Weak (119) and Grand Abolisher (139).
+STACK_RESOLVE: Brain Freeze (421) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mnemonic Betrayal (154), An Offer You Can't Refuse (103) and Fellwar Stone (128).
+STACK_RESOLVE: Brain Freeze (422) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Scrubland (176), Chain of Vapor (115) and Gamble (136).
+STACK_RESOLVE: Brain Freeze (423) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Imperial Seal (141), Voice of Victory (195) and Diabolic Intent (124).
+STACK_RESOLVE: Brain Freeze (424) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Thassa's Oracle (187), Sol Ring (182) and Arcane Signet (105).
+STACK_RESOLVE: Brain Freeze (425) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rhystic Study (171), Tundra (189) and Demonic Consultation (122).
+STACK_RESOLVE: Brain Freeze (112) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {R}
+LAND: Lion's Eye Diamond (146) picked {R}
+LAND: Lion's Eye Diamond (146) picked {R}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Hexing Squelcher
+STACK_RESOLVE: Hexing Squelcher - Creature 2 / 2 (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {W}
+LAND: Lion's Eye Diamond (146) picked {W}
+LAND: Lion's Eye Diamond (146) picked {W}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Grand Abolisher
+STACK_RESOLVE: Grand Abolisher - Creature 2 / 2 (Escaped)
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (112), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Vampiric Tutor (193), Mox Diamond (157) and Simian Spirit Guide (179).
+STACK_RESOLVE: Brain Freeze (426) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Marsh Flats (151), Rograkh, Son of Rohgahh (173) and Last Chance (145).
+STACK_RESOLVE: Brain Freeze (427) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Deflecting Swat (121), Ragavan, Nimble Pilferer (167) and Gleaming Splendor (138).
+STACK_RESOLVE: Brain Freeze (428) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Ancient Tomb (104), Mystical Tutor (160) and Necrodominance (161).
+STACK_RESOLVE: Brain Freeze (429) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Fierce Guardianship (129), Rain of Filth (168) and Mockingbird (155).
+STACK_RESOLVE: Brain Freeze (430) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled The Queen of Dale (188), Enlightened Tutor (125) and Otawara, Soaring City (163).
+STACK_RESOLVE: Brain Freeze (431) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Lotho, Corrupt Shirriff (147) and Birgi, God of Storytelling (109).
+STACK_RESOLVE: Brain Freeze (432) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (433) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (434) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (435) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (436) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (437) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (438) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (439) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (440) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (112) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (146) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+LAND: Lion's Eye Diamond (146) picked {U}
+MANA: Lion's Eye Diamond (146) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3 (Escaped)
+STACK_ADD: BlueFarm triggered Thassa's Oracle
+PLAYER_CONTROL: Yuriko has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+GAME_OUTCOME: Match Duration 15m : 09s
+GAME_OUTCOME: Turn 6
+GAME_OUTCOME: Yuriko has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: Yuriko: 0 BlueFarm: 1 RogThras: 0 Kinnan: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (187)]

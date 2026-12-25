@@ -1,0 +1,10 @@
+Winner: RogThras Turn 12.
+BlueFarm has lost because life total reached 0
+RogSi has lost because life total reached 0
+Yuriko has lost because life total reached 0
+RogThras has won because all opponents have lost
+
+P0 BlueFarm: decisions 111, tokens executed 127, timeouts 0
+P1 RogSi: decisions 74, tokens executed 78, timeouts 0
+P2 Yuriko: decisions 38, tokens executed 48, timeouts 0
+P3 RogThras: decisions 164, tokens executed 1427, timeouts 0

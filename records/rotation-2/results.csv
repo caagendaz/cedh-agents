@@ -1,0 +1,5 @@
+game,seat1,seat2,seat3,seat4,winner,winner_seat,game_turn_ended,win_condition
+8,Kinnan,RogThras,BlueFarm,RogSi,Kinnan,1,9,infinite mana then combat
+9,RogThras,RogSi,Kinnan,BlueFarm,RogSi,2,13,all three opponents milled with Brain Freeze
+10,BlueFarm,Kinnan,RogSi,RogThras,RogSi,3,11,Thassa's Oracle with a 2-card library
+11,RogSi,BlueFarm,RogThras,Kinnan,BlueFarm,2,10,Underworld Breach + LED + Brain Freeze into Thassa's Oracle

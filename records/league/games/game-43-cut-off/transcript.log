@@ -1,0 +1,1335 @@
+[   5.3] P0 ASKED (Winota)
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 (YOU) Winota | life 40 | hand 7 | library 92 | command zone: Winota, Joiner of Forces#100
+    P1 BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Bloodstained Mire#14, Sol Ring#86 {1}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}
+    CARD TEXT (first time seen):
+      Professional Face-Breaker {2}{R} | Creature - Human Warrior 2/3 | Menace\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nSacrifice a Treasure: Exile the top card of your library. You may play that card this turn.
+      Goblin Rabblemaster {2}{R} | Creature - Goblin Warrior 2/2 | Other Goblin creatures you control attack each combat if able.\nAt the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.\nWhenever Goblin Rabblemaster attacks, it gets +1/+0 until end of turn for each other attacking Goblin.
+      Lapse of Certainty {2}{W} | Instant | Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.
+      Bloodstained Mire | Land | {T}, Pay 1 life, Sacrifice Bloodstained Mire: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.
+      Sol Ring {1} | Artifact | {T}: Add {C}{C}.
+      Grand Abolisher {W}{W} | Creature - Human Cleric 2/2 | During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.
+      Rest in Peace {1}{W} | Enchantment | When Rest in Peace enters, exile all graveyards.\nIf a card or token would be put into a graveyard from anywhere, exile it instead.
+      Winota, Joiner of Forces {2}{R}{W} | Legendary Creature - Human Warrior 4/4 | Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.
+      Kraum, Ludevic's Opus {3}{U}{R} | Legendary Creature - Zombie Horror 4/4 | Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Tymna the Weaver {1}{W}{B} | Legendary Creature - Human Cleric 2/2 | Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+    --- DECISION 1 ---
+    Winota, you are going first! / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  72.1] P0 REASON: Keep. T1 Mire->Foundry/Plateau, Sol Ring; T2 Rabblemaster (or RIP / Lapse held); T3 Winota with 3 triggers (rabble+2 goblins) if any second mana source (3 draws ~80%). Win expected turn 5. Stops faster opp: Lapse from turn 2, Rest in Peace vs Breach; Sol Ring makes it work off one land.
+[  72.1] P0 ANSWERED ok
+[  72.1] P1 ASKED (BlueFarm)
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 Winota | life 40 | hand 7 | library 92 | command zone: Winota, Joiner of Forces#100
+    P1 (YOU) BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Tundra#189, Fierce Guardianship#129 {2}{U}, Chain of Vapor#115 {U}, Mnemonic Betrayal#154 {1}{U}{B}, Mental Misstep#152 {U/P}, Bloodstained Mire#110, Beseech the Mirror#108 {1}{B}{B}{B}
+    CARD TEXT (first time seen):
+      Tundra | Land - Plains Island | ({T}: Add {W} or {U}.)
+      Fierce Guardianship {2}{U} | Instant | If you control a commander, you may cast this spell without paying its mana cost.\nCounter target noncreature spell.
+      Chain of Vapor {U} | Instant | Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy.
+      Mnemonic Betrayal {1}{U}{B} | Sorcery | Exile all cards from all opponents' graveyards. You may cast spells from among those cards this turn, and you may spend mana as though it were mana of any type to cast those spells. At the beginning of the next end step, if any of those cards remain exiled, return them to their owners' graveyards.\nExile Mnemonic Betrayal.
+      Mental Misstep {U/P} | Instant | ({U/P} can be paid with either {U} or 2 life.)\nCounter target spell with mana value 1.
+      Bloodstained Mire | Land | {T}, Pay 1 life, Sacrifice Bloodstained Mire: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.
+      Beseech the Mirror {1}{B}{B}{B} | Sorcery | Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nSearch your library for a card, exile it face down, then shuffle. If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less. Put the exiled card into your hand if it wasn't cast this way.
+      Winota, Joiner of Forces {2}{R}{W} | Legendary Creature - Human Warrior 4/4 | Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.
+      Kraum, Ludevic's Opus {3}{U}{R} | Legendary Creature - Zombie Horror 4/4 | Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Tymna the Weaver {1}{W}{B} | Legendary Creature - Human Cleric 2/2 | Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+    --- DECISION 1 ---
+    Winota is going first. / BlueFarm, you are going 2nd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  73.9] P1 REASON: Mulligan: two lands, no acceleration, no engine before turn 4 Beseech. No win turn nameable. First mull is free.
+[  73.9] P1 ANSWERED cancel
+[  74.1] P1 ASKED (BlueFarm)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Imperial Seal#141 {B}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, City of Brass#117, Necropotence#162 {B}{B}{B}, Marsh Flats#151
+    CARD TEXT (first time seen):
+      Valley Floodcaller {2}{U} | Creature - Otter Wizard 2/2 | Flash\nYou may cast noncreature spells as though they had flash.\nWhenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
+      Imperial Seal {B} | Sorcery | Search your library for a card, then shuffle and put that card on top. You lose 2 life.
+      Last Chance {R}{R} | Sorcery | Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.
+      Samut, Tyrant of Naktamun {1}{U} | Legendary Creature - Human Wizard 2/1 | Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+      City of Brass | Land | Whenever City of Brass becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color.
+      Necropotence {B}{B}{B} | Enchantment | Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.
+      Marsh Flats | Land | {T}, Pay 1 life, Sacrifice Marsh Flats: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.
+    --- DECISION 2 ---
+    Return 0 card(s) to the bottom of your library
+      #192 Valley Floodcaller
+      #141 Imperial Seal
+      #145 Last Chance
+      #174 Samut, Tyrant of Naktamun
+      #117 City of Brass
+      #162 Necropotence
+      #151 Marsh Flats
+      ok = OK
+
+[  79.7] P1 REASON: Keep: T1 Marsh Flats->Underground Sea, Imperial Seal for Dark Ritual; T2 City, Ritual, Necropotence with one land open, pay big; win on T3 (Necro refill) or T4. What stops a faster opponent: nothing in hand, but no RogSi and T2 Necro is about as fast as this pod.
+[  79.8] P1 ANSWERED ok
+[  79.8] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      BlueFarm has mulliganed down to 7 cards.
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 Winota | life 40 | hand 7 | library 92 | command zone: Winota, Joiner of Forces#100
+    P1 BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 (YOU) RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Flusterstorm#236 {U}, Marwyn, the Preserver#255 {1}{G}, Cavern of Souls#213, Rhystic Study#272 {2}{U}, Valley Floodcaller#294 {2}{U}, Spellseeker#282 {2}{U}, Sylvan Scrying#287 {1}{G}
+    CARD TEXT (first time seen):
+      Flusterstorm {U} | Instant | Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+      Marwyn, the Preserver {1}{G} | Legendary Creature - Elf Druid 3/2 | Lands you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)\n{2}: Return target land card from your graveyard to your hand.
+      Cavern of Souls | Land | As Cavern of Souls enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.
+      Rhystic Study {2}{U} | Enchantment | Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.
+      Valley Floodcaller {2}{U} | Creature - Otter Wizard 2/2 | Flash\nYou may cast noncreature spells as though they had flash.\nWhenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
+      Spellseeker {2}{U} | Creature - Human Wizard 1/1 | When Spellseeker enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.
+      Sylvan Scrying {1}{G} | Sorcery | Search your library for a land card, reveal it, put it into your hand, then shuffle.
+      Winota, Joiner of Forces {2}{R}{W} | Legendary Creature - Human Warrior 4/4 | Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.
+      Kraum, Ludevic's Opus {3}{U}{R} | Legendary Creature - Zombie Horror 4/4 | Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Tymna the Weaver {1}{W}{B} | Legendary Creature - Human Cleric 2/2 | Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+    --- DECISION 1 ---
+    Winota is going first. / RogThras, you are going 3rd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  81.7] P2 REASON: Mulligan: one land (Cavern) which cannot cast Scrying/Rhystic/Flusterstorm. No plan turns 1-3, no win turn, nothing castable stops a fast deck. Free mulligan.
+[  81.8] P2 ANSWERED cancel
+[  82.0] P2 ASKED (RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 0 - active: P-1 - pregame
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, Scalding Tarn#275, Birds of Paradise#206 {G}, City of Brass#217, Lion's Eye Diamond#248 {0}, Emergence Zone#227
+    CARD TEXT (first time seen):
+      Breeding Pool | Land - Forest Island | ({T}: Add {G} or {U}.)\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped.
+      Mana Vault {1} | Artifact | This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.
+      Scalding Tarn | Land | {T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.
+      Birds of Paradise {G} | Creature - Bird 0/1 | Flying\n{T}: Add one mana of any color.
+      City of Brass | Land | Whenever City of Brass becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color.
+      Lion's Eye Diamond {0} | Artifact | Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+      Emergence Zone | Land | {T}: Add {C}.\n{1}, {T}, Sacrifice Emergence Zone: You may cast spells this turn as though they had flash.
+    --- DECISION 2 ---
+    Return 0 card(s) to the bottom of your library
+      #210 Breeding Pool
+      #254 Mana Vault
+      #275 Scalding Tarn
+      #206 Birds of Paradise
+      #217 City of Brass
+      #248 Lion's Eye Diamond
+      #227 Emergence Zone
+      ok = OK
+
+[  88.1] P2 REASON: Next prompt keep decision: plan T1 land+Birds+Rograkh (G), T2 land + Mana Vault + Thrasios (3 coloured + 3 colourless, 3 floating unless Vault held), T3 two Thrasios activations with 4 coloured+3. Dominant piece: Thrasios with 7 mana on turn 3; expect win turn 5-6. What stops a faster opponent: nothing in hand; Blue Farm is the only fast deck. Fits the guide: fast mana into Thrasios by turn 2, all colours.
+[  88.1] P2 ANSWERED ok
+[  88.2] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      BlueFarm has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 7 cards.
+    --- TABLE ---
+    TURN 0 - active: P-1 - pregame
+    P0 Winota | life 40 | hand 7 | library 92 | command zone: Winota, Joiner of Forces#100
+    P1 BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Verdant Catacombs#398, Boggart Trawler#306 {2}{B}
+    CARD TEXT (first time seen):
+      Ingenious Infiltrator {2}{U}{B} | Creature - Vedalken Ninja 2/3 | Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, draw a card.
+      Force of Negation {1}{U}{U} | Instant | If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+      Nashi, Moon Sage's Scion {1}{B}{B} | Legendary Creature - Rat Ninja 3/2 | Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Nashi, Moon Sage's Scion deals combat damage to a player, exile the top card of each player's library. Until end of turn, you may play one of those cards. If you cast a spell this way, pay life equal to its mana value rather than paying its mana cost.
+      Yuriko, Hope from the Shadows {U} | Legendary Creature - Human Ninja 1/1 | Flash\nWhen Yuriko enters, choose one —\n• Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard.\n• Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+      Verdant Catacombs | Land | {T}, Pay 1 life, Sacrifice Verdant Catacombs: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.
+      Boggart Trawler {2}{B} | Creature - Goblin 3/1 | When Boggart Trawler enters, exile target player's graveyard. // other face: Boggart Bog | Land | As Boggart Bog enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {B}.
+      Winota, Joiner of Forces {2}{R}{W} | Legendary Creature - Human Warrior 4/4 | Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.
+      Kraum, Ludevic's Opus {3}{U}{R} | Legendary Creature - Zombie Horror 4/4 | Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Tymna the Weaver {1}{W}{B} | Legendary Creature - Human Cleric 2/2 | Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)
+      Rograkh, Son of Rohgahh {0} | Legendary Creature - Kobold Warrior 0/1 | First strike, menace, trample\nPartner (You can have two commanders if both have partner.)
+      Thrasios, Triton Hero {G}{U} | Legendary Creature - Merfolk Wizard 1/3 | {4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card.\nPartner (You can have two commanders if both have partner.)
+      Yuriko, the Tiger's Shadow {1}{U}{B} | Legendary Creature - Human Ninja 1/3 | Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.
+    --- DECISION 1 ---
+    Winota is going first. / Yuriko, you are going 4th. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  92.3] P3 REASON: Keep: T1 Catacombs->Underground Sea, Yuriko Hope; T2 attack, ninjutsu commander; T3 Infiltrator ninjutsu. Dominant position: turn 3 with two ninjas flipping+drawing. (2) Force of Negation with blue cards to exile stops a faster opponent.
+[  92.4] P3 ANSWERED ok
+[  92.4] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 7 cards.
+    --- DECISION 3 ---
+    Winota is going first. / BlueFarm, you are going 2nd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  93.5] P1 ANSWERED ok
+[  93.5] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras has mulliganed down to 7 cards.
+    --- DECISION 3 ---
+    Winota is going first. / RogThras, you are going 3rd. / Do you want to keep your hand?
+      ok = Keep
+      cancel = Mulligan
+
+[  95.3] P2 REASON: Keep: T1 Pool+Birds+Rog, T2 Vault+Thrasios, T3 activations x2. Dominant T3, win ~T5. Stops faster: nothing.
+[  95.3] P2 ANSWERED ok
+[  95.6] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      BlueFarm has mulliganed down to 7 cards.
+      RogThras has mulliganed down to 7 cards.
+      Winota has kept a hand of 7 cards
+      BlueFarm has kept a hand of 7 cards
+      RogThras has kept a hand of 7 cards
+      Yuriko has kept a hand of 7 cards
+      Turn 1 (Winota)
+    --- TABLE ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 40 | hand 8 | library 91 | command zone: Winota, Joiner of Forces#100
+    P1 BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Bloodstained Mire#14, Sol Ring#86 {1}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}, Soulless Jailer#87 {2}
+    CARD TEXT (first time seen):
+      Soulless Jailer {2} | Artifact Creature - Phyrexian Golem 0/4 | Permanent cards in graveyards can't enter the battlefield.\nPlayers can't cast noncreature spells from graveyards or exile.
+    --- DECISION 2 ---
+    You have priority.
+      #14.0  Play land Bloodstained Mire
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #73.0 Professional Face-Breaker {{2}{R}}; #36.0 Goblin Rabblemaster {{2}{R}}; #44.0 Lapse of Certainty {{2}{W}}; #86.0 Sol Ring {{1}}; #37.0 Grand Abolisher {{W}{W}}; #79.0 Rest in Peace {{1}{W}}; #87.0 Soulless Jailer {{2}}; #100.0 Winota, Joiner of Forces {{2}{R}{W}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[  98.0] P0 REASON: T1: Mire->dual, Sol Ring, Soulless Jailer (locks Breach/Sevinne, blocks 0/4, nonhuman attacker). T2 Rabblemaster or RIP.
+[  98.0] P0 ANSWERED #14.0 #14.0 ok
+[  98.2] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      Winota played Bloodstained Mire (14)
+      Life: Winota 40 > 39
+      Bloodstained Mire (14) was put into Graveyard from Battlefield.
+      Winota activated Bloodstained Mire
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 7 | library 91 | command zone: Winota, Joiner of Forces#100
+       graveyard: Bloodstained Mire#14
+    STACK (top first):
+       s1 [P0] Bloodstained Mire (14) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Sol Ring#86 {1}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}, Soulless Jailer#87 {2}
+    --- DECISION 3 ---
+    Select a card from your library
+      0: Mountain #53
+      1: Mountain #54
+      2: Mountain #55
+      3: Plateau #71
+      4: Sacred Foundry #81
+    Answer with one number, or none.
+
+[  99.9] P0 ANSWERED 3 #86.0 ok
+[ 100.6] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Winota has kept a hand of 7 cards
+      BlueFarm has kept a hand of 7 cards
+      RogThras has kept a hand of 7 cards
+      Yuriko has kept a hand of 7 cards
+      Turn 1 (Winota)
+      Winota played Bloodstained Mire (14)
+      Life: Winota 40 > 39
+      Bloodstained Mire (14) was put into Graveyard from Battlefield.
+      Winota activated Bloodstained Mire
+      Bloodstained Mire (14) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Winota cast Sol Ring
+    --- TABLE ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 Winota | life 39 | hand 6 | library 90 | command zone: Winota, Joiner of Forces#100
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 40 | hand 7 | library 91 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    STACK (top first):
+       s3 [P0] Sol Ring
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Verdant Catacombs#398, Boggart Trawler#306 {2}{B}
+    CARD TEXT (first time seen):
+      Plateau | Land - Mountain Plains | ({T}: Add {R} or {W}.)
+      Sol Ring {1} | Artifact | {T}: Add {C}{C}.
+    --- DECISION 2 ---
+    You have priority.
+      Sol Ring by P0 can still be taken back, because nobody has responded to it. To ask P0 for that: say takeback "TEXT"
+      #335.1  Cast Force of Negation {cost: {0}, Exile a Card.Blue+Other card from your hand} - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #402.0 Yuriko, Hope from the Shadows {{U}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 101.9] P3 ANSWERED pass
+[ 101.9] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      Bloodstained Mire (14) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Winota cast Sol Ring
+      Sol Ring
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 6 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}, Soulless Jailer#87 {2}
+    CARD TEXT (first time seen):
+      Plateau | Land - Mountain Plains | ({T}: Add {R} or {W}.)
+    --- DECISION 4 ---
+    You have priority.
+      #87.0  Cast Soulless Jailer {cost: {2}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #73.0 Professional Face-Breaker {{2}{R}}; #36.0 Goblin Rabblemaster {{2}{R}}; #44.0 Lapse of Certainty {{2}{W}}; #37.0 Grand Abolisher {{W}{W}}; #79.0 Rest in Peace {{1}{W}}; #100.0 Winota, Joiner of Forces {{2}{R}{W}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #86.m0 Sol Ring ({T}: Cx2)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 103.8] P0 ANSWERED #87.0 ok
+[ 104.1] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      Winota cast Soulless Jailer
+      Soulless Jailer - Creature 0 / 4
+    --- TABLE (changed parts only) ---
+    TURN 1 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}
+    --- DECISION 5 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #73.0 Professional Face-Breaker {{2}{R}}; #36.0 Goblin Rabblemaster {{2}{R}}; #44.0 Lapse of Certainty {{2}{W}}; #37.0 Grand Abolisher {{W}{W}}; #79.0 Rest in Peace {{1}{W}}; #100.0 Winota, Joiner of Forces {{2}{R}{W}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 104.2] P0 ANSWERED pass
+[ 104.7] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Winota has kept a hand of 7 cards
+      BlueFarm has kept a hand of 7 cards
+      RogThras has kept a hand of 7 cards
+      Yuriko has kept a hand of 7 cards
+      Turn 1 (Winota)
+      Winota played Bloodstained Mire (14)
+      Life: Winota 40 > 39
+      Bloodstained Mire (14) was put into Graveyard from Battlefield.
+      Winota activated Bloodstained Mire
+      Bloodstained Mire (14) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Winota cast Sol Ring
+      Sol Ring
+      Winota cast Soulless Jailer
+      Soulless Jailer - Creature 0 / 4
+      Turn 2 (BlueFarm)
+    --- TABLE ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 (YOU) BlueFarm | life 40 | hand 8 | library 90 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Imperial Seal#141 {B}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, City of Brass#117, Necropotence#162 {B}{B}{B}, Marsh Flats#151, Red Elemental Blast#170 {R}
+    CARD TEXT (first time seen):
+      Red Elemental Blast {R} | Instant | Choose one —\n• Counter target blue spell.\n• Destroy target blue permanent.
+      Plateau | Land - Mountain Plains | ({T}: Add {R} or {W}.)
+      Sol Ring {1} | Artifact | {T}: Add {C}{C}.
+      Soulless Jailer {2} | Artifact Creature - Phyrexian Golem 0/4 | Permanent cards in graveyards can't enter the battlefield.\nPlayers can't cast noncreature spells from graveyards or exile.
+    --- DECISION 4 ---
+    You have priority.
+      #117.0  Play land City of Brass
+      #151.0  Play land Marsh Flats
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}; #141.0 Imperial Seal {{B}}; #145.0 Last Chance {{R}{R}}; #174.0 Samut, Tyrant of Naktamun {{1}{U}}; #162.0 Necropotence {{B}{B}{B}}; #170.0 Red Elemental Blast {{R}}; #200.0 Kraum, Ludevic's Opus {{3}{U}{R}}; #202.0 Tymna the Weaver {{1}{W}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 113.0] P1 REASON: T1: 1 mana. No win. Line: Marsh Flats -> Underground Sea, Imperial Seal for Dark Ritual, setting up T2 Necropotence with City open for REB.
+[ 113.0] P1 ANSWERED #151.0 #151.1
+[ 113.1] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm played Marsh Flats (151)
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 40 | hand 7 | library 90 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Marsh Flats#151
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Imperial Seal#141 {B}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, City of Brass#117, Necropotence#162 {B}{B}{B}, Red Elemental Blast#170 {R}
+    !! '#151.1' is not an available action now.
+    --- DECISION 5 ---
+    You have priority.
+      #151.0  Activate Marsh Flats {cost: {T}, Pay 1 life, Sacrifice this} - {T}, Pay 1 life, Sacrifice Marsh Flats: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}; #141.0 Imperial Seal {{B}}; #145.0 Last Chance {{R}{R}}; #174.0 Samut, Tyrant of Naktamun {{1}{U}}; #162.0 Necropotence {{B}{B}{B}}; #170.0 Red Elemental Blast {{R}}; #200.0 Kraum, Ludevic's Opus {{3}{U}{R}}; #202.0 Tymna the Weaver {{1}{W}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 114.2] P1 ANSWERED #151.0
+[ 114.2] P1 ASKED (BlueFarm)
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 40 | hand 7 | library 90 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Marsh Flats#151[T]
+    --- DECISION 6 ---
+    Pay 1 life?
+      ok = Yes
+      cancel = No
+
+[ 115.4] P1 ANSWERED ok pass
+[ 115.5] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Life: BlueFarm 40 > 39
+      Marsh Flats (151) was put into Graveyard from Battlefield.
+      BlueFarm activated Marsh Flats
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 39 | hand 7 | library 90 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       graveyard: Marsh Flats#151
+    STACK (top first):
+       s6 [P1] Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+    !! This decision needs numbers, not 'pass'.
+    --- DECISION 7 ---
+    Select a card from your library
+      0: Badlands #107
+      1: Plateau #165
+      2: Scrubland #176
+      3: Tundra #189
+      4: Underground Sea #190
+    Answer with one number, or none.
+
+[ 117.1] P1 ANSWERED 4 #141.0
+[ 117.3] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+    --- DECISION 8 ---
+    Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life. / Pay Mana Cost: {B}
+      Floating: none
+      Sources: #190.m0 Underground Sea ({T}: U); #190.m1 Underground Sea ({T}: B)
+      ok = pay automatically using [Underground Sea#190]
+      cancel = do not pay (a spell or ability you are casting is taken back; a payment that an effect asks you for counts as declined)
+
+[ 119.1] P1 ANSWERED ok pass
+[ 119.2] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Sol Ring
+      Winota cast Soulless Jailer
+      Soulless Jailer - Creature 0 / 4
+      Turn 2 (BlueFarm)
+      BlueFarm played Marsh Flats (151)
+      Life: BlueFarm 40 > 39
+      Marsh Flats (151) was put into Graveyard from Battlefield.
+      BlueFarm activated Marsh Flats
+      Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+      BlueFarm cast Imperial Seal
+    --- TABLE ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 39 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151
+    P2 RogThras | life 40 | hand 7 | library 91 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    STACK (top first):
+       s8 [P1] Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Verdant Catacombs#398, Boggart Trawler#306 {2}{B}
+    CARD TEXT (first time seen):
+      Soulless Jailer {2} | Artifact Creature - Phyrexian Golem 0/4 | Permanent cards in graveyards can't enter the battlefield.\nPlayers can't cast noncreature spells from graveyards or exile.
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+      Imperial Seal {B} | Sorcery | Search your library for a card, then shuffle and put that card on top. You lose 2 life.
+    --- DECISION 3 ---
+    You have priority.
+      Imperial Seal by P1 can still be taken back, because nobody has responded to it. To ask P1 for that: say takeback "TEXT"
+      #335.1  Cast Force of Negation {cost: {0}, Exile a Card.Blue+Other card from your hand} - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #402.0 Yuriko, Hope from the Shadows {{U}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 120.6] P3 REASON: Hold FoN: save for payoff, not a tutor.
+[ 120.6] P3 ANSWERED pass
+[ 120.7] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm cast Imperial Seal
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 39 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151
+    STACK (top first):
+       s8 [P1] Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, City of Brass#117, Necropotence#162 {B}{B}{B}, Red Elemental Blast#170 {R}
+    CARD TEXT (first time seen):
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+    !! This decision needs numbers, not 'pass'.
+    --- DECISION 9 ---
+    Select a card from your library
+      0 Ad Nauseam; 1 An Offer You Can't Refuse; 2 Ancient Tomb; 3 Arcane Signet; 4 Arid Mesa; 5 Badlands; 6 Beseech the Mirror; 7 Birgi, God of Storytelling; 8 Bloodstained Mire; 9 Borne Upon a Wind; 10 Brain Freeze; 11 Cabal Ritual; 12 Cavern of Souls; 13 Chain of Vapor; 14 Chrome Mox; 15 Command Tower; 16 Culling the Weak; 17 Dark Ritual; 18 Deflecting Swat; 19 Demonic Consultation; 20 Demonic Tutor; 21 Diabolic Intent; 22 Enlightened Tutor; 23 Esper Sentinel; 24 Exotic Orchard; 25 Fellwar Stone; 26 Fierce Guardianship; 27 Final Fortune; 28 Flare of Duplication; 29 Flooded Strand; 30 Flusterstorm; 31 Force of Negation; 32 Force of Will; 33 Gamble; 34 Gemstone Caverns; 35 Gleaming Splendor; 36 Grand Abolisher; 37 Hexing Squelcher; 38 Into the Flood Maw; 39 Intuition; 40 Jeska's Will; 41 Lion's Eye Diamond; 42 Lotho, Corrupt Shirriff; 43 Lotus Petal; 44 Mana Confluence; 45 Mana Vault; 46 Mental Misstep; 47 Misty Rainforest; 48 Mnemonic Betrayal; 49 Mockingbird; 50 Mox Amber; 51 Mox Diamond; 52 Mox Opal; 53 Mystic Remora; 54 Mystical Tutor; 55 Necrodominance; 56 Otawara, Soaring City; 57 Pact of Negation; 58 Plateau; 59 Polluted Delta; 60 Ragavan, Nimble Pilferer; 61 Rain of Filth; 62 Ranger-Captain of Eos; 63 Rhystic Study; 64 Rite of Flame; 65 Rograkh, Son of Rohgahh; 66 Scalding Tarn; 67 Scrubland; 68 Sevinne's Reclamation; 69 Silence; 70 Simian Spirit Guide; 71 Smothering Tithe; 72 Snapback; 73 Sol Ring; 74 Spire of Industry; 75 Tainted Pact; 76 Tarnished Citadel; 77 Tataru Taru; 78 Thassa's Oracle; 79 The Queen of Dale; 80 Tundra; 81 Underworld Breach; 82 Vampiric Tutor; 83 Verdant Catacombs; 84 Voice of Victory; 85 Volcanic Island; 86 Wheel of Fortune; 87 Windswept Heath; 88 Wishclaw Talisman
+    Answer with one number.
+
+[ 123.5] P1 ANSWERED 17
+[ 123.6] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Life: BlueFarm 39 > 37
+      Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+    --- TABLE (changed parts only) ---
+    TURN 2 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    --- DECISION 10 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}; #145.0 Last Chance {{R}{R}}; #174.0 Samut, Tyrant of Naktamun {{1}{U}}; #162.0 Necropotence {{B}{B}{B}}; #170.0 Red Elemental Blast {{R}}; #200.0 Kraum, Ludevic's Opus {{3}{U}{R}}; #202.0 Tymna the Weaver {{1}{W}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 125.7] P1 ANSWERED yield
+[ 126.2] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Winota has kept a hand of 7 cards
+      BlueFarm has kept a hand of 7 cards
+      RogThras has kept a hand of 7 cards
+      Yuriko has kept a hand of 7 cards
+      Turn 1 (Winota)
+      Winota played Bloodstained Mire (14)
+      Life: Winota 40 > 39
+      Bloodstained Mire (14) was put into Graveyard from Battlefield.
+      Winota activated Bloodstained Mire
+      Bloodstained Mire (14) - Winota searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+      Winota cast Sol Ring
+      Sol Ring
+      Winota cast Soulless Jailer
+      Soulless Jailer - Creature 0 / 4
+      Turn 2 (BlueFarm)
+      BlueFarm played Marsh Flats (151)
+      Life: BlueFarm 40 > 37
+      Marsh Flats (151) was put into Graveyard from Battlefield.
+      BlueFarm activated Marsh Flats
+      Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+      BlueFarm cast Imperial Seal
+      Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+      Turn 3 (RogThras)
+    --- TABLE ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 (YOU) RogThras | life 40 | hand 8 | library 90 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+    P3 Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, Scalding Tarn#275, Birds of Paradise#206 {G}, City of Brass#217, Lion's Eye Diamond#248 {0}, Emergence Zone#227, Nature's Rhythm#264 {X}{G}{G}
+    CARD TEXT (first time seen):
+      Nature's Rhythm {X}{G}{G} | Sorcery | Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.\nHarmonize {X}{G}{G}{G}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)
+      Plateau | Land - Mountain Plains | ({T}: Add {R} or {W}.)
+      Sol Ring {1} | Artifact | {T}: Add {C}{C}.
+      Soulless Jailer {2} | Artifact Creature - Phyrexian Golem 0/4 | Permanent cards in graveyards can't enter the battlefield.\nPlayers can't cast noncreature spells from graveyards or exile.
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+    --- DECISION 4 ---
+    You have priority.
+      #210.0  Play land Breeding Pool
+      #275.0  Play land Scalding Tarn
+      #217.0  Play land City of Brass
+      #248.0  Cast Lion's Eye Diamond {cost: {0}}
+      #227.0  Play land Emergence Zone
+      #301.0  Cast Rograkh, Son of Rohgahh [from Command] {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #254.0 Mana Vault {{1}}; #206.0 Birds of Paradise {{G}}; #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 140.5] P2 REASON: T1: one mana G. No win. Fetch now before Mindcensor/Archivist, Birds, Rograkh and LED now before Boromir/taxes.
+[ 140.5] P2 ANSWERED #275.0 #275.1
+[ 140.5] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras played Scalding Tarn (275)
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 40 | hand 7 | library 90 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+       lands: Scalding Tarn#275
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, Birds of Paradise#206 {G}, City of Brass#217, Lion's Eye Diamond#248 {0}, Emergence Zone#227, Nature's Rhythm#264 {X}{G}{G}
+    !! '#275.1' is not an available action now.
+    --- DECISION 5 ---
+    You have priority.
+      #248.0  Cast Lion's Eye Diamond {cost: {0}}
+      #301.0  Cast Rograkh, Son of Rohgahh [from Command] {cost: {0}}
+      #275.0  Activate Scalding Tarn {cost: {T}, Pay 1 life, Sacrifice this} - {T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for a Island or Mountain card, put it onto the battlefield, then shuffle.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #254.0 Mana Vault {{1}}; #206.0 Birds of Paradise {{G}}; #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 141.8] P2 ANSWERED #275.0 pass
+[ 141.8] P2 ASKED (RogThras)
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 40 | hand 7 | library 90 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+       lands: Scalding Tarn#275[T]
+    !! 'pass' is not a valid answer here.
+    --- DECISION 6 ---
+    Pay 1 life?
+      ok = Yes
+      cancel = No
+
+[ 143.0] P2 ANSWERED ok pass
+[ 143.1] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Life: RogThras 40 > 39
+      Scalding Tarn (275) was put into Graveyard from Battlefield.
+      RogThras activated Scalding Tarn
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 39 | hand 7 | library 90 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+       graveyard: Scalding Tarn#275
+    STACK (top first):
+       s10 [P2] Scalding Tarn (275) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+    !! This decision needs numbers, not 'pass'.
+    --- DECISION 7 ---
+    Select a card from your library
+      0: Island #246
+      1: Taiga #288
+      2: Tropical Island #292
+      3: Volcanic Island #298
+    Answer with one number, or none.
+
+[ 145.6] P2 ANSWERED 2
+[ 145.6] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Scalding Tarn (275) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 39 | hand 7 | library 89 | command zone: Rograkh, Son of Rohgahh#301 | command zone: Thrasios, Triton Hero#303
+       lands: Tropical Island#292
+       graveyard: Scalding Tarn#275
+    CARD TEXT (first time seen):
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+    --- DECISION 8 ---
+    You have priority.
+      #254.0  Cast Mana Vault {cost: {1}}
+      #206.0  Cast Birds of Paradise {cost: {G}}
+      #248.0  Cast Lion's Eye Diamond {cost: {0}}
+      #301.0  Cast Rograkh, Son of Rohgahh [from Command] {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #292.m0 Tropical Island ({T}: U); #292.m1 Tropical Island ({T}: G)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 145.8] P2 ANSWERED #301.0 pass
+[ 146.1] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 39 | hand 7 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick]
+       lands: Tropical Island#292
+       graveyard: Scalding Tarn#275
+    !! Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that.
+    --- DECISION 9 ---
+    You have priority.
+      #254.0  Cast Mana Vault {cost: {1}}
+      #206.0  Cast Birds of Paradise {cost: {G}}
+      #248.0  Cast Lion's Eye Diamond {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #292.m0 Tropical Island ({T}: U); #292.m1 Tropical Island ({T}: G)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 146.3] P2 ANSWERED #206.0
+[ 146.4] P2 ASKED (RogThras)
+    --- DECISION 10 ---
+    Birds of Paradise - Creature 0 / 1 / Pay Mana Cost: {G}
+      Floating: none
+      Sources: #292.m0 Tropical Island ({T}: U); #292.m1 Tropical Island ({T}: G)
+      ok = pay automatically using [Tropical Island#292]
+      cancel = do not pay (a spell or ability you are casting is taken back; a payment that an effect asks you for counts as declined)
+
+[ 147.7] P2 ANSWERED ok pass #248.0 pass
+[ 147.9] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Birds of Paradise
+      Birds of Paradise - Creature 0 / 1
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 39 | hand 6 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick]
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, City of Brass#217, Lion's Eye Diamond#248 {0}, Emergence Zone#227, Nature's Rhythm#264 {X}{G}{G}
+    !! Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that. Dropped the rest of your sequence: #248.0 pass
+    --- DECISION 11 ---
+    You have priority.
+      #248.0  Cast Lion's Eye Diamond {cost: {0}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #254.0 Mana Vault {{1}}; #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 150.2] P2 ANSWERED #248.0
+[ 150.4] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Life: BlueFarm 39 > 37
+      Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+      Turn 3 (RogThras)
+      RogThras played Scalding Tarn (275)
+      Life: RogThras 40 > 39
+      Scalding Tarn (275) was put into Graveyard from Battlefield.
+      RogThras activated Scalding Tarn
+      Scalding Tarn (275) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Birds of Paradise
+      Birds of Paradise - Creature 0 / 1
+      RogThras cast Lion's Eye Diamond
+    --- TABLE ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick]
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 92 | command zone: Yuriko, the Tiger's Shadow#403
+    STACK (top first):
+       s14 [P2] Lion's Eye Diamond
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Verdant Catacombs#398, Boggart Trawler#306 {2}{B}
+    CARD TEXT (first time seen):
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+      Birds of Paradise {G} | Creature - Bird 0/1 | Flying\n{T}: Add one mana of any color.
+      Lion's Eye Diamond {0} | Artifact | Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+    --- DECISION 4 ---
+    You have priority.
+      Lion's Eye Diamond by P2 can still be taken back, because nobody has responded to it. To ask P2 for that: say takeback "TEXT"
+      #335.1  Cast Force of Negation {cost: {0}, Exile a Card.Blue+Other card from your hand} - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #402.0 Yuriko, Hope from the Shadows {{U}}
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 151.9] P3 ANSWERED pass
+[ 152.0] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      RogThras cast Lion's Eye Diamond
+      Lion's Eye Diamond
+    --- TABLE (changed parts only) ---
+    TURN 3 - active: P2 - Main phase, precombat
+    P2 (YOU) RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, City of Brass#217, Emergence Zone#227, Nature's Rhythm#264 {X}{G}{G}
+    --- DECISION 12 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #254.0 Mana Vault {{1}}; #264.0 Nature's Rhythm {{X}{G}{G}}; #303.0 Thrasios, Triton Hero {{G}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #248.m0 Lion's Eye Diamond (Discard your hand, Sacrifice this: any colorx3)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 152.1] P2 ANSWERED yield
+[ 152.6] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Lion's Eye Diamond
+      Turn 4 (Yuriko)
+    --- TABLE ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[sick]
+       lands: Plateau#71[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 (YOU) Yuriko | life 40 | hand 8 | library 91 | command zone: Yuriko, the Tiger's Shadow#403
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Verdant Catacombs#398, Boggart Trawler#306 {2}{B}, Commandeer#312 {5}{U}{U}
+    CARD TEXT (first time seen):
+      Commandeer {5}{U}{U} | Instant | You may exile two blue cards from your hand rather than pay this spell's mana cost.\nGain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent you control enters.)
+    --- DECISION 5 ---
+    You have priority.
+      #383.0  Play land Snow-Covered Swamp
+      #398.0  Play land Verdant Catacombs
+      #306.1  Play land Boggart Trawler
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #344.0 Ingenious Infiltrator {{2}{U}{B}}; #335.0 Force of Negation {{1}{U}{U}}; #364.0 Nashi, Moon Sage's Scion {{1}{B}{B}}; #402.0 Yuriko, Hope from the Shadows {{U}}; #306.0 Boggart Trawler {{2}{B}}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}; #403.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 160.7] P3 REASON: 1 land: Catacombs -> Underground Sea (U). No win. Yuriko Hope has flash: hold her until Rog/Thras's end step so FoN keeps a pitch card and she dodges sorcery removal, still attacks T2.
+[ 160.7] P3 ANSWERED #398.0
+[ 160.7] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Yuriko played Verdant Catacombs (398)
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 91 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Verdant Catacombs#398
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Boggart Trawler#306 {2}{B}, Commandeer#312 {5}{U}{U}
+    --- DECISION 6 ---
+    You have priority.
+      #398.0  Activate Verdant Catacombs {cost: {T}, Pay 1 life, Sacrifice this} - {T}, Pay 1 life, Sacrifice Verdant Catacombs: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #344.0 Ingenious Infiltrator {{2}{U}{B}}; #335.0 Force of Negation {{1}{U}{U}}; #364.0 Nashi, Moon Sage's Scion {{1}{B}{B}}; #402.0 Yuriko, Hope from the Shadows {{U}}; #306.0 Boggart Trawler {{2}{B}}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}; #403.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 162.3] P3 ANSWERED #398.0 pass
+[ 162.3] P3 ASKED (Yuriko)
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P3 (YOU) Yuriko | life 40 | hand 7 | library 91 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Verdant Catacombs#398[T]
+    !! 'pass' is not a valid answer here.
+    --- DECISION 7 ---
+    Pay 1 life?
+      ok = Yes
+      cancel = No
+
+[ 163.5] P3 ANSWERED ok pass
+[ 163.6] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Life: Yuriko 40 > 39
+      Verdant Catacombs (398) was put into Graveyard from Battlefield.
+      Yuriko activated Verdant Catacombs
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P3 (YOU) Yuriko | life 39 | hand 7 | library 91 | command zone: Yuriko, the Tiger's Shadow#403
+       graveyard: Verdant Catacombs#398
+    STACK (top first):
+       s15 [P3] Verdant Catacombs (398) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+    !! This decision needs numbers, not 'pass'.
+    --- DECISION 8 ---
+    Select a card from your library
+      0: Swamp #390
+      1: Underground Sea #396
+      2: Watery Grave #399
+    Answer with one number, or none.
+
+[ 165.8] P3 ANSWERED 1 pass
+[ 165.9] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Verdant Catacombs (398) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - Main phase, precombat
+    P3 (YOU) Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    !! Your sequence's pass was not used: the stack is already empty, so passing would have moved to the next step. Send pass alone if you want that.
+    --- DECISION 9 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #344.0 Ingenious Infiltrator {{2}{U}{B}}; #335.0 Force of Negation {{1}{U}{U}}; #364.0 Nashi, Moon Sage's Scion {{1}{B}{B}}; #306.0 Boggart Trawler {{2}{B}}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}; #403.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 167.2] P3 ANSWERED pass
+[ 167.5] P3 ASKED (Yuriko)
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - Main phase, postcombat
+    --- DECISION 10 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #344.0 Ingenious Infiltrator {{2}{U}{B}}; #335.0 Force of Negation {{1}{U}{U}}; #364.0 Nashi, Moon Sage's Scion {{1}{B}{B}}; #306.0 Boggart Trawler {{2}{B}}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}; #403.0 Yuriko, the Tiger's Shadow {{1}{U}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 168.9] P3 ANSWERED pass
+[ 168.9] P3 ASKED (Yuriko)
+    --- TABLE (changed parts only) ---
+    TURN 4 - active: P3 - End step
+    --- DECISION 11 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 170.2] P3 ANSWERED pass
+[ 170.4] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Turn 5 (Winota)
+    --- TABLE ---
+    TURN 5 - active: P0 - Upkeep step
+    P0 Winota | life 39 | hand 5 | library 90 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86, Soulless Jailer#87 0/4
+       lands: Plateau#71
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 (YOU) Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Boggart Trawler#306 {2}{B}, Commandeer#312 {5}{U}{U}
+    --- DECISION 12 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #335.1 Force of Negation {{0}, Exile a Card.Blue+Other card from your hand}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 172.5] P3 ANSWERED pass
+[ 172.6] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      Turn 2 (BlueFarm)
+      BlueFarm played Marsh Flats (151)
+      Life: BlueFarm 40 > 37
+      Marsh Flats (151) was put into Graveyard from Battlefield.
+      BlueFarm activated Marsh Flats
+      Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+      BlueFarm cast Imperial Seal
+      Imperial Seal (141) - BlueFarm searches their library for a card, reveals it, puts it, then shuffles. BlueFarm loses 2 life.
+      Turn 3 (RogThras)
+      RogThras played Scalding Tarn (275)
+      Life: RogThras 40 > 39
+      Scalding Tarn (275) was put into Graveyard from Battlefield.
+      RogThras activated Scalding Tarn
+      Scalding Tarn (275) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Birds of Paradise
+      Birds of Paradise - Creature 0 / 1
+      RogThras cast Lion's Eye Diamond
+      Lion's Eye Diamond
+      Turn 4 (Yuriko)
+      Yuriko played Verdant Catacombs (398)
+      Life: Yuriko 40 > 39
+      Verdant Catacombs (398) was put into Graveyard from Battlefield.
+      Yuriko activated Verdant Catacombs
+      Verdant Catacombs (398) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+      Turn 5 (Winota)
+    --- TABLE ---
+    TURN 5 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 6 | library 89 | command zone: Winota, Joiner of Forces#100
+       board: Sol Ring#86, Soulless Jailer#87 0/4
+       lands: Plateau#71
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T]
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}, Plains#67
+    CARD TEXT (first time seen):
+      Underground Sea | Land - Island Swamp | ({T}: Add {U} or {B}.)
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+      Birds of Paradise {G} | Creature - Bird 0/1 | Flying\n{T}: Add one mana of any color.
+      Lion's Eye Diamond {0} | Artifact | Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+    --- DECISION 6 ---
+    You have priority.
+      #73.0  Cast Professional Face-Breaker {cost: {2}{R}}
+      #36.0  Cast Goblin Rabblemaster {cost: {2}{R}}
+      #79.0  Cast Rest in Peace {cost: {1}{W}}
+      #67.0  Play land Plains
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #44.0 Lapse of Certainty {{2}{W}}; #37.0 Grand Abolisher {{W}{W}}; #100.0 Winota, Joiner of Forces {{2}{R}{W}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #71.m0 Plateau ({T}: W); #71.m1 Plateau ({T}: R); #86.m0 Sol Ring ({T}: Cx2)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 184.5] P0 REASON: Mana: W+W/R+CC = 4. Winota on turn 2, attack with Jailer for one trigger now (lock Human: Magistrate/Canonist/Magus etc.), vs Rabblemaster now and Winota T3. Lock early while others have 1-2 lands. No win this turn.
+[ 184.5] P0 ANSWERED #67.0 #100.0 ok
+[ 184.8] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Winota played Plains (67)
+      Winota cast Winota, Joiner of Forces
+    --- TABLE (changed parts only) ---
+    TURN 5 - active: P0 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    STACK (top first):
+       s19 [P0] Winota, Joiner of Forces - Creature 4 / 4
+    --- DECISION 13 ---
+    You have priority.
+      Winota, Joiner of Forces by P0 can still be taken back, because nobody has responded to it. To ask P0 for that: say takeback "TEXT"
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #335.1 Force of Negation {{0}, Exile a Card.Blue+Other card from your hand}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 195.0] P3 ANSWERED pass
+[ 195.0] P0 ASKED (Winota)
+    SINCE YOUR LAST DECISION:
+      Winota played Plains (67)
+      Winota cast Winota, Joiner of Forces
+      Winota, Joiner of Forces - Creature 4 / 4
+    --- TABLE (changed parts only) ---
+    TURN 5 - active: P0 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4, Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}
+    --- DECISION 7 ---
+    You have priority.
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #73.0 Professional Face-Breaker {{2}{R}}; #36.0 Goblin Rabblemaster {{2}{R}}; #44.0 Lapse of Certainty {{2}{W}}; #37.0 Grand Abolisher {{W}{W}}; #79.0 Rest in Peace {{1}{W}}
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 196.3] P0 ANSWERED pass
+[ 196.4] P0 ASKED (Winota)
+    --- TABLE (changed parts only) ---
+    TURN 5 - active: P0 - Declare Attackers Step
+    --- DECISION 8 ---
+    Select creatures to attack BlueFarm or select player/card you wish to attack.
+      p1 attack BlueFarm with the creatures you name next
+      p2 attack RogThras with the creatures you name next
+      p3 attack Yuriko with the creatures you name next
+      #87 declare Soulless Jailer as attacker
+      chosen so far (pre-selected by the engine, not by you; pick others if you want something else): BlueFarm
+      ok = finish declaring attackers (attack with nothing if none declared)
+
+[ 197.8] P0 ANSWERED p1 #87 ok
+[ 198.0] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Winota, Joiner of Forces - Creature 4 / 4
+      Winota assigned Soulless Jailer (87) to attack BlueFarm.
+      Winota triggered Winota, Joiner of Forces
+    --- TABLE (changed parts only) ---
+    TURN 5 - active: P0 - Declare Attackers Step
+    P0 Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[T], Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    STACK (top first):
+       s20 [P0] Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Soulless Jailer (87)]
+    COMBAT: Soulless Jailer#87 0/4[T] -> BlueFarm; 
+    --- DECISION 14 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #335.1 Force of Negation {{0}, Exile a Card.Blue+Other card from your hand}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 199.3] P3 ANSWERED pass
+[ 199.6] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Soulless Jailer (87)]
+      BlueFarm didn't block Soulless Jailer (87).
+    --- TABLE (changed parts only) ---
+    TURN 5 - active: P0 - End step
+    --- DECISION 15 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #335.1 Force of Negation {{0}, Exile a Card.Blue+Other card from your hand}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 201.5] P3 ANSWERED pass
+[ 201.6] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Turn 6 (BlueFarm)
+    --- TABLE ---
+    TURN 6 - active: P1 - Upkeep step
+    P0 Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[T], Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 6 | library 89 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 (YOU) Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    YOUR HAND: Ingenious Infiltrator#344 {2}{U}{B}, Force of Negation#335 {1}{U}{U}, Nashi, Moon Sage's Scion#364 {1}{B}{B}, Snow-Covered Swamp#383, Yuriko, Hope from the Shadows#402 {U}, Boggart Trawler#306 {2}{B}, Commandeer#312 {5}{U}{U}
+    --- DECISION 16 ---
+    You have priority.
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #335.1 Force of Negation {{0}, Exile a Card.Blue+Other card from your hand}; #312.0 Commandeer {{5}{U}{U}}; #312.1 Commandeer {{0}, Exile two Card.Blue+Other cards from your hand}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 202.9] P3 ANSWERED pass
+[ 203.1] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Turn 3 (RogThras)
+      RogThras played Scalding Tarn (275)
+      Life: RogThras 40 > 39
+      Scalding Tarn (275) was put into Graveyard from Battlefield.
+      RogThras activated Scalding Tarn
+      Scalding Tarn (275) - RogThras searches their library for an Island or Mountain card, puts it onto the battlefield, then shuffles.
+      RogThras cast Rograkh, Son of Rohgahh
+      Rograkh, Son of Rohgahh - Creature 0 / 1
+      RogThras cast Birds of Paradise
+      Birds of Paradise - Creature 0 / 1
+      RogThras cast Lion's Eye Diamond
+      Lion's Eye Diamond
+      Turn 4 (Yuriko)
+      Yuriko played Verdant Catacombs (398)
+      Life: Yuriko 40 > 39
+      Verdant Catacombs (398) was put into Graveyard from Battlefield.
+      Yuriko activated Verdant Catacombs
+      Verdant Catacombs (398) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+      Turn 5 (Winota)
+      Winota played Plains (67)
+      Winota cast Winota, Joiner of Forces
+      Winota, Joiner of Forces - Creature 4 / 4
+      Winota assigned Soulless Jailer (87) to attack BlueFarm.
+      Winota triggered Winota, Joiner of Forces
+      Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Soulless Jailer (87)]
+      BlueFarm didn't block Soulless Jailer (87).
+      Turn 6 (BlueFarm)
+    --- TABLE ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[T], Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    P1 (YOU) BlueFarm | life 37 | hand 7 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, City of Brass#117, Necropotence#162 {B}{B}{B}, Red Elemental Blast#170 {R}, Dark Ritual#120 {B}
+    CARD TEXT (first time seen):
+      Dark Ritual {B} | Instant | Add {B}{B}{B}.
+      Tropical Island | Land - Forest Island | ({T}: Add {G} or {U}.)
+      Birds of Paradise {G} | Creature - Bird 0/1 | Flying\n{T}: Add one mana of any color.
+      Lion's Eye Diamond {0} | Artifact | Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+    --- DECISION 11 ---
+    You have priority.
+      #117.0  Play land City of Brass
+      #120.0  Cast Dark Ritual {cost: {B}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}; #145.0 Last Chance {{R}{R}}; #174.0 Samut, Tyrant of Naktamun {{1}{U}}; #162.0 Necropotence {{B}{B}{B}}; #170.0 Red Elemental Blast {{R}}; #200.0 Kraum, Ludevic's Opus {{3}{U}{R}}; #202.0 Tymna the Weaver {{1}{W}{B}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #190.m0 Underground Sea ({T}: U); #190.m1 Underground Sea ({T}: B)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 207.2] P1 REASON: T2 mana: Sea(B)+City. Dark Ritual -> BBB -> Necropotence, City held for REB vs a blue counter. Why now: Winota tapped out, Rog/Thras tapped out, Yuriko one Sea. Cannot win this turn. Refill to win next turn.
+[ 207.3] P1 ANSWERED #117.0 #120.0
+[ 207.5] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm played City of Brass (117)
+    --- DECISION 12 ---
+    Dark Ritual (120) - BlueFarm adds {B}{B}{B}. / Pay Mana Cost: {B}
+      Floating: none
+      Sources: #190.m0 Underground Sea ({T}: U); #190.m1 Underground Sea ({T}: B); #117 City of Brass ({T}: any colorx1)
+      ok = pay automatically using [Underground Sea#190]
+      cancel = do not pay (a spell or ability you are casting is taken back; a payment that an effect asks you for counts as declined)
+
+[ 209.6] P1 ANSWERED #190.m1
+[ 209.7] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm cast Dark Ritual
+    --- TABLE (changed parts only) ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 37 | hand 5 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    STACK (top first):
+       s24 [P1] Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, Necropotence#162 {B}{B}{B}, Red Elemental Blast#170 {R}
+    --- DECISION 13 ---
+    You have priority.
+      #170.0  Cast Red Elemental Blast {cost: {R}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #117.m0 City of Brass ({T}: any colorx1)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 209.8] P1 ANSWERED pass
+[ 209.9] P3 ASKED (Yuriko)
+    SINCE YOUR LAST DECISION:
+      BlueFarm played City of Brass (117)
+      BlueFarm cast Dark Ritual
+    --- TABLE (changed parts only) ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P1 BlueFarm | life 37 | hand 5 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141
+    STACK (top first):
+       s24 [P1] Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+    CARD TEXT (first time seen):
+      City of Brass | Land | Whenever City of Brass becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color.
+      Dark Ritual {B} | Instant | Add {B}{B}{B}.
+    --- DECISION 17 ---
+    You have priority.
+      Dark Ritual by P1 can still be taken back, because nobody has responded to it. To ask P1 for that: say takeback "TEXT"
+      #335.1  Cast Force of Negation {cost: {0}, Exile a Card.Blue+Other card from your hand} - Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard. (If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.)
+      #402.0  Cast Yuriko, Hope from the Shadows {cost: {U}}
+      #312.1  Cast Commandeer {cost: {0}, Exile two Card.Blue+Other cards from your hand} - Gain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent you control enters.) (You may exile two blue cards from your hand rather than pay this spell's mana cost.)
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #335.0 Force of Negation {{1}{U}{U}}; #312.0 Commandeer {{5}{U}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #396.m0 Underground Sea ({T}: U); #396.m1 Underground Sea ({T}: B)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 212.0] P3 REASON: Let the ritual go; answer the payoff. Commandeer on Necropotence/Necrodominance would give it to me; FoN backup.
+[ 212.1] P3 ANSWERED pass
+[ 212.1] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+    --- TABLE (changed parts only) ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 37 | hand 5 | library 88 | floating 3B | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141, Dark Ritual#120
+    --- DECISION 14 ---
+    You have priority.
+      #192.0  Cast Valley Floodcaller {cost: {2}{U}}
+      #174.0  Cast Samut, Tyrant of Naktamun {cost: {1}{U}}
+      #162.0  Cast Necropotence {cost: {B}{B}{B}}
+      #170.0  Cast Red Elemental Blast {cost: {R}}
+      #202.0  Cast Tymna the Weaver [from Command] {cost: {1}{W}{B}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #145.0 Last Chance {{R}{R}}; #200.0 Kraum, Ludevic's Opus {{3}{U}{R}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #117.m0 City of Brass ({T}: any colorx1)
+      pass = pass priority once (moves to the next step) | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 213.7] P1 ANSWERED #162.0
+[ 213.9] P1 ASKED (BlueFarm)
+    --- DECISION 15 ---
+    Necropotence / Pay Mana Cost: {B}{B}{B}
+      Floating: 3B (spend with w u b r g c)
+      Sources: #117 City of Brass ({T}: any colorx1)
+      ok = pay automatically
+      cancel = do not pay (a spell or ability you are casting is taken back; a payment that an effect asks you for counts as declined)
+
+[ 215.5] P1 ANSWERED b b b
+[ 215.5] P1 ASKED (BlueFarm)
+    SINCE YOUR LAST DECISION:
+      BlueFarm cast Necropotence
+    --- TABLE (changed parts only) ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P1 (YOU) BlueFarm | life 37 | hand 4 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141, Dark Ritual#120
+    STACK (top first):
+       s25 [P1] Necropotence
+    YOUR HAND: Valley Floodcaller#192 {2}{U}, Last Chance#145 {R}{R}, Samut, Tyrant of Naktamun#174 {1}{U}, Red Elemental Blast#170 {R}
+    --- DECISION 16 ---
+    You have priority.
+      #170.0  Cast Red Elemental Blast {cost: {R}}
+      Legal timing, but the engine estimates you cannot pay or target it now (you may still try, e.g. after making mana): #192.0 Valley Floodcaller {{2}{U}}
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #117.m0 City of Brass ({T}: any colorx1)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 217.1] P1 ANSWERED pass
+[ 217.1] P2 ASKED (RogThras)
+    SINCE YOUR LAST DECISION:
+      Turn 4 (Yuriko)
+      Yuriko played Verdant Catacombs (398)
+      Life: Yuriko 40 > 39
+      Verdant Catacombs (398) was put into Graveyard from Battlefield.
+      Yuriko activated Verdant Catacombs
+      Verdant Catacombs (398) - Yuriko searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+      Turn 5 (Winota)
+      Winota played Plains (67)
+      Winota cast Winota, Joiner of Forces
+      Winota, Joiner of Forces - Creature 4 / 4
+      Winota assigned Soulless Jailer (87) to attack BlueFarm.
+      Winota triggered Winota, Joiner of Forces
+      Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Soulless Jailer (87)]
+      BlueFarm didn't block Soulless Jailer (87).
+      Turn 6 (BlueFarm)
+      BlueFarm played City of Brass (117)
+      BlueFarm cast Dark Ritual
+      Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+      BlueFarm cast Necropotence
+    --- TABLE ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P0 Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[T], Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 4 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141, Dark Ritual#120
+    P2 (YOU) RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    STACK (top first):
+       s25 [P1] Necropotence
+    YOUR HAND: Breeding Pool#210, Mana Vault#254 {1}, City of Brass#217, Emergence Zone#227, Nature's Rhythm#264 {X}{G}{G}
+    CARD TEXT (first time seen):
+      Necropotence {B}{B}{B} | Enchantment | Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.
+    --- DECISION 13 ---
+    You have priority.
+      Necropotence is a key card. You can talk to the table before you answer: mtg TOKEN say "TEXT", also with show= or draw (10:00 of talk left for this interaction).
+      Necropotence by P1 can still be taken back, because nobody has responded to it. To ask P1 for that: say takeback "TEXT"
+      Mana abilities (usually not needed; costs are paid after you choose a spell): #248.m0 Lion's Eye Diamond (Discard your hand, Sacrifice this: any colorx3)
+      pass = pass priority once (the top of the stack resolves if everyone passes) | resolve = keep passing until the stack is empty or an opponent adds to it | ignore = pass, and do not ask again this turn about this same source | yield = pass for the rest of this turn, attacks included (never skips your own main phase from upkeep) unless an opponent adds to the stack
+
+[ 219.8] P2 REASON: I hold no answer to Necropotence. Asking Yuriko/Winota to use one.
+[ 219.8] TALK P2 RogThras opens a conversation (turn 6, Main phase, precombat, Necropotence on the stack).
+[ 219.8] TALK P2 RogThras: "I can't stop this. Yuriko, Blue Farm has one land up and four cards; if Necropotence resolves it wins next turn. Do you have a Force for it? This is the card to spend it on."
+[ 219.8] P0 ASKED TO TALK (Winota)
+    SINCE YOUR LAST DECISION:
+      Winota assigned Soulless Jailer (87) to attack BlueFarm.
+      Winota triggered Winota, Joiner of Forces
+      Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order. [Attacker: Soulless Jailer (87)]
+      BlueFarm didn't block Soulless Jailer (87).
+      Turn 6 (BlueFarm)
+      BlueFarm played City of Brass (117)
+      BlueFarm cast Dark Ritual
+      Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+      BlueFarm cast Necropotence
+    NOTE: REVEALED to you: Looking at cards in your library -> Archivist of Oghma #6, Legion Warboss #45, Mana Confluence #50, Wheel of Fortune #96, Arcane Signet #5, Jeska's Will #43
+    NOTE: Winota, Joiner of Forces effect's value is No valid cards
+    --- TABLE ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P0 (YOU) Winota | life 39 | hand 5 | library 89
+       board: Sol Ring#86[T], Soulless Jailer#87 0/4[T], Winota, Joiner of Forces#100 4/4[sick]
+       lands: Plateau#71[T], Plains#67[T]
+       graveyard: Bloodstained Mire#14
+    P1 BlueFarm | life 37 | hand 4 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141, Dark Ritual#120
+    P2 RogThras | life 39 | hand 5 | library 89 | command zone: Thrasios, Triton Hero#303
+       board: Rograkh, Son of Rohgahh#301 0/1[sick], Birds of Paradise#206 0/1[sick], Lion's Eye Diamond#248
+       lands: Tropical Island#292[T]
+       graveyard: Scalding Tarn#275
+    P3 Yuriko | life 39 | hand 7 | library 90 | command zone: Yuriko, the Tiger's Shadow#403
+       lands: Underground Sea#396
+       graveyard: Verdant Catacombs#398
+    STACK (top first):
+       s25 [P1] Necropotence
+    YOUR HAND: Professional Face-Breaker#73 {2}{R}, Goblin Rabblemaster#36 {2}{R}, Lapse of Certainty#44 {2}{W}, Grand Abolisher#37 {W}{W}, Rest in Peace#79 {1}{W}
+    CARD TEXT (first time seen):
+      City of Brass | Land | Whenever City of Brass becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color.
+      Necropotence {B}{B}{B} | Enchantment | Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.
+    TABLE TALK SINCE YOU LAST LOOKED:
+      P2 RogThras opens a conversation (turn 6, Main phase, precombat, Necropotence on the stack).
+      P2 RogThras: "I can't stop this. Yuriko, Blue Farm has one land up and four cards; if Necropotence resolves it wins next turn. Do you have a Force for it? This is the card to spend it on."
+    --- TABLE TALK --- the game is paused; 9:59 left to talk about this interaction
+      say "TEXT" = answer the table | add show="Card Name" to show a card from your hand | add draw to propose a draw | add takeback to ask P1 to take back Necropotence | say nothing = no reply | say leave = stay out of the rest
+
+[ 219.8] P1 ASKED TO TALK (BlueFarm)
+    TABLE TALK SINCE YOU LAST LOOKED:
+      P2 RogThras opens a conversation (turn 6, Main phase, precombat, Necropotence on the stack).
+      P2 RogThras: "I can't stop this. Yuriko, Blue Farm has one land up and four cards; if Necropotence resolves it wins next turn. Do you have a Force for it? This is the card to spend it on."
+    --- TABLE TALK --- the game is paused; 9:59 left to talk about this interaction
+      say "TEXT" = answer the table | add show="Card Name" to show a card from your hand | add draw to propose a draw | say nothing = no reply | say leave = stay out of the rest
+
+[ 219.8] P3 ASKED TO TALK (Yuriko)
+    SINCE YOUR LAST DECISION:
+      Dark Ritual (120) - BlueFarm adds {B}{B}{B}.
+      BlueFarm cast Necropotence
+    --- TABLE (changed parts only) ---
+    TURN 6 - active: P1 - Main phase, precombat
+    P1 BlueFarm | life 37 | hand 4 | library 88 | command zone: Kraum, Ludevic's Opus#200 | command zone: Tymna the Weaver#202
+       lands: Underground Sea#190[T], City of Brass#117
+       graveyard: Marsh Flats#151, Imperial Seal#141, Dark Ritual#120
+    STACK (top first):
+       s25 [P1] Necropotence
+    CARD TEXT (first time seen):
+      Necropotence {B}{B}{B} | Enchantment | Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.
+    TABLE TALK SINCE YOU LAST LOOKED:
+      P2 RogThras opens a conversation (turn 6, Main phase, precombat, Necropotence on the stack).
+      P2 RogThras: "I can't stop this. Yuriko, Blue Farm has one land up and four cards; if Necropotence resolves it wins next turn. Do you have a Force for it? This is the card to spend it on."
+    --- TABLE TALK --- the game is paused; 9:59 left to talk about this interaction
+      say "TEXT" = answer the table | add show="Card Name" to show a card from your hand | add draw to propose a draw | add takeback to ask P1 to take back Necropotence | say nothing = no reply | say leave = stay out of the rest
+

@@ -1,0 +1,1920 @@
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: Kinnan has mulliganed down to 6 cards.
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 6 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LIFE: Life: RogSi 40 > 38
+EFFECT_REPLACED: As Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.
+LAND: RogSi played Watery Grave (95)
+MANA: Watery Grave (95) - {T}: Add {B}.
+STACK_ADD: RogSi cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+MANA: Springleaf Drum (81) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast Mana Vault
+STACK_RESOLVE: Mana Vault
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 2 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Mystic Remora
+STACK_RESOLVE: Mystic Remora
+LAND: BlueFarm played Marsh Flats (151)
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Marsh Flats (151) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Marsh Flats
+STACK_RESOLVE: Marsh Flats (151) - BlueFarm searches their library for a Plains or Swamp card, puts it onto the battlefield, then shuffles.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 3 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Polluted Delta (269)
+LIFE: Life: RogThras 40 > 39
+ZONE_CHANGE: Polluted Delta (269) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (269) - RogThras searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+MANA: Tropical Island (292) - {T}: Add {G}.
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 4 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LIFE: Life: Kinnan 40 > 37
+EFFECT_REPLACED: As Garden of Freyalise enters, you may pay 3 life. If you don't, it enters tapped.
+LAND: Kinnan played Garden of Freyalise (329)
+MANA: Garden of Freyalise (329) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Citanul Stalwart
+STACK_RESOLVE: Citanul Stalwart - Creature 1 / 1
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogSi]
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+MANA: Springleaf Drum (81) - {T}, Tap an untapped creature you control: Add one mana of any color.
+MANA: Mana Vault (51) - {T}: Add {C}{C}{C}.
+ZONE_CHANGE: Rograkh, Son of Rohgahh (101) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi cast Diabolic Intent
+STACK_ADD: BlueFarm triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Diabolic Intent (27), Activator: RogSi, SpellAbility: As an additional cost to cast this spell, sacrifice a creature. / Search your library for a card, put that card into your hand, then shuffle.]
+STACK_RESOLVE: Diabolic Intent (27) - RogSi searches their library for a card, reveals it, puts it into their hand, then shuffles.
+MANA: Watery Grave (95) - {T}: Add {B}.
+STACK_ADD: RogSi cast Cabal Ritual
+STACK_ADD: BlueFarm triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Cabal Ritual (13), Activator: RogSi, SpellAbility: Add {B}{B}{B}. Threshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.]
+STACK_RESOLVE: Cabal Ritual (13) - RogSi adds mana.
+STACK_ADD: RogSi cast Necropotence
+STACK_ADD: BlueFarm triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Necropotence (63), Activator: RogSi, SpellAbility: Necropotence]
+STACK_RESOLVE: Necropotence
+LIFE: Life: RogSi 38 > 37
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 37 > 36
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 36 > 35
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 35 > 34
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 34 > 33
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 33 > 32
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 32 > 31
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 31 > 30
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 30 > 29
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 29 > 28
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 28 > 27
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 27 > 26
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 26 > 25
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 25 > 24
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 24 > 23
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 23 > 22
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 22 > 21
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 21 > 20
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 20 > 19
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 19 > 18
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 18 > 17
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 17 > 16
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 16 > 15
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 15 > 14
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 14 > 13
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 13 > 12
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H1)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H2)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H3)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H4)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H5)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H6)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H7)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H8)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H9)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H10)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H11)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H12)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H13)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H14)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H15)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H16)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H17)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H18)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H19)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H20)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H21)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H22)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H23)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H24)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H25)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H26)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Mental Misstep (53).
+DISCARD: RogSi discards Strike It Rich (84).
+DISCARD: RogSi discards Force of Negation (37).
+DISCARD: RogSi discards Arid Mesa (5).
+DISCARD: RogSi discards Mystic Remora (61).
+DISCARD: RogSi discards Mana Confluence (50).
+DISCARD: RogSi discards Mindbreak Trap (54).
+DISCARD: RogSi discards Valley Floodcaller (90).
+DISCARD: RogSi discards Scheming Symmetry (77).
+DISCARD: RogSi discards Commandeer (19).
+DISCARD: RogSi discards Opposition Agent (64).
+DISCARD: RogSi discards Disrupting Shoal (28).
+DISCARD: RogSi discards Polluted Delta (69).
+DISCARD: RogSi discards Misdirection (55).
+DISCARD: RogSi discards Pact of Negation (66).
+DISCARD: RogSi discards Phyrexian Tower (68).
+DISCARD: RogSi discards Scalding Tarn (76).
+DISCARD: RogSi discards Flooded Strand (35).
+DISCARD: RogSi discards Underground Sea (88).
+DISCARD: RogSi discards Marsh Flats (52).
+DISCARD: RogSi discards Flusterstorm (36).
+DISCARD: RogSi discards Lotus Petal (49).
+DISCARD: RogSi discards Mox Amber (58).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mental Misstep (53), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Strike It Rich (84), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Force of Negation (37), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arid Mesa (5), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mystic Remora (61), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mana Confluence (50), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mindbreak Trap (54), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Valley Floodcaller (90), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Scheming Symmetry (77), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Commandeer (19), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Opposition Agent (64), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Disrupting Shoal (28), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Polluted Delta (69), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Misdirection (55), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Pact of Negation (66), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Phyrexian Tower (68), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Scalding Tarn (76), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Flooded Strand (35), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Underground Sea (88), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Marsh Flats (52), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Flusterstorm (36), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Lotus Petal (49), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Mox Amber (58), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 6 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+STACK_ADD: BlueFarm triggered Mystic Remora
+ZONE_CHANGE: Mystic Remora (159) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.) [Phase: BlueFarm]
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Verdant Catacombs (194)
+LIFE: Life: BlueFarm 39 > 38
+ZONE_CHANGE: Verdant Catacombs (194) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (194) - BlueFarm searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (107) - {T}: Add {R}.
+MANA: Tundra (189) - {T}: Add {U}.
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Wheel of Fortune
+DISCARD: RogSi discards Defense Grid (23).
+DISCARD: RogSi discards Volcanic Island (94).
+DISCARD: RogSi discards Sol Ring (80).
+DISCARD: RogSi discards Demonic Tutor (26).
+DISCARD: RogSi discards City of Traitors (17).
+DISCARD: RogSi discards Arcane Signet (4).
+DISCARD: RogSi discards Grinding Station (43).
+DISCARD: BlueFarm discards Voice of Victory (195).
+DISCARD: BlueFarm discards Mental Misstep (152).
+DISCARD: BlueFarm discards Gamble (136).
+DISCARD: BlueFarm discards Tainted Pact (184).
+DISCARD: BlueFarm discards Polluted Delta (166).
+DISCARD: BlueFarm discards Birgi, God of Storytelling (109).
+DISCARD: RogThras discards Island (246).
+DISCARD: RogThras discards Faerie Mastermind (231).
+DISCARD: RogThras discards Gamble (241).
+DISCARD: RogThras discards Samut, Tyrant of Naktamun (274).
+DISCARD: RogThras discards Sowing Mycospawn (281).
+DISCARD: RogThras discards Ancient Tomb (203).
+DISCARD: Kinnan discards Force of Vigor (339).
+DISCARD: Kinnan discards Pact of Negation (371).
+DISCARD: Kinnan discards Collector Ouphe (323).
+DISCARD: Kinnan discards Multiversal Passage (367).
+DISCARD: Kinnan discards Paradise Mantle (372).
+STACK_RESOLVE: Wheel of Fortune (197) - BlueFarm, RogThras, Kinnan and RogSi discard their hands. BlueFarm, RogThras, Kinnan and RogSi each draw seven cards.
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Defense Grid (23), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Volcanic Island (94), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Sol Ring (80), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Demonic Tutor (26), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: City of Traitors (17), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Arcane Signet (4), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Grinding Station (43), Cause: Each player discards their hand, then draws seven cards. ]
+STACK_ADD: BlueFarm cast Mox Diamond
+DISCARD: BlueFarm discards Mana Confluence (149).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 7 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Command Tower (219)
+MANA: Tropical Island (292) - {T}: Add {U}.
+LAND: RogThras picked {G}
+LAND: RogThras picked {G}
+LAND: RogThras picked {G}
+MANA: Command Tower (219) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: RogThras cast Thrasios, Triton Hero
+STACK_RESOLVE: Thrasios, Triton Hero - Creature 1 / 3
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Magus of the Candelabra (252) to attack RogSi.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: RogSi didn't block Magus of the Candelabra (252).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Magus of the Candelabra (252) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 12 > 11
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+STACK_ADD: RogThras cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 8 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Tidechannel Pathway (308)
+MANA: Tidechannel Pathway (308) - {T}: Add {U}.
+MANA: Garden of Freyalise (329) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+LAND: Citanul Stalwart (320) picked {G}
+LAND: Citanul Stalwart (320) picked {G}
+LAND: Citanul Stalwart (320) picked {G}
+MANA: Citanul Stalwart (320) - {T}, Tap an untapped artifact or creature you control: Add one mana of any color.
+STACK_ADD: Kinnan cast Shang-Chi, Master of Kung Fu
+STACK_RESOLVE: Shang-Chi, Master of Kung Fu - Creature 2 / 2
+STACK_ADD: Kinnan cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+ZONE_CHANGE: Lotus Petal (358) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (358) picked {G}
+LAND: Lotus Petal (358) picked {G}
+LAND: Lotus Petal (358) picked {G}
+MANA: Lotus Petal (358) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: Kinnan cast Arcane Signet
+STACK_RESOLVE: Arcane Signet
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+MANA: Arcane Signet (305) - {T}: Add one mana of any color in your commander's color identity.
+STACK_ADD: Kinnan cast Spellskite
+STACK_RESOLVE: Spellskite - Creature 0 / 4
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogSi]
+EFFECT_REPLACED: Skip your draw step.
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Verdant Catacombs (92)
+LIFE: Life: RogSi 11 > 10
+ZONE_CHANGE: Verdant Catacombs (92) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (92) - RogSi searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (6) - {T}: Add {R}.
+MANA: Watery Grave (95) - {T}: Add {B}.
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: Springleaf Drum (81) picked {U}
+LAND: Springleaf Drum (81) picked {U}
+LAND: Springleaf Drum (81) picked {U}
+MANA: Springleaf Drum (81) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast Mystical Tutor
+STACK_RESOLVE: Mystical Tutor (62) - RogSi searches their library for an instant or sorcery card, reveals it, puts it, then shuffles.
+LIFE: Life: RogSi 10 > 9
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 9 > 8
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 8 > 7
+STACK_ADD: RogSi activated Necropotence
+LIFE: Life: RogSi 7 > 6
+STACK_ADD: RogSi activated Necropotence
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+STACK_RESOLVE: Necropotence (63) - Exile the top card of your library face down. Put the exiled card into your hand.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+LAND: Mox Diamond (157) picked {U}
+LAND: Mox Diamond (157) picked {U}
+LAND: Mox Diamond (157) picked {U}
+MANA: Mox Diamond (157) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Mystical Tutor
+STACK_RESOLVE: Mystical Tutor (160) - BlueFarm searches their library for an instant or sorcery card, reveals it, puts it, then shuffles.
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H27)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H28)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H29)]) [Phase: RogSi]
+STACK_RESOLVE: Put the exiled card into your hand. ([Face-down card (H30)]) [Phase: RogSi]
+PHASE: RogSi's Cleanup step
+DISCARD: RogSi discards Storm-Kiln Artist (83).
+DISCARD: RogSi discards Rhystic Study (74).
+STACK_ADD: RogSi triggered Necropotence
+STACK_ADD: RogSi triggered Necropotence
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Storm-Kiln Artist (83), Cause: null]
+STACK_RESOLVE: Whenever you discard a card, exile that card from your graveyard. [Discarded: Rhystic Study (74), Cause: null]
+PHASE: RepeatRogSi's Cleanup step
+TURN: Turn 10 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+MANA: Badlands (107) - {T}: Add {B}.
+MANA: Tundra (189) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Cabal Ritual
+STACK_RESOLVE: Cabal Ritual (113) - BlueFarm adds mana.
+LAND: Mox Diamond (157) picked {B}
+LAND: Mox Diamond (157) picked {B}
+LAND: Mox Diamond (157) picked {B}
+MANA: Mox Diamond (157) - {T}: Add one mana of any color.
+ZONE_CHANGE: Mox Diamond (157) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm cast Beseech the Mirror
+STACK_ADD: BlueFarm cast Underworld Breach
+STACK_RESOLVE: Beseech the Mirror (108) - BlueFarm searches their library for a card, exiles it, then shuffles. BlueFarm may cast without paying their mana cost. BlueFarm puts a card into their hand.
+STACK_ADD: RogThras cast Mindbreak Trap targeting [Underworld Breach (without paying its mana cost)]
+STACK_RESOLVE: Mindbreak Trap (258) - Exile any number of target spells. (Targeting: Underworld Breach (191))
+MANA: Gemstone Caverns (137) - {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
+STACK_ADD: BlueFarm cast Necrodominance
+LIFE: Life: RogThras 39 > 38
+STACK_ADD: RogThras cast Force of Will targeting [Necrodominance]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Force of Will (237) - Counter Necrodominance (161).
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 11 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Verdant Catacombs (296)
+LIFE: Life: RogThras 38 > 37
+ZONE_CHANGE: Verdant Catacombs (296) was put into Graveyard from Battlefield.
+STACK_ADD: RogThras activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (296) - RogThras searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Forest (238) - {T}: Add {G}.
+MANA: Tropical Island (292) - {T}: Add {G}.
+LAND: RogThras picked {G}
+LAND: RogThras picked {G}
+LAND: RogThras picked {G}
+MANA: Command Tower (219) - {T}: Add one mana of any color in your commander's color identity.
+ZONE_CHANGE: Lotus Petal (250) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (250) picked {G}
+LAND: Lotus Petal (250) picked {G}
+LAND: Lotus Petal (250) picked {G}
+MANA: Lotus Petal (250) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+STACK_ADD: RogThras cast The Unbeatable Squirrel Girl
+STACK_RESOLVE: The Unbeatable Squirrel Girl - Creature 4 / 4
+STACK_ADD: RogThras triggered The Unbeatable Squirrel Girl
+STACK_RESOLVE: Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token. [Zone Changer: The Unbeatable Squirrel Girl (290)]
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+COMBAT: RogThras assigned Magus of the Candelabra (252) and Thrasios, Triton Hero (303) to attack RogSi.
+PHASE: RogThras' Declare Blockers Step
+COMBAT: RogSi didn't block Magus of the Candelabra (252). / RogSi didn't block Thrasios, Triton Hero (303).
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+DAMAGE: Magus of the Candelabra (252) deals 1 combat damage to RogSi.
+DAMAGE: Thrasios, Triton Hero (303) deals 1 combat damage to RogSi.
+LIFE: Life: RogSi 6 > 4
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 12 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+COMBAT: Kinnan assigned Kinnan, Bonder Prodigy (403) and Shang-Chi, Master of Kung Fu (382) to attack RogSi.
+PHASE: Kinnan's Declare Blockers Step
+COMBAT: RogSi didn't block Kinnan, Bonder Prodigy (403). / RogSi didn't block Shang-Chi, Master of Kung Fu (382).
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+DAMAGE: Kinnan, Bonder Prodigy (403) deals 2 combat damage to RogSi.
+DAMAGE: Shang-Chi, Master of Kung Fu (382) deals 2 combat damage to RogSi.
+LIFE: Life: RogSi 4 > 0
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+LAND: Kinnan played Misty Rainforest (364)
+LIFE: Life: Kinnan 37 > 36
+ZONE_CHANGE: Misty Rainforest (364) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Misty Rainforest
+STACK_RESOLVE: Misty Rainforest (364) - Kinnan searches their library for a Forest or Island card, puts it onto the battlefield, then shuffles.
+MANA: Garden of Freyalise (329) - {T}: Add {G}.
+STACK_ADD: Kinnan cast Elvish Mystic
+STACK_RESOLVE: Elvish Mystic - Creature 1 / 1
+MANA: Elvish Mystic (330) - {T}: Add {G}.
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+MANA: Arcane Signet (305) - {T}: Add one mana of any color in your commander's color identity.
+LAND: Citanul Stalwart (320) picked {G}
+LAND: Citanul Stalwart (320) picked {G}
+MANA: Citanul Stalwart (320) - {T}, Tap an untapped artifact or creature you control: Add one mana of any color.
+STACK_ADD: Kinnan cast Finale of Devastation
+STACK_RESOLVE: Finale of Devastation (335) - Kinnan searches their library and/or graveyard for a creature card, puts it onto the battlefield, then shuffles if they searched their library. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn. (X=4)
+ZONE_CHANGE: Citanul Stalwart (320) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Prime Speaker Vannifar
+STACK_RESOLVE: Prime Speaker Vannifar (376) - Kinnan searches their library for a creature card with mana value X, puts it onto the battlefield, then shuffles.
+ZONE_CHANGE: Spellskite (385) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic
+EFFECT_REPLACED: Leech Bonder enters with two -1/-1 counters on it.
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan searches their library for a creature card with mana value X, puts it onto the battlefield, then shuffles.
+MANA: Tidechannel Pathway (308) - {T}: Add {U}.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+LAND: Marvin, Murderous Mimic (361) picked {G}
+LAND: Marvin, Murderous Mimic (361) picked {G}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [Leech Bonder (355), Thrasios, Triton Hero (303)]
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (403) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Formidable Speaker
+DISCARD: Kinnan discards Nyxbloom Ancient (369).
+STACK_RESOLVE: When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle. [Zone Changer: Formidable Speaker (341)]
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (403) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (403) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Great Oak Guardian targeting [Kinnan]
+STACK_RESOLVE: When Great Oak Guardian enters, creatures target player controls get +2/+2 until end of turn. Untap them. (Targeting: [[Kinnan]]) [Zone Changer: Great Oak Guardian (348)]
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (403) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Brutalizer Exarch
+STACK_RESOLVE: When Brutalizer Exarch enters, search your library for a creature card, reveal it, then shuffle and put that card on top. [Zone Changer: Brutalizer Exarch (315)]
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (403) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+MANA: Tropical Island (393) - {T}: Add {U}.
+STACK_ADD: Kinnan cast Faerie Mastermind
+STACK_RESOLVE: Faerie Mastermind - Creature 2 / 1
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [BlueFarm]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of BlueFarm's library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+LAND: Marvin, Murderous Mimic (361) picked {U}
+LAND: Marvin, Murderous Mimic (361) picked {U}
+MANA: Marvin, Murderous Mimic (361) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: Kinnan activated Marvin, Murderous Mimic targeting [RogThras]
+STACK_RESOLVE: Marvin, Murderous Mimic (361) - Kinnan exiles the top card of RogThras' library.
+STACK_ADD: Kinnan activated Faerie Mastermind
+STACK_RESOLVE: Faerie Mastermind (333) - Kinnan, BlueFarm and RogThras each draw a card.
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+GAME_OUTCOME: Match Duration 24m : 09s
+GAME_OUTCOME: Turn 6
+GAME_OUTCOME: RogSi has lost because life total reached 0
+GAME_OUTCOME: BlueFarm has lost trying to draw cards from empty library
+GAME_OUTCOME: RogThras has lost trying to draw cards from empty library
+GAME_OUTCOME: Kinnan has won because all opponents have lost
+MATCH_RESULTS: RogSi: 0 BlueFarm: 0 RogThras: 0 Kinnan: 1

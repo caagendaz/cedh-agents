@@ -1,0 +1,10 @@
+Winner: RogThras Turn 14.
+Yuriko has lost because life total reached 0
+RogThras has won because all opponents have lost
+BlueFarm has lost because life total reached 0
+RogSi has lost because life total reached 0
+
+P0 Yuriko: decisions 99, tokens executed 116, timeouts 0
+P1 RogThras: decisions 1132, tokens executed 1651, timeouts 0
+P2 BlueFarm: decisions 51, tokens executed 63, timeouts 0
+P3 RogSi: decisions 356, tokens executed 377, timeouts 0

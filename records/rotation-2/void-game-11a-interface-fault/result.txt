@@ -1,0 +1,10 @@
+Winner: Kinnan Turn 12.
+RogSi has lost because life total reached 0
+BlueFarm has lost trying to draw cards from empty library
+RogThras has lost trying to draw cards from empty library
+Kinnan has won because all opponents have lost
+
+P0 RogSi: decisions 115, tokens executed 216, timeouts 0
+P1 BlueFarm: decisions 61, tokens executed 70, timeouts 0
+P2 RogThras: decisions 36, tokens executed 56, timeouts 0
+P3 Kinnan: decisions 135, tokens executed 1958, timeouts 0

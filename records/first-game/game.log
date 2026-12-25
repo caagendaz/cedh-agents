@@ -1,0 +1,3199 @@
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 6 cards.
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 7 cards
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 6 cards
+TURN: Turn 1 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Mana Confluence (152)
+STACK_ADD: Kinnan cast Lotus Petal
+STACK_RESOLVE: Lotus Petal
+STACK_ADD: Kinnan cast Mox Opal
+STACK_RESOLVE: Mox Opal
+STACK_ADD: Kinnan cast Mox Amber
+STACK_RESOLVE: Mox Amber
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+LIFE: Life: Kinnan 40 > 39
+LAND: Mana Confluence (152) picked {U}
+LAND: Mana Confluence (152) picked {U}
+LAND: Mana Confluence (152) picked {U}
+MANA: Mana Confluence (152) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Sylvan Library
+STACK_RESOLVE: Sylvan Library
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 2 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+LAND: RogThras played Command Tower (216)
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+LAND: RogThras picked {U}
+MANA: Command Tower (216) - {T}: Add one mana of any color in your commander's color identity.
+MANA: Mox Amber (261) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: RogThras cast Mockingbird
+EFFECT_REPLACED: You may have Kinnan, Bonder Prodigy enter the battlefield as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast Kinnan, Bonder Prodigy, except it's a Bird in addition to its other types and it has flying.
+STACK_RESOLVE: Mockingbird - Creature 1 / 1 (X=1)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 3 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+LAND: RogSi played Ancient Tomb (306)
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+DAMAGE: Ancient Tomb (306) deals 2 non-combat damage to RogSi.
+LIFE: Life: RogSi 40 > 38
+MANA: Ancient Tomb (306) - {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.
+STACK_ADD: RogSi cast Grim Monolith
+STACK_RESOLVE: Grim Monolith
+MANA: Grim Monolith (343) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogSi cast Talisman of Indulgence
+STACK_RESOLVE: Talisman of Indulgence
+STACK_ADD: RogSi cast Vexing Bauble
+STACK_RESOLVE: Vexing Bauble
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 4 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Tundra (87)
+MANA: Tundra (87) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Sol Ring
+STACK_RESOLVE: Sol Ring
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 5 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+STACK_ADD: Kinnan triggered Sylvan Library
+LIFE: Life: Kinnan 39 > 35
+STACK_RESOLVE: At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library. [Phase: Kinnan]
+PHASE: Kinnan's Main phase, precombat
+LAND: Kinnan played Windswept Heath (197)
+LIFE: Life: Kinnan 35 > 34
+ZONE_CHANGE: Windswept Heath (197) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Windswept Heath
+STACK_RESOLVE: Windswept Heath (197) - Kinnan searches their library for a Forest or Plains card, puts it onto the battlefield, then shuffles.
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+LIFE: Life: Kinnan 34 > 33
+LAND: Mana Confluence (152) picked {U}
+LAND: Mana Confluence (152) picked {U}
+LAND: Mana Confluence (152) picked {U}
+MANA: Mana Confluence (152) - {T}, Pay 1 life: Add one mana of any color.
+STACK_ADD: Kinnan cast Tezzeret the Seeker
+MANA: Talisman of Indulgence (387) - {T}: Add {C}.
+ZONE_CHANGE: Vexing Bauble (394) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Vexing Bauble
+STACK_RESOLVE: Vexing Bauble (394) - RogSi draws a card.
+EFFECT_REPLACED: Tezzeret the Seeker enters with four loyalty counters on it.
+STACK_RESOLVE: Tezzeret the Seeker
+STACK_ADD: Kinnan activated Tezzeret the Seeker
+STACK_RESOLVE: Tezzeret the Seeker (183) - Kinnan searches their library for an artifact card with mana value X or less, puts it onto the battlefield, then shuffles.
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+ZONE_CHANGE: Lotus Petal (151) was put into Graveyard from Battlefield.
+LAND: Lotus Petal (151) picked {U}
+LAND: Lotus Petal (151) picked {U}
+LAND: Lotus Petal (151) picked {U}
+MANA: Lotus Petal (151) - {T}, Sacrifice Lotus Petal: Add one mana of any color.
+MANA: Tropical Island (190) - {T}: Add {G}.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+EFFECT_REPLACED: You may have Tezzeret the Seeker enter as a copy of any nonland permanent on the battlefield.
+EFFECT_REPLACED: Tezzeret the Seeker enters with four loyalty counters on it.
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+ZONE_CHANGE: Tezzeret the Seeker (183) was put into Graveyard from Battlefield.
+STACK_ADD: Kinnan activated Tezzeret the Seeker
+STACK_RESOLVE: Tezzeret the Seeker (115) - Kinnan searches their library for an artifact card with mana value X or less, puts it onto the battlefield, then shuffles.
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Basalt Monolith (106)]
+STACK_ADD: Kinnan activated Mirage Mirror targeting [Tropical Island (190)]
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_ADD: RogThras cast Deflecting Swat targeting [{2}: Tropical Island becomes a copy of target artifact, creature, enchantment, or land until end of turn.]
+STACK_ADD: Kinnan cast Fierce Guardianship targeting [You may choose new targets for target spell or ability. (If you control a commander, you may cast this spell without paying its mana cost.) ]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (130) - Counter Deflecting Swat (220).
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {G}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (157) - Untap Basalt Monolith (157).
+STACK_RESOLVE: Tropical Island (157) - Tropical Island (157) becomes a copy of Tropical Island (190).
+MANA: Tropical Island (157) - {T}: Add {U}.
+STACK_RESOLVE: Basalt Monolith (157) - Basalt Monolith (157) becomes a copy of Basalt Monolith (106).
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Badgermole Cub targeting [Tropical Island (190)]
+STACK_RESOLVE: When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.) (Targeting: [[Tropical Island (190)]]) [Zone Changer: Badgermole Cub (105)]
+STACK_ADD: Kinnan activated Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy (201) - Kinnan looks at the top five cards of their library. They may put a nonhuman creature card from among them onto the battlefield and put the rest on the bottom of their library in a random order.
+STACK_ADD: Kinnan triggered Wan Shi Tong, Librarian
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+MANA: Basalt Monolith (106) - {T}: Add {C}{C}{C}.
+STACK_ADD: Kinnan activated Basalt Monolith
+STACK_RESOLVE: Basalt Monolith (106) - Untap Basalt Monolith (106).
+STACK_RESOLVE: When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down. [Zone Changer: Wan Shi Tong, Librarian (194)]
+STACK_ADD: Kinnan cast Phyrexian Metamorph
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Phyrexian Metamorph (169), Activator: Kinnan, SpellAbility: Phyrexian Metamorph - Creature 0 / 0]
+EFFECT_REPLACED: You may have Tidespout Tyrant enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.
+STACK_RESOLVE: Phyrexian Metamorph - Creature 0 / 0
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Rograkh, Son of Rohgahh (301)]
+EFFECT_REPLACED: If a commander would be put into its owner's hand or library from anywhere, its owner may put it into the command zone instead.
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Rograkh, Son of Rohgahh (301)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Mox Opal
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Rograkh, Son of Rohgahh (404)]
+EFFECT_REPLACED: If a commander would be put into its owner's hand or library from anywhere, its owner may put it into the command zone instead.
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Rograkh, Son of Rohgahh (404)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Kinnan, Bonder Prodigy (260)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Kinnan, Bonder Prodigy (260)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Mox Opal
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Sol Ring (79)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Sol Ring (79)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Tundra (87)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Tundra (87)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Mox Opal
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Command Tower (216)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Command Tower (216)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (261)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (261)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Mox Opal
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Talisman of Indulgence (387)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Talisman of Indulgence (387)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+LAND: Mox Opal (162) picked {G}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Ancient Tomb (306)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Ancient Tomb (306)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Mox Opal
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Grim Monolith (343)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Grim Monolith (343)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Mox Opal (162), Activator: Kinnan, SpellAbility: Mox Opal]
+STACK_RESOLVE: Mox Opal
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+LAND: Mox Opal (162) picked {U}
+MANA: Mox Opal (162) - Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+STACK_ADD: Kinnan cast Mox Amber
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Opal (162)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Wan Shi Tong, Librarian (194)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Wan Shi Tong, Librarian (194)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Opal (162)]]) [Card: Mox Amber (160), Activator: Kinnan, SpellAbility: Mox Amber]
+STACK_RESOLVE: Mox Amber
+MANA: Mox Amber (160) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+STACK_ADD: Kinnan cast Wan Shi Tong, Librarian
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mox Amber (160)]
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Elvish Spirit Guide (124)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Elvish Spirit Guide (124)]]) [Card: Wan Shi Tong, Librarian (194), Activator: Kinnan, SpellAbility: Wan Shi Tong, Librarian - Creature 1 / 1 (X=0)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mox Amber (160)]]) [Card: Wan Shi Tong, Librarian (194), Activator: Kinnan, SpellAbility: Wan Shi Tong, Librarian - Creature 1 / 1 (X=0)]
+STACK_RESOLVE: Wan Shi Tong, Librarian - Creature 1 / 1 (X=140)
+STACK_ADD: Kinnan triggered Wan Shi Tong, Librarian
+STACK_RESOLVE: When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down. [Zone Changer: Wan Shi Tong, Librarian (194)]
+STACK_ADD: Kinnan cast Veil of Summer
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Sylvan Library (181)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Tezzeret the Seeker (115)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Tezzeret the Seeker (115)]]) [Card: Veil of Summer (192), Activator: Kinnan, SpellAbility: Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)  ]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Veil of Summer (192), Activator: Kinnan, SpellAbility: Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)  ]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Sylvan Library (181)]]) [Card: Veil of Summer (192), Activator: Kinnan, SpellAbility: Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)  ]
+STACK_RESOLVE: Veil of Summer (192) - Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. Mana Confluence (152), Kinnan, Bonder Prodigy (201), Tropical Island (190), Basalt Monolith (106), Basalt Monolith (157), Tidespout Tyrant (186), Nezahal, Primal Tide (165), Valley Floodcaller (191), Badgermole Cub (105), Tidespout Tyrant (169), Wan Shi Tong, Librarian (194) and Kinnan gain hexproof black and hexproof blue until end of turn.
+STACK_ADD: Kinnan cast Finale of Devastation
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Basalt Monolith (157)]
+STACK_ADD: Kinnan triggered Valley Floodcaller
+STACK_ADD: Kinnan triggered Tidespout Tyrant targeting [Mana Confluence (152)]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Mana Confluence (152)]]) [Card: Finale of Devastation (131), Activator: Kinnan, SpellAbility: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.]
+STACK_RESOLVE: Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them. [Card: Finale of Devastation (131), Activator: Kinnan, SpellAbility: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.]
+STACK_RESOLVE: Whenever you cast a spell, return target permanent to its owner's hand. (Targeting: [[Basalt Monolith (157)]]) [Card: Finale of Devastation (131), Activator: Kinnan, SpellAbility: Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.]
+STACK_RESOLVE: Finale of Devastation (131) - Kinnan searches their library and/or graveyard for a creature card, puts it onto the battlefield, then shuffles if they searched their library. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn. (X=100)
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+COMBAT: Kinnan assigned Tidespout Tyrant (186), Kinnan, Bonder Prodigy (201) and Nezahal, Primal Tide (165) to attack RogThras. / Kinnan assigned Tidespout Tyrant (169) and Valley Floodcaller (191) to attack RogSi. / Kinnan assigned Wan Shi Tong, Librarian (194) and Badgermole Cub (105) to attack BlueFarm.
+PHASE: Kinnan's Declare Blockers Step
+COMBAT: RogThras didn't block Tidespout Tyrant (186). / RogThras didn't block Kinnan, Bonder Prodigy (201). / RogThras didn't block Nezahal, Primal Tide (165).
+COMBAT: RogSi didn't block Tidespout Tyrant (169). / RogSi didn't block Valley Floodcaller (191).
+COMBAT: BlueFarm didn't block Wan Shi Tong, Librarian (194). / BlueFarm didn't block Badgermole Cub (105).
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+DAMAGE: Tidespout Tyrant (186) deals 105 combat damage to RogThras.
+DAMAGE: Kinnan, Bonder Prodigy (201) deals 102 combat damage to RogThras.
+DAMAGE: Nezahal, Primal Tide (165) deals 107 combat damage to RogThras.
+DAMAGE: Tidespout Tyrant (169) deals 105 combat damage to RogSi.
+DAMAGE: Valley Floodcaller (191) deals 115 combat damage to RogSi.
+DAMAGE: Wan Shi Tong, Librarian (194) deals 243 combat damage to BlueFarm.
+DAMAGE: Badgermole Cub (105) deals 102 combat damage to BlueFarm.
+LIFE: Life: BlueFarm 40 > -305
+LIFE: Life: RogThras 40 > -274
+LIFE: Life: RogSi 38 > -182
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+PLAYER_CONTROL: RogSi has restored control over themself
+GAME_OUTCOME: Match Duration 7m : 09s
+GAME_OUTCOME: Turn 3
+GAME_OUTCOME: BlueFarm has lost because life total reached 0
+GAME_OUTCOME: Kinnan has won because all opponents have lost
+GAME_OUTCOME: RogThras has lost because life total reached 0
+GAME_OUTCOME: RogSi has lost because life total reached 0
+MATCH_RESULTS: BlueFarm: 0 Kinnan: 1 RogThras: 0 RogSi: 0

@@ -1,0 +1,523 @@
+MULLIGAN: RogSi has mulliganed down to 7 cards.
+MULLIGAN: Kinnan has mulliganed down to 7 cards.
+MULLIGAN: BlueFarm has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 7 cards.
+MULLIGAN: RogThras has mulliganed down to 6 cards.
+MULLIGAN: RogSi has kept a hand of 7 cards
+MULLIGAN: Kinnan has kept a hand of 7 cards
+MULLIGAN: BlueFarm has kept a hand of 7 cards
+MULLIGAN: RogThras has kept a hand of 6 cards
+TURN: Turn 1 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+STACK_ADD: RogSi cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogSi played Verdant Catacombs (92)
+LIFE: Life: RogSi 40 > 39
+ZONE_CHANGE: Verdant Catacombs (92) was put into Graveyard from Battlefield.
+STACK_ADD: RogSi activated Verdant Catacombs
+STACK_RESOLVE: Verdant Catacombs (92) - RogSi searches their library for a Swamp or Forest card, puts it onto the battlefield, then shuffles.
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: RogSi cast Mana Vault
+STACK_RESOLVE: Mana Vault
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 2 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+EFFECT_REPLACED: Rejuvenating Springs enters tapped unless you have two or more opponents.
+LAND: Kinnan played Rejuvenating Springs (175)
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+MANA: Rejuvenating Springs (175) - {T}: Add {G} or {U}.
+MANA: Elvish Spirit Guide (129) - Exile Elvish Spirit Guide from your hand: Add {G}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 3 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Bloodstained Mire (211)
+STACK_ADD: BlueFarm cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: BlueFarm triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (217)]
+LIFE: Life: BlueFarm 40 > 39
+ZONE_CHANGE: Bloodstained Mire (211) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Bloodstained Mire
+STACK_RESOLVE: Bloodstained Mire (211) - BlueFarm searches their library for a Swamp or Mountain card, puts it onto the battlefield, then shuffles.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 4 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+STACK_ADD: RogThras cast Rograkh, Son of Rohgahh
+STACK_RESOLVE: Rograkh, Son of Rohgahh - Creature 0 / 1
+LAND: RogThras played Taiga (389)
+MANA: Taiga (389) - {T}: Add {G}.
+STACK_ADD: RogThras cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+LAND: Springleaf Drum (385) picked {G}
+LAND: Springleaf Drum (385) picked {G}
+LAND: Springleaf Drum (385) picked {G}
+MANA: Springleaf Drum (385) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogThras cast Magus of the Candelabra
+STACK_RESOLVE: Magus of the Candelabra - Creature 1 / 2
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+MANA: Chrome Mox (217) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: BlueFarm cast Chain of Vapor targeting [Mana Vault (51)]
+STACK_RESOLVE: Chain of Vapor (216) - Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy. (Targeting: Mana Vault (51))
+PHASE: RogThras' Cleanup step
+TURN: Turn 5 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+PHASE: RogSi's Draw step
+PHASE: RogSi's Main phase, precombat
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: RogSi cast Mana Vault
+STACK_RESOLVE: Mana Vault
+LAND: RogSi played Exotic Orchard (29)
+MANA: Exotic Orchard (29) - {T}: Add one mana of any color that a land an opponent controls could produce.
+MANA: Mana Vault (51) - {T}: Add {C}{C}{C}.
+STACK_ADD: RogSi cast Rhystic Study
+STACK_ADD: Kinnan cast Fierce Guardianship targeting [Rhystic Study]
+ZONE_CHANGE: Send countered spell to Graveyard
+STACK_RESOLVE: Fierce Guardianship (132) - Counter Rhystic Study (74).
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+MANA: Underground Sea (291) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Into the Flood Maw targeting [Kinnan, Bonder Prodigy (201)] []
+STACK_RESOLVE: Into the Flood Maw (243) - Return Kinnan, Bonder Prodigy (201) to its owner's hand.
+PHASE: RogSi's Cleanup step
+TURN: Turn 6 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+EFFECT_REPLACED: This land enters tapped unless it's your first, second, or third turn of the game.
+LAND: Kinnan played Starting Town (186)
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+LAND: Kinnan picked {G}
+MANA: Rejuvenating Springs (175) - {T}: Add {G} or {U}.
+STACK_ADD: Kinnan cast Jaspera Sentinel
+STACK_RESOLVE: Jaspera Sentinel - Creature 1 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 7 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+LAND: BlueFarm played Spire of Industry (284)
+LIFE: Life: BlueFarm 39 > 38
+LAND: Spire of Industry (284) picked {R}
+LAND: Spire of Industry (284) picked {R}
+LAND: Spire of Industry (284) picked {R}
+MANA: Spire of Industry (284) - {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.
+MANA: Chrome Mox (217) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Underground Sea (291) - {T}: Add {B}.
+STACK_ADD: BlueFarm cast Wheel of Fortune
+DISCARD: RogSi discards Borne Upon a Wind (11).
+DISCARD: RogSi discards Otawara, Soaring City (65).
+DISCARD: RogSi discards City of Traitors (17).
+DISCARD: RogSi discards Hexing Squelcher (44).
+DISCARD: RogSi discards Volcanic Island (94).
+DISCARD: Kinnan discards Mindbreak Trap (161).
+DISCARD: Kinnan discards Tarnished Citadel (190).
+DISCARD: Kinnan discards Marvin, Murderous Mimic (159).
+DISCARD: Kinnan discards Kinnan, Bonder Prodigy (201).
+DISCARD: Kinnan discards Multiversal Passage (165).
+DISCARD: BlueFarm discards Brain Freeze (213).
+DISCARD: BlueFarm discards Borne Upon a Wind (212).
+DISCARD: RogThras discards Sowing Mycospawn (382).
+DISCARD: RogThras discards Shifting Woodland (378).
+DISCARD: RogThras discards Enduring Vitality (329).
+DISCARD: RogThras discards Force of Will (338).
+STACK_RESOLVE: Wheel of Fortune (298) - BlueFarm, RogThras, RogSi and Kinnan discard their hands. BlueFarm, RogThras, RogSi and Kinnan each draw seven cards.
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+PHASE: BlueFarm's End step
+PHASE: BlueFarm's Cleanup step
+TURN: Turn 8 (RogThras)
+PHASE: RogThras' Untap step
+PHASE: RogThras' Upkeep step
+PHASE: RogThras' Draw step
+PHASE: RogThras' Main phase, precombat
+MANA: Taiga (389) - {T}: Add {R}.
+STACK_ADD: RogThras cast Gamble
+DISCARD: RogThras discards Gaea's Cradle (341).
+STACK_RESOLVE: Gamble (342) - RogThras searches their library for a card, reveals it, puts it into their hand, then shuffles. RogThras discards a card at random. RogThras shuffles their library.
+STACK_ADD: RogThras cast Mox Amber
+STACK_RESOLVE: Mox Amber
+STACK_ADD: RogThras cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: RogThras triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (317)]
+MANA: Mox Amber (362) - {T}: Add one mana of any color among legendary creatures and planeswalkers you control.
+MANA: Chrome Mox (317) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: RogThras cast Shang-Chi, Master of Kung Fu
+STACK_RESOLVE: Shang-Chi, Master of Kung Fu - Creature 2 / 2
+LAND: Shang-Chi, Master of Kung Fu (377) picked {U}
+LAND: Shang-Chi, Master of Kung Fu (377) picked {U}
+LAND: Shang-Chi, Master of Kung Fu (377) picked {U}
+MANA: Shang-Chi, Master of Kung Fu (377) - {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.
+STACK_ADD: RogThras activated Magus of the Candelabra targeting [Taiga (389)]
+STACK_RESOLVE: Magus of the Candelabra (353) - Untap Taiga (389). (X=1)
+PHASE: RogThras' Beginning of Combat Step
+PHASE: RogThras' Declare Attackers Step
+PHASE: RogThras' Declare Blockers Step
+PHASE: RogThras' First Strike Damage Step
+PHASE: RogThras' Combat Damage Step
+PHASE: RogThras' End of Combat Step
+PHASE: RogThras' Main phase, postcombat
+PHASE: RogThras' End step
+PHASE: RogThras' Cleanup step
+TURN: Turn 9 (RogSi)
+PHASE: RogSi's Untap step
+PHASE: RogSi's Upkeep step
+STACK_ADD: RogSi triggered Mana Vault
+STACK_RESOLVE: At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact. [Phase: RogSi]
+PHASE: RogSi's Draw step
+STACK_ADD: RogSi triggered Mana Vault
+DAMAGE: Mana Vault (51) deals 1 non-combat damage to RogSi.
+LIFE: Life: RogSi 39 > 38
+STACK_RESOLVE: At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you. [Phase: RogSi]
+PHASE: RogSi's Main phase, precombat
+EFFECT_REPLACED: This land enters tapped unless it's your first, second, or third turn of the game.
+LAND: RogSi played Starting Town (82)
+MANA: Exotic Orchard (29) - {T}: Add one mana of any color that a land an opponent controls could produce.
+STACK_ADD: RogSi cast Mystic Remora
+MANA: Taiga (389) - {T}: Add {G}.
+STACK_ADD: RogThras cast Veil of Summer
+STACK_RESOLVE: Veil of Summer (396) - Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. Rograkh, Son of Rohgahh (402), Taiga (389), Springleaf Drum (385), Magus of the Candelabra (353), Mox Amber (362), Chrome Mox (317), Shang-Chi, Master of Kung Fu (377) and RogThras gain hexproof black and hexproof blue until end of turn.
+STACK_RESOLVE: Mystic Remora
+STACK_ADD: RogSi cast Chrome Mox
+STACK_RESOLVE: Chrome Mox
+STACK_ADD: RogSi triggered Chrome Mox
+STACK_RESOLVE: Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand. [Zone Changer: Chrome Mox (15)]
+MANA: Chrome Mox (15) - {T}: Add one mana of any of the exiled card's colors.
+MANA: Starting Town (82) - {T}: Add {C}.
+STACK_ADD: RogSi cast Defense Grid
+STACK_ADD: Kinnan cast Force of Vigor targeting [Mystic Remora (61), Chrome Mox (15)]
+STACK_ADD: RogSi triggered Mystic Remora
+STACK_RESOLVE: Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}. [Card: Force of Vigor (137), Activator: Kinnan, SpellAbility: Destroy up to two target artifacts and/or enchantments. (If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.) ]
+ZONE_CHANGE: Mystic Remora (61) was put into Graveyard from Battlefield.
+ZONE_CHANGE: Chrome Mox (15) was put into Graveyard from Battlefield.
+STACK_RESOLVE: Force of Vigor (137) - Destroy Mystic Remora (61) and Chrome Mox (15).
+STACK_RESOLVE: Defense Grid
+MANA: Badlands (6) - {T}: Add {R}.
+STACK_ADD: RogSi cast Springleaf Drum
+STACK_RESOLVE: Springleaf Drum
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+LAND: Springleaf Drum (81) picked {B}
+MANA: Springleaf Drum (81) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: RogSi cast Vampiric Tutor
+LIFE: Life: RogSi 38 > 36
+STACK_RESOLVE: Vampiric Tutor (91) - RogSi searches their library for a card, reveals it, puts it, then shuffles. RogSi loses 2 life.
+PHASE: RogSi's Beginning of Combat Step
+PHASE: RogSi's Declare Attackers Step
+PHASE: RogSi's Declare Blockers Step
+PHASE: RogSi's First Strike Damage Step
+PHASE: RogSi's Combat Damage Step
+PHASE: RogSi's End of Combat Step
+PHASE: RogSi's Main phase, postcombat
+PHASE: RogSi's End step
+PHASE: RogSi's Cleanup step
+TURN: Turn 10 (Kinnan)
+PHASE: Kinnan's Untap step
+PHASE: Kinnan's Upkeep step
+PHASE: Kinnan's Draw step
+PHASE: Kinnan's Main phase, precombat
+MANA: Starting Town (186) - {T}: Add {C}.
+STACK_ADD: Kinnan cast Sol Ring
+STACK_RESOLVE: Sol Ring
+STACK_ADD: Kinnan cast Mox Diamond
+DISCARD: Kinnan discards Misty Rainforest (162).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+LAND: Kinnan picked {U}
+MANA: Rejuvenating Springs (175) - {T}: Add {G} or {U}.
+LAND: Mox Diamond (164) picked {G}
+LAND: Mox Diamond (164) picked {G}
+LAND: Mox Diamond (164) picked {G}
+MANA: Mox Diamond (164) - {T}: Add one mana of any color.
+MANA: Sol Ring (182) - {T}: Add {C}{C}.
+STACK_ADD: Kinnan cast Kinnan, Bonder Prodigy
+STACK_RESOLVE: Kinnan, Bonder Prodigy - Creature 2 / 2
+LAND: Jaspera Sentinel (151) picked {G}
+LAND: Jaspera Sentinel (151) picked {G}
+LAND: Jaspera Sentinel (151) picked {G}
+MANA: Jaspera Sentinel (151) - {T}, Tap an untapped creature you control: Add one mana of any color.
+STACK_ADD: Kinnan cast Incubation Druid
+STACK_RESOLVE: Incubation Druid - Creature 0 / 2
+PHASE: Kinnan's Beginning of Combat Step
+PHASE: Kinnan's Declare Attackers Step
+PHASE: Kinnan's Declare Blockers Step
+PHASE: Kinnan's First Strike Damage Step
+PHASE: Kinnan's Combat Damage Step
+PHASE: Kinnan's End of Combat Step
+PHASE: Kinnan's Main phase, postcombat
+PHASE: Kinnan's End step
+PHASE: Kinnan's Cleanup step
+TURN: Turn 11 (BlueFarm)
+PHASE: BlueFarm's Untap step
+PHASE: BlueFarm's Upkeep step
+LIFE: Life: BlueFarm 38 > 37
+LAND: Spire of Industry (284) picked {W}
+LAND: Spire of Industry (284) picked {W}
+LAND: Spire of Industry (284) picked {W}
+MANA: Spire of Industry (284) - {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.
+STACK_ADD: BlueFarm cast Enlightened Tutor
+STACK_RESOLVE: Enlightened Tutor (226) - BlueFarm searches their library for an artifact or enchantment card, reveals it, puts it, then shuffles.
+PHASE: BlueFarm's Draw step
+PHASE: BlueFarm's Main phase, precombat
+PHASE: BlueFarm's Beginning of Combat Step
+PHASE: BlueFarm's Declare Attackers Step
+PHASE: BlueFarm's Declare Blockers Step
+PHASE: BlueFarm's First Strike Damage Step
+PHASE: BlueFarm's Combat Damage Step
+PHASE: BlueFarm's End of Combat Step
+PHASE: BlueFarm's Main phase, postcombat
+LAND: BlueFarm played Polluted Delta (267)
+LIFE: Life: BlueFarm 37 > 36
+ZONE_CHANGE: Polluted Delta (267) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm activated Polluted Delta
+STACK_RESOLVE: Polluted Delta (267) - BlueFarm searches their library for an Island or Swamp card, puts it onto the battlefield, then shuffles.
+MANA: Volcanic Island (297) - {T}: Add {R}.
+STACK_ADD: BlueFarm cast Rite of Flame
+STACK_RESOLVE: Rite of Flame (273) - BlueFarm adds {R}{R}. BlueFarm adds mana.
+MANA: Chrome Mox (217) - {T}: Add one mana of any of the exiled card's colors.
+STACK_ADD: BlueFarm cast Underworld Breach
+STACK_RESOLVE: Underworld Breach
+STACK_ADD: BlueFarm cast Rite of Flame
+STACK_RESOLVE: Rite of Flame (273) - BlueFarm adds {R}{R}. (Escaped) BlueFarm adds mana.
+STACK_ADD: BlueFarm cast Ragavan, Nimble Pilferer
+STACK_RESOLVE: Ragavan, Nimble Pilferer - Creature 2 / 1
+STACK_ADD: BlueFarm cast Rite of Flame
+ZONE_CHANGE: Ragavan, Nimble Pilferer (268) was put into Graveyard from Battlefield.
+STACK_ADD: BlueFarm cast Flare of Duplication targeting [Escape— {R}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.) ]
+STACK_ADD: BlueFarm cast Rite of Flame
+STACK_RESOLVE: Flare of Duplication (232) - Copy Rite of Flame (273).
+STACK_RESOLVE: Rite of Flame (407) - BlueFarm adds {R}{R}. BlueFarm adds mana.
+STACK_RESOLVE: Rite of Flame (273) - BlueFarm adds {R}{R}. (Escaped) BlueFarm adds mana.
+MANA: Underground Sea (291) - {T}: Add {U}.
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (213), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Command Tower (219), Flooded Strand (233) and Imperial Seal (242).
+STACK_RESOLVE: Brain Freeze (408) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Esper Sentinel (227), Mana Confluence (250) and Mox Diamond (258).
+STACK_RESOLVE: Brain Freeze (409) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Demonic Tutor (224), Demonic Consultation (223) and Sol Ring (283).
+STACK_RESOLVE: Brain Freeze (410) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Windswept Heath (299), Last Chance (246) and Tarnished Citadel (286).
+STACK_RESOLVE: Brain Freeze (411) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mystic Remora (260), Necrodominance (262) and Tundra (290).
+STACK_RESOLVE: Brain Freeze (412) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Sevinne's Reclamation (278), Mystical Tutor (261) and Fellwar Stone (229).
+STACK_RESOLVE: Brain Freeze (413) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Voice of Victory (296), Dark Ritual (221) and Grand Abolisher (240).
+STACK_RESOLVE: Brain Freeze (414) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Flusterstorm (234), Valley Floodcaller (293) and Marsh Flats (252).
+STACK_RESOLVE: Brain Freeze (213) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Mox Diamond
+DISCARD: BlueFarm discards Exotic Orchard (228).
+EFFECT_REPLACED: If Mox Diamond would enter, you may discard a land card instead. If you do, put Mox Diamond onto the battlefield. If you don't, put it into its owner's graveyard.
+STACK_RESOLVE: Mox Diamond (Escaped)
+LAND: Mox Diamond (258) picked {B}
+LAND: Mox Diamond (258) picked {B}
+LAND: Mox Diamond (258) picked {B}
+MANA: Mox Diamond (258) - {T}: Add one mana of any color.
+STACK_ADD: BlueFarm cast Demonic Tutor
+STACK_RESOLVE: Demonic Tutor (224) - Search your library for a card, put that card into your hand, then shuffle.
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond
+DISCARD: BlueFarm discards Badlands (208).
+ZONE_CHANGE: Lion's Eye Diamond (247) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (247) picked {U}
+LAND: Lion's Eye Diamond (247) picked {U}
+LAND: Lion's Eye Diamond (247) picked {U}
+MANA: Lion's Eye Diamond (247) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (213), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Tataru Taru (287), Ad Nauseam (203) and Diabolic Intent (225).
+STACK_RESOLVE: Brain Freeze (415) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Verdant Catacombs (295), Smothering Tithe (281) and Arcane Signet (206).
+STACK_RESOLVE: Brain Freeze (416) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Scalding Tarn (276), Ranger-Captain of Eos (270) and Intuition (244).
+STACK_RESOLVE: Brain Freeze (417) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Fierce Guardianship (230), Thassa's Oracle (288) and Samut, Tyrant of Naktamun (275).
+STACK_RESOLVE: Brain Freeze (418) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Final Fortune (231), Gleaming Splendor (239) and Gemstone Caverns (238).
+STACK_RESOLVE: Brain Freeze (419) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Mental Misstep (253), The Queen of Dale (289) and Lotus Petal (249).
+STACK_RESOLVE: Brain Freeze (420) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Pact of Negation (265), Mockingbird (256) and Wishclaw Talisman (300).
+STACK_RESOLVE: Brain Freeze (421) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Arid Mesa (207), Mox Amber (257) and City of Brass (218).
+STACK_RESOLVE: Brain Freeze (422) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Otawara, Soaring City (264), Lotho, Corrupt Shirriff (248) and Force of Will (236).
+STACK_RESOLVE: Brain Freeze (423) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rhystic Study (272), Simian Spirit Guide (280) and Silence (279).
+STACK_RESOLVE: Brain Freeze (424) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Rograkh, Son of Rohgahh (274), Jeska's Will (245) and Force of Negation (235).
+STACK_RESOLVE: Brain Freeze (425) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Tainted Pact (285), Mana Vault (251) and Mox Opal (259).
+STACK_RESOLVE: Brain Freeze (213) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (247) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (247) picked {W}
+LAND: Lion's Eye Diamond (247) picked {W}
+LAND: Lion's Eye Diamond (247) picked {W}
+MANA: Lion's Eye Diamond (247) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Grand Abolisher
+STACK_RESOLVE: Grand Abolisher - Creature 2 / 2 (Escaped)
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm triggered Brain Freeze
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_ADD: BlueFarm cast Brain Freeze targeting [BlueFarm]
+STACK_RESOLVE: Storm (When you cast this spell, copy it for each other spell that was cast before it this turn. You may choose new targets for the copies.) [Card: Brain Freeze (213), Activator: BlueFarm, SpellAbility: Escape— {1}{U}, Exile three other cards from your graveyard (You may cast this card from your graveyard for its escape cost.)]
+ZONE_CHANGE: BlueFarm milled Scrubland (277), Cabal Ritual (214) and Necropotence (263).
+STACK_RESOLVE: Brain Freeze (426) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Red Elemental Blast (271), Birgi, God of Storytelling (210) and Mnemonic Betrayal (255).
+STACK_RESOLVE: Brain Freeze (427) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Ancient Tomb (205), Beseech the Mirror (209) and Hexing Squelcher (241).
+STACK_RESOLVE: Brain Freeze (428) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Vampiric Tutor (294), Misty Rainforest (254) and An Offer You Can't Refuse (204).
+STACK_RESOLVE: Brain Freeze (429) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Plateau (266), Cavern of Souls (215) and Gamble (237).
+STACK_RESOLVE: Brain Freeze (430) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled Deflecting Swat (222), Culling the Weak (220) and Rain of Filth (269).
+STACK_RESOLVE: Brain Freeze (431) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (432) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (433) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (434) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (435) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (436) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (437) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (438) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (439) - BlueFarm mills three cards.
+ZONE_CHANGE: BlueFarm milled .
+STACK_RESOLVE: Brain Freeze (213) - BlueFarm mills three cards. (Escaped)
+STACK_ADD: BlueFarm cast Lion's Eye Diamond
+STACK_RESOLVE: Lion's Eye Diamond (Escaped)
+ZONE_CHANGE: Lion's Eye Diamond (247) was put into Graveyard from Battlefield.
+LAND: Lion's Eye Diamond (247) picked {U}
+LAND: Lion's Eye Diamond (247) picked {U}
+LAND: Lion's Eye Diamond (247) picked {U}
+MANA: Lion's Eye Diamond (247) - Discard your hand, Sacrifice Lion's Eye Diamond: Add three mana of any one color. Activate only as an instant.
+STACK_ADD: BlueFarm cast Thassa's Oracle
+STACK_RESOLVE: Thassa's Oracle - Creature 1 / 3 (Escaped)
+STACK_ADD: BlueFarm triggered Thassa's Oracle
+PLAYER_CONTROL: RogSi has restored control over themself
+PLAYER_CONTROL: Kinnan has restored control over themself
+PLAYER_CONTROL: BlueFarm has restored control over themself
+PLAYER_CONTROL: RogThras has restored control over themself
+GAME_OUTCOME: Match Duration 12m : 27s
+GAME_OUTCOME: Turn 6
+GAME_OUTCOME: RogSi has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: Kinnan has lost because an opponent has won by spell 'Thassa's Oracle'
+GAME_OUTCOME: BlueFarm has won due to effect of 'Thassa's Oracle'
+GAME_OUTCOME: RogThras has lost because an opponent has won by spell 'Thassa's Oracle'
+MATCH_RESULTS: RogSi: 0 Kinnan: 0 BlueFarm: 1 RogThras: 0
+STACK_RESOLVE: When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. [Zone Changer: Thassa's Oracle (288)]

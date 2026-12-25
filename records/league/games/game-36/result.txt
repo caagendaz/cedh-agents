@@ -1,0 +1,14 @@
+Winner: Kinnan Turn 12.
+BlueFarm has lost because life total reached 0
+Winota has lost because life total reached 0
+Yuriko has lost because life total reached 0
+Kinnan has won because all opponents have lost
+OUTCOME P0 BlueFarm: loss
+OUTCOME P1 Winota: loss
+OUTCOME P2 Yuriko: loss
+OUTCOME P3 Kinnan: win
+
+P0 BlueFarm: decisions 19, tokens executed 18, timeouts 0
+P1 Winota: decisions 30, tokens executed 38, timeouts 0
+P2 Yuriko: decisions 51, tokens executed 61, timeouts 0
+P3 Kinnan: decisions 108, tokens executed 4768, timeouts 0

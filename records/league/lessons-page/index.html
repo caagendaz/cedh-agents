@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>League lessons</title>
+<meta name="claude:search" content="Standings and lesson notebooks of six AI pilots, one per competitive Commander deck, who play a league of four-player games and write down what they learn. Shows a grid of who won each game, then each pilot's lessons, its reads on the other decks and its game-by-game log, with search.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1220);--ink:light-dark(#24142a,#f3eaf4);--soft:light-dark(#6a5570,#bfa9c4);--line:light-dark(#e2d8e4,#43304a);--mat:#3b1a45;--hit:light-dark(#ffe27a,#7a5b00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Verdana,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(5vw,16px)}header>*,main>*{max-width:1160px;margin-inline:auto}
+header{background:var(--mat);color:#fff;padding-block:28px 32px}
+h1,h2,h3,h4{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,50px);font-weight:800}
+header p{margin-block:8px 22px;color:#ecdcf0;max-width:1160px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+table{border-collapse:separate;border-spacing:4px}
+th{font-weight:500;color:#ecdcf0;font-size:15px;text-align:center}
+th.name{text-align:left;position:sticky;left:0;background:var(--mat);padding-right:12px;color:#fff;font-size:18px;font-weight:700;white-space:nowrap}
+th.name small{display:block;font-weight:400;font-size:14px;color:#ecdcf0}
+td{width:44px;min-width:44px;height:44px;text-align:center;border-radius:6px;font-size:16px;background:#55305f;color:#ecdcf0}
+td.out{background:none;color:#a688ad}td.draw{background:#fff;color:#3b1a45;font-weight:700}
+td.win{font-weight:800;color:#160a1a;font-size:18px}
+.key{font-size:15px;margin-block:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px}
+nav button{font:700 17px "Alegreya Sans",sans-serif;min-height:46px;padding:0 16px;border-radius:6px;border:2px solid var(--c);background:none;color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--c);color:#160a1a}
+:focus-visible{outline:3px solid #f2c063;outline-offset:2px}
+input{font:16px "Alegreya Sans",sans-serif;height:46px;border:1px solid var(--soft);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink);flex:1 1 200px;max-width:320px}
+#book{padding-block:24px 60px}h2{font-size:34px}.pilot{color:var(--soft);margin:4px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}@media(min-width:900px){.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+h3{font-size:25px;margin:24px 0 8px}h4{font-size:20px;margin:18px 0 4px}
+ul{margin:0;padding-left:20px}li{margin-block:6px;max-width:68ch;overflow-wrap:anywhere}.log{border-top:1px solid var(--line);margin-top:24px}
+mark{background:var(--hit);color:inherit}
+</style></head><body>
+<header><h1>League lessons</h1><p id="lead">Loading the notebooks.</p><div class="scroll"><table id="grid"></table></div>
+<p class="key">Each number is the seat that deck had. Coloured squares won, white squares were agreed draws, and a dash means the deck sat out. A win is 5 points and a draw is 1 for everyone who played.</p></header>
+<main><nav id="nav"></nav><div id="book"></div></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=[['blue-farm','Blue Farm','#7fb4ff'],['kinnan','Kinnan','#7fd99a'],['rog-si','RogSi','#ff9088'],['rog-thras','Rog/Thras','#f2c063'],['winota','Winota','#f4a7d4'],['yuriko','Yuriko','#c3a6ff']],N=Object.fromEntries(D.map(d=>[d[0],d[1]]));
+let S,cur='blue-farm';
+const hl=(t,q)=>{let o='',i=0,j;const l=t.toLowerCase();if(q)while((j=l.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length}return(o+esc(t.slice(i))).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'$1')};
+const parts=md=>{const o={};let k='';for(const l of md.split('\n')){if(l.startsWith('## ')){k=l.slice(3).trim();o[k]=[]}else if(k&&l.trim())o[k].push(l)}return o};
+const body=(ls,q)=>{let o='',u=0;const seen=[];let head='',items=[];const flush=()=>{const m=items.filter(x=>!q||(head+' '+x).toLowerCase().includes(q));if(m.length)seen.push((head?`<h4>${hl(head,q)}</h4>`:'')+'<ul>'+m.map(x=>`<li>${hl(x,q)}</li>`).join('')+'</ul>');items=[]};
+for(const l of ls||[]){const h=l.match(/^#{3,}\s+(.*)/),b=l.match(/^\s*[-*]\s+(.*)/);if(h){flush();head=h[1]}else if(b)items.push(b[1]);else if(items.length)items[items.length-1]+=' '+l.trim();else items.push(l.trim())}flush();return seen.join('')};
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),p=parts(S.notebooks[cur]||''),none=q?'Nothing here matches your search.':'Nothing yet. This fills in after the first game.';
+$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===cur));
+const a=body(p['Lessons I play by'],q),r=body(p['Reading the other decks'],q),g=body(p['Game log'],q);
+$('book').innerHTML=`<h2>${N[cur]}</h2><p class="pilot">${esc(S.pilots[cur])}</p><div class="two"><section><h3>Lessons it plays by</h3>${a||none}</section><section><h3>Reading the other decks</h3>${r||none}</section></div><section class="log"><h3>Game by game</h3>${g||none}</section>`};
+const start=d=>{S=d;const G=d.games;
+$('lead').textContent=(G.length?`${G.length} ${G.length===1?'game':'games'} played. `:'The first games are about to start. ')+'One pilot per deck kept a notebook and read it before its next game. The new league is games 36 to 41, and Winota joined there. '+(d.updated?`Updated ${d.updated}.`:'');
+$('grid').innerHTML='<tr><th class="name">Game</th>'+G.map(g=>`<th title="${esc(g.how)}">${esc(g.game)}</th>`).join('')+'</tr>'+D.map(([k,n,c])=>{const pl=G.filter(g=>g.seats.includes(k)),w=pl.filter(g=>g.winner===k).length,dr=pl.filter(g=>g.winner==='draw').length;return`<tr><th class="name" scope="row">${n}<small>${w} won of ${pl.length}${dr?`, ${dr} drawn`:''}<br>${pl.length?((5*w+dr)/pl.length).toFixed(1):'0'} points a game</small></th>`+G.map(g=>{const s=g.seats.indexOf(k)+1;return s?`<td class="${g.winner===k?'win':g.winner==='draw'?'draw':''}"${g.winner===k?` style="background:${c}" title="${esc(g.how)}"`:''}>${s}</td>`:'<td class="out">–</td>'}).join('')+'</tr>'}).join('');
+const id=location.hash.slice(1);if(N[id])cur=id;
+$('nav').innerHTML=D.map(([k,n,c])=>`<button type="button" data-d="${k}" style="--c:${c}">${n}</button>`).join('')+'<input id="q" type="search" placeholder="Search this notebook" aria-label="Search this notebook" autocomplete="off">';
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;history.replaceState(null,'','#'+cur);draw()}};$('q').oninput=draw;draw()};
+addEventListener('hashchange',()=>{const i=location.hash.slice(1);if(N[i]&&S){cur=i;draw()}});
+fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('lead').textContent='The notebooks could not be loaded. Reload the page to try again.'})}
+</script></body></html>
