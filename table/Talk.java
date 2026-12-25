@@ -1,0 +1,503 @@
+import forge.game.*;
+import forge.game.card.*;
+import forge.game.phase.*;
+import forge.game.zone.*;
+import forge.gamemodes.match.input.*;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+/**
+ * A conversation at the table. The game stands still while it is open, because the player who
+ * opened it still owes the engine an answer. It goes in rounds: everyone who has heard something
+ * new is asked once, replies are read out when the round is complete, and it ends when nobody adds
+ * anything. All conversations about one interaction (one stack, from first spell to empty) share
+ * CAP_MS; outside a stack, each turn has its own CAP_MS.
+ */
+final class Talk {
+  /** The conversation that is open now. */
+  static volatile Talk current;
+
+  /** Held for every change to a conversation. Take it before a seat's own lock. */
+  static final Object LOCK = new Object();
+
+  /** How table talk starts in the public game log. */
+  static final String MARK = "TALK ";
+
+  static final long CAP_MS = Long.getLong("talkCapMs", 600_000L),
+      REPLY_MS = Long.getLong("talkReplyMs", 180_000L);
+
+  /** Talk time used so far, by interaction. */
+  static final Map<String, Long> used = new ConcurrentHashMap<>();
+
+  static class Offer {
+    Takeback take; /* null for a draw */
+    Seat by;
+    boolean heard; /* read out to the table; before that nobody can vote on it */
+    Set<Seat> need = new LinkedHashSet<>();
+    Map<Seat, Boolean> votes = new LinkedHashMap<>();
+    String what;
+  }
+
+  static final Map<String, Integer> offers = new HashMap<>();
+  static final Set<String> shownText = new HashSet<>();
+  final Seat opener;
+  final String key;
+  final long opened = System.currentTimeMillis(), deadline;
+  final Map<Seat, Long> due = new LinkedHashMap<>();
+  final Map<Seat, Integer> seen = new HashMap<>();
+  final List<Seat> spoke = new ArrayList<>();
+  final Set<Seat> gone = new HashSet<>();
+  final List<Runnable> later = new ArrayList<>();
+  Offer offer;
+
+  Talk(Seat s) {
+    opener = s;
+    key = interaction();
+    deadline = opened + left();
+    seen.put(s, 0);
+  }
+
+  static String interaction() {
+    try {
+      return MtgTable.game.getStack().isEmpty()
+          ? "turn " + MtgTable.game.getPhaseHandler().getTurn()
+          : "stack " + StackWatch.stackNo;
+    } catch (RuntimeException e) {
+      return "turn 0";
+    }
+  }
+
+  static long left() {
+    Talk t = current;
+    return t != null
+        ? Math.max(0, t.deadline - System.currentTimeMillis())
+        : CAP_MS - used.getOrDefault(interaction(), 0L);
+  }
+
+  static String formatTime(long ms) {
+    long s = Math.max(0, ms) / 1000;
+    return String.format("%d:%02d", s / 60, s % 60);
+  }
+
+  static List<Seat> alive() {
+    return MtgTable.SEATS.values().stream().filter(s -> s.me != null && s.me.isInGame()).toList();
+  }
+
+  static String who(Collection<Seat> l) {
+    return l.stream()
+        .sorted(Comparator.comparingInt(s -> s.idx))
+        .map(s -> "P" + s.idx)
+        .collect(Collectors.joining(", "));
+  }
+
+  static String say(Seat s, List<String> toks) throws InterruptedException {
+    String bad;
+    synchronized (LOCK) {
+      bad = GameEnd.over != null ? null : reply(s, toks);
+    }
+    return (bad == null ? "" : "!! " + bad + "\n") + s.await(540_000);
+  }
+
+  /** Handles one say command. Returns what is wrong with it, or null. */
+  static String reply(Seat s, List<String> toks) {
+    List<Card> show = new ArrayList<>();
+    String kind = "", text;
+    List<String> words = new ArrayList<>();
+    for (String t : toks) {
+      String l = t.toLowerCase();
+      if (l.startsWith("show=")) {
+        String n = t.substring(5).trim();
+        Card f = null;
+        for (Card c : s.me.getCardsIn(ZoneType.Hand))
+          if (!show.contains(c) && (c.getName().equalsIgnoreCase(n) || n.equals("#" + c.getId())))
+            f = c;
+        if (f == null)
+          return "Nothing was said: you have no "
+              + n
+              + " in your hand to show. You may only claim to have it, in words.";
+        show.add(f);
+      } else if (l.startsWith("pact="))
+        return "Nothing was said: there are no binding pacts under the tournament rules, because"
+            + " a draw needs a yes from every player. You can still promise something in"
+            + " words.";
+      else if (l.matches("draw|takeback|agree|refuse|nothing|leave")) {
+        if (!kind.isEmpty())
+          return "Nothing was said: use only one of draw, takeback, agree, refuse, nothing and"
+              + " leave.";
+        kind = l;
+      } else words.add(t);
+    }
+    if (!kind.isEmpty() && words.size() > 1)
+      return "Nothing was said: put your words in one pair of double quotes, so that \""
+          + kind
+          + "\" in a sentence is not taken as a command. For example: say \"TEXT\" "
+          + kind;
+    text = CardText.clean(String.join(" ", words));
+    if (text.length() > 1200) text = text.substring(0, 1200) + "...";
+    Talk t = current;
+    if (!s.me.isInGame()) {
+      if (t == null || !t.owes(s))
+        return "You are out of the game, so you cannot take part in table talk. You only vote"
+            + " when a draw is proposed.";
+      if (!kind.equals("agree") && !kind.equals("refuse") && !kind.equals("nothing"))
+        return "You are out of the game, so you only vote: say agree or say refuse.";
+      text = "";
+    }
+    boolean quiet = kind.equals("nothing") || kind.equals("leave"),
+        vote = kind.equals("agree") || kind.equals("refuse");
+    if (show.isEmpty() && kind.isEmpty() && text.isEmpty())
+      return "Say what? For example: mtg TOKEN say \"TEXT\", or say nothing.";
+    if (t == null) {
+      if (s.published == null)
+        return "Nothing was said: you can speak when you have a decision, or when another player"
+            + " has opened a conversation.";
+      if (quiet || vote) return "No conversation is open, so there is nothing to answer.";
+      if (left() <= 0)
+        return "Nothing was said: the "
+            + formatTime(CAP_MS)
+            + " of talk for this interaction are used up. Make your decision now.";
+      if (alive().size() < 2) return "Nobody is left to talk to.";
+    } else if (vote && (t.offer == null || !t.offer.heard))
+      return "Nothing was said: no proposal is waiting for a vote.";
+    else if (vote && t.offer.by == s && kind.equals("agree"))
+      return "It is your own proposal; your yes already counts.";
+    else if (vote && !t.offer.need.contains(s))
+      return "Nothing was said: only "
+          + who(t.offer.need)
+          + " can answer "
+          + t.offer.what
+          + ". You can still talk.";
+    Offer o = null;
+    if (kind.equals("draw") || kind.equals("takeback")) {
+      if (t != null && t.offer != null)
+        return "Nothing was said: "
+            + (t.offer.heard
+                ? t.offer.what + " is still open. Vote on it first."
+                : t.offer.what
+                    + " came in just before yours. You will hear it and can vote in the next"
+                    + " round, so answer something else for now, or say nothing.");
+      o = new Offer();
+      o.by = s;
+      o.votes.put(s, true);
+      if (kind.equals("takeback")) {
+        String no = Takeback.whyNot(s);
+        if (no == null && !((t == null ? s : t.opener).pubIn instanceof InputPassPriority))
+          no = "a spell can be taken back only while the player who has to decide has priority";
+        if (no != null) return "Nothing was said: " + no + ".";
+        o.take = Takeback.last;
+        o.take.asked.add(s.idx);
+        o.need.add(o.take.caster);
+        o.what =
+            "P" + s.idx + "'s request that P" + o.take.caster.idx + " take back " + o.take.card;
+      } else {
+        o.need.addAll(MtgTable.SEATS.values());
+        o.what = "P" + s.idx + "'s proposal of a draw";
+      }
+      if (o.take == null && offers.merge(s.idx + "|" + interaction(), 1, Integer::sum) > 3)
+        return "Nothing was said: you have already made 3 proposals during this interaction.";
+    }
+    if (t == null) {
+      current = t = new Talk(s);
+      line(null, "P" + s.idx + " " + s.deckName + " opens a conversation (" + where() + ").");
+    }
+    Talk c = t;
+    boolean counts = !show.isEmpty() || !text.isEmpty() || o != null || vote;
+    List<String> out = new ArrayList<>();
+    for (Card x : show)
+      out.add(
+          "P"
+              + s.idx
+              + " SHOWS "
+              + x.getName()
+              + " from their hand (the table confirms it is real)."
+              + (shownText.add(x.getName()) ? " [" + CardText.text(x) + "]" : ""));
+    if (!text.isEmpty()) out.add("P" + s.idx + " " + s.deckName + ": \"" + text + "\"");
+    if (o != null && o.take != null) {
+      c.offer = o;
+      out.add(
+          "P"
+              + s.idx
+              + " ASKS P"
+              + o.take.caster.idx
+              + " TO TAKE BACK "
+              + o.take.card
+              + ". Only P"
+              + o.take.caster.idx
+              + " decides.");
+    } else if (o != null) {
+      c.offer = o;
+      out.add(
+          "P"
+              + s.idx
+              + " PROPOSES A DRAW. It needs a yes from every player in the match, those knocked"
+              + " out included: "
+              + who(o.need.stream().filter(x -> x != s).toList())
+              + ".");
+    }
+    if (vote) {
+      c.offer.votes.put(s, kind.equals("agree"));
+      out.add(
+          "P" + s.idx + (kind.equals("agree") ? " AGREES to " : " REFUSES ") + c.offer.what + ".");
+    }
+    if (quiet
+        && c.offer != null
+        && c.offer.heard
+        && c.offer.need.contains(s)
+        && !c.offer.votes.containsKey(s)) {
+      c.offer.votes.put(s, false);
+      out.add("P" + s.idx + " does not take up " + c.offer.what + ".");
+      counts = true;
+    }
+    if (kind.equals("leave")) c.gone.add(s);
+    else if (!quiet) c.gone.remove(s);
+    boolean n = counts;
+    c.later.add(() -> {
+      for (String x : out) line(s, x);
+      if (n) c.spoke.add(s);
+    });
+    c.due.remove(s);
+    synchronized (s.mon) {
+      s.talkMsg = null;
+    }
+    if (c.due.isEmpty()) c.round();
+    return null;
+  }
+
+  /**
+   * Reads out the round that has just finished, settles the vote, and starts the next round or ends
+   * the conversation. Call with LOCK held.
+   */
+  void round() {
+    later.forEach(Runnable::run);
+    later.clear();
+    if (settle()) return;
+    if (offer != null) offer.heard = true;
+    for (Seat s : MtgTable.SEATS.values()) {
+      int from = seen.getOrDefault(s, 0);
+      boolean
+          fresh =
+              s.me.isInGame() && spoke.subList(from, spoke.size()).stream().anyMatch(x -> x != s),
+          owes = owes(s);
+      if (fresh && (!gone.contains(s) || owes) || owes && !s.me.isInGame())
+        due.put(s, System.currentTimeMillis() + REPLY_MS);
+    }
+    if (due.isEmpty()) {
+      close("nobody has more to say");
+      return;
+    }
+    for (Seat s : due.keySet()) {
+      seen.put(s, spoke.size());
+      boolean owes = owes(s);
+      String news;
+      try {
+        news = s.news(true).toString();
+      } catch (RuntimeException e) {
+        news = "";
+      }
+      synchronized (s.mon) {
+        String m =
+            news
+                + s.talkHeard()
+                + "--- TABLE TALK --- the game is paused; "
+                + formatTime(left())
+                + " left to talk about this interaction\n"
+                + (offer == null
+                    ? ""
+                    : offer.take != null
+                        ? "Open request: "
+                            + offer.what
+                            + ".\n"
+                            + (owes
+                                ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your answer (TEXT"
+                                    + " is optional). If you agree, "
+                                    + offer.take.card
+                                    + " and everything you paid for it come back to you and you"
+                                    + " have priority again, as before you cast it. Everyone"
+                                    + " still knows that you have it. You can do this once a turn"
+                                    + " for each card. Talking without an answer leaves the"
+                                    + " request open; say nothing counts as no.\n"
+                                : "")
+                        : "Open vote: "
+                            + offer.what
+                            + ". Yes so far: "
+                            + who(offer.votes.keySet())
+                            + ".\n"
+                            + (owes
+                                ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your vote (TEXT"
+                                    + " is optional); if everyone agrees the game ends now as a"
+                                    + " draw. Talking without voting leaves your vote open; say"
+                                    + " nothing counts as no.\n"
+                                : ""))
+                + (!s.me.isInGame()
+                    ? "  You are out of the game, so you only vote. A draw gives you 1 point as"
+                        + " well.\n"
+                    : "  say \"TEXT\" = answer the table | add show=\"Card Name\" to show a card"
+                        + " from your hand"
+                        + (offer == null
+                            ? " | add draw to propose a draw"
+                                + (Takeback.whyNot(s) == null
+                                        && opener.pubIn instanceof InputPassPriority
+                                    ? " | add takeback to ask P"
+                                        + Takeback.last.caster.idx
+                                        + " to take back "
+                                        + Takeback.last.card
+                                    : "")
+                            : "")
+                        + " | say nothing = no reply | say leave = stay out of the rest\n");
+        s.talkMsg = m;
+        Transcript.log("P" + s.idx + " ASKED TO TALK (" + s.deckName + ")\n" + m.indent(4));
+        s.mon.notifyAll();
+      }
+    }
+  }
+
+  boolean owes(Seat s) {
+    return offer != null && offer.heard && offer.need.contains(s) && !offer.votes.containsKey(s);
+  }
+
+  /** Closes the vote if it is decided. True if that also ended the conversation. */
+  boolean settle() {
+    Offer o = offer;
+    if (o == null) return false;
+    if (o.votes.containsValue(false)) {
+      offer = null;
+      line(
+          null,
+          "NO DEAL: "
+              + o.what
+              + " fails, because "
+              + who(
+                  o.votes.entrySet().stream()
+                      .filter(e -> !e.getValue())
+                      .map(Map.Entry::getKey)
+                      .toList())
+              + " did not agree. The game goes on.");
+      return false;
+    }
+    if (!o.votes.keySet().containsAll(o.need)) return false;
+    offer = null;
+    if (o.take != null) {
+      line(
+          null,
+          "TAKEN BACK: P"
+              + o.take.caster.idx
+              + " takes back "
+              + o.take.card
+              + ". The card and everything paid for it are returned.");
+      used.merge(key, System.currentTimeMillis() - opened, Long::sum);
+      line(
+          null,
+          "The conversation ends. P"
+              + o.take.caster.idx
+              + " has priority again, as before casting it.");
+      Takeback.agreed = o.take;
+      synchronized (opener.mon) {
+        opener.published = null;
+        opener.queue.clear();
+        opener.queue.add(Seat.UNDO);
+        opener.mon.notifyAll();
+      }
+      wake();
+      return true;
+    }
+    line(null, "DRAW: every player agreed.");
+    GameEnd.draw(
+        "Draw by agreement", "All four players agreed to a draw proposed by P" + o.by.idx + ".");
+    wake();
+    return true;
+  }
+
+  void close(String why) {
+    if (offer != null) {
+      line(null, "NO DEAL: " + offer.what + " lapses, because not everyone answered.");
+      offer = null;
+    }
+    used.merge(key, System.currentTimeMillis() - opened, Long::sum);
+    line(null, "The conversation ends (" + why + "). P" + opener.idx + " now has to decide.");
+    if (Takeback.whyNot(opener) != null)
+      synchronized (opener.mon) {
+        if (opener.published != null)
+          opener.published = opener.published.replaceAll("(?m)^.*: say takeback \"TEXT\"\n", "");
+      }
+    wake();
+  }
+
+  void wake() {
+    due.clear();
+    current = null;
+    for (Seat s : MtgTable.SEATS.values())
+      synchronized (s.mon) {
+        s.talkMsg = null;
+        s.mon.notifyAll();
+      }
+  }
+
+  /** Ends silences and conversations that run out of time. */
+  static void tick() {
+    synchronized (LOCK) {
+      Talk t = current;
+      if (t == null) return;
+      if (GameEnd.over != null) {
+        t.wake();
+        return;
+      }
+      long now = System.currentTimeMillis();
+      if (now >= t.deadline) {
+        t.later.forEach(Runnable::run);
+        t.later.clear();
+        if (!t.settle()) t.close("the " + formatTime(CAP_MS) + " for this interaction are up");
+        return;
+      }
+      List<Seat> late =
+          t.due.entrySet().stream()
+              .filter(e -> e.getValue() <= now)
+              .map(Map.Entry::getKey)
+              .toList();
+      for (Seat s : late) {
+        Transcript.log(
+            "P" + s.idx + " did not answer the table in time; counted as saying nothing");
+        // A knocked-out player only gains from a draw, and one that no longer answers must not
+        // block it.
+        if (current == t) reply(s, List.of(s.me.isInGame() ? "nothing" : "agree"));
+      }
+    }
+  }
+
+  static String where() {
+    try {
+      PhaseHandler ph = MtgTable.game.getPhaseHandler();
+      return "turn "
+          + ph.getTurn()
+          + ", "
+          + (ph.getPhase() == null ? "pregame" : ph.getPhase().nameForUi)
+          + (MtgTable.game.getStack().isEmpty()
+              ? ""
+              : ", " + MtgTable.game.getStack().peek().getSourceCard().getName() + " on the stack");
+    } catch (RuntimeException e) {
+      return "pregame";
+    }
+  }
+
+  /** Says something out loud: to every other player, to the logs and to the public game log. */
+  static void line(Seat from, String x) {
+    for (Seat s : MtgTable.SEATS.values())
+      if (s != from)
+        synchronized (s.mon) {
+          s.heard.add(x);
+        }
+    Transcript.log(MARK + x);
+    MtgTable.game.getGameLog().add(GameLogEntryType.INFORMATION, MARK + x);
+    try {
+      Files.writeString(
+          Transcript.out.resolve("talk.log"),
+          (x.contains(" opens a conversation (") ? "\n" : "") + x + "\n",
+          StandardOpenOption.CREATE,
+          StandardOpenOption.APPEND);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+}

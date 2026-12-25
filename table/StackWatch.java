@@ -40,7 +40,7 @@ final class StackWatch {
         castBy[w]++;
         if (!si.isTrigger()) {
           ownCast[w]++;
-          MtgTable.take = null;
+          Takeback.last = null;
         }
       }
     } catch (RuntimeException x) {
@@ -49,6 +49,6 @@ final class StackWatch {
 
   @com.google.common.eventbus.Subscribe
   public void on(GameEventSpellResolved e) {
-    MtgTable.take = null;
+    Takeback.last = null;
   }
 }

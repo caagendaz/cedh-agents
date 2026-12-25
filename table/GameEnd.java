@@ -71,8 +71,8 @@ final class GameEnd {
       PhaseType p = g.getPhaseHandler().getPhase();
       finalTurn =
           Math.max(1, turn + (p == PhaseType.END_OF_TURN || p == PhaseType.CLEANUP ? 1 : 0));
-      synchronized (MtgTable.TALKING) {
-        MtgTable.Talk.line(
+      synchronized (Talk.LOCK) {
+        Talk.line(
             null,
             "TIME IS CALLED. "
                 + (finalTurn == turn ? "This is the final turn" : "The next turn is the final turn")
@@ -101,7 +101,7 @@ final class GameEnd {
               ? null
               : o.getWinningLobbyPlayer().getName();
       int win = -1;
-      for (MtgTable.Seat q : MtgTable.SEATS.values()) if (q.deckName.equals(wn)) win = q.idx;
+      for (Seat q : MtgTable.SEATS.values()) if (q.deckName.equals(wn)) win = q.idx;
       s.append(o.isDraw() ? "Draw." : "Winner: " + (wn == null ? "?" : wn))
           .append(" Turn ")
           .append(MtgTable.game.getPhaseHandler().getTurn())
@@ -128,7 +128,7 @@ final class GameEnd {
             .map(e -> e.type() + ": " + CardText.clean(e.message()))
             .toList());
     StringBuilder st = new StringBuilder(summary).append("\n");
-    for (MtgTable.Seat s : MtgTable.SEATS.values())
+    for (Seat s : MtgTable.SEATS.values())
       st.append(
           "P"
               + s.idx
