@@ -98,6 +98,8 @@ def passive(r):
         ).split()
     if "You have priority" in d:
         return ["resolve" if "| resolve" in d else "pass"]
+    if "ORDER MATTERS" in d:
+        return ["ok"]
     if "Answer with one number" in d:
         return ["1" if "Yes" in d and "No" in d else "0"]
     if "  ok =" not in d:

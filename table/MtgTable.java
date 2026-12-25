@@ -73,7 +73,7 @@ public class MtgTable {
     String msg;
     List<String> opts;
     int min, max;
-    boolean ordered, text, integer;
+    boolean ordered, text, integer, yesNo;
     final CompletableFuture<List<Integer>> ans = new CompletableFuture<>();
     String textAns;
     Runnable note;
@@ -169,10 +169,11 @@ public class MtgTable {
                   || c.getCurrentState() != null && !c.getCurrentState().getName().isEmpty()
               ? c.getCurrentState().getName()
               : "face-down card";
-      need(c.getId(), n);
+      // Decks are numbered in alphabetical order, so the number of a hidden card gives it away.
       return n
-          + " #"
-          + c.getId()
+          + (n.equals("face-down card") && c.getZone() != ZoneType.Battlefield
+              ? ""
+              : " #" + c.getId())
           + (c.getZone() != null && c.getController() != null && c.getZone() != ZoneType.Library
               ? " ("
                   + c.getZone()
@@ -182,8 +183,6 @@ public class MtgTable {
                   + ")"
               : "");
     }
-
-    void need(int id, String name) {}
 
     <T> List<T> pick(
         String msg,
@@ -222,6 +221,7 @@ public class MtgTable {
       Ask a = new Ask();
       a.msg = clean(msg);
       a.min = a.max = 1;
+      a.yesNo = true;
       a.opts = List.of(y, n);
       return ask(a).get(0) == 0;
     }
@@ -281,19 +281,56 @@ public class MtgTable {
 
     public Map<CardView, Integer> assignCombatDamage(
         CardView a, List<CardView> b, int dmg, GameEntityView def, boolean ov, boolean skip) {
+      // As in Forge's own dialog: Forge names a defender for every attacker, but only trample or a
+      // "divided as you choose" ability lets damage through to it.
+      CardView.CardStateView st = a.getCurrentState();
+      boolean divide = st.hasDivideDamage() && ov,
+          through = def != null && (st.hasTrample() || divide);
+      int[] lethal = new int[b.size()];
+      for (int i = 0; i < lethal.length; i++) {
+        CardView.CardStateView t = b.get(i).getCurrentState();
+        int l = Math.max(0, b.get(i).getLethalDamage());
+        lethal[i] = t.isPlaneswalker() ? loyalty(t) : st.hasDeathtouch() ? Math.min(l, 1) : l;
+      }
+      boolean own =
+          b.size() > 1
+              && dmg > 0
+              && !yes(
+                  cv(a)
+                      + " deals "
+                      + dmg
+                      + " combat damage among "
+                      + b.stream().map(this::cv).collect(Collectors.joining(", "))
+                      + (through ? " and " + str(def) : "")
+                      + ".",
+                  "lethal damage to each in this order, the rest to "
+                      + (through ? "the player or permanent attacked" : "the last one"),
+                  "divide it yourself");
       Map<CardView, Integer> r = new LinkedHashMap<>();
       int left = dmg;
-      for (CardView c : b) {
-        int l = Math.min(left, Math.max(0, c.getLethalDamage()));
-        r.put(c, l);
-        left -= l;
+      boolean dead = true; // everything so far has lethal damage, so trample damage may go through
+      for (int i = 0; i < lethal.length; i++) {
+        boolean last = i == lethal.length - 1, rest = last && !(through && (dead || divide));
+        int min = rest ? left : last && !divide ? Math.min(left, lethal[i]) : 0;
+        int v =
+            own
+                ? getInteger("Damage to " + cv(b.get(i)) + " (" + left + " left)", min, left, false)
+                : rest ? left : Math.min(left, lethal[i]);
+        r.put(b.get(i), v);
+        left -= v;
+        dead &= v >= lethal[i];
       }
-      if (left > 0) {
-        if (def != null) r.put(null, left);
-        else r.merge(b.get(b.size() - 1), left, Integer::sum);
-      }
-      note("Combat damage was assigned automatically (lethal to each blocker in order).");
+      if (left > 0) r.put(null, left);
+      if (!own) note("Combat damage was assigned automatically (lethal to each blocker in order).");
       return r;
+    }
+
+    int loyalty(CardView.CardStateView c) {
+      try {
+        return Integer.parseInt(c.getLoyalty());
+      } catch (NumberFormatException e) {
+        return 0;
+      }
     }
 
     public Map<Object, Integer> assignGenericAmount(
@@ -343,6 +380,7 @@ public class MtgTable {
       Ask a = new Ask();
       a.msg = clean(t + ": " + m);
       a.min = a.max = 1;
+      a.yesNo = o.size() == 2;
       a.opts = o;
       return ask(a).get(0);
     }
@@ -432,15 +470,18 @@ public class MtgTable {
           && t.toLowerCase().matches(".*(exile|graveyard).*"))
         return new forge.gui.interfaces.IGuiGame.OrderResult<>(new ArrayList<>(src), false);
       List<T> r = dest == null ? new ArrayList<>() : new ArrayList<>(dest);
+      int min = rmax < 0 ? 0 : n - rmax;
+      // Forge also uses this dialog to choose only some cards, such as which attackers to exert.
+      boolean all = min == n;
       r.addAll(
           pick(
               t
-                  + (top == null ? "" : " [first in your list = " + top + "]")
+                  + (top == null || !all ? "" : " [first in your list = " + top + "]")
                   + (c == null ? "" : " (for " + cv(c) + ")"),
-              rmax < 0 ? 0 : n - rmax,
+              min,
               n - Math.max(0, rmin),
               src,
-              true,
+              all,
               null));
       return new forge.gui.interfaces.IGuiGame.OrderResult<>(r, false);
     }
@@ -571,8 +612,11 @@ public class MtgTable {
 
     void learn(Collection<Card> cs, StringBuilder b) {
       for (Card c : cs)
-        if ((sees(c)) && !c.isToken() && !c.isBasicLand() && seenText.add(c.getName()))
-          b.append("  ").append(text(c)).append("\n");
+        if (sees(c)
+            && (!c.isFaceDown() || c.getController() == me)
+            && !c.isToken()
+            && !c.isBasicLand()
+            && seenText.add(c.getName())) b.append("  ").append(text(c)).append("\n");
     }
 
     String board() {
@@ -1146,7 +1190,8 @@ public class MtgTable {
                   : "Answer with "
                       + (a.min == a.max ? "" + a.min : a.min + " to " + a.max)
                       + " numbers joined by commas, no spaces (e.g. 0,2)"
-                      + (a.ordered ? "; ORDER MATTERS; ok = keep the order shown" : "")
+                      + (a.ordered ? "; ORDER MATTERS" : "")
+                      + (a.ordered && a.min == a.opts.size() ? "; ok = keep the order shown" : "")
                       + (a.min == 0 ? ", or none" : "")
                       + ".\n");
         }
@@ -1480,8 +1525,8 @@ public class MtgTable {
         List<Integer> r = new ArrayList<>();
         try {
           if (t.equalsIgnoreCase("none")) {
-          } else if (t.equals("ok") && a.ordered) {
-            for (int i = 0; i < Math.max(a.min, 1) && i < a.opts.size(); i++) r.add(i);
+          } else if (t.equals("ok") && a.ordered && a.min == a.opts.size()) {
+            for (int i = 0; i < a.min; i++) r.add(i);
           } else if (t.startsWith("=")) {
             String w = t.substring(1).trim();
             int f = -1;
@@ -1490,8 +1535,8 @@ public class MtgTable {
                   || a.opts.get(i).toLowerCase().startsWith(w.toLowerCase() + " #")) f = i;
             if (f < 0) return "No option is named '" + w + "'.";
             r.add(f);
-          } else if ((t.equals("yes") || t.equals("ok")) && a.opts.size() == 2) r.add(0);
-          else if ((t.equals("no") || t.equals("cancel")) && a.opts.size() == 2) r.add(1);
+          } else if ((t.equals("yes") || t.equals("ok")) && a.yesNo) r.add(0);
+          else if ((t.equals("no") || t.equals("cancel")) && a.yesNo) r.add(1);
           else if (t.length() == 1
               && "wubrg".contains(t)
               && a.opts.contains(
@@ -2008,15 +2053,21 @@ public class MtgTable {
 
     /**
      * Notes which shell command an answer comes from. Commands chained in one shell run before the
-     * player has read any of their output.
+     * player has read any of their output. A shell that stays open sends the same name every time,
+     * so a command only counts as chained if it comes right after the last reply.
      */
     String shell = null;
+
+    static final long CHAIN_MS = 1000;
+    volatile long replied;
 
     int ownAtShell = 0;
     boolean ownWaiting = false;
 
     void from(String sh) {
-      if (sh == null || !sh.equals(shell)) {
+      boolean chained = System.currentTimeMillis() - replied < CHAIN_MS;
+      if (!chained) sayShell = null;
+      if (sh == null || !sh.equals(shell) || !chained) {
         shell = sh;
         ownAtShell = ownCast[idx];
         ownWaiting = false;
@@ -2052,6 +2103,11 @@ public class MtgTable {
         if (loop != null && loop.owner == this && !toks.isEmpty() && toks.get(0).equals("loop"))
           return "!! Your loop is still running and waits for an answer to this question. Answer"
               + " it, or send endloop first.\n";
+        if (loop != null && !toks.isEmpty() && toks.get(0).equals("loop"))
+          return "!! P"
+              + loop.owner.idx
+              + "'s loop is not finished, so you cannot start one now. Play your spell or ability"
+              + " by hand. The table is still waiting for your answer.\n";
         if (!toks.isEmpty() && toks.get(0).equals("loop")) {
           Loop l = new Loop(this);
           String bad =
@@ -2250,6 +2306,11 @@ public class MtgTable {
           kind = l;
         } else words.add(t);
       }
+      if (!kind.isEmpty() && words.size() > 1)
+        return "Nothing was said: put your words in one pair of double quotes, so that \""
+            + kind
+            + "\" in a sentence is not taken as a command. For example: say \"TEXT\" "
+            + kind;
       text = clean(String.join(" ", words));
       if (text.length() > 1200) text = text.substring(0, 1200) + "...";
       Talk t = talk;
@@ -2637,8 +2698,16 @@ public class MtgTable {
         .collect(Collectors.joining());
   }
 
-  static synchronized void finish(String how, String detail) {
+  /** Ends the game. Only the first result counts. */
+  static synchronized void end(String result, String text) {
     if (over != null) return;
+    summary = result;
+    over = text;
+  }
+
+  /** Ends the game as a draw, unless the engine has already decided it. */
+  static void finish(String how, String detail) {
+    if (game.isGameOver()) return;
     int tn = game.getPhaseHandler().getTurn();
     String s =
         how
@@ -2648,8 +2717,7 @@ public class MtgTable {
             + detail
             + "\n"
             + outcomes(-1);
-    summary = s;
-    over = s;
+    end(s, s);
   }
 
   /**
@@ -3107,8 +3175,16 @@ public class MtgTable {
     }
 
     // votes
+    /**
+     * An agreeing player passes only until an opponent of the owner acts. Then everyone is asked.
+     */
     boolean passes(Seat s) {
-      return run && !ended && s != owner && !stoppers.contains(s) && hand(s).equals(hands.get(s));
+      return run
+          && !ended
+          && acted() == mark
+          && s != owner
+          && !stoppers.contains(s)
+          && hand(s).equals(hands.get(s));
     }
 
     String hand(Seat s) {
@@ -3397,7 +3473,15 @@ public class MtgTable {
 
   static final int[] castBy = new int[4], ownCast = new int[4];
 
+  /** The thread that runs the game. It dies if the engine throws. */
+  static volatile Thread gameThread;
+
   static class Watcher {
+    @com.google.common.eventbus.Subscribe
+    public void on(forge.game.event.GameEvent e) {
+      if (gameThread == null && ThreadUtil.isGameThread()) gameThread = Thread.currentThread();
+    }
+
     @com.google.common.eventbus.Subscribe
     public void on(GameEventSpellAbilityCast e) {
       try {
@@ -3527,11 +3611,31 @@ public class MtgTable {
       }
     });
     System.out.println("table open");
+    String fault = "";
     while (!done.await(100, TimeUnit.MILLISECONDS)) {
-      Talk.tick();
-      clock();
-      if (over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
-        finish("Draw by turn limit", "The game reached the turn limit.");
+      try {
+        Talk.tick();
+        clock();
+        if (over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
+          finish("Draw by turn limit", "The game reached the turn limit.");
+      } catch (RuntimeException e) {
+        if (!fault.equals("" + e)) {
+          log("HARNESS ERROR in the table's clock: " + e);
+          e.printStackTrace();
+        }
+        fault = "" + e;
+      }
+      if (over == null
+          && gameThread != null
+          && !gameThread.isAlive()
+          && !done.await(1, TimeUnit.SECONDS)) {
+        log("HARNESS ERROR: the engine stopped. The error is in stdout.txt.");
+        String t =
+            "Aborted by an engine error. Turn "
+                + game.getPhaseHandler().getTurn()
+                + ".\nThis game has no result. Tell the person who runs the league.\n";
+        end(t, t);
+      }
       if (over != null) break;
     }
     if (over == null) {
@@ -3554,14 +3658,13 @@ public class MtgTable {
       List<GameLogEntry> gl = game.getGameLog().getAllEntries();
       int from = 0;
       for (int q = 0; q < gl.size(); q++) if (gl.get(q).type() == GameLogEntryType.TURN) from = q;
-      summary = s.toString();
       String last = Seat.squash(gl.subList(from, gl.size()));
-      over =
+      end(
+          s.toString(),
           s
               + "LAST TURN, public log:\n"
-              + (last.length() > 14000 ? "  ...\n" + last.substring(last.length() - 14000) : last);
+              + (last.length() > 14000 ? "  ...\n" + last.substring(last.length() - 14000) : last));
     }
-    if (summary == null) summary = over;
     Files.write(
         out.resolve("game.log"),
         game.getGameLog().getAllEntries().stream()
@@ -3590,10 +3693,10 @@ public class MtgTable {
 
   static void http(HttpExchange x) throws IOException {
     String resp;
+    String[] p = x.getRequestURI().getPath().split("/", -1);
+    String cmd = p.length > 2 ? p[2] : "";
+    Seat s = SEATS.get(p[1]);
     try {
-      String[] p = x.getRequestURI().getPath().split("/", -1);
-      String cmd = p.length > 2 ? p[2] : "";
-      Seat s = SEATS.get(p[1]);
       String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
       if (s == null) resp = "Unknown token.\n";
       else if (over == null && (game == null || s.me == null) && !cmd.equals("card")) {
@@ -3650,6 +3753,7 @@ public class MtgTable {
       t.printStackTrace();
       resp = "Server error: " + t + "\n";
     }
+    if (s != null && cmd.matches("wait|act|say")) s.replied = System.currentTimeMillis();
     byte[] b = resp.getBytes(StandardCharsets.UTF_8);
     x.sendResponseHeaders(200, b.length);
     x.getResponseBody().write(b);
