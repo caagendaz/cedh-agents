@@ -66,7 +66,7 @@ class T:
             text=True,
             env={**os.environ, "MTG_PORT": str(s.port)},
         ).stdout
-        if m := re.search(r"^Answer code: (\d+)$", r, re.M):
+        if m := re.search(r"^Answer code: (\d+)$", r, re.MULTILINE):
             s.codes[i] = m[1]
         return r
 
@@ -86,7 +86,7 @@ class T:
         def run():
             r = s.wait(i)
             while r and "GAME OVER" not in r:
-                if "not your decision" in r:
+                if "Answer code:" not in r:
                     r = s.wait(i)
                     continue
                 a = f(r)

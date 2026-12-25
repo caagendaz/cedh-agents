@@ -331,10 +331,22 @@ final class Seat {
     }
   }
 
+  /** The table answered this player's say, or answered for them. Uses up their code. */
   void clearTalk() {
     synchronized (mon) {
       talkMsg = null;
       newPrompt();
+      mon.notifyAll();
+    }
+  }
+
+  /**
+   * The conversation is over. A player with no open question keeps their code, because they may
+   * have fetched their decision, with a new code, a moment ago.
+   */
+  void endTalk() {
+    synchronized (mon) {
+      if (talkMsg != null) clearTalk();
       mon.notifyAll();
     }
   }

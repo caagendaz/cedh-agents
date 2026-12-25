@@ -79,7 +79,7 @@ async def seat(i):
                     "say", code=k, **(vote if "say agree" in r else {"kind": "nothing"})
                 )
                 continue
-            m = re.search(r"^  (#\d+\.0)  Cast Rhystic", d, re.M)
+            m = re.search(r"^  (#\d+\.0)  Cast Rhystic", d, re.MULTILINE)
             if i == 0 and m and once("word"):
                 r, _ = await call("say", code=k, text="agree")
             elif i == 0 and m and once("talk"):
@@ -90,7 +90,7 @@ async def seat(i):
             elif i == 0 and m and once("double"):
                 out = []
 
-                async def go(answers):
+                async def go(answers, out=out, k=k):
                     out.append(await call("act", code=k, answers=answers))
 
                 async with anyio.create_task_group() as g:

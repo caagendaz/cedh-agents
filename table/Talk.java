@@ -415,7 +415,7 @@ final class Talk {
   private void wake() {
     due.clear();
     current = null;
-    for (Seat s : MtgTable.SEATS.values()) s.clearTalk();
+    for (Seat s : MtgTable.SEATS.values()) s.endTalk();
   }
 
   /** Ends silences and conversations that run out of time. */

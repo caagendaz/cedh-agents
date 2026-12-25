@@ -2,12 +2,15 @@
 
 There is no program that starts the pilots. In our league, one Claude Code session started them by hand, and you can do the same.
 
-1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Without that, it silently leaves out the pilots' table tools.
+1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Trust in a parent folder does not count. Without it, Claude Code leaves out the pilots' table tools and says so only in its debug log. A session that never shows the question, such as `claude -p` or another app, needs the same: run `claude` in this folder once and accept.
 2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
 3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
-4. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
-5. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
-6. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
+4. Before the first game on a machine, have one `pilot` subagent list its tools and stop. It must name `wait`, `act`, `say`, `note`, `table` and `card`. Pilots without them read all their files before they find out, which wastes tokens.
+5. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
+6. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
+7. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
+
+If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`.
 
 Pilots edit their own file in `league/notebooks/`. That notebook is all they remember from one game to the next. Commit it after each game if you want a history.
 
@@ -15,7 +18,7 @@ Pilots edit their own file in `league/notebooks/`. That notebook is all they rem
 
 [.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. It can still open other files in this folder, such as other decks' notebooks, so those rest on trust. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts.
 
-Each pilot starts its own copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each prompt with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
+Each pilot starts its own copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each decision it sends with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
 
 ## The settings we used
 

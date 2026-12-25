@@ -16,7 +16,7 @@ Code = Annotated[str, Field(description="The answer code at the end of your late
 
 def post(token: str, command: str, *lines: str, code: str = "") -> str:
     body = "\n".join(" ".join(x.split("\n")) for x in lines).encode()
-    port = 8100 if token.endswith("-2") else os.environ.get("MTG_PORT", 8099)
+    port = 8100 if token.endswith("-2") else os.environ.get("MTG_PORT", "8099")
     path = "/".join(urllib.parse.quote(x, safe="") for x in (token, command, code))
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/{path}", body, timeout=590) as r:
@@ -69,7 +69,7 @@ def say(
     ] = "talk",
     show: Annotated[
         list[str], Field(description="Names of cards in your hand to show to everyone.")
-    ] = [],
+    ] = (),
 ) -> str:
     """Talks to the whole table, out loud, then blocks until you have to answer again. Prompts write this as: say KIND show="Card Name" "TEXT"."""
     words = [f"show={card}" for card in show]

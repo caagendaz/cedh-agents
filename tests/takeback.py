@@ -118,7 +118,7 @@ def base(i, r):
 def seat(i, f):
     r = t.wait(i)
     while r and "GAME OVER" not in r and not done.is_set():
-        if "STILL WAITING" in r or "not your decision" in r:
+        if "Answer code:" not in r:
             r = t.wait(i)
             continue
         R[i].append(r)
