@@ -166,6 +166,10 @@ final class Decision {
                   + " ")
           .append(m)
           .append("\n");
+    if (Talk.left() > 0)
+      s.append(
+          "  say \"TEXT\" = speak to the whole table first; you get this decision back after"
+              + " the talk\n");
     s.append("  pass = pass priority once")
         .append(
             MtgTable.game.getStack().isEmpty()

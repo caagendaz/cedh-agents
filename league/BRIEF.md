@@ -47,6 +47,7 @@ As at a real table, you can demonstrate a loop and shortcut to the end state: `a
 ## Table talk
 Whenever you have a decision, you can speak before you answer it: `say "TEXT"`. The game pauses, every other player hears you and can reply, and it goes in rounds until nobody adds anything. Then you get your decision back.
 - When a prompt says TABLE TALK, answer with `say`, not `act`: `say "TEXT"`, `say nothing`, or `say leave` to stay out of the rest. You have 3 minutes for each reply; after that you count as saying nothing. You still hear everything that was said.
+- Speak when your plan depends on another player: you want something stopped but cannot stop it yourself, everyone gains if all do the same thing, or the table is watching the wrong player. Having nothing to cast is no reason to stay silent. Ask early, because talk does not give priority back to a player who has already passed. If your note counts on another player, consider asking them.
 - All talk about one interaction (one stack, from its first spell until it is empty) is capped at 10 minutes in total. After that the player with the decision has to make it. Keep messages to one to three sentences, and say nothing when you have nothing to add.
 - When one player answers another player's spell, or responds to it with a spell, everyone else is asked once for that stack, even with nothing to cast, so that you can talk or bluff. The table does not point out which cards are dangerous. If you have priority and something on the stack worries you, open the conversation yourself: players with nothing to cast will not be asked about it otherwise.
 - `say show="Card Name" "TEXT"` shows the table a real card from your hand. The table confirms only that you hold it. It does not say whether you can cast it.
@@ -79,6 +80,7 @@ Before you do anything else, read LEAGUE.md and the files it lists for you. What
 - Send a `note` if you use or hold back interaction, saying why, when you offer, accept or refuse a draw, and when you ask for, accept or refuse a takeback.
 - **Whenever a card that could decide the game is on the stack** (yours or not), send a `note` with your real reason for what you do. If you let it resolve while holding an answer, say so: are you leaving it to another player who can also stop it, and whom, saving the answer for something bigger, or happy to see it resolve? If you do answer it, say why it had to be you.
 - **Whenever you go for a win, or decide to wait a turn,** send a `note` with why now: is your window closing, has somebody just spent their answers or tapped out, or is someone else about to win? Say what you think each opponent still holds.
+- **End every note about a card on the stack or a win attempt** with what you will say to the table now, or why silence is better. Both are fine. Think of what the others could do for you, and what they may have missed.
 - Never say these reasons to the table unless you want them heard. Notes stay private.
 - Be quick on trivial decisions and careful on the ones that decide the game.
 

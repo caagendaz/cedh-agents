@@ -417,7 +417,9 @@ final class Talk {
     }
     used.merge(key, System.currentTimeMillis() - opened, Long::sum);
     line(null, "The conversation ends (" + why + "). P" + opener.idx + " now has to decide.");
-    if (Takeback.whyNot(opener) != null) opener.dropTakebackHint();
+    boolean timeUp = left() <= 0;
+    if (timeUp || Takeback.whyNot(opener) != null) opener.dropTakebackHint();
+    if (timeUp) opener.dropTalkHints();
     wake();
   }
 
