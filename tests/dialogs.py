@@ -17,6 +17,10 @@ L[6] = "p0hand=Summoner's Pact;Boros Charm"
 L[7] = (
     "p0library=Birds of Paradise;Elvish Mystic;Llanowar Elves;Fyndhorn Elves;Brainstorm;Brainstorm;Force of Will;Counterspell"
 )
+# Wonder gives P0's creatures flying. The Archetype gives them first strike and takes it from the Archers.
+L[5] += ";Archetype of Courage"
+L += ["p0graveyard=Wonder"]
+L[L.index("p1battlefield=Island")] += ";Elvish Archers"
 st = f"/tmp/cedh-tests/dialogs{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
 t = T(port, st, cls, opts=["-DmaxTurns=5"])
@@ -49,6 +53,15 @@ def code(r, n, kind=r"\d+"):
 
 
 r = until(t.wait(0), "Cast Summoner's Pact")
+board = t.call(0, "table")
+check(
+    "gained abilities are shown",
+    re.search(r"Kinnan[^[]*\[has first strike,has flying\]", board),
+    board,
+)
+check(
+    "lost abilities are shown", re.search(r"Elvish Archers[^[]*\[lost first strike\]", board), board
+)
 r = until(t.act(0, code(r, "Summoner's Pact")), "Birds of Paradise #", "Birds of Paradise (")
 look = next((x for x in r.split("\n") if "You look at your library" in x), "")
 check("a search shows the whole library", "8 cards" in look and "Force of Will" in look, r)
