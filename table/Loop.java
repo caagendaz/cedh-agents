@@ -17,22 +17,22 @@ import java.util.stream.*;
  */
 final class Loop {
   static volatile Loop current;
-  static final Set<String> spentStops = ConcurrentHashMap.newKeySet();
+  private static final Set<String> spentStops = ConcurrentHashMap.newKeySet();
 
-  static final int MAX = 1000, SHOWN = 2;
+  private static final int MAX = 1000, SHOWN = 2;
   final Seat owner;
   int count, done, base = -1, mark;
-  List<String> body;
-  String goal;
-  final Set<String> keep = new LinkedHashSet<>(), keepIds = new HashSet<>();
+  private List<String> body;
+  private String goal;
+  private final Set<String> keep = new LinkedHashSet<>(), keepIds = new HashSet<>();
   final Map<Seat, Integer> votes = new ConcurrentHashMap<>();
-  final Map<Seat, String> hands = new ConcurrentHashMap<>();
+  private final Map<Seat, String> hands = new ConcurrentHashMap<>();
   volatile boolean run, ended;
-  final Set<Seat> stoppers = ConcurrentHashMap.newKeySet();
-  int goalStart, tries; /* a prompt can appear a moment before its choices do */
+  private final Set<Seat> stoppers = ConcurrentHashMap.newKeySet();
+  private int goalStart, tries; /* a prompt can appear a moment before its choices do */
   Map<String, Integer> last;
-  Map<String, Integer> d1, d2;
-  long t0;
+  private Map<String, Integer> d1, d2;
+  private long t0;
 
   Loop(Seat o) {
     owner = o;
@@ -94,11 +94,11 @@ final class Loop {
   }
 
   // goals
-  int target() {
+  private int target() {
     return Integer.parseInt(goal.substring(goal.lastIndexOf(':') + 1));
   }
 
-  boolean named() {
+  private boolean named() {
     return goal.matches("(?i)(hand|graveyard|battlefield):\\D.*");
   }
 
@@ -106,7 +106,7 @@ final class Loop {
    * Present value of what the goal counts; for a card goal, 1 if the card is there. Null if the
    * goal cannot be read.
    */
-  Integer value() {
+  private Integer value() {
     try {
       String g = goal.toLowerCase();
       Player me = owner.me;
@@ -146,7 +146,7 @@ final class Loop {
     }
   }
 
-  boolean met() {
+  private boolean met() {
     if (goal == null) return false;
     Integer v = value();
     if (v == null) return true;
@@ -156,7 +156,7 @@ final class Loop {
   }
 
   // what one repetition changes
-  Map<String, Integer> measure() {
+  private Map<String, Integer> measure() {
     Map<String, Integer> m = new LinkedHashMap<>();
     var mp = owner.me.getManaPool();
     for (byte c : ManaAtom.MANATYPES)
@@ -193,7 +193,7 @@ final class Loop {
     return r;
   }
 
-  static String say(Map<String, Integer> d) {
+  static String describeChange(Map<String, Integer> d) {
     return d.isEmpty()
         ? "nothing"
         : d.entrySet().stream()
@@ -212,13 +212,13 @@ final class Loop {
         && hand(s).equals(hands.get(s));
   }
 
-  String hand(Seat s) {
+  private String hand(Seat s) {
     StringBuilder b = new StringBuilder();
     for (Card c : s.me.getCardsIn(ZoneType.Hand)) b.append(c.getId()).append(',');
     return b.toString();
   }
 
-  String key() {
+  private String key() {
     return owner.idx
         + "|"
         + MtgTable.game.getPhaseHandler().getTurn()
@@ -230,7 +230,7 @@ final class Loop {
    * A player who stopped this loop, then passed, and still holds the same cards has nothing new to
    * stop it with, and is not asked again.
    */
-  String spent(Seat s) {
+  private String spent(Seat s) {
     return s.idx + "|" + hand(s) + "|" + key();
   }
 
@@ -239,7 +239,7 @@ final class Loop {
     votes.put(s, k);
   }
 
-  String words() {
+  private String words() {
     StringBuilder s = new StringBuilder();
     for (String t : body) {
       java.util.regex.Matcher m = java.util.regex.Pattern.compile("#(\\d+)(.*)").matcher(t);
@@ -255,11 +255,14 @@ final class Loop {
     return s.toString();
   }
 
-  void propose() throws InterruptedException {
+  private void propose() throws InterruptedException {
     String per =
         d1.equals(d2)
-            ? "Each repetition changed: " + say(d2)
-            : "First repetition changed: " + say(d1) + "\nSecond repetition changed: " + say(d2);
+            ? "Each repetition changed: " + describeChange(d2)
+            : "First repetition changed: "
+                + describeChange(d1)
+                + "\nSecond repetition changed: "
+                + describeChange(d2);
     for (Seat s : MtgTable.SEATS.values()) {
       if (s == owner || !s.me.isInGame()) continue;
       if (spentStops.contains(spent(s))) {
@@ -333,7 +336,7 @@ final class Loop {
     t0 = System.currentTimeMillis();
   }
 
-  int stopAt() {
+  private int stopAt() {
     return votes.values().stream().min(Integer::compare).orElse(Integer.MAX_VALUE);
   }
 
@@ -414,7 +417,7 @@ final class Loop {
     return end("'" + t + "' was not available");
   }
 
-  boolean answer(Input in, String t) throws InterruptedException {
+  private boolean answer(Input in, String t) throws InterruptedException {
     owner.queue.poll();
     String e = owner.decision.runAnswer(in, List.of(), t);
     if (e != null && tries++ < 100) {
@@ -441,7 +444,7 @@ final class Loop {
    * A question the loop's answers do not cover, such as a land entering along the way: the owner
    * answers it and the loop goes on.
    */
-  boolean pause(Input in, String why) throws InterruptedException {
+  private boolean pause(Input in, String why) throws InterruptedException {
     List<String> rest = new ArrayList<>(owner.queue);
     owner.queue.clear();
     owner.err =
@@ -460,7 +463,7 @@ final class Loop {
     return true;
   }
 
-  void pass(Input in) throws InterruptedException {
+  private void pass(Input in) throws InterruptedException {
     owner.onEdt(((InputPassPriority) in)::passPriority);
     owner.waitDone();
   }
@@ -471,7 +474,7 @@ final class Loop {
     owner.queue.clear();
     for (Seat s : MtgTable.SEATS.values()) s.gui.vote = null;
     owner.err = null;
-    owner.seqMark = StackWatch.othersPut(owner.idx);
+    owner.markSequence();
     String m =
         "LOOP by P"
             + owner.idx

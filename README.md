@@ -30,13 +30,13 @@ Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they rep
 docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
 
-After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. `MtgTable.java` is formatted with [google-java-format](https://github.com/google/google-java-format) 2.0.0, and the Python code with `ruff format` (Ruff 0.17.8). GitHub checks the formatting and runs `tests/all.sh` on every pull request.
+After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. The Java code is formatted with [google-java-format](https://github.com/google/google-java-format) 2.0.0, and the Python code with `ruff format` (Ruff 0.17.8). GitHub checks the formatting and runs `tests/all.sh` on every pull request.
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
 | Folder | What is in it |
 |---|---|
-| `table/` | `MtgTable.java` (the table), `mtg` (the command pilots use), `bot.py` (random player for tests) |
+| `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mtg` (the command pilots use), `bot.py` (random player for tests) |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
 | `tests/` | Scripted checks of loops, table talk and takebacks |

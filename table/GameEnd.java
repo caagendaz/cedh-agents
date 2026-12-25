@@ -35,7 +35,7 @@ final class GameEnd {
    * One line per seat for the results. win is the winning seat, or -1 for a draw, which counts as a
    * draw for all four seats, those already knocked out included.
    */
-  static String outcomes(int win) {
+  private static String outcomes(int win) {
     return MtgTable.SEATS.values().stream()
         .map(s ->
             "OUTCOME P"
@@ -54,11 +54,11 @@ final class GameEnd {
    * final one. Without a winner by the end of the final turn, or 20 minutes after the call, it is a
    * draw.
    */
-  static final long LIMIT_MS = Long.getLong("timeLimitMs", 80 * 60_000L),
+  private static final long LIMIT_MS = Long.getLong("timeLimitMs", 80 * 60_000L),
       OVERTIME_MS = Long.getLong("overtimeMs", 20 * 60_000L);
 
-  static long gameStart, called;
-  static int finalTurn;
+  private static long gameStart, called;
+  private static int finalTurn;
 
   static void enforceTimeLimit() {
     Game g = MtgTable.game;

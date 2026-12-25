@@ -17,7 +17,20 @@ import java.util.concurrent.*;
 
 /**
  * Four-seat Commander table. Each seat is driven over local HTTP with a secret token and is shown
- * only what that player may see.
+ * only what that player may see. This file starts the game and answers the HTTP requests.
+ *
+ * <ul>
+ *   <li>{@link Seat}: one player, and the exchange between their client and the game. It has a
+ *       {@link SeatDialogs} (Forge's window), {@link BoardView} (what they see), {@link
+ *       LegalActions} (what they can do), {@link PassPolicy} (when they are asked) and {@link
+ *       Decision} (prompts and answers).
+ *   <li>{@link Talk}, {@link Takeback} and {@link Loop}: table talk, takebacks and shortcuts.
+ *   <li>{@link StackWatch}, {@link GameEnd}, {@link Transcript} and {@link CardText}: engine
+ *       events, the result, the log files, and cards as text.
+ * </ul>
+ *
+ * <p>Threads: the engine has its own, each seat has one that runs {@link Seat#pump}, and each HTTP
+ * request has one. They meet in {@link Seat}'s lock and {@link Talk#LOCK}. Take Talk.LOCK first.
  */
 public class MtgTable {
   static final Map<String, Seat> SEATS = new LinkedHashMap<>(); // token -> seat
@@ -199,7 +212,7 @@ public class MtgTable {
                         .toList());
               }
               case "say" -> {
-                s.sayShell = x.getRequestHeaders().getFirst("X-Shell");
+                s.sayFrom(x.getRequestHeaders().getFirst("X-Shell"));
                 yield Talk.say(
                     s,
                     Arrays.stream(body.split("\n"))
@@ -214,7 +227,7 @@ public class MtgTable {
               case "table" ->
                   GameEnd.over != null
                       ? s.await(0)
-                      : s.published == null ? "Not your decision; run wait.\n" : s.view.board();
+                      : s.deciding() ? s.view.board() : "Not your decision; run wait.\n";
               case "card" -> {
                 PaperCard c = FModel.getMagicDb().getCommonCards().getCard(body.trim());
                 yield c == null
@@ -237,7 +250,7 @@ public class MtgTable {
       t.printStackTrace();
       resp = "Server error: " + t + "\n";
     }
-    if (s != null && cmd.matches("wait|act|say")) s.replied = System.currentTimeMillis();
+    if (s != null && cmd.matches("wait|act|say")) s.replied();
     byte[] b = resp.getBytes(StandardCharsets.UTF_8);
     x.sendResponseHeaders(200, b.length);
     x.getResponseBody().write(b);

@@ -29,8 +29,8 @@ final class SeatDialogs extends AbstractGuiGame {
   volatile Ask ask, vote;
 
   volatile String prompt = "";
-  volatile CardView about;
-  volatile List<CardView> affected = List.of();
+  private volatile CardView about;
+  private volatile List<CardView> affected = List.of();
   String okL = "OK", caL = "Cancel";
   boolean okE, caE;
 
@@ -55,7 +55,7 @@ final class SeatDialogs extends AbstractGuiGame {
     return a != null ? a : vote;
   }
 
-  String str(Object o) {
+  private String str(Object o) {
     if (o instanceof CardView c) return cv(c);
     if (o instanceof PaperCard c) return c.getName();
     if (o instanceof ICardFace c) return c.getName();
@@ -86,7 +86,7 @@ final class SeatDialogs extends AbstractGuiGame {
             : "");
   }
 
-  <T> List<T> pick(
+  private <T> List<T> pick(
       String msg,
       int min,
       int max,
@@ -119,7 +119,7 @@ final class SeatDialogs extends AbstractGuiGame {
     return r;
   }
 
-  boolean yes(String msg, String y, String n) {
+  private boolean yes(String msg, String y, String n) {
     Ask a = new Ask();
     a.msg = CardText.clean(msg);
     a.min = a.max = 1;
@@ -245,7 +245,7 @@ final class SeatDialogs extends AbstractGuiGame {
     return r;
   }
 
-  int loyalty(CardView.CardStateView c) {
+  private int loyalty(CardView.CardStateView c) {
     try {
       return Integer.parseInt(c.getLoyalty());
     } catch (NumberFormatException e) {
@@ -289,7 +289,7 @@ final class SeatDialogs extends AbstractGuiGame {
     return r;
   }
 
-  static int most(Map<Object, Integer> t, Object k, int amount) {
+  private static int most(Map<Object, Integer> t, Object k, int amount) {
     return t.get(k) == null ? amount : Math.min(amount, t.get(k));
   }
 
@@ -454,7 +454,7 @@ final class SeatDialogs extends AbstractGuiGame {
    * are sorted, because their order is not the player's to know. A later look replaces an earlier
    * one that was not read yet, for example in a loop.
    */
-  void look(DelayedReveal dr) {
+  private void look(DelayedReveal dr) {
     Map<String, Integer> n = new TreeMap<>();
     for (CardView c : dr.getCards()) n.merge(c.getCurrentState().getName(), 1, Integer::sum);
     String zones = dr.getZone().stream().map(z -> z.name().toLowerCase()).sorted().toList() + "",

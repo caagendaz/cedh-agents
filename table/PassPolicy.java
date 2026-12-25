@@ -18,9 +18,9 @@ final class PassPolicy {
    */
   record Mode(Kind kind, PhaseType phase, int turn, int stackMark) {}
 
-  static final Mode NONE = new Mode(Kind.NONE, null, -1, 0);
+  private static final Mode NONE = new Mode(Kind.NONE, null, -1, 0);
 
-  static final Set<String> KEY =
+  private static final Set<String> KEY =
       Set.of(
           "Ad Nauseam",
           "Necropotence",
@@ -197,7 +197,7 @@ final class PassPolicy {
     }
   }
 
-  String key(SpellAbilityStackInstance si) {
+  private String key(SpellAbilityStackInstance si) {
     return si.getActivatingPlayer().getName()
         + "|"
         + (si.isSpell() ? "spell" : si.isTrigger() ? "trigger" : "ability")
@@ -205,14 +205,14 @@ final class PassPolicy {
         + si.getSourceCard().getName();
   }
 
-  int oppStackMax() {
+  private int oppStackMax() {
     int m = 0;
     for (SpellAbilityStackInstance si : MtgTable.game.getStack())
       if (si.getActivatingPlayer() != seat.me) m = Math.max(m, si.getId());
     return m;
   }
 
-  boolean attacked() {
+  private boolean attacked() {
     Combat c = MtgTable.game.getCombat();
     if (c == null) return false;
     for (Card a : c.getAttackers()) if (c.getDefenderPlayerByAttacker(a) == seat.me) return true;

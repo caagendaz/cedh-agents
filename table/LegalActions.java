@@ -61,7 +61,7 @@ final class LegalActions {
     return null;
   }
 
-  List<Card> actionCards() {
+  private List<Card> actionCards() {
     LinkedHashSet<Card> r = new LinkedHashSet<>();
     for (ZoneType z :
         new ZoneType[] {ZoneType.Hand, ZoneType.Command, ZoneType.Battlefield, ZoneType.Flashback})
@@ -77,7 +77,7 @@ final class LegalActions {
     return new ArrayList<>(r);
   }
 
-  boolean affordable(SpellAbility sa) {
+  private boolean affordable(SpellAbility sa) {
     boolean[] r = {true};
     try {
       seat.me.runWithController(
@@ -98,7 +98,7 @@ final class LegalActions {
    * The card that forbids casting or activating this now, or null. The engine tests this only after
    * the costs are chosen. With X in the cost, a ban counts only if another X does not avoid it.
    */
-  String blocker(SpellAbility sa) {
+  private String blocker(SpellAbility sa) {
     Card h = sa.getHostCard();
     boolean spell = sa.isSpell();
     if (!spell && !sa.isActivatedAbility() || h.isInZone(ZoneType.Stack)) return null;
@@ -127,7 +127,7 @@ final class LegalActions {
     return null;
   }
 
-  boolean cantCast(StaticAbility st, SpellAbility sa, Card as) {
+  private boolean cantCast(StaticAbility st, SpellAbility sa, Card as) {
     if (!StaticAbilityCantBeCast.applyCantBeCastAbility(st, sa, as, seat.me)) return false;
     if (!sa.costHasManaX()) return true;
     as.setLKICMC(as.getCMC() + sa.getPayCosts().getCostMana().getAmountOfX());

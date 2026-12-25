@@ -21,12 +21,12 @@ final class Takeback {
   static final Set<String> done = ConcurrentHashMap.newKeySet();
 
   final Seat caster;
-  final GameMemento before;
+  private final GameMemento before;
   final int si, cardId, turn;
   final String card, libs;
   final Set<Integer> asked = ConcurrentHashMap.newKeySet(),
       prompted = ConcurrentHashMap.newKeySet();
-  final Map<Seat, PassPolicy.Mode> modes = new HashMap<>();
+  private final Map<Seat, PassPolicy.Mode> modes = new HashMap<>();
 
   Takeback(Seat s, Before b, SpellAbilityStackInstance i) {
     caster = s;
@@ -124,10 +124,7 @@ final class Takeback {
       q.passing.forgetKeyCard(card);
       if (q != caster) q.passing.mode = modes.get(q);
     }
-    synchronized (caster.mon) {
-      caster.queue.clear();
-      caster.passing.askNext();
-    }
+    caster.startOver();
     Transcript.log(
         (ok ? "" : "HARNESS ERROR: ")
             + "TAKEBACK of "

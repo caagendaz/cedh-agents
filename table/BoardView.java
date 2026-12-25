@@ -83,7 +83,7 @@ final class BoardView {
     return s;
   }
 
-  String boardDiff(String b) {
+  private String boardDiff(String b) {
     int t = MtgTable.game.getPhaseHandler().getTurn();
     if (lastBoard.isEmpty() || t != fullAt) {
       fullAt = t;
@@ -96,7 +96,7 @@ final class BoardView {
     return s.toString();
   }
 
-  static List<String> blocks(String b) {
+  private static List<String> blocks(String b) {
     List<String> r = new ArrayList<>();
     StringBuilder c = new StringBuilder();
     for (String l : b.split("\n")) {
@@ -237,13 +237,13 @@ final class BoardView {
     return s.toString();
   }
 
-  String names(Player p, ZoneType z) {
+  private String names(Player p, ZoneType z) {
     return StreamSupport.stream(p.getCardsIn(z).spliterator(), false)
         .map(c -> nm(c).equals("(hidden)") ? "(hidden)" : nm(c) + "#" + c.getId())
         .collect(Collectors.joining(", "));
   }
 
-  void learn(Collection<Card> cs, StringBuilder b) {
+  private void learn(Collection<Card> cs, StringBuilder b) {
     for (Card c : cs)
       if (sees(c)
           && (!c.isFaceDown() || c.getController() == seat.me)
@@ -252,7 +252,7 @@ final class BoardView {
           && seenText.add(c.getName())) b.append("  ").append(CardText.text(c)).append("\n");
   }
 
-  String brief(Card c) {
+  private String brief(Card c) {
     StringBuilder s = new StringBuilder(nm(c));
     if (!nm(c).equals("(hidden)") || c.isInZone(ZoneType.Battlefield))
       s.append("#").append(c.getId());
@@ -281,13 +281,13 @@ final class BoardView {
     return s.toString();
   }
 
-  String nm(Card c) {
+  private String nm(Card c) {
     return sees(c) || !c.isFaceDown() && c.isInZone(ZoneType.Battlefield)
         ? c.getName()
         : "(hidden)";
   }
 
-  boolean sees(Card c) {
+  private boolean sees(Card c) {
     return c.getView().canBeShownTo(seat.me.getView());
   }
 

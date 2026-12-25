@@ -269,7 +269,7 @@ final class Decision {
   }
 
   /** Cards the engine accepts here without listing them as selectable (convoke, improvise). */
-  List<Card> offered(Input in) {
+  private List<Card> offered(Input in) {
     List<Card> r = new ArrayList<>();
     if (in instanceof InputSelectCardsForConvokeOrImprovise)
       for (Card c : seat.me.getCardsIn(ZoneType.Battlefield))
@@ -277,13 +277,13 @@ final class Decision {
     return r;
   }
 
-  boolean declines(Input in) {
+  private boolean declines(Input in) {
     return in instanceof InputSelectManyBase
         && seat.gui.getSelection().chosen().isEmpty()
         && (!seat.gui.getSelection().cards().isEmpty() || !offered(in).isEmpty());
   }
 
-  boolean lifePay() {
+  private boolean lifePay() {
     return seat.gui.prompt != null && seat.gui.prompt.toLowerCase().contains("life total");
   }
 
@@ -529,7 +529,7 @@ final class Decision {
         .replaceAll("\\d+", "");
   }
 
-  String castVote(Ask a, String t) {
+  private String castVote(Ask a, String t) {
     t = t.toLowerCase().trim();
     Loop l = Loop.current;
     if (l == null) {

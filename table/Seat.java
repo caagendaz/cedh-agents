@@ -14,25 +14,42 @@ final class Seat {
   final String deckName;
   PlayerControllerHuman pc;
   Player me;
-  volatile Future<?> edt = CompletableFuture.completedFuture(null);
+  private volatile Future<?> edt = CompletableFuture.completedFuture(null);
   final SeatDialogs gui = new SeatDialogs(this);
   final BoardView view = new BoardView(this);
   final LegalActions actions = new LegalActions(this);
   final PassPolicy passing = new PassPolicy(this);
   final Decision decision = new Decision(this);
-  // exchange with the client
-  final Object mon = new Object();
-  String talkMsg, sayShell;
-  final List<String> heard = new ArrayList<>();
-  String published;
-  Deque<String> queue = new ArrayDeque<>();
+
+  /**
+   * Guards what the threads of the web server and of the table exchange with this seat's own
+   * thread: the open prompt, the open question of a conversation, and the talk not yet read.
+   * Whoever also needs Talk.LOCK takes that one first.
+   */
+  private final Object mon = new Object();
+
+  private String published, talkMsg;
+  private final List<String> heard = new ArrayList<>();
+
+  /**
+   * Answers not used yet. They belong to this seat's own thread. Others change them only with mon
+   * held, while that thread waits for the player or for a takeback.
+   */
+  final Deque<String> queue = new ArrayDeque<>();
+
+  /** What went wrong with the last answer, to be told with the next prompt. */
   String err;
-  long publishedAt;
+
   int answers = 0, timeouts = 0;
-  int seqMark = 0, seqLen = 1;
-  // The prompt this player was last shown.
+  private int seqMark = 0;
+
+  /** How many answers the player sent at once. */
+  int seqLen = 1;
+
+  /** The prompt this player was last shown, and the actions it offered. */
   volatile Input pubIn;
-  List<LegalActions.Act> pubActs;
+
+  private List<LegalActions.Act> pubActs;
 
   Seat(int i, String d) {
     idx = i;
@@ -54,6 +71,7 @@ final class Seat {
     });
   }
 
+  /** This seat's own thread: turns the engine's prompts into decisions until the game ends. */
   void pump() {
     while (GameEnd.over == null) {
       try {
@@ -75,9 +93,9 @@ final class Seat {
     }
   }
 
-  int retries;
+  private int retries;
 
-  static boolean quick() {
+  private static boolean quick() {
     Loop l = Loop.current;
     Game g = MtgTable.game;
     return l != null && l.run || g != null && g.getStack().size() > 20;
@@ -87,14 +105,14 @@ final class Seat {
    * Short waits while a shortcut is running or a big stack of copies resolves, so that the engine
    * is the limit and not this table.
    */
-  static void nap(int ms) throws InterruptedException {
+  private static void nap(int ms) throws InterruptedException {
     if (quick()) {
       if (Thread.interrupted()) throw new InterruptedException();
       java.util.concurrent.locks.LockSupport.parkNanos(60_000);
     } else Thread.sleep(ms);
   }
 
-  Input settled() throws InterruptedException {
+  private Input settled() throws InterruptedException {
     if (!edt.isDone()) return null;
     Input in = pc.getInputQueue().getInput();
     if (in == null) return null;
@@ -114,7 +132,7 @@ final class Seat {
     return in;
   }
 
-  void step() throws InterruptedException {
+  private void step() throws InterruptedException {
     Ask a = gui.cur();
     Input in = null;
     List<LegalActions.Act> acts = null;
@@ -212,12 +230,12 @@ final class Seat {
     Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
     synchronized (mon) {
       published = txt;
-      publishedAt = System.currentTimeMillis();
+      long since = System.currentTimeMillis();
       mon.notifyAll();
       while (queue.isEmpty() && GameEnd.over == null) {
         mon.wait(1000);
-        if (Talk.current != null) publishedAt = System.currentTimeMillis();
-        if (System.currentTimeMillis() - publishedAt > MtgTable.seatTimeoutMs) {
+        if (Talk.current != null) since = System.currentTimeMillis();
+        if (System.currentTimeMillis() - since > MtgTable.seatTimeoutMs) {
           timeouts++;
           Transcript.log("P" + idx + " TIMED OUT; harness gave the default answer");
           view.tell("You took too long, so the harness answered for you.");
@@ -225,7 +243,7 @@ final class Seat {
         }
       }
       published = null;
-      seqMark = StackWatch.othersPut(idx);
+      markSequence();
       seqLen = queue.size();
     }
     if (UNDO.equals(queue.peek())) {
@@ -237,13 +255,76 @@ final class Seat {
     }
   }
 
-  static final String UNDO = "\3";
+  /** In the queue: ask again from the start, because a spell was taken back. */
+  private static final String UNDO = "\3";
 
   void waitDone() throws InterruptedException {
     long t = System.currentTimeMillis();
     while (!edt.isDone() && gui.ask == null && System.currentTimeMillis() - t < 5000) nap(1);
   }
 
+  /** Whether the table is waiting for this player's decision. */
+  boolean deciding() {
+    synchronized (mon) {
+      return published != null;
+    }
+  }
+
+  /** From here on, a move by an opponent cancels the rest of the player's answers. */
+  void markSequence() {
+    seqMark = StackWatch.othersPut(idx);
+  }
+
+  /** Takes the open prompt away and has the engine ask again from the start. */
+  void cancelDecision() {
+    synchronized (mon) {
+      published = null;
+      queue.clear();
+      queue.add(UNDO);
+      mon.notifyAll();
+    }
+  }
+
+  /** After this player's own spell was taken back. */
+  void startOver() {
+    synchronized (mon) {
+      queue.clear();
+      passing.askNext();
+    }
+  }
+
+  /** Removes the offer to ask for a takeback from the open prompt. */
+  void dropTakebackHint() {
+    synchronized (mon) {
+      if (published != null)
+        published = published.replaceAll("(?m)^.*: say takeback \"TEXT\"\n", "");
+    }
+  }
+
+  /** Something was said at the table. */
+  void hear(String x) {
+    synchronized (mon) {
+      heard.add(x);
+    }
+  }
+
+  /** Asks this player to answer the table. They first read the news and what was said. */
+  void askToTalk(String news, String question) {
+    synchronized (mon) {
+      talkMsg = news + talkHeard() + question;
+      Transcript.log("P" + idx + " ASKED TO TALK (" + deckName + ")\n" + talkMsg.indent(4));
+      mon.notifyAll();
+    }
+  }
+
+  void clearTalk() {
+    synchronized (mon) {
+      talkMsg = null;
+      mon.notifyAll();
+    }
+  }
+
+  /** Waits until there is something for this player to answer, or the game is over. */
   String await(long ms) throws InterruptedException {
     long end = System.currentTimeMillis() + ms;
     synchronized (mon) {
@@ -263,7 +344,7 @@ final class Seat {
   }
 
   /** Table talk this player has not been shown yet. Call with mon held. */
-  String talkHeard() {
+  private String talkHeard() {
     if (heard.isEmpty()) return "";
     String r =
         "TABLE TALK SINCE YOU LAST LOOKED:\n"
@@ -277,13 +358,22 @@ final class Seat {
    * player has read any of their output. A shell that stays open sends the same name every time, so
    * a command only counts as chained if it comes right after the last reply.
    */
-  String shell = null;
+  private String shell = null, sayShell;
 
-  static final long CHAIN_MS = 1000;
-  volatile long replied;
+  private static final long CHAIN_MS = 1000;
+  private volatile long replied;
 
-  int ownAtShell = 0;
-  boolean ownWaiting = false;
+  private int ownAtShell = 0;
+  private boolean ownWaiting = false;
+
+  void replied() {
+    replied = System.currentTimeMillis();
+  }
+
+  /** Remembers the shell command a say came from; an act from the same one was not thought over. */
+  void sayFrom(String sh) {
+    sayShell = sh;
+  }
 
   void from(String sh) {
     boolean chained = System.currentTimeMillis() - replied < CHAIN_MS;
