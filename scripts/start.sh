@@ -35,7 +35,7 @@ for i in $(seq 90); do
   sleep 1
 done
 [ -s "$LOG" ] || fail "The table did not open:
-$(tail -5 "$OUT/stdout.txt")"
+$(tail -20 "$OUT/stdout.txt")"
 
 echo "OUT $OUT"
 for i in 0 1 2 3; do

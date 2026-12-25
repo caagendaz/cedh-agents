@@ -16,7 +16,10 @@ trap 'kill $TABLE 2>/dev/null' EXIT
 for _ in $(seq 120); do
   sleep .5
   grep -q 'table open' "$OUT/stdout.txt" && break
+  kill -0 $TABLE 2> /dev/null || break
 done
+grep -q 'table open' "$OUT/stdout.txt" || fail "The table did not open:
+$(tail -20 "$OUT/stdout.txt")"
 MTG_PORT=$PORT python3 "$ROOT/tests/bot.py" "$SEED" 60 a0 a1 a2 a3 | cut -c1-200
 
 LOG=$OUT/transcript.log

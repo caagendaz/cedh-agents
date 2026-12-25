@@ -3,6 +3,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import threading
 import time
 
@@ -47,8 +48,12 @@ class T:
         )
         for _ in range(90):
             time.sleep(0.5)
-            if "table open" in open(s.out + ".log").read():
+            log = open(s.out + ".log").read()
+            if "table open" in log or s.j.poll() is not None:
                 break
+        if "table open" not in log:
+            s.close()
+            sys.exit("The table did not open:\n" + log[-3000:])
         s.log = []
         s.last = {}
 
