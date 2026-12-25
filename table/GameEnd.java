@@ -135,9 +135,9 @@ final class GameEnd {
               + " "
               + s.deckName
               + ": decisions "
-              + s.decisionNo
+              + s.decision.shown
               + ", tokens executed "
-              + s.decisions
+              + s.answers
               + ", timeouts "
               + s.timeouts
               + "\n");

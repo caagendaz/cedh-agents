@@ -61,7 +61,7 @@ final class Loop {
           + "'. Use for example p2.library:0, p2.life:0, me.graveyard:60, mana:200, u:50,"
           + " storm:40 or 'hand:Card Name'.";
     if (goal != null && met()) return "The goal " + goal + " is already met.";
-    body = Seat.times(t.subList(i, t.size()));
+    body = Decision.times(t.subList(i, t.size()));
     if (body.isEmpty()) return "Give the answers of one repetition after the count.";
     for (String b : body)
       if (b.matches("x\\d+|loop|yield|ignore")) return "'" + b + "' cannot be used inside a loop.";
@@ -403,7 +403,7 @@ final class Loop {
       owner.queue.poll();
       owner.onEdt(() -> ((InputPassPriority) in).selectAbility(x.sa()));
       owner.waitDone();
-      owner.decisions++;
+      owner.answers++;
       if (owner.err != null) return end(owner.err);
       return true;
     }
@@ -416,7 +416,7 @@ final class Loop {
 
   boolean answer(Input in, String t) throws InterruptedException {
     owner.queue.poll();
-    String e = owner.runAnswer(in, List.of(), t);
+    String e = owner.decision.runAnswer(in, List.of(), t);
     if (e != null && tries++ < 100) {
       Thread.sleep(3);
       owner.queue.addFirst(t);
@@ -432,7 +432,7 @@ final class Loop {
               + ", does not fit this question");
     }
     owner.waitDone();
-    owner.decisions++;
+    owner.answers++;
     if (owner.err != null) return end(owner.err);
     return true;
   }
