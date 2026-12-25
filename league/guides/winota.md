@@ -14,7 +14,7 @@ You have no free counterspell and almost no card draw, so your opening hand is m
 ## Playing the turns
 - On turns 1 and 2, play mana, a lock piece, and cheap non-Humans such as Rograkh, Ornithopter, Phyrexian Walker, Signal Pest, Ragavan or Hope of Ghirapur.
 - Play your cheap artifacts and extra creatures BEFORE a one-spell piece, because it limits you too.
-- You have no basic lands, so Blood Moon and Magus of the Moon turn all your lands into Mountains too, and most of your spells are white. Cast your white pieces first, or have a Mox, Arcane Signet or Talisman for white mana.
+- Blood Moon and Magus of the Moon also turn your own 20 nonbasic lands into Mountains, and most of your spells are white. Your basic lands, six Plains and three Mountains, are safe. Before you cast a Moon, fetch or play a Plains, or have a Mox, Arcane Signet or Talisman for white mana.
 - Imperial Recruiter and Recruiter of the Guard should fetch the lock that stops the leader, not mana or a small attacker.
 - Before you tap out, ask who can win before you untap, and whether one white mana should stay open.
 - Two different locks on a deck are much safer than one.
