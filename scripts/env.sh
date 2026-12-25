@@ -18,4 +18,4 @@ need_setup() {
 pilot_name() { sed -E 's/(^|-)(.)/\U\2/g' <<< "$1"; }
 
 # how often the table or the engine failed in this transcript
-faults() { grep -ciE 'HARNESS|engine error|TIMED OUT' "$1"; }
+faults() { grep -ciE 'HARNESS|engine error|CHECK FAILED|TIMED OUT' "$1"; }

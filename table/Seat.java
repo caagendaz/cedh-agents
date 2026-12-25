@@ -35,10 +35,13 @@ final class Seat {
    */
   private String code;
 
-  /** The table talk delivered with the open prompt, for when that is asked for again. */
+  /** The talk and news delivered with the open prompt, for when that is asked for again. */
   private String told = "";
 
   private final List<String> heard = new ArrayList<>();
+
+  /** What is new in the game and not delivered yet. Guarded by mon. */
+  private String news = "";
 
   /**
    * Answers not used yet. They belong to this seat's own thread. Others change them only with mon
@@ -82,14 +85,17 @@ final class Seat {
 
   /** This seat's own thread: turns the engine's prompts into decisions until the game ends. */
   void pump() {
+    int failures = 0;
     while (GameEnd.over == null) {
       try {
         step();
+        failures = 0;
       } catch (InterruptedException e) {
         return;
       } catch (Throwable t) {
         t.printStackTrace();
         Transcript.log("HARNESS ERROR P" + idx + ": " + t);
+        if (++failures == 20) GameEnd.abort("a fault of the table at P" + idx);
         try {
           Thread.sleep(500);
         } catch (InterruptedException e) {
@@ -234,11 +240,12 @@ final class Seat {
 
   /** Shows the prompt to the player and waits until there is an answer in the queue. */
   void publish(Input in, List<LegalActions.Act> acts) throws InterruptedException {
-    String txt = decision.render(in, acts);
+    String fresh = decision.news(in), txt = decision.render(in, acts);
     pubActs = acts;
     pubIn = gui.cur() == null ? in : null;
-    Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
+    Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + (fresh + txt).indent(4));
     synchronized (mon) {
+      news += fresh;
       published = txt;
       newPrompt();
       long since = System.currentTimeMillis();
@@ -321,12 +328,14 @@ final class Seat {
     }
   }
 
-  /** Asks this player to answer the table. They first read the news and what was said. */
-  void askToTalk(String news, String question) {
+  /** Asks this player to answer the table. They first read what was said and the news. */
+  void askToTalk(String fresh, String question) {
     synchronized (mon) {
-      talkMsg = news + talkHeard() + question;
+      news += fresh;
+      talkMsg = question;
       newPrompt();
-      Transcript.log("P" + idx + " ASKED TO TALK (" + deckName + ")\n" + talkMsg.indent(4));
+      Transcript.log(
+          "P" + idx + " ASKED TO TALK (" + deckName + ")\n" + (fresh + question).indent(4));
       mon.notifyAll();
     }
   }
@@ -360,7 +369,8 @@ final class Seat {
   /** The open prompt with its answer code, the same each time. Call with mon held. */
   private String deliver(String prompt) {
     if (code == null) code = "" + ThreadLocalRandom.current().nextInt(1000, 10000);
-    told += talkHeard();
+    told += talkHeard() + news;
+    news = "";
     return told + prompt + "Answer code: " + code + "\n";
   }
 

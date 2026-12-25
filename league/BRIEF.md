@@ -46,7 +46,7 @@ As at a real table, you can demonstrate a loop and shortcut to the end state: `a
 
 ## Table talk
 Whenever you have a decision, you can speak before you answer it: `say "TEXT"`. The game pauses, every other player hears you and can reply, and it goes in rounds until nobody adds anything. Then you get your decision back.
-- When a prompt says TABLE TALK, answer with `say`, not `act`: `say "TEXT"`, `say nothing`, or `say leave` to stay out of the rest.
+- When a prompt says TABLE TALK, answer with `say`, not `act`: `say "TEXT"`, `say nothing`, or `say leave` to stay out of the rest. You have 3 minutes for each reply; after that you count as saying nothing. You still hear everything that was said.
 - All talk about one interaction (one stack, from its first spell until it is empty) is capped at 10 minutes in total. After that the player with the decision has to make it. Keep messages to one to three sentences, and say nothing when you have nothing to add.
 - When one player answers another player's spell, or responds to it with a spell, everyone else is asked once for that stack, even with nothing to cast, so that you can talk or bluff. The table does not point out which cards are dangerous. If you have priority and something on the stack worries you, open the conversation yourself: players with nothing to cast will not be asked about it otherwise.
 - `say show="Card Name" "TEXT"` shows the table a real card from your hand. The table confirms only that you hold it. It does not say whether you can cast it.

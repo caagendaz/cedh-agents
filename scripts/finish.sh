@@ -3,7 +3,11 @@
 . "$(dirname "$0")/env.sh"
 TABLE=$1 GAME=$2 OUT=$3
 [ -d "$OUT" ] || fail "usage: finish.sh 1|2 GAME OUT"
-[ -f "$OUT/result.txt" ] || fail "No result yet: the game is still running."
+PROCESS="MtgTable $((8098 + TABLE)) $OUT"
+if [ ! -f "$OUT/result.txt" ]; then
+  pgrep -f "$PROCESS" > /dev/null && fail "No result yet: the game is still running."
+  fail "This table was closed before the game ended, so there is no result. Its logs are in $OUT. To play the game again, run start.sh."
+fi
 DIR=$ROOT/league/games/game-$GAME
 [ -f "$DIR/result.txt" ] && ! cmp -s "$OUT/result.txt" "$DIR/result.txt" &&
   fail "league/games/game-$GAME already holds another game. Check the game number, or move that folder and its row in league/results.csv away first."
@@ -24,7 +28,6 @@ if ! grep -q "^$GAME," "$RESULTS"; then
 fi
 python3 "$ROOT/scripts/report.py" "$DIR" | cut -c1-200 | tail -25
 
-PROCESS="MtgTable $((8098 + TABLE)) $OUT"
 pkill -f "$PROCESS"
 for _ in $(seq 50); do
   pgrep -f "$PROCESS" > /dev/null || exit 0

@@ -231,6 +231,7 @@ final class PassPolicy {
               || o instanceof Card c && c.getController() == p
               || o instanceof SpellAbility a && a.getActivatingPlayer() == p) return true;
     } catch (RuntimeException e) {
+      Transcript.checkFailed("the targets on the stack", e);
     }
     return false;
   }
@@ -262,6 +263,7 @@ final class PassPolicy {
               + top.getSourceCard().getName()
               + ".";
     } catch (RuntimeException e) {
+      Transcript.checkFailed("who has answered whom", e);
     }
     return null;
   }

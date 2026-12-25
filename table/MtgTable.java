@@ -172,11 +172,7 @@ public class MtgTable {
           && !StackWatch.gameThread.isAlive()
           && !done.await(1, TimeUnit.SECONDS)) {
         Transcript.log("HARNESS ERROR: the engine stopped. The error is in stdout.txt.");
-        String t =
-            "Aborted by an engine error. Turn "
-                + game.getPhaseHandler().getTurn()
-                + ".\nThis game has no result. Tell the person who runs the league.\n";
-        GameEnd.end(t, t);
+        GameEnd.abort("an engine error");
       }
       if (GameEnd.over != null) break;
     }

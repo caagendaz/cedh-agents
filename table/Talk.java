@@ -138,7 +138,11 @@ final class Talk {
           + kind
           + "\" in a sentence is not taken as a command. For example: say \"TEXT\" "
           + kind;
-    text = CardText.clean(String.join(" ", words));
+    // Quotes and line breaks could make words look like lines of the table.
+    text =
+        CardText.clean(String.join(" ", words))
+            .replace('"', '\'')
+            .replaceAll("[\\p{Cc}\\p{Zl}\\p{Zp}]+", " ");
     if (text.length() > 1200) text = text.substring(0, 1200) + "...";
     Talk t = current;
     if (!s.me.isInGame()) {
@@ -297,13 +301,18 @@ final class Talk {
       try {
         news = s.view.news(true).toString();
       } catch (RuntimeException e) {
+        Transcript.checkFailed("the news for P" + s.idx, e);
         news = "";
       }
       s.askToTalk(
           news,
           "--- TABLE TALK --- the game is paused; "
               + formatTime(left())
-              + " left to talk about this interaction\n"
+              + " left to talk about this interaction. Answer within "
+              + formatTime(Math.min(REPLY_MS, left()))
+              + (s.me.isInGame()
+                  ? ", or you count as saying nothing\n"
+                  : ", or you count as agreeing\n")
               + (offer == null
                   ? ""
                   : offer.take != null

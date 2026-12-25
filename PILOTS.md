@@ -10,7 +10,7 @@ There is no program that starts the pilots. In our league, one Claude Code sessi
 6. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
 7. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
 
-If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`.
+If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`. A closed table cannot be reopened, so any restart of the container ends the games in it. Their logs stay in the output folders.
 
 Pilots edit their own file in `league/notebooks/`. That notebook is all they remember from one game to the next. Commit it after each game if you want a history.
 

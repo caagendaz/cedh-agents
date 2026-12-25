@@ -56,8 +56,11 @@ class T:
             sys.exit("The table did not open:\n" + log[-3000:])
         s.log = []
         s.codes = {}
+        s.closed = False
 
     def call(s, i, cmd, *a, code=None):  # act and say quote the code of the last prompt
+        if s.closed:  # the next table may use the same port
+            return ""
         if cmd in ("act", "say"):
             a = (code or s.codes.get(i, "0000"), *a)
         r = subprocess.run(
@@ -99,6 +102,7 @@ class T:
         t.start()
 
     def close(s):
+        s.closed = True
         try:
             os.killpg(s.j.pid, signal.SIGKILL)
         except ProcessLookupError:
@@ -118,8 +122,9 @@ def passive(r):
     if "Answer with one number" in d:
         return ["1" if "Yes" in d and "No" in d else "0"]
     if "  ok =" not in d:
-        m = re.search(r"^  ((?:#\d+|p\d))", d, re.MULTILINE)
-        return [m[1]] if m else ["cancel"]
+        chosen = re.findall(r"#\d+", "".join(re.findall(r"chosen so far.*", d)))
+        left = [x for x in re.findall(r"^  (#\d+|p\d)", d, re.MULTILINE) if x not in chosen]
+        return left[:1] or ["cancel"]
     return ["ok"]
 
 

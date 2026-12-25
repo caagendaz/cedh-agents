@@ -44,6 +44,7 @@ final class StackWatch {
         }
       }
     } catch (RuntimeException x) {
+      Transcript.checkFailed("who has put this on the stack", x);
     }
   }
 
