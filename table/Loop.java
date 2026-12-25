@@ -299,11 +299,11 @@ final class Loop {
               + " = now). You then get priority in the next repetition and are expected to"
               + " respond. If you do not, the loop ends there and you cannot stop it again this"
               + " turn with the same hand.";
-      s.vote = a;
+      s.gui.vote = a;
     }
     for (; ; ) {
       boolean open = false;
-      for (Seat s : MtgTable.SEATS.values()) if (s.vote != null) open = true;
+      for (Seat s : MtgTable.SEATS.values()) if (s.gui.vote != null) open = true;
       if (!open || GameEnd.over != null) break;
       Thread.sleep(5);
     }
@@ -345,7 +345,7 @@ final class Loop {
     if (StackWatch.othersActed(owner.idx) != mark) return end("an opponent acted");
     if (owner.queue.isEmpty()) return end(null);
     String t = owner.queue.peek();
-    boolean prio = owner.ask == null && in instanceof InputPassPriority;
+    boolean prio = owner.gui.ask == null && in instanceof InputPassPriority;
     if (t.equals("\2")) {
       if (!prio) return pause(in, "your answers for one repetition do not cover this question");
       if (MtgTable.game.getStack().size() > base) {
@@ -416,7 +416,7 @@ final class Loop {
 
   boolean answer(Input in, String t) throws InterruptedException {
     owner.queue.poll();
-    String e = owner.many(in, List.of(), t);
+    String e = owner.runAnswer(in, List.of(), t);
     if (e != null && tries++ < 100) {
       Thread.sleep(3);
       owner.queue.addFirst(t);
@@ -469,7 +469,7 @@ final class Loop {
     ended = true;
     Loop.current = null;
     owner.queue.clear();
-    for (Seat s : MtgTable.SEATS.values()) s.vote = null;
+    for (Seat s : MtgTable.SEATS.values()) s.gui.vote = null;
     owner.err = null;
     owner.seqMark = StackWatch.othersPut(owner.idx);
     String m =

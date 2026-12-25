@@ -97,13 +97,13 @@ public class MtgTable {
     int i = 0;
     for (int k = 3; k < a.length; k++) {
       String[] x = a[k].split(":");
-      Seat s = new Seat(i++, x[1], x[2]);
+      Seat s = new Seat(i++, x[1]);
       RegisteredPlayer rp =
           RegisteredPlayer.forCommander(
                   deck((x[0].startsWith("/") ? Path.of(x[0]) : dd.resolve(x[0] + ".txt"))))
               .setPlayer(new TakebackPlayer(x[1]));
       ps.add(rp);
-      guis.put(rp, s);
+      guis.put(rp, s.gui);
       SEATS.put(x[2], s);
     }
     HostedMatch hm = new HostedMatch();

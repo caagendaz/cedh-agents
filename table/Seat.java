@@ -1,10 +1,7 @@
-import forge.*;
 import forge.card.*;
 import forge.card.mana.*;
-import forge.deck.*;
 import forge.game.*;
 import forge.game.card.*;
-import forge.game.event.*;
 import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
@@ -12,29 +9,20 @@ import forge.game.zone.*;
 import forge.gamemodes.match.*;
 import forge.gamemodes.match.input.*;
 import forge.gui.*;
-import forge.interfaces.*;
-import forge.item.*;
-import forge.localinstance.skin.FSkinProp;
 import forge.player.*;
 import forge.trackable.*;
-import forge.util.*;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.*;
 
 /** One player at the table. */
-final class Seat extends AbstractGuiGame {
+final class Seat {
   final int idx;
-  final String deckName, token;
+  final String deckName;
   PlayerControllerHuman pc;
   Player me;
-  volatile Ask ask;
   volatile Future<?> edt = CompletableFuture.completedFuture(null);
-  volatile String prompt = "";
-  volatile CardView about;
-  volatile List<CardView> affected = List.of();
-  String okL = "OK", caL = "Cancel";
-  boolean okE, caE;
+  final SeatDialogs gui = new SeatDialogs(this);
   final BoardView view = new BoardView(this);
   final LegalActions actions = new LegalActions(this);
   final PassPolicy passing = new PassPolicy(this);
@@ -53,498 +41,16 @@ final class Seat extends AbstractGuiGame {
   volatile Input pubIn;
   List<LegalActions.Act> pubActs;
 
-  Seat(int i, String d, String t) {
+  Seat(int i, String d) {
     idx = i;
     deckName = d;
-    token = t;
   }
 
   // ---- dialogs ----
-  List<Integer> ask(Ask a) {
-    if (GameEnd.over != null) return defaults(a);
-    ask = a;
-    try {
-      return a.ans.get();
-    } catch (Exception e) {
-      return defaults(a);
-    } finally {
-      ask = null;
-    }
-  }
-
-  volatile Ask vote;
-
-  Ask cur() {
-    Ask a = ask;
-    return a != null ? a : vote;
-  }
-
-  static List<Integer> defaults(Ask a) {
-    List<Integer> r = new ArrayList<>();
-    if (a.integer) {
-      r.add(a.min);
-      return r;
-    }
-    for (int i = 0; i < a.min && i < a.opts.size(); i++) r.add(i);
-    return r;
-  }
-
-  String str(Object o) {
-    if (o instanceof CardView c) return cv(c);
-    if (o instanceof PaperCard c) return c.getName();
-    if (o instanceof ICardFace c) return c.getName();
-    if (o instanceof SpellAbilityView s)
-      return CardText.clean(
-          (s.getHostCard() == null ? "" : s.getHostCard().getName() + ": ") + s.getDescription());
-    return CardText.clean(o);
-  }
-
-  String cv(CardView c) {
-    String n =
-        c.canBeShownTo(me.getView())
-                || c.getCurrentState() != null && !c.getCurrentState().getName().isEmpty()
-            ? c.getCurrentState().getName()
-            : "face-down card";
-    // Decks are numbered in alphabetical order, so the number of a hidden card gives it away.
-    return n
-        + (n.equals("face-down card") && c.getZone() != ZoneType.Battlefield
-            ? ""
-            : " #" + c.getId())
-        + (c.getZone() != null && c.getController() != null && c.getZone() != ZoneType.Library
-            ? " ("
-                + c.getZone()
-                + (c.getController().equals(me.getView()) ? "" : ", " + c.getController().getName())
-                + ")"
-            : "");
-  }
-
-  <T> List<T> pick(
-      String msg,
-      int min,
-      int max,
-      List<T> l,
-      boolean ordered,
-      FSerializableFunction<T, String> d) {
-    if (l == null || l.isEmpty()) return new ArrayList<>();
-    if (max < 0 || max > l.size()) max = l.size();
-    if (min < 0) min = 0;
-    if (min > max) min = max;
-    if (min == l.size() && (!ordered || l.size() == 1)) return new ArrayList<>(l);
-    Ask a = new Ask();
-    a.msg = CardText.clean(msg);
-    a.min = min;
-    a.max = max;
-    a.ordered = ordered;
-    a.opts =
-        l.stream()
-            .map(x -> {
-              String s = null;
-              try {
-                if (d != null) s = CardText.clean(d.apply(x));
-              } catch (RuntimeException e) {
-              }
-              return s == null || s.isEmpty() ? str(x) : s;
-            })
-            .collect(Collectors.toList());
-    List<T> r = new ArrayList<>();
-    for (int i : ask(a)) r.add(l.get(i));
-    return r;
-  }
-
-  boolean yes(String msg, String y, String n) {
-    Ask a = new Ask();
-    a.msg = CardText.clean(msg);
-    a.min = a.max = 1;
-    a.yesNo = true;
-    a.opts = List.of(y, n);
-    return ask(a).get(0) == 0;
-  }
-
-  @Override
-  public void setOriginalGameController(PlayerView p, IGameController c) {
-    pc = (PlayerControllerHuman) c;
-    me = pc.getPlayer();
-    super.setOriginalGameController(p, c);
-  }
-
-  protected void updateCurrentPlayer(PlayerView p) {}
-
-  public void openView(TrackableCollection<PlayerView> p) {}
-
-  public void afterGameEnd() {}
-
-  public void showCombat() {}
-
-  public void finishGame() {}
-
-  public void showPromptMessage(PlayerView o, String m, CardView c) {
-    prompt = CardText.clean(m);
-    about = c;
-  }
-
-  /** The cards a yes-or-no question is about, if Forge names them only in its window. */
-  public void showAffectedCards(PlayerView o, CardView host, List<CardView> cards, String q) {
-    affected = cards;
-  }
-
-  public void hideAffectedCards() {
-    affected = List.of();
-  }
-
-  /** What Forge shows next to a prompt and the prompt itself does not say. */
-  String beside() {
-    CardView c = about;
-    List<CardView> l = affected;
-    String n = c == null ? "face-down card" : cv(c);
-    return (n.startsWith("face-down card") || prompt.contains(c.getCurrentState().getName())
-            ? ""
-            : "  This is about " + n + ".\n")
-        + (l.isEmpty()
-            ? ""
-            : "  Cards affected: "
-                + l.stream().map(this::cv).collect(Collectors.joining(", "))
-                + "\n");
-  }
-
-  public void updateButtons(PlayerView o, String l1, String l2, boolean e1, boolean e2, boolean f) {
-    okL = l1;
-    caL = l2;
-    okE = e1;
-    caE = e2;
-  }
-
-  public void flashIncorrectAction() {
-    err = "The engine rejected that selection.";
-  }
-
-  public void alertUser() {}
-
-  public void handleGameEvent(GameEvent e) {}
-
-  public void setPanelSelection(CardView c) {}
-
-  public SpellAbilityView getAbilityToPlay(CardView h, List<SpellAbilityView> l, ITriggerEvent t) {
-    if (l.isEmpty()) return null;
-    if (l.size() == 1) return l.get(0);
-    List<SpellAbilityView> r = pick("Choose an ability of " + h, 0, 1, l, false, null);
-    return r.isEmpty() ? null : r.get(0);
-  }
-
-  public Map<CardView, Integer> assignCombatDamage(
-      CardView a, List<CardView> b, int dmg, GameEntityView def, boolean ov, boolean skip) {
-    // As in Forge's own dialog: Forge names a defender for every attacker, but only trample or a
-    // "divided as you choose" ability lets damage through to it.
-    CardView.CardStateView st = a.getCurrentState();
-    if (dmg <= 0) return Map.of();
-    boolean divide = st.hasDivideDamage() && ov,
-        through = def != null && (st.hasTrample() || divide);
-    int[] lethal = new int[b.size()];
-    for (int i = 0; i < lethal.length; i++) {
-      CardView.CardStateView t = b.get(i).getCurrentState();
-      int l = Math.max(0, b.get(i).getLethalDamage());
-      lethal[i] = t.isPlaneswalker() ? loyalty(t) : st.hasDeathtouch() ? Math.min(l, 1) : l;
-    }
-    boolean own =
-        b.size() > 1
-            && !yes(
-                cv(a)
-                    + " deals "
-                    + dmg
-                    + " combat damage among "
-                    + b.stream().map(this::cv).collect(Collectors.joining(", "))
-                    + (through ? " and " + str(def) : "")
-                    + ".",
-                "lethal damage to each in this order, the rest to "
-                    + (through ? "the player or permanent attacked" : "the last one"),
-                "divide it yourself");
-    Map<CardView, Integer> r = new LinkedHashMap<>();
-    int left = dmg;
-    boolean dead = true; // everything so far has lethal damage, so trample damage may go through
-    for (int i = 0; i < lethal.length; i++) {
-      boolean last = i == lethal.length - 1, rest = last && !(through && (dead || divide));
-      int min = rest ? left : last && !divide ? Math.min(left, lethal[i]) : 0;
-      int v =
-          own
-              ? getInteger("Damage to " + cv(b.get(i)) + " (" + left + " left)", min, left, false)
-              : rest ? left : Math.min(left, lethal[i]);
-      r.put(b.get(i), v);
-      left -= v;
-      dead &= v >= lethal[i];
-    }
-    if (left > 0) r.put(null, left);
-    if (!own)
-      view.tell("Combat damage was assigned automatically (lethal to each blocker in order).");
-    return r;
-  }
-
-  int loyalty(CardView.CardStateView c) {
-    try {
-      return Integer.parseInt(c.getLoyalty());
-    } catch (NumberFormatException e) {
-      return 0;
-    }
-  }
-
-  public Map<Object, Integer> assignGenericAmount(
-      CardView src, Map<Object, Integer> t, int amount, boolean one, String label) {
-    Map<Object, Integer> r = new LinkedHashMap<>();
-    List<Object> ks = new ArrayList<>(t.keySet());
-    int left = amount;
-    for (int i = 0; i < ks.size(); i++) {
-      if (i == ks.size() - 1) {
-        r.put(ks.get(i), left);
-        break;
-      }
-      // Forge gives a maximum for each target, such as 1 for "mana of different colors".
-      int rest = 0, room = 0;
-      for (Object k : ks.subList(i + 1, ks.size())) {
-        rest += one ? 1 : 0;
-        room += most(t, k, amount);
-      }
-      Integer v =
-          getInteger(
-              "Distribute "
-                  + amount
-                  + " "
-                  + label
-                  + ": how many to "
-                  + str(ks.get(i))
-                  + " ("
-                  + left
-                  + " left)",
-              Math.max(one ? 1 : 0, left - room),
-              Math.min(most(t, ks.get(i), amount), left - rest),
-              false);
-      r.put(ks.get(i), v);
-      left -= v;
-    }
-    return r;
-  }
-
-  static int most(Map<Object, Integer> t, Object k, int amount) {
-    return t.get(k) == null ? amount : Math.min(amount, t.get(k));
-  }
-
-  public void message(String m, String t) {
-    view.tell(m);
-  }
-
-  public void showErrorDialog(String m, String t) {
-    view.tell("ERROR: " + m);
-  }
-
-  public boolean showConfirmDialog(String m, String t, String y, String n, boolean d) {
-    return yes(m, y, n);
-  }
-
-  public int showOptionDialog(String m, String t, FSkinProp i, List<String> o, int d) {
-    Ask a = new Ask();
-    a.msg = CardText.clean(t + ": " + m);
-    a.min = a.max = 1;
-    a.yesNo = o.size() == 2;
-    a.opts = o;
-    return ask(a).get(0);
-  }
-
-  public String showInputDialog(
-      String m, String t, FSkinProp i, String init, List<String> o, boolean num) {
-    if (o != null && !o.isEmpty()) return o.get(showOptionDialog(m, t, i, o, 0));
-    Ask a = new Ask();
-    a.msg = CardText.clean(m);
-    a.opts = List.of();
-    a.text = true;
-    ask(a);
-    return a.textAns == null ? init : a.textAns;
-  }
-
-  public boolean confirm(CardView c, String q, boolean d, List<String> o) {
-    return yes(
-        (c == null ? "" : cv(c) + " - ") + q,
-        o != null && o.size() > 1 ? o.get(0) : "Yes",
-        o != null && o.size() > 1 ? o.get(1) : "No");
-  }
-
-  public <T> List<T> getChoices(
-      String m, int min, int max, List<T> c, List<T> sel, FSerializableFunction<T, String> d) {
-    return pick(m, min, max, c, false, d);
-  }
-
-  public Integer getInteger(String m, int min, int max, boolean desc) {
-    if (min >= max) return min;
-    Ask a = new Ask();
-    a.msg = CardText.clean(m);
-    a.min = min;
-    a.max = max;
-    a.integer = true;
-    a.opts = List.of();
-    return ask(a).get(0);
-  }
-
-  public Integer getInteger(String m, int min, int max, int cut) {
-    return getInteger(m, min, max, false);
-  }
-
-  public <T> T one(String m, List<T> c, FSerializableFunction<T, String> d) {
-    List<T> r = pick(m, 1, 1, c, false, d);
-    return r.isEmpty() ? null : r.get(0);
-  }
-
-  public <T> void reveal(String m, List<T> items) {
-    view.tell(
-        "REVEALED to you: "
-            + m
-            + " -> "
-            + (items == null
-                ? ""
-                : items.stream().map(this::str).collect(Collectors.joining(", "))));
-  }
-
-  public <T> List<T> many(
-      String t, String top, int min, int max, List<T> src, List<T> dest, CardView c) {
-    List<T> r = dest == null ? new ArrayList<>() : new ArrayList<>(dest);
-    r.addAll(
-        pick(
-            t + (top == null ? "" : " [" + top + "]") + (c == null ? "" : " (for " + cv(c) + ")"),
-            min,
-            max,
-            src,
-            false,
-            null));
-    return r;
-  }
-
-  public <T> forge.gui.interfaces.IGuiGame.OrderResult<T> order(
-      String t,
-      String top,
-      int rmin,
-      int rmax,
-      List<T> src,
-      List<T> dest,
-      CardView c,
-      boolean sb,
-      boolean rem) {
-    int n = src == null ? 0 : src.size();
-    if (rmin == 0
-        && rmax == 0
-        && dest == null
-        && t != null
-        && t.toLowerCase().matches(".*(exile|graveyard).*"))
-      return new forge.gui.interfaces.IGuiGame.OrderResult<>(new ArrayList<>(src), false);
-    List<T> r = dest == null ? new ArrayList<>() : new ArrayList<>(dest);
-    int min = rmax < 0 ? 0 : n - rmax;
-    // Forge also uses this dialog to choose only some cards, such as which attackers to exert.
-    boolean all = min == n;
-    r.addAll(
-        pick(
-            t
-                + (top == null || !all ? "" : " [first in your list = " + top + "]")
-                + (c == null ? "" : " (for " + cv(c) + ")"),
-            min,
-            n - Math.max(0, rmin),
-            src,
-            all,
-            null));
-    return new forge.gui.interfaces.IGuiGame.OrderResult<>(r, false);
-  }
-
-  public <T> List<T> insertInList(String t, T n, List<T> old) {
-    int i =
-        old.isEmpty()
-            ? 0
-            : getInteger(
-                t
-                    + ": position for "
-                    + str(n)
-                    + " (0=first) among "
-                    + old.stream().map(this::str).collect(Collectors.joining(", ")),
-                0,
-                old.size(),
-                false);
-    List<T> r = new ArrayList<>(old);
-    r.add(i, n);
-    return r;
-  }
-
-  public List<PaperCard> sideboard(CardPool s, CardPool m, String g) {
-    return null;
-  }
-
-  public GameEntityView chooseSingleEntityForEffect(
-      String t, List<? extends GameEntityView> o, DelayedReveal dr, boolean opt) {
-    List<GameEntityView> r = chooseEntitiesForEffect(t, o, opt ? 0 : 1, 1, dr);
-    return r.isEmpty() ? null : r.get(0);
-  }
-
-  public List<GameEntityView> chooseEntitiesForEffect(
-      String t, List<? extends GameEntityView> o, int min, int max, DelayedReveal dr) {
-    if (dr != null && dr.getCards().size() > o.size()) look(dr);
-    return pick(t, min, max, new ArrayList<GameEntityView>(o), false, null);
-  }
-
-  /**
-   * Shows all the cards a player looks at while choosing, not only those that may be chosen. They
-   * are sorted, because their order is not the player's to know. A later look replaces an earlier
-   * one that was not read yet, for example in a loop.
-   */
-  void look(DelayedReveal dr) {
-    Map<String, Integer> n = new TreeMap<>();
-    for (CardView c : dr.getCards()) n.merge(c.getCurrentState().getName(), 1, Integer::sum);
-    String zones = dr.getZone().stream().map(z -> z.name().toLowerCase()).sorted().toList() + "",
-        start =
-            "You look at "
-                + (dr.getOwner().equals(me.getView()) ? "your" : dr.getOwner().getName() + "'s")
-                + " "
-                + zones.replaceAll("[\\[\\]]", "").replace(", ", " and ");
-    view.retell(
-        start,
-        ", "
-            + dr.getCards().size()
-            + " cards: "
-            + n.entrySet().stream()
-                .map(e -> (e.getValue() > 1 ? e.getValue() + " " : "") + e.getKey())
-                .collect(Collectors.joining("; ")));
-  }
-
-  public List<CardView> manipulateCardList(
-      String t, Iterable<CardView> cards, Iterable<CardView> man, ZoneType z) {
-    List<CardView> m = new ArrayList<>();
-    man.forEach(m::add);
-    List<CardView> rest = new ArrayList<>();
-    cards.forEach(x -> {
-      if (!m.contains(x)) rest.add(x);
-    });
-    List<CardView> top =
-        pick(
-            t + ": list the cards to keep on TOP in order (first = top); the others go to " + z,
-            0,
-            m.size(),
-            m,
-            true,
-            null);
-    List<CardView> r = new ArrayList<>(top);
-    r.addAll(rest);
-    for (CardView x : m) if (!top.contains(x)) r.add(x);
-    return r;
-  }
-
-  public void setCard(CardView c) {}
-
-  public void setPlayerAvatar(LobbyPlayer p, IHasIcon i) {}
-
-  public boolean isUiSetToSkipPhase(PlayerView p, PhaseType ph) {
-    return false;
-  }
-
-  public boolean canPickStackTargets() {
-    return true;
-  }
-
-  public void showRevealedCards(Iterable<CardView> c) {}
-
   // ---- what this player may see ----
   // ---- actions ----
   boolean lifePay() {
-    return prompt != null && prompt.toLowerCase().contains("life total");
+    return gui.prompt != null && gui.prompt.toLowerCase().contains("life total");
   }
 
   // ---- rendering ----
@@ -559,7 +65,7 @@ final class Seat extends AbstractGuiGame {
   }
 
   String render0(Input in, List<LegalActions.Act> acts) {
-    Ask a = cur();
+    Ask a = gui.cur();
     StringBuilder s = view.news(!(a == null && in instanceof InputPayMana));
     if (err != null) {
       s.append("!! ").append(err).append("\n");
@@ -574,7 +80,7 @@ final class Seat extends AbstractGuiGame {
             .append(" to ")
             .append(a.max)
             .append(".\n");
-      else if (a == vote) {
+      else if (a == gui.vote) {
       } else if (a.text) s.append("Answer with =your text\n");
       else {
         if (a.opts.size() > 25 && a.opts.size() <= 130) {
@@ -604,8 +110,8 @@ final class Seat extends AbstractGuiGame {
       }
       return s.toString();
     }
-    s.append(in instanceof InputPassPriority ? "You have priority." : prompt).append("\n");
-    if (!(in instanceof InputPassPriority)) s.append(beside());
+    s.append(in instanceof InputPassPriority ? "You have priority." : gui.prompt).append("\n");
+    if (!(in instanceof InputPassPriority)) s.append(gui.beside());
     if (in instanceof InputPassPriority && passing.keySpell() != null && Talk.left() > 0)
       s.append("  ")
           .append(MtgTable.game.getStack().peek().getSourceCard().getName())
@@ -702,23 +208,23 @@ final class Seat extends AbstractGuiGame {
       }
       s.append(String.join("; ", src)).append("\n");
       if (lifePay()) s.append("  life = pay 2 life for one of these mana symbols\n");
-      if (okE) {
+      if (gui.okE) {
         Set<String> auto = new LinkedHashSet<>();
-        for (CardView v : getSelection().actionable())
-          if (getActionableStrength(v) > 1)
+        for (CardView v : gui.getSelection().actionable())
+          if (gui.getActionableStrength(v) > 1)
             auto.add(v.getCurrentState().getName() + "#" + v.getId());
         s.append("  ok = pay automatically")
             .append(auto.isEmpty() ? "" : " using " + auto)
             .append("\n");
       }
-      if (caE)
+      if (gui.caE)
         s.append(
             "  cancel = do not pay (a spell or ability you are casting is taken back; a payment"
                 + " that an effect asks you for counts as declined)\n");
     } else {
-      Selection sel = getSelection();
+      Selection sel = gui.getSelection();
       Set<String> seen = new LinkedHashSet<>();
-      for (CardView c : sel.cards()) seen.add("#" + c.getId() + " " + cv(c));
+      for (CardView c : sel.cards()) seen.add("#" + c.getId() + " " + gui.cv(c));
       for (TrackableObject o : sel.targets())
         if (o instanceof PlayerView p) seen.add("p" + MtgTable.seatOf(p) + " " + p.getName());
         else if (o instanceof StackItemView v)
@@ -751,7 +257,7 @@ final class Seat extends AbstractGuiGame {
       if (!(in instanceof InputLondonMulligan
           || in instanceof InputAttack
           || in instanceof InputBlock))
-        for (CardView c : sel.actionable()) seen.add("#" + c.getId() + " " + cv(c));
+        for (CardView c : sel.actionable()) seen.add("#" + c.getId() + " " + gui.cv(c));
       for (Card c : offered(in))
         seen.add(
             "#" + c.getId() + " " + c.getName() + " - " + CardText.clean(in.getActivateAction(c)));
@@ -766,23 +272,24 @@ final class Seat extends AbstractGuiGame {
             .append(": ")
             .append(
                 sel.chosen().stream()
-                    .map(o -> o instanceof CardView c ? cv(c) : CardText.clean(o))
+                    .map(o -> o instanceof CardView c ? gui.cv(c) : CardText.clean(o))
                     .collect(Collectors.joining(", ")))
             .append("\n");
-      if (okE)
+      if (gui.okE)
         s.append("  ok = ")
             .append(
                 in instanceof InputAttack
                     ? "finish declaring attackers (attack with nothing if none declared)"
                     : in instanceof InputBlock
                         ? "finish declaring blockers"
-                        : okL
+                        : gui.okL
                             + (declines(in)
                                 ? " - you have chosen NOTHING, so this declines (inside a"
                                     + " sequence use none instead)"
                                 : ""))
             .append("\n");
-      if (caE && !(in instanceof InputAttack)) s.append("  cancel = ").append(caL).append("\n");
+      if (gui.caE && !(in instanceof InputAttack))
+        s.append("  cancel = ").append(gui.caL).append("\n");
     }
     return s.toString();
   }
@@ -798,8 +305,8 @@ final class Seat extends AbstractGuiGame {
 
   boolean declines(Input in) {
     return in instanceof InputSelectManyBase
-        && getSelection().chosen().isEmpty()
-        && (!getSelection().cards().isEmpty() || !offered(in).isEmpty());
+        && gui.getSelection().chosen().isEmpty()
+        && (!gui.getSelection().cards().isEmpty() || !offered(in).isEmpty());
   }
 
   // ---- executing one token; returns an error or null ----
@@ -819,9 +326,9 @@ final class Seat extends AbstractGuiGame {
   }
 
   String exec(Input in, List<LegalActions.Act> acts, String t) {
-    Ask a = cur();
+    Ask a = gui.cur();
     if (a != null) {
-      if (a == vote) return castVote(a, t);
+      if (a == gui.vote) return castVote(a, t);
       if (a.text) {
         a.textAns = t.startsWith("=") ? t.substring(1) : t;
         a.ans.complete(List.of());
@@ -917,19 +424,19 @@ final class Seat extends AbstractGuiGame {
       return null;
     }
     if (t.equals("ok") || t.equals("yes") || t.equals("auto")) {
-      if (!okE) return "'ok' is not available now.";
+      if (!gui.okE) return "'ok' is not available now.";
       if (seqLen > 1 && declines(in))
         return "This prompt is an optional choice and you have chosen nothing, so ok would"
             + " decline it. Pick a card, or answer none to decline.";
       onEdt(in::selectButtonOK);
       return null;
     }
-    if (t.equals("none") && okE && declines(in)) {
+    if (t.equals("none") && gui.okE && declines(in)) {
       onEdt(in::selectButtonOK);
       return null;
     }
     if (t.equals("cancel") || t.equals("no")) {
-      if (!caE) return "'cancel' is not available now.";
+      if (!gui.caE) return "'cancel' is not available now.";
       onEdt(in::selectButtonCancel);
       return null;
     }
@@ -986,8 +493,8 @@ final class Seat extends AbstractGuiGame {
         if (c == null) return "No card " + t + ".";
         Card f = c;
         boolean listed =
-            getSelection().cards().stream().anyMatch(v -> v.getId() == id)
-                || getSelection().actionable().stream().anyMatch(v -> v.getId() == id)
+            gui.getSelection().cards().stream().anyMatch(v -> v.getId() == id)
+                || gui.getSelection().actionable().stream().anyMatch(v -> v.getId() == id)
                 || in instanceof InputAttack
                 || in instanceof InputBlock
                 || in instanceof InputLondonMulligan
@@ -1008,8 +515,8 @@ final class Seat extends AbstractGuiGame {
    * recognised.
    */
   String kind(Input in) {
-    Ask a = ask;
-    return (a != null ? a.msg : in == null ? "" : in.getClass().getSimpleName() + prompt)
+    Ask a = gui.ask;
+    return (a != null ? a.msg : in == null ? "" : in.getClass().getSimpleName() + gui.prompt)
         .replaceAll("\\d+", "");
   }
 
@@ -1017,7 +524,7 @@ final class Seat extends AbstractGuiGame {
    * Runs one answer. "p3+" answers this prompt and every next prompt of the same kind; "any3" picks
    * three listed cards that are not being kept.
    */
-  String many(Input in, List<LegalActions.Act> acts, String t) {
+  String runAnswer(Input in, List<LegalActions.Act> acts, String t) {
     if (t.startsWith("\1")) {
       int c = t.indexOf('\1', 1);
       if (!kind(in).equals(t.substring(c + 1))) return null;
@@ -1027,13 +534,13 @@ final class Seat extends AbstractGuiGame {
     }
     if (t.length() > 1 && t.endsWith("+")) {
       String b = t.substring(0, t.length() - 1);
-      if (ask == null && in instanceof InputPassPriority) return null;
-      String k = kind(in), e = many(in, acts, b);
+      if (gui.ask == null && in instanceof InputPassPriority) return null;
+      String k = kind(in), e = runAnswer(in, acts, b);
       if (e == null) queue.addFirst("\1" + b + "\1" + k);
       return e;
     }
     if (t.matches("any\\d+")) {
-      Ask a = ask;
+      Ask a = gui.ask;
       if (a == null || a.integer || a.text)
         return "'" + t + "' works only when you are asked to pick from a numbered list.";
       int n = Integer.parseInt(t.substring(3));
@@ -1056,12 +563,12 @@ final class Seat extends AbstractGuiGame {
     t = t.toLowerCase().trim();
     Loop l = Loop.current;
     if (l == null) {
-      vote = null;
+      gui.vote = null;
       return null;
     }
     if (t.equals("agree") || t.equals("yes") || t.equals("ok")) {
       l.agree(this, Integer.MAX_VALUE);
-      vote = null;
+      gui.vote = null;
       return null;
     }
     if (t.matches("stop:?\\d+")) {
@@ -1073,7 +580,7 @@ final class Seat extends AbstractGuiGame {
             + l.done
             + ".";
       l.agree(this, k);
-      vote = null;
+      gui.vote = null;
       return null;
     }
     return "Answer agree, or stop:K with a whole number K.";
@@ -1129,19 +636,19 @@ final class Seat extends AbstractGuiGame {
       CompletableFuture<Void> f = new CompletableFuture<>();
       FThreads.invokeInEdtLater(() -> f.complete(null));
       while (!f.isDone()) {
-        if (ask != null) return null;
+        if (gui.ask != null) return null;
         nap(1);
       }
       nap(1);
     }
     if (pc.getInputQueue().getInput() != in
         || in instanceof InputPayMana pm && pm.isActivatingManaAbility()
-        || ask != null) return null;
+        || gui.ask != null) return null;
     return in;
   }
 
   void step() throws InterruptedException {
-    Ask a = cur();
+    Ask a = gui.cur();
     Input in = null;
     List<LegalActions.Act> acts = null;
     if (a == null) {
@@ -1169,22 +676,22 @@ final class Seat extends AbstractGuiGame {
           return;
         }
       }
-      if (prompt.contains("won the coin toss")) {
+      if (gui.prompt.contains("won the coin toss")) {
         onEdt(() -> input.selectPlayer(MtgTable.game.getRegisteredPlayers().get(0), null));
         waitDone();
         for (int i = 0; i < 200 && pc.getInputQueue().getInput() == input; i++) {
-          if (okE && i == 50) onEdt(input::selectButtonOK);
+          if (gui.okE && i == 50) onEdt(input::selectButtonOK);
           Thread.sleep(10);
         }
         return;
       }
-      if (in instanceof InputLondonMulligan && okE && prompt.contains("Return 0 card")) {
+      if (in instanceof InputLondonMulligan && gui.okE && gui.prompt.contains("Return 0 card")) {
         if ("ok".equals(queue.peek())) queue.poll();
         onEdt(input::selectButtonOK);
         waitDone();
         return;
       }
-      if (in instanceof InputAttack && okE && queue.isEmpty() && passing.yielding()) {
+      if (in instanceof InputAttack && gui.okE && queue.isEmpty() && passing.yielding()) {
         onEdt(input::selectButtonOK);
         waitDone();
         return;
@@ -1206,7 +713,7 @@ final class Seat extends AbstractGuiGame {
     }
     if (!queue.isEmpty()) {
       String t = queue.poll();
-      String e = many(in, acts, t);
+      String e = runAnswer(in, acts, t);
       if (e != null && !(in instanceof InputPassPriority) && quick() && retries++ < 50) {
         Thread.sleep(3);
         queue.addFirst(t);
@@ -1234,7 +741,7 @@ final class Seat extends AbstractGuiGame {
   void publish(Input in, List<LegalActions.Act> acts) throws InterruptedException {
     String txt = render(in, acts);
     pubActs = acts;
-    pubIn = cur() == null ? in : null;
+    pubIn = gui.cur() == null ? in : null;
     Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
     synchronized (mon) {
       published = txt;
@@ -1266,8 +773,8 @@ final class Seat extends AbstractGuiGame {
   static final String UNDO = "\3";
 
   String fallback(Input in) {
-    Ask a = cur();
-    if (a != null && a == vote) return "agree";
+    Ask a = gui.cur();
+    if (a != null && a == gui.vote) return "agree";
     if (a != null)
       return a.integer
           ? "" + a.min
@@ -1280,18 +787,18 @@ final class Seat extends AbstractGuiGame {
                       .collect(Collectors.joining(","));
     return in instanceof InputPassPriority
         ? "yield"
-        : okE
+        : gui.okE
             ? "ok"
-            : caE
+            : gui.caE
                 ? "cancel"
-                : getSelection().cards().isEmpty()
+                : gui.getSelection().cards().isEmpty()
                     ? "p0"
-                    : "#" + getSelection().cards().get(0).getId();
+                    : "#" + gui.getSelection().cards().get(0).getId();
   }
 
   void waitDone() throws InterruptedException {
     long t = System.currentTimeMillis();
-    while (!edt.isDone() && ask == null && System.currentTimeMillis() - t < 5000) nap(1);
+    while (!edt.isDone() && gui.ask == null && System.currentTimeMillis() - t < 5000) nap(1);
   }
 
   String await(long ms) throws InterruptedException {
@@ -1385,7 +892,7 @@ final class Seat extends AbstractGuiGame {
       if (!toks.isEmpty() && toks.get(0).equals("loop")) {
         Loop l = new Loop(this);
         String bad =
-            cur() != null
+            gui.cur() != null
                 ? "Start a loop when you have priority, not in the middle of a choice."
                 : l.parse(toks.subList(1, toks.size()));
         if (bad != null) return "!! " + bad + " The table is still waiting for your answer.\n";
