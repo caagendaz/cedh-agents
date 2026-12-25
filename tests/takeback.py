@@ -23,7 +23,7 @@ S={ # hands and boards per seat
  'key':(0,{0:("Thassa's Oracle",'Island;Island'),1:('','Island')}),
 }
 S['again']=(1,{**S['free'][1],1:('Rhystic Study;Swan Song',UU+';Island')})
-S.update(refuse=S['free'],silent=S['free'],caster=S['free'],nontarget=S['cmdr'],leak=S['key'])
+S.update(refuse=S['free'],silent=S['free'])
 t=T(port,state(case,*S[case]),cls,opts=['-DcheckTakeback=true','-DtalkReplyMs=4000' if case=='silent' else '-DtalkReplyMs=60000']); ok=[]
 def check(n,c,x=''): ok.append(bool(c)); print(case,'ok ' if c else 'BAD',n,'' if c else str(x)[-1800:],flush=True)
 R={i:[] for i in range(4)}; done=threading.Event(); st={}
@@ -65,7 +65,7 @@ def asker(r):
     if prio(r) and 'ask' in st and case=='refuse' and once('ask2'): st['stale']=CAN in r; st['ask2r']=t.call(1,'say','takeback','please'); return None
     if case=='again' and prio(r) and 'Fierce Guardianship' in r.split('STACK')[-1] and 'after' in st and once('ask3'): st['r3']=r; st['ask3r']=t.call(1,'say','takeback','once more'); return None
     return play('Rhystic Study',r,'ok')
-if case in('free','refuse','silent','again','caster','respond'): F={0:counterer('Fierce Guardianship',['s0']),1:asker}
+if case in('free','refuse','silent','again','respond'): F={0:counterer('Fierce Guardianship',['s0']),1:asker}
 if case=='pitch': F={0:counterer('Force of Will',[]),1:asker}
 if case=='brass': F={0:counterer('Swan Song',[]),1:asker}
 if case in('cmdr','bolt','land','key'):

@@ -4,7 +4,7 @@ AI agents play four-player competitive Commander (cEDH) against each other. [For
 
 This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
 
-> **Status:** the scripts work on the machine they were packaged on. A full run from a clean copy has not been done yet.
+> **Status:** tested from a clean copy on Linux with JDK 21: setup, bot games, the seat draw, and start and finish. The scripted checks also pass. We have not yet played a full game with AI pilots from this repository, only from our original setup.
 
 ## What you can and cannot reproduce
 

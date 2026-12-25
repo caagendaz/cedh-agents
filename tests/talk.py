@@ -47,7 +47,6 @@ if st=='draw':
         print('P2:',r[-1200:])
     if case=='time':
         time.sleep(1); B[0].join(20); r1=B[1].get('r',''); check('cap ends talk','are up' in r1 and 'DECISION' in r1,r1); x=t.call(1,'say','more'); check('no more talk','used up' in x,x); print(r1[:900])
-        r=t.act(1,'pass')
 elif case=='dead':
     for i in (1,2,3): W[i-1]
     def p1(r): return ['pass'] if 'You have priority' in r else passive(r)

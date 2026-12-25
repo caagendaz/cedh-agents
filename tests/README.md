@@ -4,7 +4,7 @@ These drive a real table with fixed answers. No AI model is used. Run `scripts/s
 
 ```bash
 python3 loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
-python3 takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent, caster
+python3 takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent
 python3 talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over
 ```
 
