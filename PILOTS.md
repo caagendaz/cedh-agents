@@ -3,10 +3,11 @@
 There is no program that starts the pilots. In our league, one Claude Code session started them by hand, and you can do the same.
 
 1. Open Claude Code in the top folder of this repository.
-2. Run `scripts/draw.py GAME` and `scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
-3. Ask Claude Code to start four subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
-4. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
-5. Run `scripts/finish.sh TABLE GAME OUT`.
+2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
+3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
+4. Ask Claude Code to start four subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
+5. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
+6. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
 
 Pilots edit their own file in `league/notebooks/`. That notebook is all they remember from one game to the next. Commit it after each game if you want a history.
 
@@ -28,11 +29,11 @@ The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the word
 
 ## Two games at once
 
-Table 2 works the same way: `scripts/start.sh 2 GAME`. Its tokens end in `-2`. Two tables need about 8 GB of memory for Java alone.
+Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`. Its tokens end in `-2`. Two tables need about 8 GB of memory for Java alone.
 
 ## Handing a deck to another model
 
-`scripts/brief.py DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and your primer, if you added one. Give the new pilot that file together with the normal prompt.
+`docker compose exec table scripts/brief.py DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and your primer, if you added one. Give the new pilot that file together with the normal prompt.
 
 ## Other models
 
