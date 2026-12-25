@@ -26,6 +26,12 @@ final class Decision {
   /** The card whose mana ability the player named last, while it may still ask something. */
   private Card tapped;
 
+  /** While a player may pick new targets for a copy: the targets it has. Otherwise empty. */
+  volatile String copyTargets = "";
+
+  /** The prompt in which the player has already picked something. */
+  private Input picked;
+
   Decision(Seat s) {
     seat = s;
   }
@@ -319,10 +325,22 @@ final class Decision {
     return seat.gui.getSelection().chosen().stream().anyMatch(o -> code(o).equals(t));
   }
 
+  /** Whether ok keeps the targets of a copy, because the player has not picked any others. */
+  private boolean keepsTargets(Input in) {
+    return !copyTargets.isEmpty()
+        && in != picked
+        && seat.gui.caE
+        && (in instanceof InputSelectTargets || in instanceof InputSelectStackItems);
+  }
+
   private void selection(StringBuilder s, Input in, boolean again) {
     Selection sel = seat.gui.getSelection();
     for (Choice x : choices(in))
       s.append("  ").append(x.code).append(" ").append(x.text).append("\n");
+    if (keepsTargets(in)) {
+      s.append("  ok = keep the target this copy has now: ").append(copyTargets).append("\n");
+      return;
+    }
     if (!sel.chosen().isEmpty())
       s.append("  chosen so far")
           .append(
@@ -425,6 +443,7 @@ final class Decision {
     if (in instanceof InputPassPriority pp) return answerPriority(pp, acts, t);
     if (in instanceof InputConfirm && offers(seat.gui.okL, t)) t = "ok";
     if (in instanceof InputConfirm && offers(seat.gui.caL, t)) t = "cancel";
+    if (keepsTargets(in) && t.matches("ok|yes|auto|none")) t = "cancel";
     if (t.equals("ok") || t.equals("yes") || t.equals("auto")) {
       if (!seat.gui.okE) return "'ok' is not available now.";
       if (seat.seqLen > 1 && declines(in))
@@ -585,6 +604,7 @@ final class Decision {
       if (!t.matches("p\\d|[s#]\\d+")) return "'" + t + "' is not a valid answer here.";
       if (choices(in).stream().noneMatch(x -> x.code.equals(t)) && !chosen(t) && !inCombat(in, t))
         return t + " is not one of the choices.";
+      picked = in;
       if (t.startsWith("p")) {
         Player p = MtgTable.game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1)));
         seat.onEdt(() -> in.selectPlayer(p, null));
