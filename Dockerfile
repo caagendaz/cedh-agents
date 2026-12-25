@@ -9,6 +9,10 @@ RUN git init -q && git fetch -q --depth 1 https://github.com/Card-Forge/forge "$
  && mvn -q -B -pl forge-gui-desktop -am package -DskipTests -Dcheckstyle.skip \
  && rm -rf ~/.m2
 
+# For the pilots' tools, table/mcp_server.py.
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir --break-system-packages mcp==2.4.1
+
 WORKDIR /repo
 COPY table table
 RUN mkdir -p build/classes && javac -nowarn -cp "$(ls forge/forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d build/classes table/*.java

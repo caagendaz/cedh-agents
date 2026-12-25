@@ -90,7 +90,7 @@ if st == "draw":
         print(r2 if case == "agree" else "")
         check("no leak", "Swords" not in r0 + r2 + r3)
         x = t.call(0, "act", "pass")
-        check("act blocked during talk", "act was not used" in x, x)
+        check("act blocked during talk", "conversation is open" in x, x)
     if case == "agree":
         A = bg(say, 0, "agree", "fine")
         C = bg(say, 2, "agree")

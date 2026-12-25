@@ -12,13 +12,17 @@ from collections import Counter
 MTG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../table/mtg")
 CAN_TAKE_BACK = re.compile("say takeback|add takeback")
 rejects = []
+codes = {}
 
 
 def call(token, *args):
-    """Runs mtg as its own shell command, so that no answer counts as chained."""
-    return subprocess.run(
-        [MTG, token, *args], capture_output=True, text=True, start_new_session=True
-    ).stdout
+    """Runs mtg. act and say quote the answer code of the last prompt."""
+    if args[0] in ("act", "say"):
+        args = (args[0], codes.get(token, "0000"), *args[1:])
+    r = subprocess.run([MTG, token, *args], capture_output=True, text=True).stdout
+    if m := re.search(r"^Answer code: (\d+)$", r, re.M):
+        codes[token] = m[1]
+    return r
 
 
 def talk(prompt):

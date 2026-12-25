@@ -2,7 +2,6 @@ import forge.card.*;
 import forge.card.mana.*;
 import forge.game.*;
 import forge.game.card.*;
-import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.zone.*;
@@ -95,7 +94,7 @@ final class Decision {
       s.append("  ")
           .append(fight)
           .append(
-              " You can talk to the table before you answer: mtg TOKEN say"
+              " You can talk to the table before you answer: say"
                   + " \"TEXT\", also with show= or draw (")
           .append(Talk.formatTime(Talk.left()))
           .append(" of talk left for this interaction).\n");
@@ -415,16 +414,6 @@ final class Decision {
     if (top == null && seat.seqLen > 1 && t.equals("pass"))
       return "Your sequence's pass was not used: the stack is already empty, so passing would"
           + " have moved to the next step. Send pass alone if you want that.";
-    if (top == null
-        && (t.equals("pass") || t.equals("ok"))
-        && seat.unseenResolve()
-        && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me
-        && (MtgTable.game.getPhaseHandler().getPhase() == PhaseType.MAIN1
-            || MtgTable.game.getPhaseHandler().getPhase() == PhaseType.MAIN2))
-      return "Not passed: your last spell or ability had already left the stack when this pass"
-          + " arrived, and you sent the pass before you could see that. It would have"
-          + " ended this phase. If you do want to leave the phase, send pass again in a"
-          + " new command.";
     switch (t) {
       case "pass":
       case "ok":

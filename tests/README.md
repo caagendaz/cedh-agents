@@ -15,10 +15,11 @@ docker compose run --rm --build test python3 tests/talk.py agree 8203          #
 docker compose run --rm --build test python3 tests/blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
 docker compose run --rm --build test python3 tests/choices.py 8205             # "ok" and "no" never pick a card you did not name
 docker compose run --rm --build test python3 tests/combat.py 8206              # damage to several blockers, deathtouch, trample
-docker compose run --rm --build test python3 tests/client.py 8207              # one open shell, text with @, an engine crash
+docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, text with @, an engine crash
 docker compose run --rm --build test python3 tests/dialogs.py 8208             # questions show and allow what Forge's own window does
 docker compose run --rm --build test python3 tests/passing.py 8209             # who is asked for priority: hold, resolve, yield, ignore, nextturn, upkeep
 docker compose run --rm --build test python3 tests/fight.py 8210               # everyone is asked once when one player answers another
+docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server
 ```
 
 `mk.py` and `mk2.py` write the starting positions (`*.state`).

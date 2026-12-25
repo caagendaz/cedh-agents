@@ -55,16 +55,20 @@ class T:
             s.close()
             sys.exit("The table did not open:\n" + log[-3000:])
         s.log = []
-        s.last = {}
+        s.codes = {}
 
-    def call(s, i, cmd, *a):
-        return subprocess.run(
+    def call(s, i, cmd, *a, code=None):  # act and say quote the code of the last prompt
+        if cmd in ("act", "say"):
+            a = (code or s.codes.get(i, "0000"), *a)
+        r = subprocess.run(
             [ROOT + "/table/mtg", f"a{i}", cmd, *a],
             capture_output=True,
             text=True,
-            start_new_session=True,
             env={**os.environ, "MTG_PORT": str(s.port)},
         ).stdout
+        if m := re.search(r"^Answer code: (\d+)$", r, re.M):
+            s.codes[i] = m[1]
+        return r
 
     def wait(s, i):
         r = s.call(i, "wait")

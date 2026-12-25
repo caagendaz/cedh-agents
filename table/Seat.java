@@ -1,6 +1,5 @@
 import forge.game.*;
 import forge.game.player.*;
-import forge.game.spellability.*;
 import forge.gamemodes.match.input.*;
 import forge.gui.*;
 import forge.player.*;
@@ -29,6 +28,16 @@ final class Seat {
   private final Object mon = new Object();
 
   private String published, talkMsg;
+
+  /**
+   * An answer must quote the code of the prompt it is meant for, so that no answer reaches a prompt
+   * its sender has not read. Null until the open prompt is delivered. Guarded by mon.
+   */
+  private String code;
+
+  /** The table talk delivered with the open prompt, for when that is asked for again. */
+  private String told = "";
+
   private final List<String> heard = new ArrayList<>();
 
   /**
@@ -231,6 +240,7 @@ final class Seat {
     Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
     synchronized (mon) {
       published = txt;
+      newPrompt();
       long since = System.currentTimeMillis();
       mon.notifyAll();
       while (queue.isEmpty() && GameEnd.over == null) {
@@ -244,6 +254,7 @@ final class Seat {
         }
       }
       published = null;
+      newPrompt();
       markSequence();
       seqLen = queue.size();
     }
@@ -280,6 +291,7 @@ final class Seat {
   void cancelDecision() {
     synchronized (mon) {
       published = null;
+      newPrompt();
       queue.clear();
       queue.add(UNDO);
       mon.notifyAll();
@@ -313,6 +325,7 @@ final class Seat {
   void askToTalk(String news, String question) {
     synchronized (mon) {
       talkMsg = news + talkHeard() + question;
+      newPrompt();
       Transcript.log("P" + idx + " ASKED TO TALK (" + deckName + ")\n" + talkMsg.indent(4));
       mon.notifyAll();
     }
@@ -321,7 +334,31 @@ final class Seat {
   void clearTalk() {
     synchronized (mon) {
       talkMsg = null;
+      newPrompt();
       mon.notifyAll();
+    }
+  }
+
+  /** From here on, codes of earlier prompts are refused. Call with mon held. */
+  private void newPrompt() {
+    code = null;
+    told = "";
+  }
+
+  /** The open prompt with its answer code, the same each time. Call with mon held. */
+  private String deliver(String prompt) {
+    if (code == null) code = "" + ThreadLocalRandom.current().nextInt(1000, 10000);
+    told += talkHeard();
+    return told + prompt + "Answer code: " + code + "\n";
+  }
+
+  /** Null if this is the code of the open prompt, otherwise what to tell the sender. */
+  String refuse(String c) {
+    synchronized (mon) {
+      return c.equals(code)
+          ? null
+          : "!! Not used: that is not the answer code of your latest prompt. Run wait to read the"
+              + " prompt, then answer it with the code at its end.\n";
     }
   }
 
@@ -331,8 +368,8 @@ final class Seat {
     synchronized (mon) {
       while (GameEnd.over == null) {
         if (Talk.current != null) {
-          if (talkMsg != null) return talkMsg;
-        } else if (published != null) return talkHeard() + published;
+          if (talkMsg != null) return deliver(talkMsg);
+        } else if (published != null) return deliver(published);
         long w = end - System.currentTimeMillis();
         if (w <= 0)
           return "STILL WAITING for other players"
@@ -354,92 +391,51 @@ final class Seat {
     return r;
   }
 
-  /**
-   * Notes which shell command an answer comes from. Commands chained in one shell run before the
-   * player has read any of their output. A shell that stays open sends the same name every time, so
-   * a command only counts as chained if it comes right after the last reply.
-   */
-  private String shell = null, sayShell;
-
-  private static final long CHAIN_MS = 1000;
-  private volatile long replied;
-
-  private int ownAtShell = 0;
-  private boolean ownWaiting = false;
-
-  void replied() {
-    replied = System.currentTimeMillis();
-  }
-
-  /** Remembers the shell command a say came from; an act from the same one was not thought over. */
-  void sayFrom(String sh) {
-    sayShell = sh;
-  }
-
-  void from(String sh) {
-    boolean chained = System.currentTimeMillis() - replied < CHAIN_MS;
-    if (!chained) sayShell = null;
-    if (sh == null || !sh.equals(shell) || !chained) {
-      shell = sh;
-      ownAtShell = StackWatch.ownCast[idx];
-      ownWaiting = false;
-      try {
-        for (SpellAbilityStackInstance si : MtgTable.game.getStack())
-          if (si.getActivatingPlayer() == me && !si.isTrigger()) ownWaiting = true;
-      } catch (RuntimeException e) {
+  String act(String c, List<String> toks) throws InterruptedException {
+    synchronized (Talk.LOCK) { // no conversation can open in between
+      synchronized (mon) {
+        if (GameEnd.over != null) return "GAME OVER\n" + GameEnd.over + "\n";
+        String bad = refuse(c);
+        if (bad != null) return bad;
+        bad = use(toks);
+        if (bad != null) return "!! Not used: " + bad + " The same answer code still works.\n";
       }
-    }
-  }
-
-  /**
-   * True if a spell or ability of this player went on the stack during the current chained command,
-   * so its outcome has not been read yet.
-   */
-  boolean unseenResolve() {
-    return shell != null && (ownWaiting || StackWatch.ownCast[idx] > ownAtShell);
-  }
-
-  String act(List<String> toks) throws InterruptedException {
-    if (GameEnd.over == null && Talk.current != null)
-      return "!! A table conversation is open, so the game is paused and your act was not used."
-          + " Answer with: mtg TOKEN say ...\n"
-          + await(540_000);
-    if (GameEnd.over == null && sayShell != null && sayShell.equals(shell))
-      return "!! Not used: this act came from the same command as your say, before you could read"
-          + " the replies. Send it again in a new command.\n"
-          + await(540_000);
-    synchronized (mon) {
-      if (GameEnd.over != null) return "GAME OVER\n" + GameEnd.over + "\n";
-      if (published == null) return "It is not your decision right now. Run wait.\n";
-      List<String> q;
-      if (Loop.current != null
-          && Loop.current.owner == this
-          && !toks.isEmpty()
-          && toks.get(0).equals("loop"))
-        return "!! Your loop is still running and waits for an answer to this question. Answer"
-            + " it, or send endloop first.\n";
-      if (Loop.current != null && !toks.isEmpty() && toks.get(0).equals("loop"))
-        return "!! P"
-            + Loop.current.owner.idx
-            + "'s loop is not finished, so you cannot start one now. Play your spell or ability"
-            + " by hand. The table is still waiting for your answer.\n";
-      if (!toks.isEmpty() && toks.get(0).equals("loop")) {
-        Loop l = new Loop(this);
-        String bad =
-            gui.cur() != null
-                ? "Start a loop when you have priority, not in the middle of a choice."
-                : l.parse(toks.subList(1, toks.size()));
-        if (bad != null) return "!! " + bad + " The table is still waiting for your answer.\n";
-        q = l.first();
-        Loop.current = l;
-      } else q = Decision.expand(toks);
-      if (q.isEmpty()) return "Give at least one answer.\n";
-      Transcript.log("P" + idx + " ANSWERED " + String.join(" ", toks));
-      published = null;
-      queue.addAll(q);
-      mon.notifyAll();
     }
     Thread.sleep(20);
     return await(540_000);
+  }
+
+  /** Puts the answers in the queue. Returns what is wrong with them, or null. */
+  private String use(List<String> toks) {
+    if (Talk.current != null)
+      return "a table conversation is open, so the game is paused. Answer it with say, or run wait"
+          + " to hear it.";
+    if (toks.isEmpty()) return "give at least one answer.";
+    List<String> q;
+    if (toks.get(0).equals("loop")) {
+      Loop running = Loop.current;
+      if (running != null && running.owner == this)
+        return "your loop is still running and waits for an answer to this question. Answer it, or"
+            + " send endloop first.";
+      if (running != null)
+        return "P"
+            + running.owner.idx
+            + "'s loop is not finished, so you cannot start one now. Play your spell or ability by"
+            + " hand.";
+      if (gui.cur() != null)
+        return "start a loop when you have priority, not in the middle of a choice.";
+      Loop l = new Loop(this);
+      String bad = l.parse(toks.subList(1, toks.size()));
+      if (bad != null) return bad;
+      q = l.first();
+      Loop.current = l;
+    } else q = Decision.expand(toks);
+    if (q.isEmpty()) return "give at least one answer.";
+    Transcript.log("P" + idx + " ANSWERED " + String.join(" ", toks));
+    published = null;
+    newPrompt();
+    queue.addAll(q);
+    mon.notifyAll();
+    return null;
   }
 }

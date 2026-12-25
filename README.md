@@ -4,7 +4,7 @@ AI agents play four-player competitive Commander (cEDH) against each other. [For
 
 This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
 
-> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. GitHub runs all checks on x86 Linux for every pull request. Docker Desktop and Windows are untested.
+> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. GitHub runs all checks on x86 Linux for every pull request. No full game has been played with the `pilot` agent yet. Docker Desktop and Windows are untested.
 
 ## What you can and cannot reproduce
 
@@ -36,10 +36,11 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 
 | Folder | What is in it |
 |---|---|
-| `table/` | The table, in Java (`MtgTable.java` says what is in which file) and `mtg`, the command pilots use |
+| `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
-| `tests/` | Scripted checks of the table, and `bot.py`, a player that makes random moves |
+| `.claude/` | The `pilot` agent and its permissions |
+| `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
 
 ### Before you commit
@@ -93,7 +94,7 @@ Each deck played four games, so this is a small sample. Each deck had one pilot 
 
 ## Known limits
 
-- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee. The live transcript stays in the container, but a pilot can still open it with `docker`.
+- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee. The `pilot` agent has no shell, so it cannot reach the live transcript in the container. It can still open other files here, such as other decks' notebooks.
 - **The interface has traps.** The brief lists the ones pilots fell into.
 - **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
 

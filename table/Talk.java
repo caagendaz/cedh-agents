@@ -93,9 +93,11 @@ final class Talk {
         .collect(Collectors.joining(", "));
   }
 
-  static String say(Seat s, List<String> toks) throws InterruptedException {
+  static String say(Seat s, String code, List<String> toks) throws InterruptedException {
     String bad;
     synchronized (LOCK) {
+      bad = GameEnd.over != null ? null : s.refuse(code);
+      if (bad != null) return bad;
       bad = GameEnd.over != null ? null : reply(s, toks);
     }
     return (bad == null ? "" : "!! " + bad + "\n") + s.await(540_000);
@@ -119,7 +121,8 @@ final class Talk {
               + n
               + " in your hand to show. You may only claim to have it, in words.";
         show.add(f);
-      } else if (l.startsWith("pact="))
+      } else if (l.startsWith("text=")) words.add(t.substring(5)); // never a command
+      else if (l.startsWith("pact="))
         return "Nothing was said: there are no binding pacts under the tournament rules, because"
             + " a draw needs a yes from every player. You can still promise something in"
             + " words.";
@@ -149,7 +152,7 @@ final class Talk {
     boolean quiet = kind.equals("nothing") || kind.equals("leave"),
         vote = kind.equals("agree") || kind.equals("refuse");
     if (show.isEmpty() && kind.isEmpty() && text.isEmpty())
-      return "Say what? For example: mtg TOKEN say \"TEXT\", or say nothing.";
+      return "Say what? For example: say \"TEXT\", or say nothing.";
     if (t == null) {
       if (!s.deciding())
         return "Nothing was said: you can speak when you have a decision, or when another player"

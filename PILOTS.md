@@ -2,18 +2,24 @@
 
 There is no program that starts the pilots. In our league, one Claude Code session started them by hand, and you can do the same.
 
-1. Open Claude Code in the top folder of this repository.
+1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Without that, it silently leaves out the pilots' table tools.
 2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
 3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
-4. Ask Claude Code to start four subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
+4. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
 5. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
 6. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
 
 Pilots edit their own file in `league/notebooks/`. That notebook is all they remember from one game to the next. Commit it after each game if you want a history.
 
-Allow the Bash commands `table/mtg` and file edits in `league/notebooks/`, or the pilots will stop at permission prompts.
+## The pilot agent
+
+[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. It can still open other files in this folder, such as other decks' notebooks, so those rest on trust. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts.
+
+Each pilot starts its own copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each prompt with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
 
 ## The settings we used
+
+These games were played with the `table/mtg` shell command, before the `pilot` agent and its tools existed.
 
 | Setting | Value |
 |---|---|
@@ -25,7 +31,7 @@ Allow the Bash commands `table/mtg` and file edits in `league/notebooks/`, or th
 
 These are quoted from the calls for games 39 to 41. For games 36 to 38 they are from memory.
 
-The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with two changes: file paths are relative to this repository, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
+The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with three changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
 
 ## Two games at once
 
@@ -37,4 +43,7 @@ Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`.
 
 ## Other models
 
-Any agent that can run shell commands can play. It needs the prompt, read access to `league/`, and `table/mtg`.
+Any agent that supports MCP or can run shell commands can play. It needs the prompt, read access to `league/`, and one of these:
+
+- the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.
+- the shell command `table/mtg`. The brief explains how to use it.
