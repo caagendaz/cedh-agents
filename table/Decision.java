@@ -101,15 +101,12 @@ final class Decision {
   private void priority(StringBuilder s, List<LegalActions.Act> acts) {
     s.append("You have priority.\n");
     seat.passing.sawTriggers();
-    String fight = Talk.left() > 0 ? seat.passing.fight() : null;
-    if (fight != null)
-      s.append("  ")
-          .append(fight)
+    if (seat.passing.askedAgain)
+      s.append("  The table has talked while ")
+          .append(MtgTable.game.getStack().peek().getSourceCard().getName())
           .append(
-              " You can talk to the table before you answer: say"
-                  + " \"TEXT\", also with show= or draw (")
-          .append(Talk.formatTime(Talk.left()))
-          .append(" of talk left for this interaction).\n");
+              " was on top of the stack, so you can still act on it although you passed before."
+                  + " This happens once.\n");
     if (Talk.left() > 0 && Takeback.whyNot(seat) == null) {
       Takeback t = Takeback.last;
       s.append("  ")
@@ -545,7 +542,7 @@ final class Decision {
         seat.onEdt(() -> pp.selectAbility(sa));
         return null;
     }
-    seat.onEdt(pp::passPriority);
+    seat.pass(pp);
     return null;
   }
 

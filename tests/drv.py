@@ -15,8 +15,9 @@ JAR = glob.glob(FORGE + "/forge-gui-desktop/target/*-jar-with-dependencies.jar")
 
 
 class T:
-    def __init__(s, port, state, cls=CP, opts=()):
+    def __init__(s, port, state, cls=CP, opts=(), quiet=False):
         s.port = port
+        s.quiet = quiet  # every seat says nothing in table talk
         s.out = f"/tmp/cedh-tests/t{port}"
         subprocess.run(["rm", "-rf", s.out])
         s.toks = ["a0", "a1", "a2", "a3"]
@@ -71,6 +72,8 @@ class T:
         ).stdout
         if m := re.search(r"^Answer code: (\d+)$", r, re.MULTILINE):
             s.codes[i] = m[1]
+        if s.quiet and "--- TABLE TALK ---" in r:
+            return s.call(i, "say", "nothing")
         return r
 
     def wait(s, i):
