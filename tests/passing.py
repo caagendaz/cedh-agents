@@ -124,7 +124,7 @@ def seat(i, rule):
         if "--- TABLE TALK ---" in r:
             Prompt(i, r)
             r = t.call(i, "say", talk(i, r))
-        elif "STILL WAITING" in r or "not your decision" in r:
+        elif "Answer code:" not in r:
             r = t.wait(i)
         else:
             p = Prompt(i, r)

@@ -35,7 +35,7 @@ import java.util.concurrent.*;
 public class MtgTable {
   static final Map<String, Seat> SEATS = new LinkedHashMap<>(); // token -> seat
   static volatile Game game;
-  static long seatTimeoutMs = 25 * 60_000L;
+  static long seatTimeoutMs = Long.getLong("seatTimeoutMs", 25 * 60_000L);
   static int maxTurns = 1000;
 
   /** A player's number at the table, 0 to 3. */
@@ -84,8 +84,6 @@ public class MtgTable {
     Transcript.out = Path.of(a[1]);
     Files.createDirectories(Transcript.out);
     Path dd = Path.of(a[2]);
-    if (System.getProperty("seatTimeoutMin") != null)
-      seatTimeoutMs = Long.getLong("seatTimeoutMin") * 60_000L;
     if (System.getProperty("maxTurns") != null) maxTurns = Integer.getInteger("maxTurns");
     GuiBase.setInterface(new GuiDesktop());
     FModel.initialize(
@@ -188,10 +186,16 @@ public class MtgTable {
     System.exit(0);
   }
 
+  private static List<String> lines(String body) {
+    return Arrays.stream(body.split("\n")).map(String::trim).filter(t -> !t.isEmpty()).toList();
+  }
+
+  /** Answers /TOKEN/wait, note, table or card, and /TOKEN/act/CODE or say/CODE. */
   static void http(HttpExchange x) throws IOException {
     String resp;
     String[] p = x.getRequestURI().getPath().split("/", -1);
     String cmd = p.length > 2 ? p[2] : "";
+    String code = p.length > 3 ? p[3] : "";
     Seat s = SEATS.get(p[1]);
     try {
       String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
@@ -203,23 +207,8 @@ public class MtgTable {
         resp =
             switch (cmd) {
               case "wait" -> s.await(540_000);
-              case "act" -> {
-                s.from(x.getRequestHeaders().getFirst("X-Shell"));
-                yield s.act(
-                    Arrays.stream(body.split("\n"))
-                        .map(String::trim)
-                        .filter(t -> !t.isEmpty())
-                        .toList());
-              }
-              case "say" -> {
-                s.sayFrom(x.getRequestHeaders().getFirst("X-Shell"));
-                yield Talk.say(
-                    s,
-                    Arrays.stream(body.split("\n"))
-                        .map(String::trim)
-                        .filter(t -> !t.isEmpty())
-                        .toList());
-              }
+              case "act" -> s.act(code, lines(body));
+              case "say" -> Talk.say(s, code, lines(body));
               case "note" -> {
                 Transcript.log("P" + s.idx + " REASON: " + CardText.clean(body));
                 yield "Noted (private).\n";
@@ -250,7 +239,6 @@ public class MtgTable {
       t.printStackTrace();
       resp = "Server error: " + t + "\n";
     }
-    if (s != null && cmd.matches("wait|act|say")) s.replied();
     byte[] b = resp.getBytes(StandardCharsets.UTF_8);
     x.sendResponseHeaders(200, b.length);
     x.getResponseBody().write(b);

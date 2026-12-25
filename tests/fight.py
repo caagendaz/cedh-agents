@@ -73,7 +73,7 @@ def answer(i, r):
 def seat(i):
     r = t.wait(i)
     while r and "GAME OVER" not in r and len(seen[i]) < 100:
-        if "STILL WAITING" in r or "not your decision" in r:
+        if "Answer code:" not in r:
             r = t.wait(i)
             continue
         seen[i].append(r)

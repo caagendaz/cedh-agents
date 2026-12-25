@@ -12,13 +12,17 @@ from collections import Counter
 MTG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../table/mtg")
 CAN_TAKE_BACK = re.compile("say takeback|add takeback")
 rejects = []
+codes = {}
 
 
 def call(token, *args):
-    """Runs mtg as its own shell command, so that no answer counts as chained."""
-    return subprocess.run(
-        [MTG, token, *args], capture_output=True, text=True, start_new_session=True
-    ).stdout
+    """Runs mtg. act and say quote the answer code of the last prompt."""
+    if args[0] in ("act", "say"):
+        args = (args[0], codes.get(token, "0000"), *args[1:])
+    r = subprocess.run([MTG, token, *args], capture_output=True, text=True).stdout
+    if m := re.search(r"^Answer code: (\d+)$", r, re.MULTILINE):
+        codes[token] = m[1]
+    return r
 
 
 def talk(prompt):
@@ -90,10 +94,10 @@ def play(token):
         if silent > 3:
             print(token, "server gone")
             break
-        if "STILL WAITING" in r or "not your decision" in r or silent:
+        rejects.extend(line[:200] for line in r.split("\n") if line.startswith("!!"))
+        if "Answer code:" not in r:
             r = call(token, "wait")
             continue
-        rejects.extend(line[:200] for line in r.split("\n") if line.startswith("!!"))
         chatty = random.random() < (0.3 if CAN_TAKE_BACK.search(r) else 0.03)
         if "--- TABLE TALK ---" in r or chatty:
             r = call(token, "say", *talk(r))
