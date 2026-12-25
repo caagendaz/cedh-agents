@@ -105,7 +105,7 @@ final class Decision {
   }
 
   private void priority(StringBuilder s, List<LegalActions.Act> acts) {
-    s.append("You have priority.\n");
+    s.append("You have priority.\n").append(Deal.reminder(seat));
     seat.passing.sawTriggers();
     if (seat.passing.askedAgain)
       s.append("  The table has talked while ")
@@ -336,6 +336,7 @@ final class Decision {
 
   private void selection(StringBuilder s, Input in, boolean again) {
     Selection sel = seat.gui.getSelection();
+    if (in instanceof InputAttack || in instanceof InputBlock) s.append(Deal.reminder(seat));
     for (Choice x : choices(in))
       s.append("  ").append(x.code).append(" ").append(x.text).append("\n");
     if (keepsTargets(in)) {

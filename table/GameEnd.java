@@ -13,7 +13,7 @@ final class GameEnd {
   static synchronized void end(String result, String text) {
     if (over != null) return;
     summary = result;
-    over = text;
+    over = text + Deal.summary();
   }
 
   /** Ends the game without a result, because it cannot go on. */

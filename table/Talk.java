@@ -37,7 +37,9 @@ final class Talk {
   private static final Map<String, Long> used = new ConcurrentHashMap<>();
 
   static class Offer {
-    Takeback take; /* null for a draw */
+    Takeback take; /* null for a draw or a deal */
+    String terms; /* of a deal, otherwise null */
+    int until; /* the last turn of a deal */
     Seat by;
     boolean heard; /* read out to the table; before that nobody can vote on it */
     Set<Seat> need = new LinkedHashSet<>();
@@ -99,7 +101,7 @@ final class Talk {
     return MtgTable.SEATS.values().stream().filter(s -> s.me != null && s.me.isInGame()).toList();
   }
 
-  private static String who(Collection<Seat> l) {
+  static String who(Collection<Seat> l) {
     return l.stream()
         .sorted(Comparator.comparingInt(s -> s.idx))
         .map(s -> "P" + s.idx)
@@ -119,7 +121,7 @@ final class Talk {
   /** Handles one say command. Returns what is wrong with it, or null. */
   private static String reply(Seat s, List<String> toks) {
     List<Card> show = new ArrayList<>();
-    String kind = "", text;
+    String kind = "", text, partners = "", until = "";
     List<String> words = new ArrayList<>();
     for (String t : toks) {
       String l = t.toLowerCase();
@@ -138,12 +140,15 @@ final class Talk {
       else if (l.startsWith("pact="))
         return "Nothing was said: there are no binding pacts under the tournament rules, because"
             + " a draw needs a yes from every player. You can still promise something in"
-            + " words.";
-      else if (l.matches("draw|takeback|agree|refuse|nothing|leave")) {
+            + " words, or offer a deal, which the table records but does not enforce: say"
+            + " deal=p1 \"TERMS\".";
+      else if (l.startsWith("until=")) until = l.substring(6);
+      else if (l.startsWith("deal=") || l.matches("draw|takeback|agree|refuse|nothing|leave")) {
         if (!kind.isEmpty())
-          return "Nothing was said: use only one of draw, takeback, agree, refuse, nothing and"
-              + " leave.";
-        kind = l;
+          return "Nothing was said: use only one of draw, takeback, deal, agree, refuse, nothing"
+              + " and leave.";
+        if (l.startsWith("deal=")) partners = l.substring(5);
+        kind = l.startsWith("deal=") ? "deal" : l;
       } else words.add(t);
     }
     if (!kind.isEmpty() && words.size() > 1)
@@ -191,7 +196,11 @@ final class Talk {
           + t.offer.what
           + ". You can still talk.";
     Offer o = null;
-    if (kind.equals("draw") || kind.equals("takeback")) {
+    if (!until.isEmpty() && !kind.equals("deal"))
+      return "Nothing was said: until= belongs to a deal, for example: say deal=p1 until="
+          + (Deal.turn() + Deal.USUAL)
+          + " \"TERMS\".";
+    if (kind.equals("draw") || kind.equals("takeback") || kind.equals("deal")) {
       if (t != null && t.offer != null)
         return "Nothing was said: "
             + (t.offer.heard
@@ -212,6 +221,9 @@ final class Talk {
         o.need.add(o.take.caster);
         o.what =
             "P" + s.idx + "'s request that P" + o.take.caster.idx + " take back " + o.take.card;
+      } else if (kind.equals("deal")) {
+        String no = terms(o, partners, until, text);
+        if (no != null) return "Nothing was said: " + no + ".";
       } else {
         o.need.addAll(MtgTable.SEATS.values());
         o.what = "P" + s.idx + "'s proposal of a draw";
@@ -234,7 +246,8 @@ final class Talk {
               + x.getName()
               + " from their hand (the table confirms it is real)."
               + (shownText.add(x.getName()) ? " [" + CardText.text(x) + "]" : ""));
-    if (!text.isEmpty()) out.add("P" + s.idx + " " + s.deckName + ": \"" + text + "\"");
+    if (!text.isEmpty() && (o == null || o.terms == null))
+      out.add("P" + s.idx + " " + s.deckName + ": \"" + text + "\"");
     if (o != null && o.take != null) {
       c.offer = o;
       out.add(
@@ -247,6 +260,20 @@ final class Talk {
               + ". Only P"
               + o.take.caster.idx
               + " decides.");
+    } else if (o != null && o.terms != null) {
+      c.offer = o;
+      out.add(
+          "P"
+              + s.idx
+              + " OFFERS "
+              + who(o.need)
+              + " A DEAL until the end of turn "
+              + o.until
+              + ": \""
+              + o.terms
+              + "\". Only "
+              + who(o.need)
+              + (o.need.size() == 1 ? " decides." : " decide, and all of them have to agree."));
     } else if (o != null) {
       c.offer = o;
       out.add(
@@ -271,7 +298,9 @@ final class Talk {
       out.add("P" + s.idx + " does not take up " + c.offer.what + ".");
       counts = true;
     }
-    if (!text.isEmpty() || !show.isEmpty()) s.passing.spoke();
+    if (!text.isEmpty()
+        || !show.isEmpty()
+        || kind.equals("agree") && c.offer != null && c.offer.terms != null) s.passing.spoke();
     if (kind.equals("leave")) c.gone.add(s);
     else if (!quiet) c.gone.remove(s);
     boolean n = counts;
@@ -283,6 +312,30 @@ final class Talk {
     c.due.remove(s);
     s.clearTalk();
     if (c.due.isEmpty()) c.round();
+    return null;
+  }
+
+  /** Fills in the offer of a deal. Returns what is wrong with it, or null. */
+  private static String terms(Offer o, String partners, String until, String text) {
+    int now = Deal.turn();
+    if (!partners.matches("p[0-3](,p[0-3])*"))
+      return "name the players you offer the deal to, for example deal=p1 or deal=p1,p2";
+    for (String p : partners.split(","))
+      for (Seat s : MtgTable.SEATS.values()) if (p.equals("p" + s.idx)) o.need.add(s);
+    if (o.need.contains(o.by)) return "you cannot offer a deal to yourself";
+    if (o.need.stream().anyMatch(x -> !x.me.isInGame()))
+      return "a player who is out of the game cannot make a deal";
+    if (text.isEmpty()) return "a deal needs its terms in words";
+    if (!until.isEmpty() && !until.matches("\\d{1,4}"))
+      return "until= needs the number of a game turn. This is turn " + now;
+    o.until = until.isEmpty() ? now + Deal.USUAL : Integer.parseInt(until);
+    if (o.until < now || o.until > now + Deal.MOST)
+      return "a deal can last until turn "
+          + (now + Deal.MOST)
+          + " at most, counted in turns of all players. This is turn "
+          + now;
+    o.terms = text;
+    o.what = "P" + o.by.idx + "'s offer of a deal to " + who(o.need);
     return null;
   }
 
@@ -386,24 +439,40 @@ final class Talk {
                                   + " for each card. Talking without an answer leaves the"
                                   + " request open; say nothing counts as no.\n"
                               : "")
-                      : "Open vote: "
-                          + offer.what
-                          + ". Yes so far: "
-                          + who(offer.votes.keySet())
-                          + ".\n"
-                          + (owes
-                              ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your vote (TEXT"
-                                  + " is optional); if everyone agrees the game ends now as a"
-                                  + " draw. Talking without voting leaves your vote open; say"
-                                  + " nothing counts as no.\n"
-                              : ""))
+                      : offer.terms != null
+                          ? "Open offer: "
+                              + offer.what
+                              + " until the end of turn "
+                              + offer.until
+                              + ": \""
+                              + offer.terms
+                              + "\"\n"
+                              + (owes
+                                  ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your answer"
+                                      + " (TEXT is optional). Nothing enforces a deal, so ask what"
+                                      + " you lose if it is broken. For other terms, refuse and"
+                                      + " then make your own offer. Talking without an answer"
+                                      + " leaves the offer open; say nothing counts as no.\n"
+                                  : "")
+                          : "Open vote: "
+                              + offer.what
+                              + ". Yes so far: "
+                              + who(offer.votes.keySet())
+                              + ".\n"
+                              + (owes
+                                  ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your vote (TEXT"
+                                      + " is optional); if everyone agrees the game ends now as a"
+                                      + " draw. Talking without voting leaves your vote open; say"
+                                      + " nothing counts as no.\n"
+                                  : ""))
               + (!s.me.isInGame()
                   ? "  You are out of the game, so you only vote. A draw gives you 1 point as"
                       + " well.\n"
                   : "  say \"TEXT\" = answer the table | add show=\"Card Name\" to show a card"
                       + " from your hand"
                       + (offer == null
-                          ? " | add draw to propose a draw"
+                          ? " | add deal=pN until=TURN to offer PN a deal, with TEXT as its"
+                              + " terms | add draw to propose a draw"
                               + (Takeback.whyNot(s) == null && hasPriority()
                                   ? " | add takeback to ask P"
                                       + Takeback.last.caster.idx
@@ -440,6 +509,12 @@ final class Talk {
     }
     if (!o.votes.keySet().containsAll(o.need)) return false;
     offer = null;
+    if (o.terms != null) {
+      Set<Seat> parties = new LinkedHashSet<>(o.need);
+      parties.add(o.by);
+      Deal.made(parties, o.terms, o.until);
+      return false;
+    }
     if (o.take != null) {
       line(
           null,

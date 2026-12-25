@@ -24,7 +24,8 @@ import java.util.concurrent.*;
  *       {@link SeatDialogs} (Forge's window), {@link BoardView} (what they see), {@link
  *       LegalActions} (what they can do), {@link PassPolicy} (when they are asked) and {@link
  *       Decision} (prompts and answers).
- *   <li>{@link Talk}, {@link Takeback} and {@link Loop}: table talk, takebacks and shortcuts.
+ *   <li>{@link Talk}, {@link Deal}, {@link Takeback} and {@link Loop}: table talk, deals, takebacks
+ *       and shortcuts.
  *   <li>{@link StackWatch}, {@link GameEnd}, {@link Transcript} and {@link CardText}: engine
  *       events, the result, the log files, and cards as text.
  * </ul>
@@ -157,6 +158,7 @@ public class MtgTable {
     while (!done.await(100, TimeUnit.MILLISECONDS)) {
       try {
         Talk.tick();
+        if (GameEnd.over == null && game != null) Deal.expire();
         GameEnd.enforceTimeLimit();
         if (GameEnd.over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
           GameEnd.draw("Draw by turn limit", "The game reached the turn limit.");
