@@ -10,13 +10,16 @@ state = {
     "rhystic": "rhystic",
 }[case]
 t = T(port, state + ".state", cls)
-seen = []
+seen, ignores = [], []
 
 
 def p1(r):
     d = r.split("--- DECISION")[-1]
     if case == "swords" and "proposes a shortcut" in d:
         return ["stop:4"]
+    if case == "swords" and "STACK" in r and not any("stop:4" in x[3] for x in t.log):
+        ignores.append(r)
+        return ["ignore"]
     if (
         case == "swords"
         and "Cast Swords to Plowshares" in d
@@ -83,6 +86,15 @@ if case == "swords":
             for i, _, d, _ in t.log
         ),
     )
+    # P1 ignored every spell of the loop before it ran: they are still asked at their stop, and go on ignoring it
+    for _ in range(30):
+        if any(i == 1 and "active: P1" in d for i, _, d, _ in t.log) or "GAME OVER" in r:
+            break
+        r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
+    check(
+        "stopping the loop does not undo P1's ignore",
+        ignores and any(i == 1 and re.search("You ignore: .*Snap", d) for i, _, d, _ in t.log),
+    )
 if case == "spent":
     G, B = m["Talon Gates of Madara"], m["Oboro Breezecaller"]
     r = t.act(0, f"{C}.m0", f"{G}.m0", f"{B}.0", C, "g", "c", G, "pass", f"{G}.0", "ok", "pass")
@@ -142,6 +154,9 @@ if case == "bad":
     check("bad goal refused", "Unknown goal" in r)
     r = lp("2", "pass")
     check("count too small", "more than 2" in r)
+    for word in ("yield", "ignore", "unignore", "nextturn", "hold", "upkeep:on"):
+        r = lp("10", word, "pass")
+        check(word + " refused in a loop", "cannot be used inside a loop" in r)
     r = t.act(0, "loop")
     check("empty loop refused", "Write loop COUNT" in r)
     r = lp("10", "pass")

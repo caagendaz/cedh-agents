@@ -191,7 +191,8 @@ final class Seat {
         acts = passing.priorityActions();
         if (acts == null) acts = actions.acts();
       }
-    } else if (!queue.isEmpty() && seqMark != StackWatch.othersPut(idx)) {
+    } else if (seqMark != StackWatch.othersPut(idx)
+        && queue.stream().anyMatch(x -> !x.equals("hold"))) {
       err =
           "An opponent acted, so the rest of your sequence was dropped: " + String.join(" ", queue);
       queue.clear();
