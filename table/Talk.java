@@ -1,6 +1,7 @@
 import forge.game.*;
 import forge.game.card.*;
 import forge.game.phase.*;
+import forge.game.player.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.input.*;
 import java.io.*;
@@ -15,6 +16,9 @@ import java.util.stream.*;
  * new is asked once, replies are read out when the round is complete, and it ends when nobody adds
  * anything. All conversations about one interaction (one stack, from first spell to empty) share
  * CAP_MS; outside a stack, each turn has its own CAP_MS.
+ *
+ * <p>When one player answers another, the table itself opens the conversation and asks everyone at
+ * once. The player whose priority it is then waits for the end of it.
  */
 final class Talk {
   /** The conversation that is open now. */
@@ -52,6 +56,15 @@ final class Talk {
   private final Set<Seat> gone = new HashSet<>();
   private final List<Runnable> later = new ArrayList<>();
   private Offer offer;
+
+  /** What happened, if the table opened this conversation because of a fight. */
+  private String fight;
+
+  /** Whether anyone has said something, read out or not. */
+  private boolean said;
+
+  /** The stack item that players who had passed were asked about again. */
+  private static int reopened = -1;
 
   Talk(Seat s) {
     opener = s;
@@ -191,7 +204,7 @@ final class Talk {
       o.votes.put(s, true);
       if (kind.equals("takeback")) {
         String no = Takeback.whyNot(s);
-        if (no == null && !((t == null ? s : t.opener).pubIn instanceof InputPassPriority))
+        if (no == null && !(t == null ? s.pubIn instanceof InputPassPriority : t.hasPriority()))
           no = "a spell can be taken back only while the player who has to decide has priority";
         if (no != null) return "Nothing was said: " + no + ".";
         o.take = Takeback.last;
@@ -262,6 +275,7 @@ final class Talk {
     if (kind.equals("leave")) c.gone.add(s);
     else if (!quiet) c.gone.remove(s);
     boolean n = counts;
+    c.said |= n;
     c.later.add(() -> {
       for (String x : out) line(s, x);
       if (n) c.spoke.add(s);
@@ -277,8 +291,7 @@ final class Talk {
    * the conversation. Call with LOCK held.
    */
   private void round() {
-    later.forEach(Runnable::run);
-    later.clear();
+    readOut();
     if (settle()) return;
     if (offer != null) offer.heard = true;
     for (Seat s : MtgTable.SEATS.values()) {
@@ -294,6 +307,49 @@ final class Talk {
       close("nobody has more to say");
       return;
     }
+    ask("");
+  }
+
+  /** Reads out what was said in this round. A fight nobody talks about leaves no trace. */
+  private void readOut() {
+    if (fight != null && spoke.isEmpty() && said)
+      line(null, fight + " This opens a conversation (" + where() + ").");
+    later.forEach(Runnable::run);
+    later.clear();
+  }
+
+  /** Whether the player who has to decide has priority. */
+  private boolean hasPriority() {
+    return fight != null || opener.pubIn instanceof InputPassPriority;
+  }
+
+  /**
+   * Opens a conversation if there is a fight on the stack that somebody has not been asked about.
+   * The answering player has priority first and may still hold it, so the next one opens it.
+   * Returns null if there is nothing to talk about.
+   */
+  static Talk fight(Seat s) {
+    synchronized (LOCK) {
+      if (current != null || GameEnd.over != null) return null;
+      PassPolicy.Fight f = PassPolicy.fight();
+      if (f == null || f.by() == s.idx || left() <= 0) return null;
+      List<Seat> l = alive().stream().filter(x -> x.passing.unasked(f)).toList();
+      if (l.isEmpty()) return null;
+      Talk t = new Talk(s);
+      t.fight = f.text();
+      current = t;
+      for (Seat x : l) {
+        x.passing.asked();
+        if (Takeback.last != null) Takeback.last.prompted.add(x.idx);
+        t.due.put(x, System.currentTimeMillis() + REPLY_MS);
+      }
+      t.ask(f.text() + " Everyone is asked now, before anyone passes.\n");
+      return t;
+    }
+  }
+
+  /** Asks everyone who is due. */
+  private void ask(String why) {
     for (Seat s : due.keySet()) {
       seen.put(s, spoke.size());
       boolean owes = owes(s);
@@ -313,6 +369,7 @@ final class Talk {
               + (s.me.isInGame()
                   ? ", or you count as saying nothing\n"
                   : ", or you count as agreeing\n")
+              + why
               + (offer == null
                   ? ""
                   : offer.take != null
@@ -347,8 +404,7 @@ final class Talk {
                       + " from your hand"
                       + (offer == null
                           ? " | add draw to propose a draw"
-                              + (Takeback.whyNot(s) == null
-                                      && opener.pubIn instanceof InputPassPriority
+                              + (Takeback.whyNot(s) == null && hasPriority()
                                   ? " | add takeback to ask P"
                                       + Takeback.last.caster.idx
                                       + " to take back "
@@ -416,11 +472,39 @@ final class Talk {
       offer = null;
     }
     used.merge(key, System.currentTimeMillis() - opened, Long::sum);
-    line(null, "The conversation ends (" + why + "). P" + opener.idx + " now has to decide.");
+    if (!spoke.isEmpty())
+      line(
+          null,
+          "The conversation ends ("
+              + why
+              + "). "
+              + (fight != null ? "The game goes on." : "P" + opener.idx + " now has to decide."));
     boolean timeUp = left() <= 0;
     if (timeUp || Takeback.whyNot(opener) != null) opener.dropTakebackHint();
-    if (timeUp) opener.dropTalkHints();
+    if (timeUp) opener.dropTalkHint();
+    if (fight == null && !spoke.isEmpty()) reopen();
     wake();
+  }
+
+  /**
+   * After talk about something on the stack, players who had already passed on it can act on it
+   * once more. The engine then goes round the table again, starting with the player who decides
+   * now.
+   */
+  private void reopen() {
+    int top = PassPolicy.top();
+    PhaseHandler ph = MtgTable.game.getPhaseHandler();
+    if (top < 0
+        || top == reopened
+        || Loop.current != null
+        || !hasPriority()
+        || ph.getPriorityPlayer() != opener.me) return;
+    Player caster = MtgTable.game.getStack().peek().getActivatingPlayer();
+    List<Seat> l = alive().stream().filter(s -> s != opener && s.passing.hasPassedOn(top)).toList();
+    if (l.stream().allMatch(s -> s.me == caster)) return;
+    reopened = top;
+    ph.setPriority(opener.me);
+    for (Seat s : l) s.passing.askAgain();
   }
 
   private void wake() {
@@ -440,8 +524,7 @@ final class Talk {
       }
       long now = System.currentTimeMillis();
       if (now >= t.deadline) {
-        t.later.forEach(Runnable::run);
-        t.later.clear();
+        t.readOut();
         if (!t.settle()) t.close("the " + formatTime(CAP_MS) + " for this interaction are up");
         return;
       }

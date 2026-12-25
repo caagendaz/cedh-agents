@@ -45,6 +45,15 @@ final class PassPolicy {
   /** Whether the next priority must be shown whatever it offers. */
   private boolean mustAsk;
 
+  /** The top of the stack when this player last passed, or -1 if the stack was empty. */
+  private int passedOn = -1;
+
+  /** The stack item this player may act on again, because the table has talked about it. */
+  private int again = -1;
+
+  /** Whether the open prompt is there because of that. */
+  boolean askedAgain;
+
   PassPolicy(Seat s) {
     seat = s;
   }
@@ -104,6 +113,35 @@ final class PassPolicy {
     if (t != null) t.forgetMode(seat);
   }
 
+  /** The item on top of the stack, or -1. */
+  static int top() {
+    SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
+    return si == null ? -1 : si.getId();
+  }
+
+  /** Remembers what this player passes on. */
+  void passes() {
+    passedOn = top();
+  }
+
+  boolean hasPassedOn(int item) {
+    return passedOn == item;
+  }
+
+  /** Asks this player about the item on top of the stack again, even after resolve or yield. */
+  void askAgain() {
+    again = top();
+  }
+
+  /** Whether this player still has to be asked about this fight. Each stack asks them once. */
+  boolean unasked(Fight f) {
+    return f.by != seat.idx && fightAsked != StackWatch.stackNo;
+  }
+
+  void asked() {
+    fightAsked = StackWatch.stackNo;
+  }
+
   /** Lets the next fight count as new, because a spell was taken back. */
   void forgetFight() {
     fightAsked = -1;
@@ -125,6 +163,8 @@ final class PassPolicy {
     int turn = ph.getTurn();
     boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
     boolean justPlayed = justPlayed();
+    askedAgain = !empty && again == top();
+    again = -1;
     if (mustAsk || "hold".equals(seat.queue.peek())) {
       mustAsk = false;
       mode = NONE;
@@ -144,7 +184,7 @@ final class PassPolicy {
         || mode.kind == Kind.NEXT_TURN && mine && mode.turn != turn) mode = NONE;
     if (mode.kind == Kind.NEXT_TURN) return null;
     if (mode.kind == Kind.YIELD && empty) return null;
-    if (mode.kind != Kind.NONE && !stirred()) return null;
+    if (mode.kind != Kind.NONE && !askedAgain && !stirred()) return null;
     if (!empty && ignored.contains(key(MtgTable.game.getStack().peek())) && !Loop.stopping(seat))
       return null;
     if (empty) {
@@ -177,10 +217,6 @@ final class PassPolicy {
                 !x.mana()
                     && x.no() == null
                     && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols)));
-    if (fightAsked != StackWatch.stackNo && Talk.left() > 0 && fight() != null) {
-      fightAsked = StackWatch.stackNo;
-      any = true;
-    }
     Takeback tk = Takeback.last;
     if (tk != null
         && tk.hits(seat)
@@ -236,32 +272,36 @@ final class PassPolicy {
     return false;
   }
 
+  /** One player has answered another. by: the seat that did. text: what happened. */
+  record Fight(int by, String text) {}
+
   /**
-   * Says so if an opponent has just answered another player, who may be this one: with a spell on
-   * top of the other's spell, or with anything that targets something of theirs on the stack.
-   * Everyone is then asked once, even with nothing to cast, so that they can talk or bluff. The
-   * whole table can see a fight, so asking gives no hand away.
+   * The fight on the stack, or null: a player has just answered another one, with a spell on top of
+   * the other's spell, or with anything that targets something of theirs on the stack. The table
+   * then talks before anyone passes, see {@link Talk#fight}. Everyone can see a fight, so asking
+   * those with nothing to cast gives no hand away.
    */
-  String fight() {
+  static Fight fight() {
     try {
       List<SpellAbilityStackInstance> l = new ArrayList<>();
       for (SpellAbilityStackInstance si : MtgTable.game.getStack()) l.add(si);
       while (!l.isEmpty() && l.get(0).isTrigger()) l.remove(0);
       if (l.isEmpty()) return null;
       SpellAbilityStackInstance top = l.get(0);
-      if (top.getActivatingPlayer() == seat.me) return null;
       for (SpellAbilityStackInstance si : l.subList(1, l.size()))
         if (si.getActivatingPlayer() != top.getActivatingPlayer()
             && (top.isSpell() && si.isSpell() || aims(top, si)))
-          return "P"
-              + MtgTable.seatOf(top.getActivatingPlayer())
-              + (aims(top, si) ? " has answered P" : " has responded to P")
-              + MtgTable.seatOf(si.getActivatingPlayer())
-              + "'s "
-              + si.getSourceCard().getName()
-              + " with "
-              + top.getSourceCard().getName()
-              + ".";
+          return new Fight(
+              MtgTable.seatOf(top.getActivatingPlayer()),
+              "P"
+                  + MtgTable.seatOf(top.getActivatingPlayer())
+                  + (aims(top, si) ? " has answered P" : " has responded to P")
+                  + MtgTable.seatOf(si.getActivatingPlayer())
+                  + "'s "
+                  + si.getSourceCard().getName()
+                  + " with "
+                  + top.getSourceCard().getName()
+                  + ".");
     } catch (RuntimeException e) {
       Transcript.checkFailed("who has answered whom", e);
     }

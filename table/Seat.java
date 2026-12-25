@@ -166,17 +166,25 @@ final class Seat {
       if (in instanceof InputPassPriority pp) {
         Loop lp = Loop.current;
         if (lp != null && lp.passes(this)) {
-          onEdt(pp::passPriority);
+          pass(pp);
           while (!edt.isDone()) nap(1);
           return;
         }
         boolean looping = lp != null && lp.owner == this && !queue.isEmpty();
+        Talk fight = looping ? null : Talk.fight(this);
+        if (fight != null) {
+          synchronized (mon) {
+            while (Talk.current == fight && GameEnd.over == null) mon.wait(1000);
+          }
+          undo(in);
+          return;
+        }
         acts =
             looping
                 ? List.of()
                 : !queue.isEmpty() && in == pubIn ? pubActs : passing.priorityActions();
         if (acts == null) {
-          onEdt(pp::passPriority);
+          pass(pp);
           while (!edt.isDone()) Thread.sleep(1);
           return;
         }
@@ -273,12 +281,21 @@ final class Seat {
       markSequence();
       seqLen = queue.size();
     }
-    if (UNDO.equals(queue.peek())) {
-      queue.clear();
-      if (in instanceof InputPassPriority pp) {
-        onEdt(pp::restartPrompt);
-        waitDone();
-      }
+    undo(in);
+  }
+
+  void pass(InputPassPriority pp) {
+    passing.passes();
+    onEdt(pp::passPriority);
+  }
+
+  /** Has the engine ask again from the start if a spell was taken back. */
+  private void undo(Input in) throws InterruptedException {
+    if (!UNDO.equals(queue.peek())) return;
+    queue.clear();
+    if (in instanceof InputPassPriority pp) {
+      onEdt(pp::restartPrompt);
+      waitDone();
     }
   }
 
@@ -326,9 +343,8 @@ final class Seat {
     dropLines(": say takeback \"TEXT\"");
   }
 
-  /** Removes the offers to speak from the open prompt. */
-  void dropTalkHints() {
-    dropLines("You can talk to the table before you answer:");
+  /** Removes the offer to speak from the open prompt. */
+  void dropTalkHint() {
     dropLines("  say \"TEXT\" = speak to the whole table first");
   }
 

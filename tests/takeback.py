@@ -103,6 +103,7 @@ def key(r, n):
 
 
 CAN = "can still be taken back"
+OFFER = re.compile("can still be taken back|add takeback")  # at a priority, or in table talk
 
 
 def base(i, r):
@@ -181,16 +182,17 @@ def counterer(name, rest):  # P0 casts NAME on Rhystic, once; then talks per cas
 
 
 def asker(r):
-    if prio(r) and CAN in r and once("ask"):
+    talks = "--- TABLE TALK ---" in r
+    if (prio(r) or talks) and OFFER.search(r) and once("ask"):
         st["prompt"] = r
         return ("say", "takeback", "Guys, we need this to draw something to stop RogSi.")
-    if prio(r) and "ask" in st and case == "refuse" and once("ask2"):
-        st["stale"] = CAN in r
+    if talks and "ask" in st and case == "refuse" and once("ask2"):
+        st["stale"] = OFFER.search(r)
         st["ask2r"] = t.call(1, "say", "takeback", "please")
         return None
     if (
         case == "again"
-        and prio(r)
+        and (prio(r) or talks)
         and "Fierce Guardianship" in r.split("STACK")[-1]
         and "after" in st
         and once("ask3")
@@ -330,7 +332,7 @@ if case == "again":
     check(
         "second takeback refused", "already taken back once" in st.get("ask3r", ""), st.get("ask3r")
     )
-    check("no offer shown", CAN not in st.get("r3", "x" + CAN))
+    check("no offer shown", not OFFER.search(st.get("r3", CAN)))
 if case == "stale":
     check("P1 was asked about the spell", any("STACK" in x and prio(x) for x in R[1]), R[1])
     check(

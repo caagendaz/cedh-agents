@@ -11,7 +11,7 @@ state = {
     "bad": "snap",
     "rhystic": "rhystic",
 }[case]
-t = T(port, state + ".state", cls)
+t = T(port, state + ".state", cls, quiet=True)
 seen, ignores = [], []
 
 
@@ -83,9 +83,11 @@ if case == "swords":
     check("owner is back in control", "--- DECISION" in r)
     check(
         "P2, who agreed to the loop, is asked about Swords",
-        any(
-            i == 2 and "You have priority" in d and "Swords to Plowshares" in d.split("--- DEC")[0]
-            for i, _, d, _ in t.log
+        # They see Swords in the talk about it, and get priority before the owner does.
+        re.search(
+            r"with Swords to Plowshares\. Everyone(?:(?!LOOP by P0 ended).)*P2 ASKED \(RogSi\)",
+            open(t.out + "/transcript.log").read(),
+            re.DOTALL,
         ),
     )
     # P1 ignored every spell of the loop before it ran: they are still asked at their stop, and go on ignoring it
