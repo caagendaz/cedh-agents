@@ -3,6 +3,7 @@ import forge.card.mana.*;
 import forge.game.*;
 import forge.game.card.*;
 import forge.game.combat.*;
+import forge.game.keyword.*;
 import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
@@ -271,6 +272,10 @@ final class BoardView {
             if (e.getCount() > 0)
               f.add(e.getCount() + " " + ((CounterType) e.getElement()).getName());
           });
+      Set<String> now = keywords(c.getUnhiddenKeywords()),
+          own = keywords(c.getCurrentState().getIntrinsicKeywords());
+      for (String k : now) if (!own.contains(k)) f.add("has " + k);
+      for (String k : own) if (!now.contains(k)) f.add("lost " + k);
       if (c.getAttachedTo() != null) f.add("on #" + c.getAttachedTo().getId());
       if (c.isPhasedOut()) f.add("phased out");
       if (c.getChosenColors() != null && c.getChosenColors().iterator().hasNext())
@@ -279,6 +284,13 @@ final class BoardView {
       if (!f.isEmpty()) s.append("[").append(String.join(",", f)).append("]");
     }
     return s.toString();
+  }
+
+  private static Set<String> keywords(Iterable<KeywordInterface> l) {
+    Set<String> r = new TreeSet<>();
+    for (KeywordInterface k : l)
+      if (k.getKeyword() != Keyword.UNDEFINED) r.add(k.getTitle().toLowerCase());
+    return r;
   }
 
   private String nm(Card c) {

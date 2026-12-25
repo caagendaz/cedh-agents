@@ -4,6 +4,7 @@ Built from the deck builder's own primer, fitted to the list you are playing.
 ## The idea
 Turn 1 land and an evasive one-drop. Turn 2 land, attack, and commander ninjutsu Yuriko in ({U}{B}, returning the unblocked attacker to hand). Ninjutsu is an ability, so ordinary counterspells do not stop it and commander tax does not apply. Every Ninja that connects flips your top card: it goes to your hand and EACH opponent loses life equal to its mana value. Use that to draw into a win, or set up the top of your library and kill the table.
 Ninjutsu and sneak are used in your declare blockers step, after an attacker is unblocked. You get priority there: attack, wait for that prompt, then act. Sending `yield` skips it.
+Any unblocked attacker will do, whatever its power. Ornithopter works: attack with it, return it for Yuriko, and cast it again for {0}. Before you decide that nothing will connect, look at every opponent for an untapped creature that can really block. Wonder in your graveyard gives all your creatures flying while you control an Island. Cast Yuriko for {1}{U}{B} only if no attack gets through: she then hits a turn later, and each cast adds to the commander tax.
 
 ## Keep
 - Two lands and an evasive one-drop is NOT enough by itself at seven cards. You want the turn 2 Yuriko AND a path to victory: two more ninjas, or Thassa's Oracle with a tutor, or a strong one-card finisher such as Insidious Dreams.
