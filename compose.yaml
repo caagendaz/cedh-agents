@@ -1,6 +1,16 @@
 services:
+  # The scripted checks: `docker compose run --rm --build test`. Each run gets a new container, so it never touches a game.
+  test:
+    build:
+      context: .
+      target: test
+    init: true
+    profiles: [test] # `docker compose up` leaves it out
+
   table:
-    build: .
+    build:
+      context: .
+      target: table
     init: true
     ports:
       - "127.0.0.1:8099-8100:8099-8100"

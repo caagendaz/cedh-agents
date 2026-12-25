@@ -26,7 +26,7 @@ class T:
                 "-Djava.awt.headless=true",
                 "-Dlinger=12000",
                 "-Dseed=1",  # the same opening hands every time
-                "-DdevState=" + os.path.abspath(state),
+                "-DdevState=" + os.path.join(ROOT, "tests", state),
                 *opts,
                 "-Xmx3g",
                 "-cp",

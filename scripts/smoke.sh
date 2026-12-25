@@ -2,6 +2,7 @@
 # smoke.sh [SEED] : four random-move bots play for up to a minute. No AI model is used. Prints PASS or FAIL.
 . "$(dirname "$0")/env.sh"
 need_setup
+[ -f "$ROOT/tests/bot.py" ] || fail "Run this in the test container: docker compose run --rm --build test scripts/smoke.sh"
 SEED=${1:-1}
 PORT=8191
 OUT=$(mktemp -d /tmp/cedh-smoke-XXXXXX)

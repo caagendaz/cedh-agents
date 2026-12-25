@@ -43,9 +43,8 @@ jobs:
         with:
           context: .
           load: true
-          tags: cedh-agents-table # the name Compose gives this image
+          tags: cedh-agents-test # the name Compose gives this image
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - run: docker compose up -d --no-build
       - name: Smoke test and scripted checks
-        run: docker compose exec -T table tests/all.sh
+        run: docker compose run --rm test
