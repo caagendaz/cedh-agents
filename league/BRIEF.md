@@ -9,8 +9,8 @@ Four separate AI players, each with a different tournament deck. Play to win, at
 - `table/mtg TOKEN act ANSWER...` - answers the current decision, then blocks until your next one and prints it. So after every `act` you already have the next prompt.
 - `table/mtg TOKEN say "TEXT"` - talks to the whole table, out loud. See Table talk below.
 - `table/mtg TOKEN table` - reprints the whole table (only while it is your decision).
-- `table/mtg TOKEN note YOUR REASON` - records why you made a choice. Private: no other player ever sees it.
-- `table/mtg TOKEN card Card Name` - rules text of any card. Use it whenever you are not certain what a card does.
+- `table/mtg TOKEN note "YOUR REASON"` - records why you made a choice. Always put double quotes around it, and leave out `"`, `$` and backticks inside, or the shell rejects the command and the note is lost. Private: no other player ever sees it.
+- `table/mtg TOKEN card "Card Name"` - rules text of any card. Use it whenever you are not certain what a card does.
 
 ## Answering
 - Every prompt lists valid answers. Codes look like `#125.0` (a card's action), `#125.m0` (a mana ability), `#125` (pick that card), `p2` (a player), `s14` (a stack item), plain numbers for listed options, `=Card Name` to name a card, and ok / cancel / none. In zsh/bash, quote anything with # or =.

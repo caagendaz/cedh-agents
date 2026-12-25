@@ -6,6 +6,7 @@ These drive a real table with fixed answers. No AI model is used. Run `docker co
 docker compose exec -w /repo/tests table python3 loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
 docker compose exec -w /repo/tests table python3 takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent
 docker compose exec -w /repo/tests table python3 talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over
+docker compose exec -w /repo/tests table python3 blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
 ```
 
 `mk.py` and `mk2.py` write the starting positions (`*.state`).

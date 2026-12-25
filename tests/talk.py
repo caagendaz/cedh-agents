@@ -94,4 +94,4 @@ else:
     print(r[:700])
     print('P1 saw end:', 'GAME OVER' in (D[0][0].join(5) or D[0][1].get('r','')))
 print(open(t.out+'/talk.log').read()); print('HARNESS',[l for l in open(t.out+'/transcript.log') if 'HARNESS' in l][:3]); print(open(t.out+'.log').read().count('Exception'),'exceptions')
-t.close(); print(case,'PASS' if all(ok) else 'FAIL'); os._exit(0)
+t.close(); print(case,'PASS' if all(ok) else 'FAIL',flush=True); os._exit(0)
