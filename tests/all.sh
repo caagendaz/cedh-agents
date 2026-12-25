@@ -10,5 +10,5 @@ for c in swords spent thrasios bad rhystic; do run "loops $c" python3 loops.py $
 for c in free pitch brass cmdr bolt respond land stale key again refuse silent; do run "takeback $c" python3 takeback.py $c $((++P)); done
 for c in agree refuse time slow dead limit final over; do run "talk $c" python3 talk.py $c $((++P)); done
 run blocked python3 blocked.py $((++P))
-for c in choices combat client; do run $c python3 $c.py $((++P)); done
+for c in choices combat client dialogs; do run $c python3 $c.py $((++P)); done
 rm -f "$LOG"; echo "$BAD failed"; [ $BAD = 0 ]

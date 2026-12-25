@@ -87,6 +87,8 @@ public class MtgTable {
     volatile Ask ask;
     volatile Future<?> edt = CompletableFuture.completedFuture(null);
     volatile String prompt = "";
+    volatile CardView about;
+    volatile List<CardView> affected = List.of();
     String okL = "OK", caL = "Cancel";
     boolean okE, caE;
     final List<String> notes = new ArrayList<>();
@@ -251,6 +253,31 @@ public class MtgTable {
 
     public void showPromptMessage(PlayerView o, String m, CardView c) {
       prompt = clean(m);
+      about = c;
+    }
+
+    /** The cards a yes-or-no question is about, if Forge names them only in its window. */
+    public void showAffectedCards(PlayerView o, CardView host, List<CardView> cards, String q) {
+      affected = cards;
+    }
+
+    public void hideAffectedCards() {
+      affected = List.of();
+    }
+
+    /** What Forge shows next to a prompt and the prompt itself does not say. */
+    String beside() {
+      CardView c = about;
+      List<CardView> l = affected;
+      String n = c == null ? "face-down card" : cv(c);
+      return (n.startsWith("face-down card") || prompt.contains(c.getCurrentState().getName())
+              ? ""
+              : "  This is about " + n + ".\n")
+          + (l.isEmpty()
+              ? ""
+              : "  Cards affected: "
+                  + l.stream().map(this::cv).collect(Collectors.joining(", "))
+                  + "\n");
     }
 
     public void updateButtons(
@@ -284,6 +311,7 @@ public class MtgTable {
       // As in Forge's own dialog: Forge names a defender for every attacker, but only trample or a
       // "divided as you choose" ability lets damage through to it.
       CardView.CardStateView st = a.getCurrentState();
+      if (dmg <= 0) return Map.of();
       boolean divide = st.hasDivideDamage() && ov,
           through = def != null && (st.hasTrample() || divide);
       int[] lethal = new int[b.size()];
@@ -294,7 +322,6 @@ public class MtgTable {
       }
       boolean own =
           b.size() > 1
-              && dmg > 0
               && !yes(
                   cv(a)
                       + " deals "
@@ -343,7 +370,12 @@ public class MtgTable {
           r.put(ks.get(i), left);
           break;
         }
-        int rest = one ? ks.size() - 1 - i : 0;
+        // Forge gives a maximum for each target, such as 1 for "mana of different colors".
+        int rest = 0, room = 0;
+        for (Object k : ks.subList(i + 1, ks.size())) {
+          rest += one ? 1 : 0;
+          room += most(t, k, amount);
+        }
         Integer v =
             getInteger(
                 "Distribute "
@@ -355,13 +387,17 @@ public class MtgTable {
                     + " ("
                     + left
                     + " left)",
-                one ? 1 : 0,
-                left - rest,
+                Math.max(one ? 1 : 0, left - room),
+                Math.min(most(t, ks.get(i), amount), left - rest),
                 false);
         r.put(ks.get(i), v);
         left -= v;
       }
       return r;
+    }
+
+    static int most(Map<Object, Integer> t, Object k, int amount) {
+      return t.get(k) == null ? amount : Math.min(amount, t.get(k));
     }
 
     public void message(String m, String t) {
@@ -516,7 +552,35 @@ public class MtgTable {
 
     public List<GameEntityView> chooseEntitiesForEffect(
         String t, List<? extends GameEntityView> o, int min, int max, DelayedReveal dr) {
+      if (dr != null && dr.getCards().size() > o.size()) look(dr);
       return pick(t, min, max, new ArrayList<GameEntityView>(o), false, null);
+    }
+
+    /**
+     * Shows all the cards a player looks at while choosing, not only those that may be chosen. They
+     * are sorted, because their order is not the player's to know. A later look replaces an earlier
+     * one that was not read yet, for example in a loop.
+     */
+    void look(DelayedReveal dr) {
+      Map<String, Integer> n = new TreeMap<>();
+      for (CardView c : dr.getCards()) n.merge(c.getCurrentState().getName(), 1, Integer::sum);
+      String zones = dr.getZone().stream().map(z -> z.name().toLowerCase()).sorted().toList() + "",
+          start =
+              "You look at "
+                  + (dr.getOwner().equals(me.getView()) ? "your" : dr.getOwner().getName() + "'s")
+                  + " "
+                  + zones.replaceAll("[\\[\\]]", "").replace(", ", " and ");
+      synchronized (notes) {
+        notes.removeIf(x -> x.startsWith(start));
+      }
+      note(
+          start
+              + ", "
+              + dr.getCards().size()
+              + " cards: "
+              + n.entrySet().stream()
+                  .map(e -> (e.getValue() > 1 ? e.getValue() + " " : "") + e.getKey())
+                  .collect(Collectors.joining("; ")));
     }
 
     public List<CardView> manipulateCardList(
@@ -641,6 +705,15 @@ public class MtgTable {
             .append(p.getCardsIn(ZoneType.Hand).size())
             .append(" | library ")
             .append(p.getCardsIn(ZoneType.Library).size());
+        for (var e : p.getCounters().entrySet())
+          if (e.getCount() > 0)
+            s.append(" | ")
+                .append(e.getCount())
+                .append(" ")
+                .append(((CounterType) e.getElement()).getName().toLowerCase());
+        if (p.isMonarch()) s.append(" | monarch");
+        if (p.hasInitiative()) s.append(" | initiative");
+        if (p.hasBlessing()) s.append(" | city's blessing");
         if (p.getManaPool().totalMana() > 0) s.append(" | floating ").append(pool(p));
         for (Card c : p.getCardsIn(ZoneType.Command))
           if (c.isCommander())
@@ -1198,6 +1271,7 @@ public class MtgTable {
         return s.toString();
       }
       s.append(in instanceof InputPassPriority ? "You have priority." : prompt).append("\n");
+      if (!(in instanceof InputPassPriority)) s.append(beside());
       if (in instanceof InputPassPriority && keySpell() != null && Talk.left() > 0)
         s.append("  ")
             .append(game.getStack().peek().getSourceCard().getName())
