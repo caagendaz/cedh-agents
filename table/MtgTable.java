@@ -40,33 +40,8 @@ import java.util.stream.*;
 public class MtgTable {
   static final Map<String, Seat> SEATS = new LinkedHashMap<>(); // token -> seat
   static volatile Game game;
-  static volatile String over = null, summary = null;
-  static Path out;
-  static final long START = System.currentTimeMillis();
   static long seatTimeoutMs = 25 * 60_000L;
   static int maxTurns = 1000;
-
-  static synchronized void log(String s) {
-    try {
-      Files.writeString(
-          out.resolve("transcript.log"),
-          String.format("[%6.1f] %s%n", (System.currentTimeMillis() - START) / 1000.0, s),
-          StandardOpenOption.CREATE,
-          StandardOpenOption.APPEND);
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-  }
-
-  static String clean(Object o) {
-    return o == null
-        ? ""
-        : String.valueOf(o)
-            .replaceAll("<[^>]+>", "")
-            .replace("\\r\\n", " ")
-            .replaceAll("[\\r\\n]+", " / ")
-            .trim();
-  }
 
   /** A question that blocks the engine until answered. */
   static class Ask {
@@ -127,7 +102,7 @@ public class MtgTable {
 
     // ---- dialogs ----
     List<Integer> ask(Ask a) {
-      if (over != null) return defaults(a);
+      if (GameEnd.over != null) return defaults(a);
       ask = a;
       try {
         return a.ans.get();
@@ -160,9 +135,9 @@ public class MtgTable {
       if (o instanceof PaperCard c) return c.getName();
       if (o instanceof ICardFace c) return c.getName();
       if (o instanceof SpellAbilityView s)
-        return clean(
+        return CardText.clean(
             (s.getHostCard() == null ? "" : s.getHostCard().getName() + ": ") + s.getDescription());
-      return clean(o);
+      return CardText.clean(o);
     }
 
     String cv(CardView c) {
@@ -199,7 +174,7 @@ public class MtgTable {
       if (min > max) min = max;
       if (min == l.size() && (!ordered || l.size() == 1)) return new ArrayList<>(l);
       Ask a = new Ask();
-      a.msg = clean(msg);
+      a.msg = CardText.clean(msg);
       a.min = min;
       a.max = max;
       a.ordered = ordered;
@@ -208,7 +183,7 @@ public class MtgTable {
               .map(x -> {
                 String s = null;
                 try {
-                  if (d != null) s = clean(d.apply(x));
+                  if (d != null) s = CardText.clean(d.apply(x));
                 } catch (RuntimeException e) {
                 }
                 return s == null || s.isEmpty() ? str(x) : s;
@@ -221,7 +196,7 @@ public class MtgTable {
 
     boolean yes(String msg, String y, String n) {
       Ask a = new Ask();
-      a.msg = clean(msg);
+      a.msg = CardText.clean(msg);
       a.min = a.max = 1;
       a.yesNo = true;
       a.opts = List.of(y, n);
@@ -230,7 +205,7 @@ public class MtgTable {
 
     void note(String s) {
       synchronized (notes) {
-        notes.add(clean(s));
+        notes.add(CardText.clean(s));
       }
     }
 
@@ -252,7 +227,7 @@ public class MtgTable {
     public void finishGame() {}
 
     public void showPromptMessage(PlayerView o, String m, CardView c) {
-      prompt = clean(m);
+      prompt = CardText.clean(m);
       about = c;
     }
 
@@ -414,7 +389,7 @@ public class MtgTable {
 
     public int showOptionDialog(String m, String t, FSkinProp i, List<String> o, int d) {
       Ask a = new Ask();
-      a.msg = clean(t + ": " + m);
+      a.msg = CardText.clean(t + ": " + m);
       a.min = a.max = 1;
       a.yesNo = o.size() == 2;
       a.opts = o;
@@ -425,7 +400,7 @@ public class MtgTable {
         String m, String t, FSkinProp i, String init, List<String> o, boolean num) {
       if (o != null && !o.isEmpty()) return o.get(showOptionDialog(m, t, i, o, 0));
       Ask a = new Ask();
-      a.msg = clean(m);
+      a.msg = CardText.clean(m);
       a.opts = List.of();
       a.text = true;
       ask(a);
@@ -447,7 +422,7 @@ public class MtgTable {
     public Integer getInteger(String m, int min, int max, boolean desc) {
       if (min >= max) return min;
       Ask a = new Ask();
-      a.msg = clean(m);
+      a.msg = CardText.clean(m);
       a.min = min;
       a.max = max;
       a.integer = true;
@@ -663,24 +638,13 @@ public class MtgTable {
       return game.getRegisteredPlayers().indexOf(p);
     }
 
-    String text(Card c) {
-      StringBuilder s = new StringBuilder();
-      String mc =
-          c.getManaCost() == null || c.getManaCost().isNoCost() ? "" : " " + c.getManaCost();
-      s.append(c.getName()).append(mc).append(" | ").append(c.getType());
-      if (c.isCreature())
-        s.append(" ").append(c.getNetPower()).append("/").append(c.getNetToughness());
-      String o = c.getRules() == null ? "" : oracle(c.getRules());
-      return s.append(" | ").append(o).toString();
-    }
-
     void learn(Collection<Card> cs, StringBuilder b) {
       for (Card c : cs)
         if (sees(c)
             && (!c.isFaceDown() || c.getController() == me)
             && !c.isToken()
             && !c.isBasicLand()
-            && seenText.add(c.getName())) b.append("  ").append(text(c)).append("\n");
+            && seenText.add(c.getName())) b.append("  ").append(CardText.text(c)).append("\n");
     }
 
     String board() {
@@ -765,7 +729,8 @@ public class MtgTable {
         Map<String, List<Integer>> g = new LinkedHashMap<>();
         for (SpellAbilityStackInstance si : game.getStack())
           g.computeIfAbsent(
-                  "[P" + pi(si.getActivatingPlayer()) + "] " + copyText(si), k -> new ArrayList<>())
+                  "[P" + pi(si.getActivatingPlayer()) + "] " + CardText.copyText(si),
+                  k -> new ArrayList<>())
               .add(si.getId());
         g.forEach((k, v) ->
             s.append("   s")
@@ -806,17 +771,6 @@ public class MtgTable {
                   .collect(Collectors.joining(", ")))
           .append("\n");
       return s.toString();
-    }
-
-    /**
-     * Copies differ only by their card number, so leave it out and let the stack list group them.
-     */
-    static String copyText(SpellAbilityStackInstance si) {
-      String t = clean(si.getStackDescription());
-      Card c = si.getSourceCard();
-      return c != null && c.isCopiedSpell()
-          ? t.replace(c.getName() + " (" + c.getId() + ")", c.getName() + " (copy)")
-          : t;
     }
 
     String names(Player p, ZoneType z) {
@@ -902,7 +856,7 @@ public class MtgTable {
                     && StaticAbilityCantBeCast.applyCantBeActivatedAbility(st, sa, h, me))
               return c.getName();
       } catch (RuntimeException e) {
-        log("BLOCKER CHECK FAILED for " + h.getName() + ": " + e);
+        Transcript.log("BLOCKER CHECK FAILED for " + h.getName() + ": " + e);
       }
       return null;
     }
@@ -962,14 +916,6 @@ public class MtgTable {
                           : ", or a card forbids it.")));
     }
 
-    static String costOf(SpellAbility sa) {
-      return sa.getPayCosts() == null
-          ? ""
-          : clean(sa.getPayCosts().toSimpleString())
-              .replace("CARDNAME", "this")
-              .replace("NICKNAME", "this");
-    }
-
     String key(SpellAbilityStackInstance si) {
       return si.getActivatingPlayer().getName()
           + "|"
@@ -1022,8 +968,9 @@ public class MtgTable {
                       .anyMatch(x ->
                           x.can
                               && !x.mana
-                              && costOf(x.sa).toLowerCase().contains("unblocked attacker"))))
-            return null;
+                              && CardText.costOf(x.sa)
+                                  .toLowerCase()
+                                  .contains("unblocked attacker")))) return null;
         } else if (p != PhaseType.UPKEEP
             && p != PhaseType.END_OF_TURN
             && !(p == PhaseType.COMBAT_DECLARE_ATTACKERS && attacked())) return null;
@@ -1089,7 +1036,7 @@ public class MtgTable {
           } catch (NumberFormatException e) {
             k = 10;
           }
-          String c = costOf(x.sa).toLowerCase();
+          String c = CardText.costOf(x.sa).toLowerCase();
           n +=
               k
                   * doubler
@@ -1168,7 +1115,7 @@ public class MtgTable {
       int n = l.size();
       if (n > logSeen) {
         String e =
-            squash(
+            CardText.squash(
                 l.subList(Math.min(logSeen, n), n).stream()
                     .filter(g -> !g.message().startsWith(TALK))
                     .toList());
@@ -1279,7 +1226,8 @@ public class MtgTable {
         String no =
             acts.stream()
                 .filter(x -> !x.mana && !x.can && x.no == null)
-                .map(x -> x.tok + " " + x.sa.getHostCard().getName() + " {" + costOf(x.sa) + "}")
+                .map(x ->
+                    x.tok + " " + x.sa.getHostCard().getName() + " {" + CardText.costOf(x.sa) + "}")
                 .collect(Collectors.joining("; "));
         if (!no.isEmpty())
           s.append(
@@ -1299,7 +1247,13 @@ public class MtgTable {
         String m =
             acts.stream()
                 .filter(x -> x.mana && x.no == null)
-                .map(x -> x.tok + " " + x.sa.getHostCard().getName() + " (" + shortMana(x.sa) + ")")
+                .map(x ->
+                    x.tok
+                        + " "
+                        + x.sa.getHostCard().getName()
+                        + " ("
+                        + CardText.shortMana(x.sa)
+                        + ")")
                 .collect(Collectors.joining("; "));
         if (!m.isEmpty())
           s.append(
@@ -1331,7 +1285,7 @@ public class MtgTable {
                     + " "
                     + c.getName()
                     + " ("
-                    + shortMana(ma.get(i))
+                    + CardText.shortMana(ma.get(i))
                     + ")");
         }
         s.append(String.join("; ", src)).append("\n");
@@ -1356,7 +1310,7 @@ public class MtgTable {
         for (TrackableObject o : sel.targets())
           if (o instanceof PlayerView p) seen.add("p" + pidx(p) + " " + p.getName());
           else if (o instanceof StackItemView v)
-            seen.add("s" + v.getId() + " " + clean(v.getText()));
+            seen.add("s" + v.getId() + " " + CardText.clean(v.getText()));
         if (in instanceof InputLondonMulligan)
           me.getCardsIn(ZoneType.Hand).forEach(c -> seen.add("#" + c.getId() + " " + c.getName()));
         if (in instanceof InputAttack) {
@@ -1384,7 +1338,13 @@ public class MtgTable {
             || in instanceof InputBlock))
           for (CardView c : sel.actionable()) seen.add("#" + c.getId() + " " + cv(c));
         for (Card c : offered(in))
-          seen.add("#" + c.getId() + " " + c.getName() + " - " + clean(in.getActivateAction(c)));
+          seen.add(
+              "#"
+                  + c.getId()
+                  + " "
+                  + c.getName()
+                  + " - "
+                  + CardText.clean(in.getActivateAction(c)));
         for (String x : seen) s.append("  ").append(x).append("\n");
         if (!sel.chosen().isEmpty())
           s.append("  chosen so far")
@@ -1396,7 +1356,7 @@ public class MtgTable {
               .append(": ")
               .append(
                   sel.chosen().stream()
-                      .map(o -> o instanceof CardView c ? cv(c) : clean(o))
+                      .map(o -> o instanceof CardView c ? cv(c) : CardText.clean(o))
                       .collect(Collectors.joining(", ")))
               .append("\n");
         if (okE)
@@ -1463,41 +1423,6 @@ public class MtgTable {
       return s.toString();
     }
 
-    /**
-     * Public log lines in order; a line that repeats is shown once, where it first happened, with a
-     * count.
-     */
-    static String squash(List<GameLogEntry> l) {
-      Map<String, Integer> m = new LinkedHashMap<>();
-      List<String> ms = new ArrayList<>();
-      Map<String, Integer> at = new HashMap<>();
-      for (GameLogEntry g : l)
-        if (g.type() != GameLogEntryType.PHASE
-            && g.type() != GameLogEntryType.MANA
-            && !(g.type() == GameLogEntryType.GAME_OUTCOME && g.message().matches("Turn \\d+"))) {
-          String t = clean(g.message());
-          java.util.regex.Matcher q =
-              java.util.regex.Pattern.compile("Life: (.+) (\\d+) > (-?\\d+)").matcher(t);
-          if (q.matches()) {
-            Integer i = at.get(q.group(1));
-            if (i != null && ms.get(i).endsWith("> " + q.group(2))) {
-              ms.set(i, ms.get(i).replaceAll("> -?\\d+$", "> " + q.group(3)));
-              continue;
-            }
-            at.put(q.group(1), ms.size());
-          }
-          ms.add(t);
-        }
-      for (String t : ms) m.merge(t, 1, Integer::sum);
-      StringBuilder e = new StringBuilder();
-      m.forEach((k, v) ->
-          e.append("  ")
-              .append(k)
-              .append(v > 1 && !k.contains(" picked {") ? "  (x" + v + " in this stretch)" : "")
-              .append("\n"));
-      return e.toString();
-    }
-
     int pidx(PlayerView p) {
       for (Player q : game.getRegisteredPlayers()) if (q.getId() == p.getId()) return pi(q);
       return -1;
@@ -1511,26 +1436,6 @@ public class MtgTable {
       return r;
     }
 
-    static String shortMana(SpellAbility sa) {
-      String c = costOf(sa);
-      String p =
-          sa.getAllManaParts().stream()
-              .map(m -> {
-                try {
-                  return m.isAnyMana()
-                      ? "any color"
-                      : m.getOrigProduced().matches("\\d+")
-                          ? "one color, chosen when you tap it"
-                          : m.getOrigProduced();
-                } catch (RuntimeException e) {
-                  return "mana";
-                }
-              })
-              .collect(Collectors.joining("+"));
-      String n = sa.hasParam("Amount") ? "x" + sa.getParam("Amount") : "";
-      return (c.equals("Tap") || c.isEmpty() ? "" : c + ": ") + p + n;
-    }
-
     String label(SpellAbility sa) {
       Card h = sa.getHostCard();
       String where =
@@ -1538,13 +1443,13 @@ public class MtgTable {
               ? ""
               : " [from " + (h.getZone() == null ? "?" : h.getZone().getZoneType()) + "]";
       if (sa.isLandAbility()) return "Play land " + h.getName() + where;
-      String d = clean(sa.toString());
+      String d = CardText.clean(sa.toString());
       if (d.length() > 260) d = d.substring(0, 260) + "...";
       return (sa.isSpell() ? "Cast " : "Activate ")
           + h.getName()
           + where
           + " {cost: "
-          + costOf(sa)
+          + CardText.costOf(sa)
           + "}"
           + (sa.isSpell() && sa.isBasicSpell() ? "" : " - " + d);
     }
@@ -1851,14 +1756,14 @@ public class MtgTable {
 
     // ---- pump: turns engine prompts into published decisions ----
     void pump() {
-      while (over == null) {
+      while (GameEnd.over == null) {
         try {
           step();
         } catch (InterruptedException e) {
           return;
         } catch (Throwable t) {
           t.printStackTrace();
-          log("HARNESS ERROR P" + idx + ": " + t);
+          Transcript.log("HARNESS ERROR P" + idx + ": " + t);
           try {
             Thread.sleep(500);
           } catch (InterruptedException e) {
@@ -1971,7 +1876,7 @@ public class MtgTable {
           acts = priorityActions();
           if (acts == null) acts = acts();
         }
-      } else if (!queue.isEmpty() && seqMark != oppCount()) {
+      } else if (!queue.isEmpty() && seqMark != StackWatch.othersPut(idx)) {
         err =
             "An opponent acted, so the rest of your sequence was dropped: "
                 + String.join(" ", queue);
@@ -2008,23 +1913,23 @@ public class MtgTable {
       String txt = render(in, acts);
       pubActs = acts;
       pubIn = cur() == null ? in : null;
-      log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
+      Transcript.log("P" + idx + " ASKED (" + deckName + ")\n" + txt.indent(4));
       synchronized (mon) {
         published = txt;
         publishedAt = System.currentTimeMillis();
         mon.notifyAll();
-        while (queue.isEmpty() && over == null) {
+        while (queue.isEmpty() && GameEnd.over == null) {
           mon.wait(1000);
           if (talk != null) publishedAt = System.currentTimeMillis();
           if (System.currentTimeMillis() - publishedAt > seatTimeoutMs) {
             timeouts++;
-            log("P" + idx + " TIMED OUT; harness gave the default answer");
+            Transcript.log("P" + idx + " TIMED OUT; harness gave the default answer");
             note("You took too long, so the harness answered for you.");
             queue.add(fallback(in));
           }
         }
         published = null;
-        seqMark = oppCount();
+        seqMark = StackWatch.othersPut(idx);
         seqLen = queue.size();
       }
       if (UNDO.equals(queue.peek())) {
@@ -2067,16 +1972,10 @@ public class MtgTable {
       while (!edt.isDone() && ask == null && System.currentTimeMillis() - t < 5000) nap(1);
     }
 
-    int oppCount() {
-      int n = 0;
-      for (int i = 0; i < castBy.length; i++) if (i != idx) n += castBy[i];
-      return n;
-    }
-
     String await(long ms) throws InterruptedException {
       long end = System.currentTimeMillis() + ms;
       synchronized (mon) {
-        while (over == null) {
+        while (GameEnd.over == null) {
           if (talk != null) {
             if (talkMsg != null) return talkMsg;
           } else if (published != null) return talkHeard() + published;
@@ -2087,7 +1986,7 @@ public class MtgTable {
                 + ". Run wait again.\n";
           mon.wait(Math.min(w, 1000));
         }
-        return talkHeard() + "GAME OVER\n" + over + "\n";
+        return talkHeard() + "GAME OVER\n" + GameEnd.over + "\n";
       }
     }
 
@@ -2119,7 +2018,7 @@ public class MtgTable {
       if (!chained) sayShell = null;
       if (sh == null || !sh.equals(shell) || !chained) {
         shell = sh;
-        ownAtShell = ownCast[idx];
+        ownAtShell = StackWatch.ownCast[idx];
         ownWaiting = false;
         try {
           for (SpellAbilityStackInstance si : game.getStack())
@@ -2134,20 +2033,20 @@ public class MtgTable {
      * command, so its outcome has not been read yet.
      */
     boolean unseenResolve() {
-      return shell != null && (ownWaiting || ownCast[idx] > ownAtShell);
+      return shell != null && (ownWaiting || StackWatch.ownCast[idx] > ownAtShell);
     }
 
     String act(List<String> toks) throws InterruptedException {
-      if (over == null && talk != null)
+      if (GameEnd.over == null && talk != null)
         return "!! A table conversation is open, so the game is paused and your act was not used."
             + " Answer with: mtg TOKEN say ...\n"
             + await(540_000);
-      if (over == null && sayShell != null && sayShell.equals(shell))
+      if (GameEnd.over == null && sayShell != null && sayShell.equals(shell))
         return "!! Not used: this act came from the same command as your say, before you could read"
             + " the replies. Send it again in a new command.\n"
             + await(540_000);
       synchronized (mon) {
-        if (over != null) return "GAME OVER\n" + over + "\n";
+        if (GameEnd.over != null) return "GAME OVER\n" + GameEnd.over + "\n";
         if (published == null) return "It is not your decision right now. Run wait.\n";
         List<String> q;
         if (loop != null && loop.owner == this && !toks.isEmpty() && toks.get(0).equals("loop"))
@@ -2169,7 +2068,7 @@ public class MtgTable {
           loop = l;
         } else q = expand(toks);
         if (q.isEmpty()) return "Give at least one answer.\n";
-        log("P" + idx + " ANSWERED " + String.join(" ", toks));
+        Transcript.log("P" + idx + " ANSWERED " + String.join(" ", toks));
         published = null;
         queue.addAll(q);
         mon.notifyAll();
@@ -2211,7 +2110,6 @@ public class MtgTable {
   static final long CAP_MS = Long.getLong("talkCapMs", 600_000L),
       REPLY_MS = Long.getLong("talkReplyMs", 180_000L);
   static final Map<String, Long> talkUsed = new ConcurrentHashMap<>();
-  static volatile int stackNo = 0;
   static final Set<String> KEY =
       Set.of(
           "Ad Nauseam",
@@ -2290,7 +2188,7 @@ public class MtgTable {
       try {
         return game.getStack().isEmpty()
             ? "turn " + game.getPhaseHandler().getTurn()
-            : "stack " + stackNo;
+            : "stack " + StackWatch.stackNo;
       } catch (RuntimeException e) {
         return "turn 0";
       }
@@ -2322,7 +2220,7 @@ public class MtgTable {
     static String say(Seat s, List<String> toks) throws InterruptedException {
       String bad;
       synchronized (TALKING) {
-        bad = over != null ? null : reply(s, toks);
+        bad = GameEnd.over != null ? null : reply(s, toks);
       }
       return (bad == null ? "" : "!! " + bad + "\n") + s.await(540_000);
     }
@@ -2361,7 +2259,7 @@ public class MtgTable {
             + kind
             + "\" in a sentence is not taken as a command. For example: say \"TEXT\" "
             + kind;
-      text = clean(String.join(" ", words));
+      text = CardText.clean(String.join(" ", words));
       if (text.length() > 1200) text = text.substring(0, 1200) + "...";
       Talk t = talk;
       if (!s.me.isInGame()) {
@@ -2439,7 +2337,7 @@ public class MtgTable {
                 + " SHOWS "
                 + x.getName()
                 + " from their hand (the table confirms it is real)."
-                + (shownText.add(x.getName()) ? " [" + s.text(x) + "]" : ""));
+                + (shownText.add(x.getName()) ? " [" + CardText.text(x) + "]" : ""));
       if (!text.isEmpty()) out.add("P" + s.idx + " " + s.deckName + ": \"" + text + "\"");
       if (o != null && o.take != null) {
         c.offer = o;
@@ -2578,7 +2476,7 @@ public class MtgTable {
                               : "")
                           + " | say nothing = no reply | say leave = stay out of the rest\n");
           s.talkMsg = m;
-          log("P" + s.idx + " ASKED TO TALK (" + s.deckName + ")\n" + m.indent(4));
+          Transcript.log("P" + s.idx + " ASKED TO TALK (" + s.deckName + ")\n" + m.indent(4));
           s.mon.notifyAll();
         }
       }
@@ -2634,7 +2532,7 @@ public class MtgTable {
         return true;
       }
       line(null, "DRAW: every player agreed.");
-      finish(
+      GameEnd.draw(
           "Draw by agreement", "All four players agreed to a draw proposed by P" + o.by.idx + ".");
       wake();
       return true;
@@ -2670,7 +2568,7 @@ public class MtgTable {
       synchronized (TALKING) {
         Talk t = talk;
         if (t == null) return;
-        if (over != null) {
+        if (GameEnd.over != null) {
           t.wake();
           return;
         }
@@ -2687,7 +2585,8 @@ public class MtgTable {
                 .map(Map.Entry::getKey)
                 .toList();
         for (Seat s : late) {
-          log("P" + s.idx + " did not answer the table in time; counted as saying nothing");
+          Transcript.log(
+              "P" + s.idx + " did not answer the table in time; counted as saying nothing");
           // A knocked-out player only gains from a draw, and one that no longer answers must not
           // block it.
           if (talk == t) reply(s, List.of(s.me.isInGame() ? "nothing" : "agree"));
@@ -2717,11 +2616,11 @@ public class MtgTable {
           synchronized (s.mon) {
             s.heard.add(x);
           }
-      log(TALK + x);
+      Transcript.log(TALK + x);
       game.getGameLog().add(GameLogEntryType.INFORMATION, TALK + x);
       try {
         Files.writeString(
-            out.resolve("talk.log"),
+            Transcript.out.resolve("talk.log"),
             (x.contains(" opens a conversation (") ? "\n" : "") + x + "\n",
             StandardOpenOption.CREATE,
             StandardOpenOption.APPEND);
@@ -2729,87 +2628,6 @@ public class MtgTable {
         e.printStackTrace();
       }
     }
-  }
-
-  /**
-   * One line per seat for the results. win is the winning seat, or -1 for a draw, which counts as a
-   * draw for all four seats, those already knocked out included.
-   */
-  static String outcomes(int win) {
-    return SEATS.values().stream()
-        .map(s ->
-            "OUTCOME P"
-                + s.idx
-                + " "
-                + s.deckName
-                + ": "
-                + (s.idx == win ? "win" : win < 0 ? "draw" : "loss")
-                + "\n")
-        .collect(Collectors.joining());
-  }
-
-  /** Ends the game. Only the first result counts. */
-  static synchronized void end(String result, String text) {
-    if (over != null) return;
-    summary = result;
-    over = text;
-  }
-
-  /** Ends the game as a draw, unless the engine has already decided it. */
-  static void finish(String how, String detail) {
-    if (game.isGameOver()) return;
-    int tn = game.getPhaseHandler().getTurn();
-    String s =
-        how
-            + ". Turn "
-            + (called != 0 ? Math.min(tn, finalTurn) : tn)
-            + ".\n"
-            + detail
-            + "\n"
-            + outcomes(-1);
-    end(s, s);
-  }
-
-  /**
-   * Time limit as in TopDeck's rules (MTRA 2.4): when time is called the active player finishes the
-   * turn and there are no additional turns. If time is called in the end step, the next turn is the
-   * final one. Without a winner by the end of the final turn, or 20 minutes after the call, it is a
-   * draw.
-   */
-  static final long LIMIT_MS = Long.getLong("timeLimitMs", 80 * 60_000L),
-      OVERTIME_MS = Long.getLong("overtimeMs", 20 * 60_000L);
-
-  static long gameStart, called;
-  static int finalTurn;
-
-  static void clock() {
-    Game g = game;
-    if (over != null || g == null || g.isGameOver()) return;
-    long now = System.currentTimeMillis();
-    if (gameStart == 0) gameStart = now;
-    int turn = g.getPhaseHandler().getTurn();
-    if (called == 0 && now - gameStart >= LIMIT_MS) {
-      called = now;
-      PhaseType p = g.getPhaseHandler().getPhase();
-      finalTurn =
-          Math.max(1, turn + (p == PhaseType.END_OF_TURN || p == PhaseType.CLEANUP ? 1 : 0));
-      synchronized (TALKING) {
-        Talk.line(
-            null,
-            "TIME IS CALLED. "
-                + (finalTurn == turn ? "This is the final turn" : "The next turn is the final turn")
-                + ": there are no additional turns, extra turns included. If nobody has won when"
-                + " turn "
-                + finalTurn
-                + " ends, the game is a draw.");
-      }
-    }
-    if (called != 0 && (turn > finalTurn || now - called >= OVERTIME_MS))
-      finish(
-          "Draw by time limit",
-          turn > finalTurn
-              ? "Time was called and nobody won by the end of the final turn."
-              : "Time was called and the final turn was not finished 20 minutes later.");
   }
 
   static volatile Take take, undo;
@@ -2910,7 +2728,8 @@ public class MtgTable {
     void restore() {
       if (Boolean.getBoolean("checkTakeback")) {
         before.restore();
-        log("TAKEBACK CHECK " + before.diff(GameMemento.capture(game)) + " " + before.problems);
+        Transcript.log(
+            "TAKEBACK CHECK " + before.diff(GameMemento.capture(game)) + " " + before.problems);
       }
       long t0 = System.nanoTime();
       boolean ok =
@@ -2935,7 +2754,7 @@ public class MtgTable {
         caster.ignored.clear();
         caster.mustAsk = true;
       }
-      log(
+      Transcript.log(
           (ok ? "" : "HARNESS ERROR: ")
               + "TAKEBACK of "
               + card
@@ -2983,7 +2802,7 @@ public class MtgTable {
           b = Take.Before.now();
         else if (spell) b = tapped;
       } catch (RuntimeException e) {
-        log("NO TAKEBACK SNAPSHOT: " + e);
+        Transcript.log("NO TAKEBACK SNAPSHOT: " + e);
       }
       if (mana) {
         if (b != null) tapped = b;
@@ -3099,7 +2918,7 @@ public class MtgTable {
 
     List<String> first() {
       base = game.getStack().size();
-      mark = acted();
+      mark = StackWatch.othersActed(owner.idx);
       last = measure();
       Integer v = goal == null ? null : value();
       goalStart = v == null ? 0 : v;
@@ -3109,12 +2928,6 @@ public class MtgTable {
         q.add("\2");
       }
       return q;
-    }
-
-    int acted() {
-      int n = 0;
-      for (int i = 0; i < ownCast.length; i++) if (i != owner.idx) n += ownCast[i];
-      return n;
     }
 
     // goals
@@ -3231,7 +3044,7 @@ public class MtgTable {
     boolean passes(Seat s) {
       return run
           && !ended
-          && acted() == mark
+          && StackWatch.othersActed(owner.idx) == mark
           && s != owner
           && !stoppers.contains(s)
           && hand(s).equals(hands.get(s));
@@ -3324,7 +3137,7 @@ public class MtgTable {
       for (; ; ) {
         boolean open = false;
         for (Seat s : SEATS.values()) if (s.vote != null) open = true;
-        if (!open || over != null) break;
+        if (!open || GameEnd.over != null) break;
         Thread.sleep(5);
       }
       int k = stopAt();
@@ -3337,7 +3150,7 @@ public class MtgTable {
                       .collect(Collectors.joining(", "))
                   + " will act after repetition "
                   + k;
-      log(
+      Transcript.log(
           "LOOP P"
               + owner.idx
               + " proposed "
@@ -3362,7 +3175,7 @@ public class MtgTable {
      * as an ordinary decision.
      */
     boolean step(Input in) throws InterruptedException {
-      if (acted() != mark) return end("an opponent acted");
+      if (StackWatch.othersActed(owner.idx) != mark) return end("an opponent acted");
       if (owner.queue.isEmpty()) return end(null);
       String t = owner.queue.peek();
       boolean prio = owner.ask == null && in instanceof InputPassPriority;
@@ -3472,7 +3285,7 @@ public class MtgTable {
               + why
               + ". Answer it and the loop goes on, or send endloop to stop the loop here.";
       owner.publish(in, List.of());
-      if (over != null) return true;
+      if (GameEnd.over != null) return true;
       if (owner.queue.peek().equals("endloop")) {
         owner.queue.clear();
         return !end("you ended it");
@@ -3492,7 +3305,7 @@ public class MtgTable {
       owner.queue.clear();
       for (Seat s : SEATS.values()) s.vote = null;
       owner.err = null;
-      owner.seqMark = owner.oppCount();
+      owner.seqMark = StackWatch.othersPut(owner.idx);
       String m =
           "LOOP by P"
               + owner.idx
@@ -3502,56 +3315,8 @@ public class MtgTable {
               + (why == null ? "stopped" : why)
               + ".";
       for (Seat s : SEATS.values()) s.note(m);
-      log(m + (run ? " (" + (System.currentTimeMillis() - t0) + " ms)" : ""));
+      Transcript.log(m + (run ? " (" + (System.currentTimeMillis() - t0) + " ms)" : ""));
       return false;
-    }
-  }
-
-  static String oracle(forge.card.CardRules r) {
-    String o = clean(r.getOracleText());
-    ICardFace b = r.getOtherPart();
-    return b == null || b.getOracleText() == null || o.contains(clean(b.getOracleText()))
-        ? o
-        : o
-            + " // other face: "
-            + b.getName()
-            + " | "
-            + b.getType()
-            + " | "
-            + clean(b.getOracleText());
-  }
-
-  static final int[] castBy = new int[4], ownCast = new int[4];
-
-  /** The thread that runs the game. It dies if the engine throws. */
-  static volatile Thread gameThread;
-
-  static class Watcher {
-    @com.google.common.eventbus.Subscribe
-    public void on(forge.game.event.GameEvent e) {
-      if (gameThread == null && ThreadUtil.isGameThread()) gameThread = Thread.currentThread();
-    }
-
-    @com.google.common.eventbus.Subscribe
-    public void on(GameEventSpellAbilityCast e) {
-      try {
-        SpellAbilityStackInstance si = game.getStack().peek();
-        if (si != null) {
-          if (game.getStack().size() <= 1) stackNo++;
-          int w = game.getRegisteredPlayers().indexOf(si.getActivatingPlayer());
-          castBy[w]++;
-          if (!si.isTrigger()) {
-            ownCast[w]++;
-            take = null;
-          }
-        }
-      } catch (RuntimeException x) {
-      }
-    }
-
-    @com.google.common.eventbus.Subscribe
-    public void on(GameEventSpellResolved e) {
-      take = null;
     }
   }
 
@@ -3587,8 +3352,8 @@ public class MtgTable {
       a = z.toArray(new String[0]);
     }
     int port = Integer.parseInt(a[0]);
-    out = Path.of(a[1]);
-    Files.createDirectories(out);
+    Transcript.out = Path.of(a[1]);
+    Files.createDirectories(Transcript.out);
     Path dd = Path.of(a[2]);
     if (System.getProperty("seatTimeoutMin") != null)
       seatTimeoutMs = Long.getLong("seatTimeoutMin") * 60_000L;
@@ -3653,7 +3418,7 @@ public class MtgTable {
         forge.util.MyRandom.setRandom(new Random(Long.getLong("seed")));
       hm.startMatch(r, EnumSet.of(GameType.Commander), ps, guis, null);
       game = hm.getGame();
-      game.subscribeToEvents(new Watcher());
+      game.subscribeToEvents(new StackWatch());
       for (Seat s : SEATS.values()) {
         Thread t = new Thread(s::pump, "seat" + s.idx);
         t.setDaemon(true);
@@ -3665,78 +3430,31 @@ public class MtgTable {
     while (!done.await(100, TimeUnit.MILLISECONDS)) {
       try {
         Talk.tick();
-        clock();
-        if (over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
-          finish("Draw by turn limit", "The game reached the turn limit.");
+        GameEnd.enforceTimeLimit();
+        if (GameEnd.over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
+          GameEnd.draw("Draw by turn limit", "The game reached the turn limit.");
       } catch (RuntimeException e) {
         if (!fault.equals("" + e)) {
-          log("HARNESS ERROR in the table's clock: " + e);
+          Transcript.log("HARNESS ERROR in the table's clock: " + e);
           e.printStackTrace();
         }
         fault = "" + e;
       }
-      if (over == null
-          && gameThread != null
-          && !gameThread.isAlive()
+      if (GameEnd.over == null
+          && StackWatch.gameThread != null
+          && !StackWatch.gameThread.isAlive()
           && !done.await(1, TimeUnit.SECONDS)) {
-        log("HARNESS ERROR: the engine stopped. The error is in stdout.txt.");
+        Transcript.log("HARNESS ERROR: the engine stopped. The error is in stdout.txt.");
         String t =
             "Aborted by an engine error. Turn "
                 + game.getPhaseHandler().getTurn()
                 + ".\nThis game has no result. Tell the person who runs the league.\n";
-        end(t, t);
+        GameEnd.end(t, t);
       }
-      if (over != null) break;
+      if (GameEnd.over != null) break;
     }
-    if (over == null) {
-      GameOutcome o = game.getOutcome();
-      StringBuilder s = new StringBuilder();
-      if (o != null) {
-        String wn =
-            o.isDraw() || o.getWinningLobbyPlayer() == null
-                ? null
-                : o.getWinningLobbyPlayer().getName();
-        int win = -1;
-        for (Seat q : SEATS.values()) if (q.deckName.equals(wn)) win = q.idx;
-        s.append(o.isDraw() ? "Draw." : "Winner: " + (wn == null ? "?" : wn))
-            .append(" Turn ")
-            .append(game.getPhaseHandler().getTurn())
-            .append(".\n");
-        for (String x : o.getOutcomeStrings()) s.append(x).append("\n");
-        s.append(outcomes(o.isDraw() ? -1 : win));
-      }
-      List<GameLogEntry> gl = game.getGameLog().getAllEntries();
-      int from = 0;
-      for (int q = 0; q < gl.size(); q++) if (gl.get(q).type() == GameLogEntryType.TURN) from = q;
-      String last = Seat.squash(gl.subList(from, gl.size()));
-      end(
-          s.toString(),
-          s
-              + "LAST TURN, public log:\n"
-              + (last.length() > 14000 ? "  ...\n" + last.substring(last.length() - 14000) : last));
-    }
-    Files.write(
-        out.resolve("game.log"),
-        game.getGameLog().getAllEntries().stream()
-            .map(e -> e.type() + ": " + clean(e.message()))
-            .toList());
-    StringBuilder st = new StringBuilder(summary).append("\n");
-    for (Seat s : SEATS.values())
-      st.append(
-          "P"
-              + s.idx
-              + " "
-              + s.deckName
-              + ": decisions "
-              + s.decisionNo
-              + ", tokens executed "
-              + s.decisions
-              + ", timeouts "
-              + s.timeouts
-              + "\n");
-    Files.writeString(out.resolve("result.txt"), st);
-    log("GAME OVER " + st);
-    System.out.println(st);
+    GameEnd.fromEngine();
+    GameEnd.write();
     Thread.sleep(Long.getLong("linger", 3600_000L));
     System.exit(0);
   }
@@ -3749,7 +3467,7 @@ public class MtgTable {
     try {
       String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
       if (s == null) resp = "Unknown token.\n";
-      else if (over == null && (game == null || s.me == null) && !cmd.equals("card")) {
+      else if (GameEnd.over == null && (game == null || s.me == null) && !cmd.equals("card")) {
         Thread.sleep(3000);
         resp = "STILL WAITING: the table is being set up. Run wait again.\n";
       } else
@@ -3774,11 +3492,11 @@ public class MtgTable {
                         .toList());
               }
               case "note" -> {
-                log("P" + s.idx + " REASON: " + clean(body));
+                Transcript.log("P" + s.idx + " REASON: " + CardText.clean(body));
                 yield "Noted (private).\n";
               }
               case "table" ->
-                  over != null
+                  GameEnd.over != null
                       ? s.await(0)
                       : s.published == null ? "Not your decision; run wait.\n" : s.board();
               case "card" -> {
@@ -3791,7 +3509,7 @@ public class MtgTable {
                         + " | "
                         + c.getRules().getType()
                         + " | "
-                        + oracle(c.getRules())
+                        + CardText.oracle(c.getRules())
                         + "\n";
               }
               default ->
