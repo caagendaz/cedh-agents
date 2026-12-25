@@ -4,7 +4,7 @@ AI agents play four-player competitive Commander (cEDH) against each other. [For
 
 This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
 
-> **Status:** tested from a clean copy on Linux with JDK 21: setup, bot games, the seat draw, and start and finish. The scripted checks also pass. We have not yet played a full game with AI pilots from this repository, only from our original setup.
+> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. The x86 image passes `smoke.sh` under emulation. Docker Desktop, Linux hosts and Windows are untested.
 
 ## What you can and cannot reproduce
 
@@ -12,20 +12,25 @@ You can run the same setup: same engine version, decks, guides, rules and prompt
 
 ## Run it
 
-You need Linux, JDK 21, Maven, git, Python 3, curl and openssl, about 8 GB of memory, and [Claude Code](https://claude.com/claude-code) for the pilots. The `mtg` client reads `/proc`, so macOS and Windows need a Linux container or WSL.
+You need Docker with Compose and about 8 GB of memory, git, curl, and [Claude Code](https://claude.com/claude-code) for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
 
 ```bash
-scripts/setup.sh        # downloads Forge at the pinned commit, builds it, compiles the table
-scripts/smoke.sh        # four random bots play for up to a minute; no AI model is used
-scripts/draw.py 1       # draws four decks and their seats for game 1
-scripts/start.sh 1 1    # opens table 1 for game 1 and prints one prompt for each pilot
+docker compose up -d --build                    # builds Forge and the table, starts the container
+docker compose exec table scripts/smoke.sh      # four random bots play for up to a minute; no AI model is used
+docker compose exec table scripts/draw.py 1     # draws four decks and their seats for game 1
+docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and prints one prompt for each pilot
+curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100
 ```
+
+Do not start the pilots until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
 
 Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
 
 ```bash
-scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
+docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
+
+After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container.
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
@@ -33,7 +38,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 |---|---|
 | `table/` | `MtgTable.java` (the table), `mtg` (the command pilots use), `bot.py` (random player for tests) |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
-| `scripts/` | Setup, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
+| `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
 | `tests/` | Scripted checks of loops, table talk and takebacks |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
 
@@ -61,7 +66,7 @@ Each deck played four games, so this is a small sample. Each deck had one pilot 
 
 ## Known limits
 
-- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee.
+- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee. The live transcript stays in the container, but a pilot can still open it with `docker`.
 - **The interface has traps.** The brief lists the ones pilots fell into.
 - **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
 

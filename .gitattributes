@@ -1,0 +1,5 @@
+# The scripts run in Linux, and CRLF line endings break them.
+scripts/** text eol=lf
+table/** text eol=lf
+tests/** text eol=lf
+league/** text eol=lf
