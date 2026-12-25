@@ -1,61 +1,61 @@
 # Winota: lock the table with small creatures, then win in combat
-Written by the deck's builder (Claude), from the league's games and notebooks. Card facts were checked in the game engine.
+Written by the deck's builder, Claude, from the league's games and the card text. No primer was used.
 
 ## The idea
-You are the prison deck. Every other deck at the table wins with a chain of spells, a creature's activated ability, the graveyard, or Thassa's Oracle. Your cheap creatures and artifacts take those away. Then Winota turns every attack into free Humans from your library, and the Humans are more locks or doubled damage.
-Winota's ability: whenever a NON-Human creature you control attacks, look at the top six cards of your library and you may put a Human creature from among them onto the battlefield tapped and attacking (you choose which player it attacks). It is a triggered ability. It is not a spell, so "one spell a turn" does not limit it and counterspells do not stop it. Cursed Totem does not stop it. Hushbringer does not stop it.
-Winota herself does not need to attack. Cast her BEFORE combat, then attack with every non-Human that is able to.
+You are the prison deck. Every other deck wins with a chain of spells, a creature's ability, the graveyard or Thassa's Oracle. Your cheap creatures and artifacts take those away. Then attack. Whenever a NON-Human creature you control attacks, Winota looks at your top six cards and may put a Human into play, tapped and attacking. This is a trigger, not a spell. One-spell effects, counterspells, Cursed Totem and Hushbringer do not stop it. What beats you is a win before your first lock, or a bounce spell on a lone lock.
 
 ## Keep
-- You have no free counterspell and almost no card draw, so the opening hand is most of your game. Keep: two or more mana sources, AND a lock piece you can cast by turn 2 that matters against the fastest deck at this table. Best of all is that plus one or two cheap non-Human creatures and a route to Winota by turn 3 or 4.
-- A hand of mana and attackers with no lock piece is a mulligan unless it casts Winota on turn 2 with two non-Humans already in play.
-- A hand with three lock pieces and one land is a mulligan.
-- Silence, Orim's Chant, Angel's Grace, Pyroblast and Red Elemental Blast are your one-mana answers on other players' turns. One of them with a white or red source untapped counts as an early answer against RogSi and Blue Farm.
-- Which lock piece matters (read the commanders):
-  - RogSi and Blue Farm (stack combo): Ethersworn Canonist, Archon of Emeria, Eidolon of Rhetoric, High Noon, Deafening Silence, Blood Moon, Magus of the Moon, Boromir, Drannith Magistrate, Hushbringer, Rest in Peace.
-  - Kinnan and Rog/Thras (creature abilities): Cursed Totem, Linvala, Drannith Magistrate (no Kinnan, no Thrasios), Blood Moon against Rog/Thras (Gaea's Cradle and Talon Gates become Mountains), Hushbringer against Rog/Thras, Phyrexian Revoker.
-  - Yuriko: blockers. Ninjutsu needs an unblocked attacker, so keep untapped creatures that can block its one-drops, flyers included (Ornithopter, Hushbringer, the Avens).
+You have no free counterspell and almost no card draw, so your opening hand is most of your game.
+- Keep two or more mana sources AND a lock piece that you can cast by turn 2 and that matters against the fastest deck here. The best hands add one or two cheap non-Humans and Winota by turn 3 or 4.
+- Mana and attackers with no lock piece is a mulligan, unless it casts Winota on turn 2 with two non-Humans in play.
+- Three lock pieces and one land is a mulligan.
+- Silence, Orim's Chant, Angel's Grace, Pyroblast or Red Elemental Blast with an untapped source counts as an early answer against RogSi and Blue Farm.
 
-## What each lock piece really does
-- **Drannith Magistrate:** opponents cannot cast commanders from the command zone, cannot escape cards with Underworld Breach, cannot flash back Sevinne's Reclamation, cannot cast cards exiled by Ragavan or Jeska's Will. With no commander in play, their Fierce Guardianship, Deflecting Swat and Deadly Rollick are not free. It does not stop Yuriko's commander ninjutsu.
-- **Boromir, Warden of the Tower:** counters any opposing spell that no mana was spent on: Force of Will, Force of Negation, Fierce Guardianship, Pact of Negation, Mental Misstep paid with life, Mindbreak Trap, Snuff Out, Force of Vigor, Lotus Petal, every Mox, Lion's Eye Diamond, Rograkh.
-- **One spell a turn** (Archon of Emeria, Eidolon of Rhetoric, High Noon): stops storm turns, Snap loops, and Oracle plus Consultation in one turn. **Ethersworn Canonist** allows only one nonartifact spell. **Deafening Silence** allows one noncreature spell, so it does NOT stop Oracle plus Consultation. These bind you too: under them, cast your one spell and let Winota's triggers do the rest. Play your cheap artifacts and extra creatures BEFORE you land the one-spell piece where you can.
-- **Blood Moon, Magus of the Moon:** nonbasic lands are Mountains. Blue Farm and RogSi have no basic lands. Your own dual lands also become Mountains, so fetch Plains first: most of your spells are white.
-- **Cursed Totem / Linvala:** no activated abilities of creatures (Linvala: opponents' only). Mana creatures, Kinnan, Thrasios, Oboro Breezecaller, Faerie Mastermind. Totem also turns off your Hope of Ghirapur, Gingerbrute, and the sacrifice abilities of Boromir, Ranger-Captain and Professional Face-Breaker's Treasure. Lands and artifacts still work, so Gaea's Cradle still makes mana under Totem.
-- **Hushbringer:** creatures entering or dying do not trigger anything. Thassa's Oracle does nothing. Also blanks your own Imperial Recruiter, Recruiter of the Guard, Ranger-Captain and Witch Enchanter, so cast those first.
-- **Rest in Peace, Soulless Jailer:** no graveyard tricks. Jailer does not stop Winota.
-- **Thalia, Glowrider, Thorn of Amethyst:** noncreature spells cost one more. This also makes "free" counterspells cost mana (and with Boromir they are countered only if NO mana was spent, so the tax pieces and Boromir overlap rather than stack).
-- **Aven Mindcensor, Archivist of Oghma:** flash. Mindcensor in response to a tutor usually makes it fail. Archivist draws you a card each time an opponent searches, fetch lands included.
-- **Aven Interrupter:** flash, three mana. Exiles a spell on the stack. Your closest thing to a counterspell for Necropotence or Ad Nauseam, together with Lapse of Certainty.
-- **Angel's Grace:** split second, one white. Cast it with the Thassa's Oracle trigger on the stack (after Consultation or Tainted Pact has emptied their library): they cannot win this turn, and they lose when they next draw. Also saves you from lethal damage.
-- **Silence / Orim's Chant:** on an opponent's turn, in response to their first important spell (the ritual, the tutor, Underworld Breach): they can cast nothing more this turn. On your own turn before Winota, it protects the attack.
-- **Grand Abolisher, Voice of Victory, Myrel:** opponents cannot cast spells on your turn. With one of them out, cast Winota and attack without fear of removal or bounce in response.
-- **Sanctum Prelate:** name a number as it enters. Noncreature spells with that mana value cannot be cast, yours included. 1 stops Demonic Consultation, Dark Ritual, Chain of Vapor, Swords to Plowshares, most tutors. 2 stops Underworld Breach, Tainted Pact, Snap, Brain Freeze, Demonic Tutor, Cursed Totem. Choose by what the leader needs.
-- **Phyrexian Revoker:** name a card; its activated abilities, mana abilities included, cannot be used. Good names: Gaea's Cradle, Kinnan, Thrasios, Lion's Eye Diamond, Grinding Station, Mana Vault.
+## Playing the turns
+- On turns 1 and 2, play mana, a lock piece, and cheap non-Humans such as Rograkh, Ornithopter, Phyrexian Walker, Signal Pest, Ragavan or Hope of Ghirapur.
+- Play your cheap artifacts and extra creatures BEFORE a one-spell piece, because it limits you too.
+- You have no basic lands, so Blood Moon and Magus of the Moon turn all your lands into Mountains too, and most of your spells are white. Cast your white pieces first, or have a Mox, Arcane Signet or Talisman for white mana.
+- Imperial Recruiter and Recruiter of the Guard should fetch the lock that stops the leader, not mana or a small attacker.
+- Before you tap out, ask who can win before you untap, and whether one white mana should stay open.
+- Two different locks on a deck are much safer than one.
+- If Winota is returned, put her into your hand when the command zone would make her cost more.
+- Archivist of Oghma draws you a card each time an opponent searches, fetch lands included.
+- Wheel of Fortune refills an empty hand and throws away the hands your opponents built.
 
 ## Winning
-1. Turns 1-2: mana, a lock piece, and any zero-cost or one-cost non-Humans (Rograkh, Ornithopter, Phyrexian Walker, Signal Pest, Ragavan, Gingerbrute, Hope of Ghirapur).
-2. Turn 3-4: Winota before combat, then attack with all non-Humans. Creatures that were already in play can attack the turn Winota arrives. Spread the attackers: an Ornithopter with 0 power still triggers Winota. Send evasive or expendable creatures where there are no blockers. A Human found by Winota is indestructible this turn, so it can attack into anything.
-3. Picking the Human from each trigger: first, the lock that stops whoever could still win before your next turn. Then Grand Abolisher or Voice of Victory if you lack one. Then damage: Angrath's Marauders (all your damage doubled) and Blade Historian (all your attackers have double strike) together make every attacker hit four times as hard. Loyal Apprentice makes a hasty flying Thopter every turn while Winota is in play, Professional Face-Breaker turns hits into cards.
-4. Port Razer is NOT a Human (Winota cannot find it; cast it for five). When it deals combat damage to a player, all your creatures untap and you get another combat, and every non-Human triggers Winota again. It cannot attack the same player twice in a turn, so point it at a new player each combat. Combat Celebrant gives an extra combat only when it is declared as an attacker and exerted, so not on the turn Winota brings it in.
-5. Kill order: the player who can win soonest, or who can remove your board. A Necropotence player at low life dies to almost any attack. You do not need to kill everyone in one turn if the others are locked.
-6. Legion Warboss and Goblin Rabblemaster each make a Goblin token at the start of combat that must attack: a fresh Winota trigger every turn.
+1. Cast Winota BEFORE combat, then attack with every non-Human. She does not have to attack. Creatures already in play can attack the turn she arrives. A creature with 0 power still triggers her.
+2. Send creatures where there are no blockers. The Human you find is indestructible this turn.
+3. Choose the Human in this order. First, the lock that stops whoever could win before your next turn. Second, Grand Abolisher or Voice of Victory. Third, damage. Angrath's Marauders doubles your damage and Blade Historian gives double strike.
+4. Port Razer is not Human, so cast it for five. When it hits a player, your creatures untap and you attack again. It cannot attack the same player twice in a turn. Combat Celebrant gives another combat only if it is declared as an attacker, so not on the turn Winota finds it.
+5. Legion Warboss and Goblin Rabblemaster each make a Goblin that triggers Winota every turn. Loyal Apprentice makes a hasty Thopter.
+6. Kill the player who can win soonest or remove your board. You do not need to kill everyone in one turn if the others are locked.
 
-## Timing and care
-- Your lock pieces work only while they are in play. The usual way they leave is a bounce spell at the end of your turn or in the turn of the player about to win: Chain of Vapor, Snap, Otawara, Into the Flood Maw. Two different locks on a deck are much safer than one. Rog/Thras broke a lone Cursed Totem with Boseiju; Kinnan's Force of Vigor is free unless Boromir is out.
-- Before you tap out on your own turn, ask who can win before you untap and whether one white mana for Silence or Angel's Grace should stay open.
-- If Winota is bounced, put her in your hand, not the command zone, when she would otherwise cost more.
-- Deflecting Swat is free only while Winota is in play. Use it to turn removal or a bounce spell aimed at your lock piece onto something else.
-- Wheel of Fortune refills you after you have emptied your hand, and it throws away the hands opponents built. Do not cast it under your own Spirit of the Labyrinth (you would draw one card), and be careful when Yuriko has Orcish Bowmasters.
-- Jeska's Will needs Winota in play for both halves.
-- Blood Moon turns Cavern of Souls and Ancient Tomb into Mountains too.
-- Imperial Recruiter and Recruiter of the Guard should usually fetch the lock piece that stops the leader (Magus of the Moon against Gaea's Cradle or a deck with no basics, Drannith Magistrate, Ethersworn Canonist, Boromir), not mana or a small attacker. In the first test game, fetching mana instead of Magus of the Moon left Gaea's Cradle working and Rog/Thras won with it.
-- Boromir is worth more in play than his sacrifice ability almost every time. Sacrificing him to let an opponent's free removal resolve also lets that removal point at Winota.
-- Table talk: you are the visible villain once two locks are out. Point out, truthfully, which opponent each lock is holding back for the others' benefit, and that removing your piece hands that opponent the game.
+## Answers
+- **Drannith Magistrate.** Opponents cast spells only from their hands. This stops commanders, Breach, flashback, and cards exiled by Ragavan or Jeska's Will, but not Yuriko's ninjutsu.
+- **Boromir.** He counters any opposing spell cast without mana, such as Force of Will, Fierce Guardianship, Pact, Moxen, Lotus Petal and Rograkh.
+- **One spell a turn.** Archon of Emeria, Eidolon of Rhetoric and High Noon stop long spell turns and Oracle with Consultation. Ethersworn Canonist allows one nonartifact spell. Deafening Silence allows one noncreature spell, so it does NOT stop Oracle with Consultation.
+- **Cursed Totem and Linvala.** No activated abilities of creatures. Linvala affects only opponents. Gaea's Cradle still makes mana.
+- **Hushbringer.** Creatures that enter or die trigger nothing, so Oracle does nothing. It also blanks your Recruiters, Ranger-Captain and Witch Enchanter, so cast those first.
+- **Rest in Peace and Soulless Jailer** stop graveyard plans. Jailer does not stop Winota.
+- **Sanctum Prelate.** Name a number. 1 stops Consultation, Dark Ritual, Chain of Vapor and most tutors. 2 stops Breach, Tainted Pact, Snap and Brain Freeze.
+- **Phyrexian Revoker.** Name a card such as Kinnan, Thrasios, Captain Sisay or Lion's Eye Diamond. It cannot name a land.
+- **Silence and Orim's Chant.** Cast them in response to the first important spell of an opponent's turn, or on your own turn before Winota.
+- **Angel's Grace.** Cast it with the Oracle trigger on the stack, after the library is empty. They cannot win this turn, and they lose on their next draw.
+- **Aven Interrupter and Lapse of Certainty** answer Ad Nauseam or Necropotence. **Aven Mindcensor** in response to a tutor usually makes it fail.
 
-## Matchups in one line each
-- **RogSi:** fastest; one-spell effects, Hushbringer, Moon, Boromir, Silence, Angel's Grace. Attack it after Necropotence.
-- **Blue Farm:** Drannith Magistrate (no Tymna, no Kraum, no Breach, no Sevinne's), Moon, Rest in Peace, one-spell effects. Hexing Squelcher does little to you. It has bounce.
-- **Rog/Thras:** Totem or Linvala plus Blood Moon. Swords to Plowshares on Oboro Breezecaller in response to its first untap. Hushbringer blanks Spellseeker, Speaker, Mycospawn and Eternal Witness.
-- **Kinnan:** Totem or Linvala, Drannith before Kinnan is cast, Revoker. It has many chump blockers: flyers and Signal Pest get through.
-- **Yuriko:** it has the only real creature removal (Snuff Out, Deadly Rollick, Dismember, Contagion, Fell the Profane) and its own Cursed Totem, which barely touches you. Block its one-drops. Boromir counters its free spells.
+## Traps
+- A lock works only while it is in play. Expect Chain of Vapor, Otawara or Into the Flood Maw at the end of a turn or during the winning turn.
+- Totem also stops your Hope of Ghirapur, Boromir's sacrifice and Ranger-Captain.
+- Thalia, Glowrider and Thorn make free counterspells cost mana, which gets them past Boromir.
+- Do not cast Wheel of Fortune under your own Spirit of the Labyrinth.
+- Boromir is almost always worth more in play than sacrificed.
+- Jeska's Will needs Winota in play for both halves. So does a free Deflecting Swat.
+
+## Matchups
+**Your place at the table.** With two locks in play, everybody wants you gone. Say, truthfully, which opponent each lock holds back and who wins if it leaves.
+- **RogSi.** It is the fastest deck. Use one-spell effects, Hushbringer, Blood Moon, Boromir, Silence and Angel's Grace. Attack it after Necropotence, when its life is low.
+- **Blue Farm.** Use Drannith, Moon, Rest in Peace and one-spell effects. It has no basic lands. It has several bounce spells, so play a second lock.
+- **Rog/Thras.** Use Totem or Linvala, plus Moon for Cradle. Boseiju can destroy Totem. Swords on Oboro Breezecaller in response to its first untap. Hushbringer blanks Spellseeker, Speaker and Eternal Witness.
+- **Kinnan.** Use Totem or Linvala, Drannith before Kinnan is cast, or Revoker. It has many blockers, so attack with flyers.
+- **Sisay.** Use Totem, Linvala, or Drannith before Sisay is cast. Mindcensor limits her search to four cards. Hushbringer stops Toph, Flash Thompson and Tataru Taru. She has Swords, Path, Solitude and Boseiju for your locks, and she can find Karn, which turns off your artifact mana.
+- **Yuriko.** Keep untapped creatures that can block its one-drops, flyers included. Drannith does not stop ninjutsu, and Totem barely hurts it. Its Grafdigger's Cage stops Winota from putting Humans into play, so keep Witch Enchanter for it. Boromir counters its free removal.
