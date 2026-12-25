@@ -30,7 +30,7 @@ Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they rep
 docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
 
-After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container.
+After you change `table/`, `scripts/` or `tests/`, run `docker compose up -d --build` again, but not during a game: it replaces the container. `MtgTable.java` is formatted with [google-java-format](https://github.com/google/google-java-format) 2.0.0, and the Python code with `ruff format` (Ruff 0.17.8).
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
