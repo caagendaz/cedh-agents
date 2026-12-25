@@ -1,0 +1,3 @@
+# The code in records/ is kept as it was when those games were played.
+extend-exclude = ["records"]
+line-length = 100
