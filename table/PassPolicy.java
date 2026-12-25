@@ -193,15 +193,19 @@ final class PassPolicy {
   }
 
   /**
-   * True once for each spell or ability of their own that this player finds on top of the stack.
+   * True once for each spell or ability of their own, if this player finds it on top of the stack
+   * at their first priority after it. With a trigger above it they are asked as usual, both then
+   * and when that has resolved.
    */
   private boolean justPlayed() {
-    if (MtgTable.game.getStack().isEmpty()) return false;
-    SpellAbilityStackInstance top = MtgTable.game.getStack().peek();
-    if (top.getActivatingPlayer() != seat.me || top.isTrigger() || top.getId() <= ownSeen)
-      return false;
-    ownSeen = top.getId();
-    return true;
+    SpellAbilityStackInstance own = null;
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.getActivatingPlayer() == seat.me
+          && !si.isTrigger()
+          && (own == null || si.getId() > own.getId())) own = si;
+    if (own == null || own.getId() <= ownSeen) return false;
+    ownSeen = own.getId();
+    return own == MtgTable.game.getStack().peek();
   }
 
   /**
@@ -250,7 +254,7 @@ final class PassPolicy {
             && (top.isSpell() && si.isSpell() || aims(top, si)))
           return "P"
               + MtgTable.seatOf(top.getActivatingPlayer())
-              + " has answered P"
+              + (aims(top, si) ? " has answered P" : " has responded to P")
               + MtgTable.seatOf(si.getActivatingPlayer())
               + "'s "
               + si.getSourceCard().getName()

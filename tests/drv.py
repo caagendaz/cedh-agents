@@ -20,6 +20,7 @@ class T:
                 "java",
                 "-Djava.awt.headless=true",
                 "-Dlinger=12000",
+                "-Dseed=1",  # the same opening hands every time
                 "-DdevState=" + os.path.abspath(state),
                 *opts,
                 "-Xmx3g",

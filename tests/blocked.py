@@ -46,6 +46,8 @@ def key(r, n):
 
 def answer(i, r):
     d = last(r)
+    if "opening hand and" in d:
+        return ["none"]
     if "Do you want to keep" in d or "opening hand" in d:
         return ["cancel"] if i == 2 and once("mulligan") else ["ok"]
     if "hoose a number" in d and i == 1:

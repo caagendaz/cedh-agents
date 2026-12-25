@@ -164,7 +164,12 @@ def after(i, answer):
 
 check(
     "caster is not asked about their own new spell",
-    not has(tops(0), ("Sol Ring", "Grizzly", "Runeclaw")),
+    not has(tops(0), ("Grizzly", "Runeclaw")),
+    show(0),
+)
+check(
+    "but is asked again when a trigger above it has resolved",
+    has(tops(0), "Sol Ring") and has(tops(0), "Reach Through Mists"),
     show(0),
 )
 check(
