@@ -2,6 +2,7 @@ import forge.card.*;
 import forge.game.*;
 import forge.game.card.*;
 import forge.game.spellability.*;
+import forge.game.zone.*;
 import java.util.*;
 import java.util.stream.*;
 
@@ -111,5 +112,23 @@ final class CardText {
             .collect(Collectors.joining("+"));
     String n = sa.hasParam("Amount") ? "x" + sa.getParam("Amount") : "";
     return (c.equals("Tap") || c.isEmpty() ? "" : c + ": ") + p + n;
+  }
+
+  static String label(SpellAbility sa) {
+    Card h = sa.getHostCard();
+    String where =
+        h.isInZone(ZoneType.Hand) || h.isInZone(ZoneType.Battlefield)
+            ? ""
+            : " [from " + (h.getZone() == null ? "?" : h.getZone().getZoneType()) + "]";
+    if (sa.isLandAbility()) return "Play land " + h.getName() + where;
+    String d = CardText.clean(sa.toString());
+    if (d.length() > 260) d = d.substring(0, 260) + "...";
+    return (sa.isSpell() ? "Cast " : "Activate ")
+        + h.getName()
+        + where
+        + " {cost: "
+        + CardText.costOf(sa)
+        + "}"
+        + (sa.isSpell() && sa.isBasicSpell() ? "" : " - " + d);
   }
 }

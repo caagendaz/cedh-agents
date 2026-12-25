@@ -36,7 +36,7 @@ final class StackWatch {
       SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
       if (si != null) {
         if (MtgTable.game.getStack().size() <= 1) stackNo++;
-        int w = MtgTable.game.getRegisteredPlayers().indexOf(si.getActivatingPlayer());
+        int w = MtgTable.seatOf(si.getActivatingPlayer());
         castBy[w]++;
         if (!si.isTrigger()) {
           ownCast[w]++;

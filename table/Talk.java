@@ -293,7 +293,7 @@ final class Talk {
       boolean owes = owes(s);
       String news;
       try {
-        news = s.news(true).toString();
+        news = s.view.news(true).toString();
       } catch (RuntimeException e) {
         news = "";
       }

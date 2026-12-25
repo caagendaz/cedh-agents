@@ -50,7 +50,7 @@ final class TakebackController extends PlayerControllerHuman {
     for (SpellAbilityStackInstance i : MtgTable.game.getStack()) top = Math.max(top, i.getId());
     boolean ok = super.playChosenSpellAbility(sa);
     if (!ok) {
-      for (Seat s : MtgTable.SEATS.values()) if (s.me == getPlayer()) s.notPlayed(sa);
+      for (Seat s : MtgTable.SEATS.values()) if (s.me == getPlayer()) s.actions.notPlayed(sa);
       return false;
     }
     tapped = null;

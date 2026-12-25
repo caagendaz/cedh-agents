@@ -25,6 +25,17 @@ public class MtgTable {
   static long seatTimeoutMs = 25 * 60_000L;
   static int maxTurns = 1000;
 
+  /** A player's number at the table, 0 to 3. */
+  static int seatOf(Player p) {
+    return MtgTable.game.getRegisteredPlayers().indexOf(p);
+  }
+
+  static int seatOf(PlayerView p) {
+    for (Player q : MtgTable.game.getRegisteredPlayers())
+      if (q.getId() == p.getId()) return seatOf(q);
+    return -1;
+  }
+
   static Deck deck(Path f) throws IOException {
     Deck d = new Deck(f.getFileName().toString().replace(".txt", ""));
     DeckSection s = DeckSection.Main;
@@ -203,7 +214,7 @@ public class MtgTable {
               case "table" ->
                   GameEnd.over != null
                       ? s.await(0)
-                      : s.published == null ? "Not your decision; run wait.\n" : s.board();
+                      : s.published == null ? "Not your decision; run wait.\n" : s.view.board();
               case "card" -> {
                 PaperCard c = FModel.getMagicDb().getCommonCards().getCard(body.trim());
                 yield c == null

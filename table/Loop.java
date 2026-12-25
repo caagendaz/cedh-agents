@@ -164,7 +164,7 @@ final class Loop {
     m.put("spells cast this turn", MtgTable.game.getStack().getSpellsCastThisTurn().size());
     for (Player p : MtgTable.game.getRegisteredPlayers()) {
       if (!p.isInGame()) continue;
-      String n = "P" + owner.pi(p) + " ";
+      String n = "P" + MtgTable.seatOf(p) + " ";
       m.put(n + "life", p.getLife());
       for (ZoneType z :
           new ZoneType[] {ZoneType.Library, ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile})
@@ -264,7 +264,7 @@ final class Loop {
       if (s == owner || !s.me.isInGame()) continue;
       if (spentStops.contains(spent(s))) {
         agree(s, Integer.MAX_VALUE);
-        s.note(
+        s.view.tell(
             "P"
                 + owner.idx
                 + " repeats the loop you stopped earlier this turn without acting, so you were"
@@ -328,7 +328,7 @@ final class Loop {
             + String.join(" ", body)
             + " | "
             + who);
-    for (Seat s : MtgTable.SEATS.values()) s.note("LOOP by P" + owner.idx + ": " + who + ".");
+    for (Seat s : MtgTable.SEATS.values()) s.view.tell("LOOP by P" + owner.idx + ": " + who + ".");
     run = true;
     t0 = System.currentTimeMillis();
   }
@@ -399,7 +399,7 @@ final class Loop {
         return true;
       default:
     }
-    Seat.Act x = owner.find(t);
+    LegalActions.Act x = owner.actions.find(t);
     if (x != null) {
       owner.queue.poll();
       owner.onEdt(() -> ((InputPassPriority) in).selectAbility(x.sa()));
@@ -481,7 +481,7 @@ final class Loop {
             + " complete repetitions: "
             + (why == null ? "stopped" : why)
             + ".";
-    for (Seat s : MtgTable.SEATS.values()) s.note(m);
+    for (Seat s : MtgTable.SEATS.values()) s.view.tell(m);
     Transcript.log(m + (run ? " (" + (System.currentTimeMillis() - t0) + " ms)" : ""));
     return false;
   }

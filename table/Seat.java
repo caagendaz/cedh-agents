@@ -1,5 +1,4 @@
 import forge.*;
-import forge.ai.*;
 import forge.card.*;
 import forge.card.mana.*;
 import forge.deck.*;
@@ -10,7 +9,6 @@ import forge.game.event.*;
 import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
-import forge.game.staticability.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.*;
 import forge.gamemodes.match.input.*;
@@ -38,10 +36,8 @@ final class Seat extends AbstractGuiGame {
   volatile List<CardView> affected = List.of();
   String okL = "OK", caL = "Cancel";
   boolean okE, caE;
-  final List<String> notes = new ArrayList<>();
-  int logSeen = 0;
-  String lastBoard = "";
-  final Set<String> seenText = new HashSet<>();
+  final BoardView view = new BoardView(this);
+  final LegalActions actions = new LegalActions(this);
   // exchange with the client
   final Object mon = new Object();
   String talkMsg, sayShell;
@@ -101,7 +97,7 @@ final class Seat extends AbstractGuiGame {
   // The prompt this player was last shown, and whether the next priority must be shown whatever
   // it offers.
   volatile Input pubIn;
-  List<Act> pubActs;
+  List<LegalActions.Act> pubActs;
   boolean mustAsk;
 
   Seat(int i, String d, String t) {
@@ -209,12 +205,6 @@ final class Seat extends AbstractGuiGame {
     a.yesNo = true;
     a.opts = List.of(y, n);
     return ask(a).get(0) == 0;
-  }
-
-  void note(String s) {
-    synchronized (notes) {
-      notes.add(CardText.clean(s));
-    }
   }
 
   @Override
@@ -329,7 +319,8 @@ final class Seat extends AbstractGuiGame {
       dead &= v >= lethal[i];
     }
     if (left > 0) r.put(null, left);
-    if (!own) note("Combat damage was assigned automatically (lethal to each blocker in order).");
+    if (!own)
+      view.tell("Combat damage was assigned automatically (lethal to each blocker in order).");
     return r;
   }
 
@@ -382,11 +373,11 @@ final class Seat extends AbstractGuiGame {
   }
 
   public void message(String m, String t) {
-    note(m);
+    view.tell(m);
   }
 
   public void showErrorDialog(String m, String t) {
-    note("ERROR: " + m);
+    view.tell("ERROR: " + m);
   }
 
   public boolean showConfirmDialog(String m, String t, String y, String n, boolean d) {
@@ -446,7 +437,7 @@ final class Seat extends AbstractGuiGame {
   }
 
   public <T> void reveal(String m, List<T> items) {
-    note(
+    view.tell(
         "REVEALED to you: "
             + m
             + " -> "
@@ -551,12 +542,9 @@ final class Seat extends AbstractGuiGame {
                 + (dr.getOwner().equals(me.getView()) ? "your" : dr.getOwner().getName() + "'s")
                 + " "
                 + zones.replaceAll("[\\[\\]]", "").replace(", ", " and ");
-    synchronized (notes) {
-      notes.removeIf(x -> x.startsWith(start));
-    }
-    note(
-        start
-            + ", "
+    view.retell(
+        start,
+        ", "
             + dr.getCards().size()
             + " cards: "
             + n.entrySet().stream()
@@ -601,323 +589,7 @@ final class Seat extends AbstractGuiGame {
   public void showRevealedCards(Iterable<CardView> c) {}
 
   // ---- what this player may see ----
-  boolean sees(Card c) {
-    return c.getView().canBeShownTo(me.getView());
-  }
-
-  String nm(Card c) {
-    return sees(c) || !c.isFaceDown() && c.isInZone(ZoneType.Battlefield)
-        ? c.getName()
-        : "(hidden)";
-  }
-
-  String brief(Card c) {
-    StringBuilder s = new StringBuilder(nm(c));
-    if (!nm(c).equals("(hidden)") || c.isInZone(ZoneType.Battlefield))
-      s.append("#").append(c.getId());
-    if (c.isInZone(ZoneType.Battlefield)) {
-      if (c.isCreature())
-        s.append(" ").append(c.getNetPower()).append("/").append(c.getNetToughness());
-      List<String> f = new ArrayList<>();
-      if (c.isTapped()) f.add("T");
-      if (c.isCreature() && c.isSick()) f.add("sick");
-      if (c.isToken()) f.add("token");
-      if (c.getDamage() > 0) f.add("dmg" + c.getDamage());
-      if (c.isCloned()) f.add("copy");
-      c.getCounters()
-          .entrySet()
-          .forEach(e -> {
-            if (e.getCount() > 0)
-              f.add(e.getCount() + " " + ((CounterType) e.getElement()).getName());
-          });
-      if (c.getAttachedTo() != null) f.add("on #" + c.getAttachedTo().getId());
-      if (c.isPhasedOut()) f.add("phased out");
-      if (c.getChosenColors() != null && c.getChosenColors().iterator().hasNext())
-        f.add("chosen " + c.getChosenColors());
-      if (c.getOwner() != c.getController()) f.add("owner P" + pi(c.getOwner()));
-      if (!f.isEmpty()) s.append("[").append(String.join(",", f)).append("]");
-    }
-    return s.toString();
-  }
-
-  int pi(Player p) {
-    return MtgTable.game.getRegisteredPlayers().indexOf(p);
-  }
-
-  void learn(Collection<Card> cs, StringBuilder b) {
-    for (Card c : cs)
-      if (sees(c)
-          && (!c.isFaceDown() || c.getController() == me)
-          && !c.isToken()
-          && !c.isBasicLand()
-          && seenText.add(c.getName())) b.append("  ").append(CardText.text(c)).append("\n");
-  }
-
-  String board() {
-    StringBuilder s = new StringBuilder();
-    PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    s.append("TURN ")
-        .append(ph.getTurn())
-        .append(" - active: P")
-        .append(pi(ph.getPlayerTurn()))
-        .append(" - ")
-        .append(ph.getPhase() == null ? "pregame" : ph.getPhase().nameForUi)
-        .append("\n");
-    for (Player p : MtgTable.game.getRegisteredPlayers()) {
-      s.append("P").append(pi(p)).append(p == me ? " (YOU) " : " ").append(p.getName());
-      if (!p.isInGame()) {
-        s.append(" - OUT\n");
-        continue;
-      }
-      s.append(" | life ")
-          .append(p.getLife())
-          .append(" | hand ")
-          .append(p.getCardsIn(ZoneType.Hand).size())
-          .append(" | library ")
-          .append(p.getCardsIn(ZoneType.Library).size());
-      for (var e : p.getCounters().entrySet())
-        if (e.getCount() > 0)
-          s.append(" | ")
-              .append(e.getCount())
-              .append(" ")
-              .append(((CounterType) e.getElement()).getName().toLowerCase());
-      if (p.isMonarch()) s.append(" | monarch");
-      if (p.hasInitiative()) s.append(" | initiative");
-      if (p.hasBlessing()) s.append(" | city's blessing");
-      if (p.getManaPool().totalMana() > 0) s.append(" | floating ").append(pool(p));
-      for (Card c : p.getCardsIn(ZoneType.Command))
-        if (c.isCommander())
-          s.append(" | command zone: ")
-              .append(c.getName())
-              .append("#")
-              .append(c.getId())
-              .append(p.getCommanderCast(c) > 0 ? " (tax " + 2 * p.getCommanderCast(c) + ")" : "");
-      for (Map.Entry<Card, Integer> e : p.getCommanderDamage())
-        if (e.getValue() > 0)
-          s.append(" | cmdr dmg ")
-              .append(e.getValue())
-              .append(" from ")
-              .append(e.getKey().getName());
-      s.append("\n");
-      List<Card> bf = new ArrayList<>();
-      p.getCardsIn(ZoneType.Battlefield).forEach(bf::add);
-      String
-          l = bf.stream().filter(Card::isLand).map(this::brief).collect(Collectors.joining(", ")),
-          nl =
-              bf.stream()
-                  .filter(c -> !c.isLand())
-                  .map(this::brief)
-                  .collect(Collectors.joining(", "));
-      if (!nl.isEmpty()) s.append("   board: ").append(nl).append("\n");
-      if (!l.isEmpty()) s.append("   lands: ").append(l).append("\n");
-      String gy = names(p, ZoneType.Graveyard), ex = names(p, ZoneType.Exile);
-      if (!gy.isEmpty()) s.append("   graveyard: ").append(gy).append("\n");
-      if (!ex.isEmpty()) s.append("   exile: ").append(ex).append("\n");
-      if (!p.getCardsIn(ZoneType.Library).isEmpty()
-          && sees(p.getCardsIn(ZoneType.Library).get(0))
-          && !(p.getCardsIn(ZoneType.Library).size() > 1
-              && sees(p.getCardsIn(ZoneType.Library).get(1))))
-        s.append("   library top (visible to you): ")
-            .append(p.getCardsIn(ZoneType.Library).get(0).getName())
-            .append("\n");
-      if (p != me) {
-        String h =
-            StreamSupport.stream(p.getCardsIn(ZoneType.Hand).spliterator(), false)
-                .filter(this::sees)
-                .map(this::brief)
-                .collect(Collectors.joining(", "));
-        if (!h.isEmpty()) s.append("   hand cards you can see: ").append(h).append("\n");
-      }
-    }
-    if (!MtgTable.game.getStack().isEmpty()) {
-      s.append("STACK (top first):\n");
-      Map<String, List<Integer>> g = new LinkedHashMap<>();
-      for (SpellAbilityStackInstance si : MtgTable.game.getStack())
-        g.computeIfAbsent(
-                "[P" + pi(si.getActivatingPlayer()) + "] " + CardText.copyText(si),
-                k -> new ArrayList<>())
-            .add(si.getId());
-      g.forEach((k, v) ->
-          s.append("   s")
-              .append(v.get(0))
-              .append(" ")
-              .append(k)
-              .append(
-                  v.size() > 1
-                      ? "  (x"
-                          + v.size()
-                          + " identical; others: "
-                          + v.stream()
-                              .skip(1)
-                              .limit(5)
-                              .map(q -> "s" + q)
-                              .collect(Collectors.joining(","))
-                          + (v.size() > 6 ? ",..." : "")
-                          + ")"
-                      : "")
-              .append("\n"));
-    }
-    Combat cb = MtgTable.game.getCombat();
-    if (cb != null && !cb.getAttackers().isEmpty()) {
-      s.append("COMBAT: ");
-      for (Card a : cb.getAttackers())
-        s.append(brief(a))
-            .append(" -> ")
-            .append(cb.getDefenderByAttacker(a))
-            .append(cb.getBlockers(a).isEmpty() ? "" : " blocked by " + cb.getBlockers(a))
-            .append("; ");
-      s.append("\n");
-    }
-    s.append("YOUR HAND: ")
-        .append(
-            StreamSupport.stream(me.getCardsIn(ZoneType.Hand).spliterator(), false)
-                .map(c -> c.getName() + "#" + c.getId() + (c.isLand() ? "" : " " + c.getManaCost()))
-                .collect(Collectors.joining(", ")))
-        .append("\n");
-    return s.toString();
-  }
-
-  String names(Player p, ZoneType z) {
-    return StreamSupport.stream(p.getCardsIn(z).spliterator(), false)
-        .map(c -> nm(c).equals("(hidden)") ? "(hidden)" : nm(c) + "#" + c.getId())
-        .collect(Collectors.joining(", "));
-  }
-
-  String pool(Player p) {
-    StringBuilder s = new StringBuilder();
-    for (byte c : ManaAtom.MANATYPES) {
-      int n = p.getManaPool().getAmountOfColor(c);
-      if (n > 0) s.append(n).append(MagicColor.toShortString(c)).append(" ");
-    }
-    return s.toString().trim();
-  }
-
   // ---- actions ----
-  List<SpellAbility> all(Card c) {
-    return c.getAllPossibleAbilities(me, true);
-  }
-
-  List<Card> actionCards() {
-    LinkedHashSet<Card> r = new LinkedHashSet<>();
-    for (ZoneType z :
-        new ZoneType[] {ZoneType.Hand, ZoneType.Command, ZoneType.Battlefield, ZoneType.Flashback})
-      for (Card c : me.getCardsIn(z)) r.add(c);
-    for (Player p : MtgTable.game.getPlayers())
-      if (p != me) for (Card c : p.getCardsIn(ZoneType.Battlefield)) r.add(c);
-    for (Player p : MtgTable.game.getPlayers()) {
-      for (Card c : p.getCardsIn(ZoneType.Exile)) r.add(c);
-      for (Card c : p.getCardsIn(ZoneType.Graveyard)) r.add(c);
-      if (p == me && !p.getCardsIn(ZoneType.Library).isEmpty())
-        r.add(p.getCardsIn(ZoneType.Library).get(0));
-    }
-    return new ArrayList<>(r);
-  }
-
-  boolean affordable(SpellAbility sa) {
-    boolean[] r = {true};
-    try {
-      me.runWithController(
-          () -> {
-            r[0] =
-                (sa.getPayCosts() == null
-                        || !sa.getPayCosts().hasManaCost()
-                        || ComputerUtilMana.canPayManaCost(sa, me, 0, false))
-                    && ComputerUtilAbility.isFullyTargetable(sa);
-          },
-          new PlayerControllerAi(MtgTable.game, me, me.getOriginalLobbyPlayer()));
-    } catch (RuntimeException e) {
-    }
-    return r[0];
-  }
-
-  /**
-   * The card that forbids casting or activating this now, or null. The engine tests this only after
-   * the costs are chosen. With X in the cost, a ban counts only if another X does not avoid it.
-   */
-  String blocker(SpellAbility sa) {
-    Card h = sa.getHostCard();
-    boolean spell = sa.isSpell();
-    if (!spell && !sa.isActivatedAbility() || h.isInZone(ZoneType.Stack)) return null;
-    try {
-      Card as = h;
-      if (spell) {
-        as =
-            ComputerUtilAbility.asCastFromCurrentZone(
-                Objects.requireNonNullElse(sa.getAlternateHost(h), h));
-        as.setCastFrom(h.getZone());
-        as.setCastSA(sa);
-      }
-      List<Card> src = new ArrayList<>();
-      MtgTable.game.getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES).forEach(src::add);
-      if (spell) src.add(as);
-      for (Card c : src)
-        for (StaticAbility st : c.getStaticAbilities())
-          if (spell
-              ? st.checkConditions(StaticAbilityMode.CantBeCast) && cantCast(st, sa, as)
-              : st.checkConditions(StaticAbilityMode.CantBeActivated)
-                  && StaticAbilityCantBeCast.applyCantBeActivatedAbility(st, sa, h, me))
-            return c.getName();
-    } catch (RuntimeException e) {
-      Transcript.log("BLOCKER CHECK FAILED for " + h.getName() + ": " + e);
-    }
-    return null;
-  }
-
-  boolean cantCast(StaticAbility st, SpellAbility sa, Card as) {
-    if (!StaticAbilityCantBeCast.applyCantBeCastAbility(st, sa, as, me)) return false;
-    if (!sa.costHasManaX()) return true;
-    as.setLKICMC(as.getCMC() + sa.getPayCosts().getCostMana().getAmountOfX());
-    try {
-      return StaticAbilityCantBeCast.applyCantBeCastAbility(st, sa, as, me);
-    } finally {
-      as.setLKICMC(-1);
-    }
-  }
-
-  /** no: the card that forbids this action, or null. */
-  record Act(String tok, SpellAbility sa, boolean mana, boolean can, String no) {}
-
-  List<Act> acts() {
-    List<Act> r = new ArrayList<>();
-    for (Card c : actionCards()) {
-      int k = 0, mk = 0;
-      List<SpellAbility> l;
-      try {
-        l = all(c);
-      } catch (RuntimeException e) {
-        continue;
-      }
-      for (SpellAbility sa : l) {
-        boolean m = sa.isManaAbility();
-        String no = blocker(sa);
-        r.add(
-            new Act(
-                "#" + c.getId() + "." + (m ? "m" + (mk++) : "" + (k++)),
-                sa,
-                m,
-                no == null && (m || affordable(sa)),
-                no));
-      }
-    }
-    return r;
-  }
-
-  void notPlayed(SpellAbility sa) {
-    String no = blocker(sa),
-        what =
-            sa.getHostCard().getName()
-                + (sa.isSpell() ? " was not cast" : " was not activated")
-                + ", and everything was put back: ";
-    note(
-        what
-            + (no != null
-                ? no + " forbids it."
-                : "you cancelled, a cost or target was not completed"
-                    + (sa.isSpell() && sa.costHasManaX()
-                        ? ", or a card forbids it with this X."
-                        : ", or a card forbids it.")));
-  }
-
   String key(SpellAbilityStackInstance si) {
     return si.getActivatingPlayer().getName()
         + "|"
@@ -934,7 +606,7 @@ final class Seat extends AbstractGuiGame {
   }
 
   /** Null if this priority should be passed without asking; otherwise the actions on offer. */
-  List<Act> priorityActions() {
+  List<LegalActions.Act> priorityActions() {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     int turn = ph.getTurn();
     if (ignoredTurn != turn) {
@@ -944,7 +616,7 @@ final class Seat extends AbstractGuiGame {
     if (mustAsk) {
       mustAsk = false;
       mode = "";
-      return acts();
+      return actions.acts();
     }
     boolean mine = ph.getPlayerTurn() == me, empty = MtgTable.game.getStack().isEmpty();
     if (mode.equals("yield")
@@ -966,24 +638,27 @@ final class Seat extends AbstractGuiGame {
             && p != PhaseType.END_OF_TURN
             && p != PhaseType.COMBAT_DECLARE_BLOCKERS
             && !((p == PhaseType.COMBAT_DAMAGE || p == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE)
-                && acts().stream()
+                && actions.acts().stream()
                     .anyMatch(x ->
-                        x.can
-                            && !x.mana
-                            && CardText.costOf(x.sa).toLowerCase().contains("unblocked attacker"))))
-          return null;
+                        x.can()
+                            && !x.mana()
+                            && CardText.costOf(x.sa())
+                                .toLowerCase()
+                                .contains("unblocked attacker")))) return null;
       } else if (p != PhaseType.UPKEEP
           && p != PhaseType.END_OF_TURN
           && !(p == PhaseType.COMBAT_DECLARE_ATTACKERS && attacked())) return null;
     }
-    List<Act> a = acts();
+    List<LegalActions.Act> a = actions.acts();
     boolean main = mine && empty && ph.getPhase() == PhaseType.MAIN1;
-    int most = mostMana(a);
-    String cols = colours(a);
+    int most = actions.mostMana(a);
+    String cols = actions.colours(a);
     boolean any =
         a.stream()
-            .anyMatch(
-                x -> !x.mana && x.no == null && (main || x.can || couldPay(x.sa, most, cols)));
+            .anyMatch(x ->
+                !x.mana()
+                    && x.no() == null
+                    && (main || x.can() || actions.couldPay(x.sa(), most, cols)));
     String key = keySpell();
     if (key != null && Talk.left() > 0 && keyAsked.add(turn + "|" + key)) any = true;
     Takeback tk = Takeback.last;
@@ -1015,77 +690,8 @@ final class Seat extends AbstractGuiGame {
     }
   }
 
-  /**
-   * A generous upper limit on the mana this player could make now. The engine's own estimate misses
-   * some sources (for example "tap an untapped legendary creature"), so it must not decide alone
-   * whether a player is asked.
-   */
-  int mostMana(List<Act> a) {
-    int n = me.getManaPool().totalMana(), creatures = 0;
-    for (Card c : me.getCardsIn(ZoneType.Battlefield))
-      if (c.isCreature() && !c.isTapped()) creatures++;
-    int doubler = 1;
-    for (Card c : me.getCardsIn(ZoneType.Battlefield))
-      if (c.getName().equals("Kinnan, Bonder Prodigy") || c.getName().equals("Badgermole Cub"))
-        doubler++;
-      else if (c.getName().equals("Nyxbloom Ancient")) doubler += 2;
-    for (Act x : a)
-      if (x.mana && x.no == null) {
-        int k;
-        try {
-          k = Integer.parseInt(x.sa.getParamOrDefault("Amount", "1"));
-        } catch (NumberFormatException e) {
-          k = 10;
-        }
-        String c = CardText.costOf(x.sa).toLowerCase();
-        n +=
-            k
-                * doubler
-                * (c.contains("untapped") && !c.contains("{t}") ? Math.max(1, creatures) : 1);
-      }
-    return n;
-  }
-
-  /** Letters of the colours this player could make; anything unclear counts as every colour. */
-  String colours(List<Act> a) {
-    StringBuilder b = new StringBuilder();
-    for (String x : pool(me).split(" ")) b.append(x);
-    for (Act x : a)
-      if (x.mana && x.no == null)
-        for (var m : x.sa.getAllManaParts()) {
-          String o;
-          try {
-            o = m.isAnyMana() ? "WUBRG" : m.getOrigProduced();
-          } catch (RuntimeException e) {
-            o = "WUBRG";
-          }
-          b.append(o.matches("[WUBRGC ]+") ? o : "WUBRG");
-        }
-    return b.toString().toUpperCase();
-  }
-
   boolean lifePay() {
     return prompt != null && prompt.toLowerCase().contains("life total");
-  }
-
-  boolean couldPay(SpellAbility sa, int most, String cols) {
-    try {
-      if (sa.getPayCosts() == null || !sa.getPayCosts().hasManaCost()) return false;
-      boolean[] t = {true};
-      me.runWithController(
-          () -> t[0] = ComputerUtilAbility.isFullyTargetable(sa),
-          new PlayerControllerAi(MtgTable.game, me, me.getOriginalLobbyPlayer()));
-      if (!t[0]
-          || sa.getPayCosts().getTotalMana().getCMC()
-                  - sa.getPayCosts().getTotalMana().getPhyrexianCount()
-              > most) return false;
-      String c = sa.getPayCosts().getTotalMana().toString();
-      for (char q : "WUBRG".toCharArray())
-        if (c.contains("{" + q + "}") && cols.indexOf(q) < 0) return false;
-      return true;
-    } catch (RuntimeException e) {
-      return true;
-    }
   }
 
   boolean attacked() {
@@ -1098,7 +704,7 @@ final class Seat extends AbstractGuiGame {
   // ---- rendering ----
   Input lastIn;
 
-  String render(Input in, List<Act> acts) {
+  String render(Input in, List<LegalActions.Act> acts) {
     try {
       return render0(in, acts);
     } finally {
@@ -1106,55 +712,9 @@ final class Seat extends AbstractGuiGame {
     }
   }
 
-  /**
-   * What happened since this player last looked: public log, private notes, and the table if it
-   * changed.
-   */
-  StringBuilder news(boolean withBoard) {
-    StringBuilder s = new StringBuilder();
-    List<GameLogEntry> l = new ArrayList<>(MtgTable.game.getGameLog().getAllEntries());
-    int n = l.size();
-    if (n > logSeen) {
-      String e =
-          CardText.squash(
-              l.subList(Math.min(logSeen, n), n).stream()
-                  .filter(g -> !g.message().startsWith(Talk.MARK))
-                  .toList());
-      if (e.length() > 0)
-        s.append("SINCE YOUR LAST DECISION:\n")
-            .append(e.length() > 14000 ? "  ...\n" + e.substring(e.length() - 14000) : e);
-      logSeen = n;
-    }
-    synchronized (notes) {
-      for (String x : notes) s.append("NOTE: ").append(x).append("\n");
-      notes.clear();
-    }
-    if (withBoard) {
-      String b = board();
-      if (!b.equals(lastBoard)) {
-        s.append(boardDiff(b));
-        lastBoard = b;
-      }
-      StringBuilder t = new StringBuilder();
-      List<Card> cs = new ArrayList<>();
-      me.getCardsIn(ZoneType.Hand).forEach(cs::add);
-      for (Player p : MtgTable.game.getRegisteredPlayers()) {
-        p.getCardsIn(ZoneType.Command)
-            .forEach(c -> {
-              if (c.isCommander()) cs.add(c);
-            });
-        p.getCardsIn(ZoneType.Battlefield).forEach(cs::add);
-      }
-      for (SpellAbilityStackInstance si : MtgTable.game.getStack()) cs.add(si.getSourceCard());
-      learn(cs, t);
-      if (t.length() > 0) s.append("CARD TEXT (first time seen):\n").append(t);
-    }
-    return s;
-  }
-
-  String render0(Input in, List<Act> acts) {
+  String render0(Input in, List<LegalActions.Act> acts) {
     Ask a = cur();
-    StringBuilder s = news(!(a == null && in instanceof InputPayMana));
+    StringBuilder s = view.news(!(a == null && in instanceof InputPayMana));
     if (err != null) {
       s.append("!! ").append(err).append("\n");
       err = null;
@@ -1219,14 +779,19 @@ final class Seat extends AbstractGuiGame {
           .append(" for that: say takeback \"TEXT\"\n");
     }
     if (in instanceof InputPassPriority) {
-      for (Act x : acts)
-        if (!x.mana && x.can)
-          s.append("  ").append(x.tok).append("  ").append(label(x.sa)).append("\n");
+      for (LegalActions.Act x : acts)
+        if (!x.mana() && x.can())
+          s.append("  ").append(x.tok()).append("  ").append(CardText.label(x.sa())).append("\n");
       String no =
           acts.stream()
-              .filter(x -> !x.mana && !x.can && x.no == null)
+              .filter(x -> !x.mana() && !x.can() && x.no() == null)
               .map(x ->
-                  x.tok + " " + x.sa.getHostCard().getName() + " {" + CardText.costOf(x.sa) + "}")
+                  x.tok()
+                      + " "
+                      + x.sa().getHostCard().getName()
+                      + " {"
+                      + CardText.costOf(x.sa())
+                      + "}")
               .collect(Collectors.joining("; "));
       if (!no.isEmpty())
         s.append(
@@ -1236,8 +801,8 @@ final class Seat extends AbstractGuiGame {
             .append("\n");
       String ban =
           acts.stream()
-              .filter(x -> x.no != null)
-              .map(x -> x.tok + " " + x.sa.getHostCard().getName() + " (" + x.no + ")")
+              .filter(x -> x.no() != null)
+              .map(x -> x.tok() + " " + x.sa().getHostCard().getName() + " (" + x.no() + ")")
               .collect(Collectors.joining("; "));
       if (!ban.isEmpty())
         s.append("  You cannot cast or activate these now, because of the card in brackets: ")
@@ -1245,13 +810,13 @@ final class Seat extends AbstractGuiGame {
             .append("\n");
       String m =
           acts.stream()
-              .filter(x -> x.mana && x.no == null)
+              .filter(x -> x.mana() && x.no() == null)
               .map(x ->
-                  x.tok
+                  x.tok()
                       + " "
-                      + x.sa.getHostCard().getName()
+                      + x.sa().getHostCard().getName()
                       + " ("
-                      + CardText.shortMana(x.sa)
+                      + CardText.shortMana(x.sa())
                       + ")")
               .collect(Collectors.joining("; "));
       if (!m.isEmpty())
@@ -1273,10 +838,12 @@ final class Seat extends AbstractGuiGame {
     } else if (in instanceof InputPayMana pm) {
       s.append("  Floating: ")
           .append(
-              me.getManaPool().totalMana() > 0 ? pool(me) + " (spend with w u b r g c)" : "none")
+              me.getManaPool().totalMana() > 0
+                  ? BoardView.pool(me) + " (spend with w u b r g c)"
+                  : "none")
           .append("\n  Sources: ");
       List<String> src = new ArrayList<>();
-      for (Card c : payCards()) {
+      for (Card c : actions.payCards()) {
         List<SpellAbility> ma = InputPayMana.getAllManaAbilities(c, me);
         for (int i = 0; i < ma.size(); i++)
           src.add(
@@ -1307,7 +874,7 @@ final class Seat extends AbstractGuiGame {
       Set<String> seen = new LinkedHashSet<>();
       for (CardView c : sel.cards()) seen.add("#" + c.getId() + " " + cv(c));
       for (TrackableObject o : sel.targets())
-        if (o instanceof PlayerView p) seen.add("p" + pidx(p) + " " + p.getName());
+        if (o instanceof PlayerView p) seen.add("p" + MtgTable.seatOf(p) + " " + p.getName());
         else if (o instanceof StackItemView v)
           seen.add("s" + v.getId() + " " + CardText.clean(v.getText()));
       if (in instanceof InputLondonMulligan)
@@ -1316,7 +883,11 @@ final class Seat extends AbstractGuiGame {
         for (GameEntity g : MtgTable.game.getCombat().getDefenders())
           seen.add(
               g instanceof Player p
-                  ? "p" + pi(p) + " attack " + p.getName() + " with the creatures you name next"
+                  ? "p"
+                      + MtgTable.seatOf(p)
+                      + " attack "
+                      + p.getName()
+                      + " with the creatures you name next"
                   : "#"
                       + g.getId()
                       + " attack "
@@ -1385,68 +956,6 @@ final class Seat extends AbstractGuiGame {
         && (!getSelection().cards().isEmpty() || !offered(in).isEmpty());
   }
 
-  int fullAt = -99;
-
-  static List<String> blocks(String b) {
-    List<String> r = new ArrayList<>();
-    StringBuilder c = new StringBuilder();
-    for (String l : b.split("\n")) {
-      if (!l.startsWith("   ") && c.length() > 0) {
-        r.add(c.toString());
-        c.setLength(0);
-      }
-      c.append(l).append("\n");
-    }
-    r.add(c.toString());
-    return r;
-  }
-
-  String boardDiff(String b) {
-    int t = MtgTable.game.getPhaseHandler().getTurn();
-    if (lastBoard.isEmpty() || t != fullAt) {
-      fullAt = t;
-      return "--- TABLE ---\n" + b;
-    }
-    Set<String> old = new HashSet<>(blocks(lastBoard));
-    StringBuilder s = new StringBuilder("--- TABLE (changed parts only) ---\n");
-    int same = 0;
-    for (String x : blocks(b))
-      if (old.contains(x) && !x.startsWith("TURN") && !x.startsWith("STACK")) same++;
-      else s.append(x);
-    return s.toString();
-  }
-
-  int pidx(PlayerView p) {
-    for (Player q : MtgTable.game.getRegisteredPlayers()) if (q.getId() == p.getId()) return pi(q);
-    return -1;
-  }
-
-  Collection<Card> payCards() {
-    LinkedHashSet<Card> r = new LinkedHashSet<>();
-    for (ZoneType z :
-        new ZoneType[] {ZoneType.Battlefield, ZoneType.Hand, ZoneType.Graveyard, ZoneType.Exile})
-      me.getCardsIn(z).forEach(r::add);
-    return r;
-  }
-
-  String label(SpellAbility sa) {
-    Card h = sa.getHostCard();
-    String where =
-        h.isInZone(ZoneType.Hand) || h.isInZone(ZoneType.Battlefield)
-            ? ""
-            : " [from " + (h.getZone() == null ? "?" : h.getZone().getZoneType()) + "]";
-    if (sa.isLandAbility()) return "Play land " + h.getName() + where;
-    String d = CardText.clean(sa.toString());
-    if (d.length() > 260) d = d.substring(0, 260) + "...";
-    return (sa.isSpell() ? "Cast " : "Activate ")
-        + h.getName()
-        + where
-        + " {cost: "
-        + CardText.costOf(sa)
-        + "}"
-        + (sa.isSpell() && sa.isBasicSpell() ? "" : " - " + d);
-  }
-
   // ---- executing one token; returns an error or null ----
   void onEdt(Runnable r) {
     CompletableFuture<Void> f = new CompletableFuture<>();
@@ -1463,7 +972,7 @@ final class Seat extends AbstractGuiGame {
     });
   }
 
-  String exec(Input in, List<Act> acts, String t) {
+  String exec(Input in, List<LegalActions.Act> acts, String t) {
     Ask a = cur();
     if (a != null) {
       if (a == vote) return castVote(a, t);
@@ -1546,19 +1055,19 @@ final class Seat extends AbstractGuiGame {
           if (top != null) ignored.add(key(top));
           break;
         default:
-          List<Act> m =
-              acts.stream().filter(x -> x.tok.equals(t) || x.tok.startsWith(t + ".")).toList();
+          List<LegalActions.Act> m =
+              acts.stream().filter(x -> x.tok().equals(t) || x.tok().startsWith(t + ".")).toList();
           if (m.size() > 1) {
-            List<Act> nm = m.stream().filter(x -> !x.mana).toList();
+            List<LegalActions.Act> nm = m.stream().filter(x -> !x.mana()).toList();
             if (nm.size() == 1) m = nm;
           }
           if (m.isEmpty()) return "'" + t + "' is not an available action now.";
           if (m.size() > 1)
             return t
                 + " has several abilities: use "
-                + m.stream().map(Act::tok).collect(Collectors.joining(" or "))
+                + m.stream().map(LegalActions.Act::tok).collect(Collectors.joining(" or "))
                 + ".";
-          SpellAbility sa = m.get(0).sa;
+          SpellAbility sa = m.get(0).sa();
           onEdt(() -> pp.selectAbility(sa));
           return null;
       }
@@ -1589,7 +1098,7 @@ final class Seat extends AbstractGuiGame {
         onEdt(() -> pm.useManaFromPool(c));
         return null;
       }
-      for (Card c : payCards()) {
+      for (Card c : actions.payCards()) {
         List<SpellAbility> ma = InputPayMana.getAllManaAbilities(c, me);
         for (int i = 0; i < ma.size(); i++)
           if (t.equals("#" + c.getId() + ".m" + i) || ma.size() == 1 && t.equals("#" + c.getId())) {
@@ -1666,7 +1175,7 @@ final class Seat extends AbstractGuiGame {
    * Runs one answer. "p3+" answers this prompt and every next prompt of the same kind; "any3" picks
    * three listed cards that are not being kept.
    */
-  String many(Input in, List<Act> acts, String t) {
+  String many(Input in, List<LegalActions.Act> acts, String t) {
     if (t.startsWith("\1")) {
       int c = t.indexOf('\1', 1);
       if (!kind(in).equals(t.substring(c + 1))) return null;
@@ -1726,25 +1235,6 @@ final class Seat extends AbstractGuiGame {
       return null;
     }
     return "Answer agree, or stop:K with a whole number K.";
-  }
-
-  Act find(String t) {
-    for (Card c : actionCards())
-      if (t.startsWith("#" + c.getId() + ".") || t.equals("#" + c.getId())) {
-        int k = 0, mk = 0;
-        List<Act> plain = new ArrayList<>(), l = new ArrayList<>();
-        for (SpellAbility sa : all(c)) {
-          boolean m = sa.isManaAbility();
-          Act x =
-              new Act("#" + c.getId() + "." + (m ? "m" + (mk++) : "" + (k++)), sa, m, true, null);
-          if (x.tok.equals(t)) return x;
-          l.add(x);
-          if (!m) plain.add(x);
-        }
-        if (t.indexOf('.') < 0)
-          return plain.size() == 1 ? plain.get(0) : l.size() == 1 ? l.get(0) : null;
-      }
-    return null;
   }
 
   // ---- pump: turns engine prompts into published decisions ----
@@ -1811,7 +1301,7 @@ final class Seat extends AbstractGuiGame {
   void step() throws InterruptedException {
     Ask a = cur();
     Input in = null;
-    List<Act> acts = null;
+    List<LegalActions.Act> acts = null;
     if (a == null) {
       in = settled();
       if (in == null) {
@@ -1866,7 +1356,7 @@ final class Seat extends AbstractGuiGame {
       if (Loop.current.step(in)) return;
       if (in instanceof InputPassPriority && acts != null && acts.isEmpty()) {
         acts = priorityActions();
-        if (acts == null) acts = acts();
+        if (acts == null) acts = actions.acts();
       }
     } else if (!queue.isEmpty() && seqMark != StackWatch.othersPut(idx)) {
       err =
@@ -1900,7 +1390,7 @@ final class Seat extends AbstractGuiGame {
   }
 
   /** Shows the prompt to the player and waits until there is an answer in the queue. */
-  void publish(Input in, List<Act> acts) throws InterruptedException {
+  void publish(Input in, List<LegalActions.Act> acts) throws InterruptedException {
     String txt = render(in, acts);
     pubActs = acts;
     pubIn = cur() == null ? in : null;
@@ -1915,7 +1405,7 @@ final class Seat extends AbstractGuiGame {
         if (System.currentTimeMillis() - publishedAt > MtgTable.seatTimeoutMs) {
           timeouts++;
           Transcript.log("P" + idx + " TIMED OUT; harness gave the default answer");
-          note("You took too long, so the harness answered for you.");
+          view.tell("You took too long, so the harness answered for you.");
           queue.add(fallback(in));
         }
       }
