@@ -8,7 +8,7 @@ This repository has the table program, the decks, guides and pilot instructions,
 
 ## What you can and cannot reproduce
 
-You can run the same setup: same engine version, decks, guides, rules and prompts. You will not get the same games. Shuffles, seat draws and model answers are all random, and model versions change.
+You can run the same setup: same engine version, decks, guides, rules and prompts. With a seed, you can also [repeat the start of a game](#repeat-the-start-of-a-game). The rest of the game will differ, because model answers are random and model versions change.
 
 ## Run it
 
@@ -41,6 +41,21 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
 | `tests/` | Scripted checks of loops, table talk and takebacks |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+
+### Repeat the start of a game
+
+The same decks, seats and seed give the same first player, opening hands and library order. In a fresh clone, these commands always open the same game:
+
+```bash
+docker compose exec table scripts/draw.py --seed 7 1   # decks and seats
+docker compose exec table scripts/start.sh 1 1 7       # shuffles
+```
+
+Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy its row in `league/seating.csv` under a new game number, then start that game with the seed from `league/results.csv`.
+
+- All players share one stream of random numbers, so one extra shuffle changes every later shuffle at the table.
+- Do not tell the pilots the seed. It gives away every hand.
+- To compare pilots, start each game with the same notebooks.
 
 ## Rules of the league
 
