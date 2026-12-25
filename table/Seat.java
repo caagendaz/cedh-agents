@@ -5,6 +5,7 @@ import forge.gui.*;
 import forge.player.*;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.regex.*;
 import java.util.stream.*;
 
 /** One player at the table. */
@@ -322,9 +323,19 @@ final class Seat {
 
   /** Removes the offer to ask for a takeback from the open prompt. */
   void dropTakebackHint() {
+    dropLines(": say takeback \"TEXT\"");
+  }
+
+  /** Removes the offers to speak from the open prompt. */
+  void dropTalkHints() {
+    dropLines("You can talk to the table before you answer:");
+    dropLines("  say \"TEXT\" = speak to the whole table first");
+  }
+
+  private void dropLines(String text) {
     synchronized (mon) {
       if (published != null)
-        published = published.replaceAll("(?m)^.*: say takeback \"TEXT\"\n", "");
+        published = published.replaceAll("(?m)^.*" + Pattern.quote(text) + ".*\n", "");
     }
   }
 

@@ -127,6 +127,7 @@ if st == "draw":
         B[0].join(20)
         r1 = B[1].get("r", "")
         check("cap ends talk", "are up" in r1 and "DECISION" in r1, r1)
+        check("the prompt stops offering talk", 'say "TEXT"' not in r1.split("DECISION")[-1], r1)
         x = t.call(1, "say", "more")
         check("no more talk", "used up" in x, x)
         print(r1[:900])

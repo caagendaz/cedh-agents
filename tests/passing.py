@@ -231,6 +231,8 @@ check(
     any("Hello table." in r for r in talks[2]) and any("Open vote" in r for r in talks[2]),
     talks[2],
 )
+z = [p.r for i in range(4) for p in seen[i] if p.prio and '  say "TEXT" = speak' not in p.last]
+check("every priority prompt offers to speak", not z, z[:1])
 z = after(3, lambda a: a == ["nextturn"])
 check("saying something there ends nextturn", z.turn == "6" and z.prio, show(3))
 
