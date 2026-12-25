@@ -1,16 +1,16 @@
 #!/bin/bash
-# smoke.sh [SEED] : four random-move bots play for up to a minute. No AI model is used. Prints PASS or FAIL.
+# smoke.sh [SEED [PORT]] : four random-move bots play for up to a minute. No AI model is used. Prints PASS or FAIL.
 . "$(dirname "$0")/env.sh"
 need_setup
 [ -f "$ROOT/tests/bot.py" ] || fail "Run this in the test container: docker compose run --rm --build test scripts/smoke.sh"
 SEED=${1:-1}
-PORT=8191
+PORT=${2:-8191}
 OUT=$(mktemp -d /tmp/cedh-smoke-XXXXXX)
 SEATS=(rog-thras:Bot0:a0 blue-farm:Bot1:a1 rog-si:Bot2:a2 yuriko:Bot3:a3)
 
 cd "$FORGE_DIR/forge-gui" || exit 1
 java -Djava.awt.headless=true -Dlinger=3000 -DmaxTurns=8 -DcheckTakeback=true "-Dseed=$SEED" -Xmx3g \
-  -cp "$CLASSES:$JAR" MtgTable $PORT "$OUT" "$ROOT/league/decks" "${SEATS[@]}" > "$OUT/stdout.txt" 2>&1 &
+  -cp "$CLASSES:$JAR" MtgTable "$PORT" "$OUT" "$ROOT/league/decks" "${SEATS[@]}" > "$OUT/stdout.txt" 2>&1 &
 TABLE=$!
 trap 'kill $TABLE 2>/dev/null' EXIT
 for _ in $(seq 120); do

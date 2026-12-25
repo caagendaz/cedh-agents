@@ -3,10 +3,10 @@
 These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check takes a port and prints PASS or FAIL.
 
 ```bash
-docker compose run --rm --build test    # the smoke test and every check below, one after the other
+docker compose run --rm --build test    # the smoke test and every check below, several at a time
 ```
 
-`all.sh` prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
+`all.sh` runs one check for each processor, at most 8 at a time. To run fewer, add `tests/all.sh 2` to the command. It prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
 
 ```bash
 docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
