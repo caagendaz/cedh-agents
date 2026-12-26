@@ -73,6 +73,17 @@ r = t.act(0, "g", petal[0], "u")
 check("a color after each source", "!!" not in r and "Kiora's Follower" in t.call(0, "table"), r)
 r = free(r)
 
+
+def automatic(r):
+    return re.findall(r"#\d+", re.search(r"ok = pay automatically using (.*)", r)[1])
+
+
+r = t.act(0, cast(r, "Mind Stone"))
+both = automatic(r)
+r = t.act(0, both[0] + ".m0")
+check("automatic payment lists only what is left to pay", automatic(r) == both[1:], r)
+r = t.act(0, "cancel")
+
 r = t.act(0, cast(r, "Mind Stone"), petal[1], "ok", "w", confluence[1], "b")
 check("ok after a source still works", "!!" not in r and life() == "38", r)
 r = free(r)

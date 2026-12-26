@@ -217,9 +217,7 @@ final class Decision {
     if (lifePay()) s.append("  life = pay 2 life for one of these mana symbols\n");
     if (seat.gui.okE) {
       Set<String> auto = new LinkedHashSet<>();
-      for (CardView v : seat.gui.getSelection().actionable())
-        if (seat.gui.getActionableStrength(v) > 1)
-          auto.add(v.getCurrentState().getName() + "#" + v.getId());
+      for (Card c : seat.actions.autoPay()) auto.add(c.getName() + "#" + c.getId());
       s.append("  ok = pay automatically")
           .append(auto.isEmpty() ? "" : " using " + auto)
           .append("\n");

@@ -1,5 +1,6 @@
 import forge.ai.*;
 import forge.game.card.*;
+import forge.game.mana.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.staticability.*;
@@ -94,6 +95,30 @@ final class LegalActions {
       Transcript.checkFailed("the cost of " + sa.getHostCard().getName(), e);
     }
     return r[0];
+  }
+
+  /**
+   * The cards that automatic payment would tap for what is left of the cost. Forge's own list is
+   * made once, before the first payment.
+   */
+  Collection<Card> autoPay() {
+    SpellAbility sa = seat.me.getPaidForSA();
+    ManaCostBeingPaid left = sa == null ? null : sa.getManaCostBeingPaid();
+    if (left == null) return List.of();
+    List<Card> r = new ArrayList<>();
+    try {
+      seat.me.runWithController(
+          () -> {
+            Collection<Card> plan =
+                ComputerUtilMana.getManaSourcesToPayCost(
+                    new ManaCostBeingPaid(left), sa, seat.me, false);
+            if (plan != null) r.addAll(plan);
+          },
+          new PlayerControllerAi(MtgTable.game, seat.me, seat.me.getOriginalLobbyPlayer()));
+    } catch (RuntimeException e) {
+      Transcript.checkFailed("automatic payment for " + sa.getHostCard().getName(), e);
+    }
+    return r;
   }
 
   /**

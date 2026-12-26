@@ -103,7 +103,6 @@ public class MtgTable {
           p.setPref(FPref.UI_RECORD_REPLAYS, false);
           p.setPref(FPref.UI_SELECT_FROM_CARD_DISPLAYS, false);
           p.setPref(FPref.UI_SHOW_ACTIONABLE_HIGHLIGHTS, true);
-          p.setPref(FPref.UI_SHOW_AUTOTAP_PREVIEW, true);
           p.setPref(FPref.YIELD_AVAILABLE_ACTIONS_BUDGET_MS, "1");
           p.setPref(FPref.PLAYER_NAME, "table");
           return null;
