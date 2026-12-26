@@ -8,6 +8,7 @@ import forge.game.spellability.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.*;
 import forge.gamemodes.match.input.*;
+import forge.player.HumanCostDecision.InputSelectCardToRemoveCounter;
 import forge.trackable.*;
 import java.util.*;
 import java.util.stream.*;
@@ -45,7 +46,7 @@ final class Decision {
   /** The prompt as the player reads it: the question, and the answers it accepts. */
   String render(Input in, List<LegalActions.Act> acts) {
     boolean again = in == lastIn;
-    lastIn = in;
+    if (in != null) lastIn = in; // null while a question is open in the middle of a prompt
     Ask a = seat.gui.cur();
     StringBuilder s = new StringBuilder();
     if (seat.err != null) {
@@ -378,9 +379,14 @@ final class Decision {
     if (!block && !done.isEmpty()) s.append("  cancel = take back all attackers\n");
   }
 
-  /** Whether the player has picked this already. Naming it again takes it back. */
+  /** Whether the player has picked this already. */
   private boolean chosen(String t) {
     return seat.gui.getSelection().chosen().stream().anyMatch(o -> code(o).equals(t));
+  }
+
+  /** Whether naming this takes back a pick. Where counters are removed, it removes one more. */
+  private boolean takesBack(Input in, String t) {
+    return !(in instanceof InputSelectCardToRemoveCounter) && chosen(t);
   }
 
   /** Whether ok keeps the targets of a copy, because the player has not picked any others. */
@@ -433,10 +439,15 @@ final class Decision {
       s.append("  cancel = ").append(seat.gui.caL).append(letter(seat.gui.caL)).append("\n");
   }
 
-  /** Cards the engine accepts here without listing them as selectable (convoke, improvise). */
+  /**
+   * Cards the engine accepts here without listing them as selectable: for convoke and improvise,
+   * and to remove counters from among several cards. There ok works only if X is 0, and then a card
+   * would still lose a counter.
+   */
   private List<Card> offered(Input in) {
     List<Card> r = new ArrayList<>();
-    if (in instanceof InputSelectCardsForConvokeOrImprovise)
+    if (in instanceof InputSelectCardsForConvokeOrImprovise
+        || in instanceof InputSelectCardToRemoveCounter && !seat.gui.okE)
       for (Card c : seat.me.getCardsIn(ZoneType.Battlefield))
         if (in.getActivateAction(c) != null) r.add(c);
     return r;
@@ -688,8 +699,9 @@ final class Decision {
   private String answerSelection(Input in, String t) {
     try {
       if (!t.matches("p\\d|[s#]\\d+")) return "'" + t + "' is not a valid answer here.";
-      if (choices(in).stream().noneMatch(x -> x.code.equals(t)) && !chosen(t) && !inCombat(in, t))
-        return t + " is not one of the choices.";
+      if (choices(in).stream().noneMatch(x -> x.code.equals(t))
+          && !takesBack(in, t)
+          && !inCombat(in, t)) return t + " is not one of the choices.";
       picked = in;
       if (t.startsWith("p")) {
         Player p = MtgTable.game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1)));
@@ -714,7 +726,7 @@ final class Decision {
       if (c == null) c = MtgTable.game.findById(id);
       if (c == null) return "No card " + t + ".";
       Card f = c;
-      boolean undo = chosen(t);
+      boolean undo = takesBack(in, t);
       String blocks = in instanceof InputBlock ? blockable(id) : "";
       seat.onEdt(() -> {
         if (!in.selectCard(f, null, null) && !undo)
