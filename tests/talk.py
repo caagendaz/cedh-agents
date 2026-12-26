@@ -14,7 +14,9 @@ opts = {
     "final": ["-DtimeLimitMs=15000"],
     "over": ["-DtimeLimitMs=15000", "-DovertimeMs=5000"],
 }.get(case, [])
-st = {"dead": "kill", "limit": "win", "final": "win", "over": "win"}.get(case, "draw")
+st = {"dead": "kill", "limit": "win", "final": "win", "over": "win", "resume-loop": "snap"}.get(
+    case, "draw"
+)
 t = T(port, st + ".state", opts=opts)
 ok = []
 
@@ -53,7 +55,12 @@ W = [bg(start, i) for i in (1, 2, 3)]
 r0 = start(0)
 while not ("You have priority" in r0 and "TURN 2" in r0 and "  pass" in r0):
     r0 = t.act(0, *passive(r0))
-card = {"draw": "Underworld Breach", "win": "Thassa's Oracle", "kill": "Exsanguinate"}[st]
+card = {
+    "draw": "Underworld Breach",
+    "win": "Thassa's Oracle",
+    "kill": "Exsanguinate",
+    "snap": "Eternal Witness",
+}[st]
 if st == "draw":
     A = bg(t.act, 0, key(r0, card), "ok")
     W[0][0].join(60)
@@ -63,6 +70,92 @@ if st == "draw":
         re.search(r"cannot pay or target[^\n]*Force of Will", r1),
         r1,
     )
+    if case == "vote-resume":
+        B = bg(say, 1, "Let's discuss this.")
+        [w[0].join(30) for w in (A, W[1], W[2])]
+        C = bg(say, 0, "draw")
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        B[0].join(30)
+        r1 = B[1]["r"]
+        check("owner hears formal vote after initial replies", "Open vote" in r1, r1)
+        x = t.call(1, "say", "resume")
+        check("cannot cut off a formal vote", "formal proposal is still open" in x, x)
+        [w[0].join(30) for w in (D, E)]
+        B = bg(say, 1, "agree")
+        D = bg(say, 2, "agree")
+        E = bg(say, 3, "agree")
+        [w[0].join(30) for w in (B, C, D, E)]
+        check(
+            "unanimous draw still applies",
+            all("Draw by agreement" in w[1].get("r", "") for w in (B, C, D, E)),
+        )
+        t.close()
+        passed = bool(ok) and all(ok)
+        print(case, "PASS" if passed else "FAIL", flush=True)
+        os._exit(0 if passed else 1)
+    if case == "resume":
+        code = t.codes[1]
+        x = t.call(1, "say", "resume")
+        check("cannot resume before a conversation", "Only the player" in x, x)
+        B = bg(say, 1, "Let's discuss this.")
+        [w[0].join(30) for w in (A, W[1], W[2])]
+        r0, r2, r3 = A[1]["r"], W[1][1]["r"], W[2][1]["r"]
+        check(
+            "all three opponents get a first reply",
+            all("TABLE TALK ---" in r for r in (r0, r2, r3)),
+        )
+        x = t.call(0, "say", "resume")
+        check("non-owner cannot resume", "Only the player" in x, x)
+        x = t.call(1, "say", "resume", code=code)
+        check("stale engine code cannot close talk", "not the answer code" in x, x)
+        C = bg(say, 0, "x" * 650)
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        B[0].join(30)
+        r1 = B[1]["r"]
+        check(
+            "500-character text limit including ellipsis",
+            "x" * 499 + "\u2026" in r1 and "x" * 500 not in r1,
+            r1,
+        )
+        check("owner can resume after initial round", "say resume" in r1, r1)
+        [w[0].join(30) for w in (D, E)]
+        B = bg(say, 1, "Can anyone stop this?")
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        [w[0].join(30) for w in (C, D, E)]
+        B[0].join(2)
+        check("owner waits for replies to a later message", B[0].is_alive(), str(B[1]))
+        C = bg(say, 0, "I can.")
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        B[0].join(30)
+        r1 = B[1]["r"]
+        check("and gets them with the offer to resume", "I can." in r1 and "say resume" in r1, r1)
+        x = t.call(1, "say", "resume", "extra")
+        check("resume does not accept extra text", "takes no words" in x, x)
+        r1 = say(1, "resume")
+        check(
+            "owner regains decision without further replies",
+            "DECISION" in r1 and "chose to resume gameplay" in r1,
+            r1,
+        )
+        x = t.call(1, "say", "open another conversation")
+        check("cannot reopen the same pending decision", "make your pending decision" in x, x)
+        r1 = t.act(1, "hold")
+        x = t.call(1, "say", "open after hold")
+        check("hold does not reset resume lockout", "make your pending decision" in x, x)
+        r1 = t.act(1, "watch:on")
+        x = t.call(1, "say", "open after watch preference")
+        check(
+            "watch preference does not reset resume lockout", "make your pending decision" in x, x
+        )
+        check("pace telemetry", "PACE talk owner=P1" in open(t.out + "/transcript.log").read())
+        t.close()
+        passed = bool(ok) and all(ok)
+        print(case, "PASS" if passed else "FAIL", flush=True)
+        os._exit(0 if passed else 1)
     x = t.call(1, "say", "show=Pact of Negation", "hi")
     check("cannot show card not held", "you have no Pact" in x, x)
     x = t.call(2, "say", "hello") if False else ""
@@ -131,6 +224,41 @@ if st == "draw":
         x = t.call(1, "say", "more")
         check("no more talk", "used up" in x, x)
         print(r1[:900])
+elif case == "resume-loop":
+    TALK = "speak to the whole table"
+
+    def drive(i):
+        r = W[i - 1][1].get("r") or (W[i - 1][0].join() or W[i - 1][1]["r"])
+        while "GAME OVER" not in r:
+            if "--- TABLE TALK ---" in r:
+                r = say(i, "Fine." if i == 1 and "Any objections?" in r else "nothing")
+            else:
+                r = t.act(i, *passive(r)) if "--- DECISION" in r else t.wait(i)
+
+    for i in (1, 2, 3):
+        threading.Thread(target=drive, args=(i,), daemon=True).start()
+    m = ids(r0)
+    witness, snap, cradle, island = (
+        m[x] for x in (card, "Snap", "Gaea's Cradle", "Tropical Island")
+    )
+
+    def resume():
+        check("the owner hears a reply", "Fine." in say(0, "Any objections?"))
+        return say(0, "resume")
+
+    r = resume()
+    check("talk is not offered after resume", "DECISION" in r and TALK not in r, r)
+    body = [f"{witness}.0", cradle, "pass", "pass", "ok", f"{snap}.0", witness]
+    body += [f"{island}.m0", "g", "pass", island, cradle, "ok"]
+    r = t.act(0, "loop", "3", *body)
+    check("the loop runs", "ended after 3 complete" in r, r)
+    check("talk is offered again after a loop", TALK in r, r)
+    r = t.act(0, f"{witness}.0")
+    check("a spell asks for its payment", "Pay Mana" in r, r)
+    r = resume()
+    r = t.act(0, cradle + "+", "hold")
+    check("the spell is cast", re.search(r"STACK[^\n]*\n[^\n]*Eternal Witness", r), r)
+    check("talk is offered again after an answer with +", TALK in r, r)
 elif case == "dead":
     for i in (1, 2, 3):
         W[i - 1]

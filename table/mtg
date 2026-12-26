@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: mtg TOKEN wait | act CODE ANSWER... | say CODE "TEXT" [show="Card"] [draw|takeback|deal=p1 until=TURN|agree|refuse|nothing|leave] | note "REASON" | table | card "NAME"
+# usage: mtg TOKEN wait | act CODE ANSWER... | say CODE "TEXT" [show="Card"] [draw|takeback|deal=p1 until=TURN|agree|refuse|nothing|leave|resume] | note "REASON" | table | card "NAME"
 TOKEN=$1 CMD=$2
 shift 2
 PORT=${MTG_PORT:-8099}

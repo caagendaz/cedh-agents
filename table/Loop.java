@@ -456,6 +456,7 @@ final class Loop {
             + why
             + ". Answer it and the loop goes on, or send endloop to stop the loop here.";
     owner.publish(in, List.of());
+    owner.talkResumed = false;
     if (GameEnd.over != null) return true;
     if (owner.queue.peek().equals("endloop")) {
       owner.queue.clear();
