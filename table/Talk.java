@@ -47,6 +47,9 @@ final class Talk {
     String what;
   }
 
+  private static final int MAX_TEXT = 500;
+  private int rounds;
+
   private static final Map<String, Integer> offers = new HashMap<>();
   private static final Set<String> shownText = new HashSet<>();
   private final Seat opener;
@@ -144,10 +147,10 @@ final class Talk {
             + " words, or offer a deal, which the table records but does not enforce: say"
             + " deal=p1 \"TERMS\".";
       else if (l.startsWith("until=")) until = l.substring(6);
-      else if (l.startsWith("deal=") || l.matches("draw|takeback|agree|refuse|nothing|leave")) {
+      else if (l.startsWith("deal=") || l.matches("draw|takeback|agree|refuse|nothing|leave|resume")) {
         if (!kind.isEmpty())
           return "Nothing was said: use only one of draw, takeback, deal, agree, refuse, nothing"
-              + " and leave.";
+              + ", leave and resume.";
         if (l.startsWith("deal=")) partners = l.substring(5);
         kind = l.startsWith("deal=") ? "deal" : l;
       } else words.add(t);
@@ -162,8 +165,28 @@ final class Talk {
         CardText.clean(String.join(" ", words))
             .replace('"', '\'')
             .replaceAll("[\\p{Cc}\\p{Zl}\\p{Zp}]+", " ");
-    if (text.length() > 1200) text = text.substring(0, 1200) + "...";
+    // Count Unicode code points, not UTF-16 units; the ellipsis is part of the limit.
+    if (text.codePointCount(0, text.length()) > MAX_TEXT)
+      text = text.substring(0, text.offsetByCodePoints(0, MAX_TEXT - 1)) + "\u2026";
     Talk t = current;
+    if (t != null && !t.due.containsKey(s))
+      return "Nothing was said: it is not your turn to reply to the table.";
+    if (kind.equals("resume")) {
+      if (toks.size() != 1)
+        return "Nothing was said: say resume takes no words, cards, or other arguments.";
+      if (t == null || s != t.opener)
+        return "Only the player whose engine decision is pending can resume gameplay.";
+      if (!t.initialRepliesComplete())
+        return "Everyone must have their first opportunity to reply before gameplay resumes.";
+      if (t.offer != null)
+        return "A formal proposal is still open. Finish the vote before resuming.";
+      s.talkResumed = true;
+      s.dropTalkHint();
+      s.dropTakebackHint();
+      t.readOut();
+      t.close("P" + s.idx + " chose to resume gameplay");
+      return null;
+    }
     if (!s.me.isInGame()) {
       if (t == null || !t.owes(s))
         return "You are out of the game, so you cannot take part in table talk. You only vote"
@@ -181,6 +204,8 @@ final class Talk {
         return "Nothing was said: you can speak when you have a decision, or when another player"
             + " has opened a conversation.";
       if (quiet || vote) return "No conversation is open, so there is nothing to answer.";
+      if (s.talkResumed)
+        return "You resumed gameplay; make your pending decision before opening more talk.";
       if (left() <= 0)
         return "Nothing was said: the "
             + formatTime(CAP_MS)
@@ -342,6 +367,7 @@ final class Talk {
    * the conversation. Call with LOCK held.
    */
   private void round() {
+    rounds++;
     readOut();
     if (settle()) return;
     if (offer != null) offer.heard = true;
@@ -358,7 +384,19 @@ final class Talk {
       close("nobody has more to say");
       return;
     }
+    // The owner must have a chance to resume even if only other seats have fresh speech.
+    if (initialRepliesComplete()
+        && offer == null
+        && !gone.contains(opener)
+        && !due.containsKey(opener))
+      due.put(opener, System.currentTimeMillis() + REPLY_MS);
     ask("");
+  }
+
+  private boolean initialRepliesComplete() {
+    // An ordinary conversation starts with the opener's message; a fight starts
+    // with the simultaneous invitation to the table.
+    return rounds >= (fight == null ? 2 : 1);
   }
 
   /** Reads out what was said in this round. A fight nobody talks about leaves no trace. */
@@ -478,7 +516,11 @@ final class Talk {
                                       + Takeback.last.card
                                   : "")
                           : "")
-                      + " | say nothing = no reply | say leave = stay out of the rest\n"));
+                      + " | say nothing = no reply | say leave = stay out of the rest"
+                      + (s == opener && initialRepliesComplete() && offer == null
+                          ? " | say resume = end optional discussion and return to gameplay"
+                          : "")
+                      + "\n  Each message is limited to 500 characters.\n"));
     }
   }
 
@@ -544,7 +586,8 @@ final class Talk {
       line(null, "NO DEAL: " + offer.what + " lapses, because not everyone answered.");
       offer = null;
     }
-    used.merge(key, System.currentTimeMillis() - opened, Long::sum);
+    long duration = System.currentTimeMillis() - opened;
+    used.merge(key, duration, Long::sum);
     if (!spoke.isEmpty())
       line(
           null,
@@ -581,6 +624,13 @@ final class Talk {
   }
 
   private void wake() {
+    Transcript.log(
+        "PACE talk owner=P"
+            + opener.idx
+            + " wall_ms="
+            + (System.currentTimeMillis() - opened)
+            + " rounds="
+            + rounds);
     due.clear();
     current = null;
     for (Seat s : MtgTable.SEATS.values()) s.endTalk();
@@ -607,11 +657,12 @@ final class Talk {
               .map(Map.Entry::getKey)
               .toList();
       for (Seat s : late) {
+        if (current != t || t.due.getOrDefault(s, Long.MAX_VALUE) > now) continue;
         Transcript.log(
             "P" + s.idx + " did not answer the table in time; counted as saying nothing");
         // A knocked-out player only gains from a draw, and one that no longer answers must not
         // block it.
-        if (current == t) reply(s, List.of(s.me.isInGame() ? "nothing" : "agree"));
+        reply(s, List.of(s.me.isInGame() ? "nothing" : "agree"));
       }
     }
   }
