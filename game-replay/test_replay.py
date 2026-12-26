@@ -199,7 +199,9 @@ class ReplayTests(unittest.TestCase):
                 headers = {"Origin": origin, "X-Replay-Publish": nonce}
                 request = Request(url + "publish", data=b"", method="POST", headers=headers)
                 with opener.open(request, timeout=5) as response:
-                    self.assertEqual(json.load(response)["url"], "https://example.github.io/game-9001/")
+                    self.assertEqual(
+                        json.load(response)["url"], "https://example.github.io/game-9001/"
+                    )
                 with opener.open(request, timeout=5) as response:
                     self.assertEqual(response.status, 200)
                 uploader.assert_called_once_with(
