@@ -1,4 +1,5 @@
 """Publish a sanitized public replay to an explicitly configured GitHub Pages site."""
+
 import argparse
 import base64
 import json
@@ -22,8 +23,13 @@ def gh_api(endpoint, method="GET", payload=None):
     if payload is not None:
         cmd += ["--input", "-"]
     result = subprocess.run(
-        cmd, input=json.dumps(payload) if payload is not None else None,
-        capture_output=True, text=True, encoding="utf-8", timeout=120, check=False,
+        cmd,
+        input=json.dumps(payload) if payload is not None else None,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=120,
+        check=False,
     )
     if result.returncode:
         # Do not echo raw subprocess output (it could contain account details).
@@ -37,7 +43,9 @@ def gh_api(endpoint, method="GET", payload=None):
 def prepare(data_file, output, card_bulk=None):
     raw = json.loads(data_file.read_text(encoding="utf-8-sig"))
     if not isinstance(raw, dict) or raw.get("privacy") != "public":
-        raise ValueError("Publishing requires independently generated public replay JSON. Private replays are never published.")
+        raise ValueError(
+            "Publishing requires independently generated public replay JSON. Private replays are never published."
+        )
     data = sanitize_replay(raw)
     game_id = data.get("gameId", "")
     if not GAME_ID.fullmatch(game_id):
@@ -62,13 +70,22 @@ def publish(repo, game_id, html, replace=False, api=gh_api):
         raise ValueError("The selected Pages site is not publicly accessible.")
     source = pages.get("source") or {}
     if pages.get("build_type") != "legacy" or source.get("branch") != "gh-pages":
-        raise ValueError("Enable GitHub Pages from the dedicated gh-pages branch first; the default branch is never modified.")
+        raise ValueError(
+            "Enable GitHub Pages from the dedicated gh-pages branch first; the default branch is never modified."
+        )
     folder = source.get("path")
     if folder not in ("/", "/docs"):
         raise ValueError("Unsupported Pages source folder.")
     url = pages.get("html_url", "")
     parts = urlsplit(url)
-    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
+    if (
+        parts.scheme != "https"
+        or not parts.hostname
+        or parts.username
+        or parts.password
+        or parts.query
+        or parts.fragment
+    ):
         raise ValueError("GitHub did not return a valid HTTPS Pages URL.")
     relative = f"replays/game-{game_id}/index.html"
     path = ("docs/" if folder == "/docs" else "") + relative
@@ -144,7 +161,9 @@ def serve(repo, game_id, html, replace=False):
                 self.reply(403, b"Forbidden", "text/plain")
             elif self.path == "/":
                 settings = json.dumps({"repo": repo, "nonce": nonce}).replace("<", "\\u003c")
-                self.reply(200, DASHBOARD.replace("CONFIG", settings).encode(), "text/html; charset=utf-8")
+                self.reply(
+                    200, DASHBOARD.replace("CONFIG", settings).encode(), "text/html; charset=utf-8"
+                )
             elif self.path == "/replay":
                 self.reply(200, html, "text/html; charset=utf-8")
             else:
@@ -153,7 +172,8 @@ def serve(repo, game_id, html, replace=False):
         def do_POST(self):
             nonlocal published_url
             if (
-                self.path != "/publish" or not self.allowed_host()
+                self.path != "/publish"
+                or not self.allowed_host()
                 or self.headers.get("Origin") != f"http://127.0.0.1:{server.server_port}"
                 or not secrets.compare_digest(self.headers.get("X-Replay-Publish", ""), nonce)
                 or self.headers.get("Content-Length", "0") != "0"
@@ -170,7 +190,9 @@ def serve(repo, game_id, html, replace=False):
     # Single-threaded to serialize repeated clicks and avoid concurrent writes.
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
         local = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Local publishing dashboard: {local}\nPress Ctrl+C to stop. Nothing is published until you confirm.")
+        print(
+            f"Local publishing dashboard: {local}\nPress Ctrl+C to stop. Nothing is published until you confirm."
+        )
         webbrowser.open(local)
         try:
             server.serve_forever()
@@ -183,9 +205,19 @@ def main():
     parser.add_argument("data", type=Path, help="Public replay JSON from parse_replay.py")
     parser.add_argument("--repo", required=True, help="Public GitHub Pages repository, owner/name")
     parser.add_argument("--card-bulk", type=Path)
-    parser.add_argument("--replace", action="store_true", help="Explicitly permit replacing the existing replay")
-    parser.add_argument("--cli", action="store_true", help="Publish from the terminal instead of the local dashboard")
-    parser.add_argument("--preview-only", action="store_true", help="Validate and build; do not launch a server or upload")
+    parser.add_argument(
+        "--replace", action="store_true", help="Explicitly permit replacing the existing replay"
+    )
+    parser.add_argument(
+        "--cli",
+        action="store_true",
+        help="Publish from the terminal instead of the local dashboard",
+    )
+    parser.add_argument(
+        "--preview-only",
+        action="store_true",
+        help="Validate and build; do not launch a server or upload",
+    )
     args = parser.parse_args()
     if not REPO.fullmatch(args.repo):
         parser.error("Repository must be owner/name.")
@@ -198,7 +230,10 @@ def main():
                 return
             html = out.read_bytes()
             if args.cli:
-                if input(f"Type PUBLISH to upload game {game_id} to public {args.repo}: ") != "PUBLISH":
+                if (
+                    input(f"Type PUBLISH to upload game {game_id} to public {args.repo}: ")
+                    != "PUBLISH"
+                ):
                     print("Cancelled; nothing uploaded.")
                     return
                 print(publish(args.repo, game_id, html, replace=args.replace))
