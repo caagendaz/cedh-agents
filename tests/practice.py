@@ -22,11 +22,12 @@ def practice(*args, deck="yuriko"):
     return r.stdout + r.stderr
 
 
-def act(r, *answers):
+def act(r, *answers, command="act"):
     code = re.search(r"^Answer code: (\d+)$", r, re.MULTILINE)[1]
-    return subprocess.run(
-        [ROOT + "/table/mtg", "me", "act", code, *answers], capture_output=True, text=True
+    r = subprocess.run(
+        [ROOT + "/table/mtg", "me", command, code, *answers], capture_output=True, text=True
     ).stdout
+    return act(r, "nothing", command="say") if "--- TABLE TALK ---" in r else r
 
 
 def hand(r):
@@ -93,21 +94,60 @@ r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
 r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
 check("the line wins", "Me has won" in r, r)
 
+WIN = "Thassa's Oracle; Demonic Consultation|=Black Lotus"
+
+
+def their_turn(r, stop="STACK"):
+    """Passes until Opponent1 has a spell on the stack, or until the game ends or the next turn starts."""
+    for _ in range(20):
+        if stop in r or "GAME OVER" in r or "TURN 3" in r:
+            break
+        r = act(r, "pass" if "You have priority" in r.split("--- DECISION")[-1] else "ok")
+    return r
+
+
+HOLD = ("--play", "Island; Snow-Covered Swamp; Underground Sea", "--hand", "Force of Will; Gush")
+r = their_turn(practice(*HOLD, "--threat", WIN))
+check("Opponent1 tries to win on their turn", "Thassa's Oracle" in r and "active: P1" in r, r)
+r = act(r, "pass")
+check("and goes on in response to the trigger", "[P1] Demonic Consultation" in r, r)
+r = act(act(r, "pass"), "pass")
+check("and wins if nobody answers", "P1 Opponent1 has won" in r, r)
+r = their_turn(practice(*HOLD, "--threat", WIN))
+gush = re.search(r"Gush(#\d+)", r)[1]
+r = their_turn(act(r, cast(r, "Force of Will"), "ok", "ok", gush), "TURN 3")
+check("an answer stops them", "TURN 3" in r and "GAME OVER" not in r, r)
+r = practice("--threat", "Toxic Deluge|2", "--set", "p2battlefield=Grizzly Bears", *HOLD)
+r = act(their_turn(r), "pass")
+check("they pay for their own spell", re.search(r"Opponent1 \| life 3[0-7]", r), r)
+r = practice("--threat", WIN, "--set", "p1hand=Wastes", "--set", "p1life=7")
+check("and --set can replace what they hold", re.search(r"Opponent1 \| life 7 \| hand 1 ", r), r)
+
 START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
 #405.0 ok pass
 """
 END = '#406.0 ok "=Black Lotus" pass pass\n'
+ANSWER = f"""--seed 1 --play "{HOLD[1]}" --hand "{HOLD[3]}" --threat "{WIN}"
+pass
+pass
+pass
+#405.1 ok ok #406
+shows TURN 3
+"""
 os.makedirs(ROOT + "/league/lines", exist_ok=True)
 with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
     print("# Lines for the check\n# in two lines\n", file=lines)
     print("# Whole\n" + START + END, file=lines)
     print("# Half refused\n" + START.replace("ok pass", "ok nonsense") + END, file=lines)
     print("# Early\n" + START + "shows STACK\n", file=lines)
+    print("# Answer\n" + ANSWER, file=lines)
+    print("# No answer\n" + ANSWER.replace("#405.1 ok ok #406", "pass\npass\npass"), file=lines)
     print("# Unfinished\n" + START, file=lines)
     print("# Wrong\n" + START + END.replace("#406.0", "#999.0"), file=lines)
 r = practice("--replay")
 check("a saved line that wins passes", "PASS Whole" in r, r)
 check("a line can stop at what it shows", "PASS Early" in r, r)
+check("a line can answer a win", "PASS Answer" in r and "FAIL No answer" in r, r)
 check("a line that does not win fails", "FAIL Unfinished" in r and "did not end" in r, r)
 check("so does one that is refused after others were used", "FAIL Half refused" in r, r)
 check("a refused answer fails", "FAIL Wrong" in r and "stopped at: #999.0" in r, r)
