@@ -5,6 +5,12 @@ Plain, it opens a game with an opening hand to keep or mulligan. The three oppon
 With any of the zone options, it opens in the main phase of the deck's own turn, with those cards in those zones.
 Then play with `table/mtg me act CODE ANSWER...`. A new run closes the last table.
 
+--threat "Thassa's Oracle; Demonic Consultation|=Black Lotus" lets Opponent1 try to win on their next turn, so that you
+can practice an answer. They hold these cards and six Mana Confluences, and cast them in this order, each one as soon as
+they may, also in response to you. After | come their answers to what the card asks, as in "Ad Nauseam|ok|ok|ok" for
+three more cards. A --set line for p1 replaces their hand or lands. Pass once without an answer first: if they do not
+win then, stopping them proves nothing.
+
 --replay plays the lines in league/lines/DECK.txt and says which of them still work. An empty line ends each one:
 
     # Oracle with Demonic Consultation
@@ -14,6 +20,7 @@ Then play with `table/mtg me act CODE ANSWER...`. A new run closes the last tabl
 
 First its name, then the options that open its position, then the answers, one line for each act. The line works if every
 answer is accepted and the deck wins, or if the last prompt has the text of a final line such as `shows floating 300G`.
+Leave out what you `say` in table talk, because a replay says nothing by itself.
 
 Run it in a container of its own, never in the container of a game. The skill deck-to-guide says how."""
 
@@ -73,15 +80,46 @@ def passive(prompt):
     return next((x for x in listed if x not in chosen), "cancel")
 
 
-def play_opponent(token):
+def read_threat(text):
+    """The cards of --threat in order, each with the answers to what it asks."""
+    steps = (step.split("|") for step in (text or "").split(";") if step.strip())
+    return [(name.strip(), [a.strip() for a in answers]) for name, *answers in steps]
+
+
+def threaten(prompt, main, steps, answers):
+    """The next answer of the opponent who tries to win, on their own turn. They cast only in a main phase."""
+    question = prompt.split("--- DECISION")[-1]
+    if "You have priority" in question:
+        spell = (
+            main
+            and steps
+            and re.search(
+                rf"^  (#\d+\.\d+)  Cast {re.escape(steps[0][0])}\b", question, re.MULTILINE
+            )
+        )
+        if not spell:
+            return "pass"
+        answers[:] = steps.pop(0)[1]
+        return spell[1]
+    if "Pay Mana Cost" in question or re.search(r"Pay \d+ life\?", question):
+        return "ok"
+    return answers.pop(0) if answers else passive(prompt)
+
+
+def play_opponent(token, threat):
+    steps, answers, mine, main = read_threat(threat), [], False, False
     prompt = mtg(token, "wait")
     while prompt and "GAME OVER" not in prompt:
+        if turn := re.search(r"^TURN \d+ - active: (P\d) - (.*)", prompt, re.MULTILINE):
+            mine, main = turn[1] == token.upper(), turn[2].startswith("Main phase")
         if not code(prompt):
             prompt = mtg(token, "wait")
         elif "--- TABLE TALK ---" in prompt:
             prompt = mtg(token, "say", code(prompt)[1], "nothing")
         else:
-            prompt = mtg(token, "act", code(prompt)[1], passive(prompt))
+            trying = threat and mine
+            answer = threaten(prompt, main, steps, answers) if trying else passive(prompt)
+            prompt = mtg(token, "act", code(prompt)[1], answer)
 
 
 def read_deck(name):
@@ -129,8 +167,12 @@ def position(args, commanders, main):
         "p0exile=" + ";".join(zones["exile"]),
         "p0library=" + ";".join(zones["top"] + library),
     ]
+    threat = [name for name, _ in read_threat(args.threat)]
     for p in OPPONENTS:
-        lines += [f"{p}life=40", f"{p}hand=" + ";".join(["Wastes"] * 7)]
+        cards = threat if threat and p == "p1" else ["Wastes"] * 7
+        lines += [f"{p}life=40", f"{p}hand=" + ";".join(cards)]
+        if cards is threat:
+            lines.append(f"{p}battlefield=" + ";".join(["Mana Confluence"] * 6))
         lines.append(f"{p}library=" + ";".join(["Wastes"] * 85))
     for line in args.set:
         if not re.fullmatch(SET, line):
@@ -142,8 +184,9 @@ def position(args, commanders, main):
 
 def open_practice(args):
     """Opens the table and returns the first prompt."""
-    zones = args.set or any(getattr(args, zone) for zone in ZONES)
-    open_table(args.deck, args.seed, position(args, *read_deck(args.deck)) if zones else None)
+    zones = args.set or args.threat or any(getattr(args, zone) for zone in ZONES)
+    state = position(args, *read_deck(args.deck)) if zones else None
+    open_table(args.deck, args.seed, state, args.threat)
     prompt = mtg("me", "wait")
     while "STILL WAITING" in prompt:
         prompt = mtg("me", "wait")
@@ -159,8 +202,9 @@ def play_line(args, answers):
         if not code(prompt):
             return prompt, answer
         prompt = mtg("me", "act", code(prompt)[1], *shlex.split(answer))
-        while "STILL WAITING" in prompt:
-            prompt = mtg("me", "wait")
+        while "STILL WAITING" in prompt or "--- TABLE TALK ---" in prompt:
+            talk = "--- TABLE TALK ---" in prompt
+            prompt = mtg("me", "say", code(prompt)[1], "nothing") if talk else mtg("me", "wait")
         ends = re.findall(r"^NOTE: LOOP by P0 ended after (.*)", prompt, re.MULTILINE)
         finished = all(re.search("is reached|all repetitions are done", end) for end in ends)
         if not finished or re.search("^!!", prompt, re.MULTILINE):
@@ -206,7 +250,7 @@ def table_runs():
     )
 
 
-def open_table(name, seed, state):
+def open_table(name, seed, state, threat):
     if PID.exists():
         try:
             os.killpg(int(PID.read_text()), signal.SIGKILL)
@@ -249,8 +293,9 @@ def open_table(name, seed, state):
     if "table open" not in log.read_text():
         sys.exit("The table did not open:\n" + log.read_text()[-3000:])
     for p in OPPONENTS:
+        threatens = ["--threat", threat] if threat and p == "p1" else []
         subprocess.Popen(
-            [sys.executable, __file__, name, "--opponent", p],
+            [sys.executable, __file__, name, "--opponent", p, *threatens],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             start_new_session=True,
@@ -270,11 +315,12 @@ parser.add_argument("--graveyard")
 parser.add_argument("--exile")
 parser.add_argument("--top", help="cards on top of the library, first one first")
 parser.add_argument("--set", action="append", default=[], help="any line of a Forge game state")
+parser.add_argument("--threat", metavar="CARDS", help="Opponent1 casts these on their next turn")
 parser.add_argument("--opponent", help=argparse.SUPPRESS)
 args = parser.parse_args()
 
 if args.opponent:
-    play_opponent(args.opponent)
+    play_opponent(args.opponent, args.threat)
     sys.exit()
 if args.replay is not None:
     sys.exit(not replay(args.deck, args.replay))
