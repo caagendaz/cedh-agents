@@ -37,12 +37,44 @@ dialog{background:#202c37;color:var(--ink);padding:20px;border:1px solid #687c8d
 .seat[data-seat="1"] .zones-foot{padding-left:55px}
 .seat[data-seat="0"] .zones-foot{padding-right:55px}
 @media(max-width:570px){.seat[data-seat="3"] .battle,.seat[data-seat="1"] .zones-foot{padding-left:37px}.seat[data-seat="2"] .battle,.seat[data-seat="0"] .zones-foot{padding-right:37px}}
+/* Interactive table-cam: make known snapshots and stack objects readable. */
+[hidden]{display:none!important}.masthead-actions{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.masthead-actions button{font-size:11px;padding:5px 8px}
+.hand-status{font-size:10px;color:var(--muted);margin-left:6px}
+.last-hand{border-style:dashed;border-color:#c8af7666}.last-hand .note{color:#f1cc81}
+.game-card .card-art{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#182029;border-radius:4px;z-index:2}
+.game-card.has-art .card-art{display:block}.game-card.has-art .cardname,.game-card.has-art .cardstrip,.game-card.has-art .ctype{visibility:hidden}
+.game-card.tapped.has-art .card-art{transform:rotate(90deg) scale(.79)}.game-card.tapped:after{z-index:3;background:#10161bbd;border-radius:3px;padding:0 2px}
+.game-card-inspect{cursor:zoom-in}
+.stack-panel{flex:0 0 auto;min-height:155px}
+.stack-items{max-height:clamp(120px,29vh,290px);gap:6px}
+.stack-snapshot{font-size:10px;color:var(--muted);margin-bottom:5px}.stackline{border-left:3px solid #586a79;padding:6px}
+.stackline.stack-top{background:#273c3c;border-top-color:#71bba4;border-right-color:#71bba4;border-bottom-color:#71bba4}
+.stack-meta{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:700;color:#9edfc9;margin-bottom:5px}
+.stack-seat{font-weight:500;color:#d9e6ee}.stack-body{display:flex;gap:7px;align-items:center}
+.stack-body .game-card{--card-w:45px;--card-h:62px}
+.stack-description{font-size:11px;text-align:left;background:transparent;border:0;padding:0;flex:1;min-width:0;max-height:70px;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+.stack-nav{display:flex;gap:6px;margin-top:5px}.stack-nav button{font-size:10px;padding:3px 6px}.stack-nav button:disabled{opacity:.4;cursor:default}
+.stack-recent-heading{font-size:10px;color:var(--muted);font-weight:700;margin:9px 0 4px}
+.stack-activity{max-height:92px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px}
+.stack-action{font-size:10px;line-height:1.4;border-bottom:1px solid #35414d;padding-bottom:3px;overflow-wrap:anywhere}
+.action-kind{color:#8cdcca;font-weight:700;margin-right:5px}.action-time{color:#99aabd}
+.card-pop{width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:13px 15px;overflow:hidden;z-index:60}
+.card-pop.pinned{pointer-events:auto;overflow:auto}.card-pop .pop-text{max-height:calc(100vh - 270px);min-height:30px;overflow:auto;font-size:14px}
+.card-pop.pinned .pop-text{max-height:none}
+.pop-preview{display:flex;justify-content:center}.pop-preview .pop-symbol{width:100%;height:104px}
+.pop-preview .pop-art{display:none;max-width:100%;height:auto;max-height:clamp(160px,47vh,430px);object-fit:contain;border-radius:8px}
+.pop-preview.has-art .pop-art{display:block}.pop-preview.has-art .pop-symbol{display:none}
+.pop-close{float:right;font-size:11px;margin:0 0 5px 8px}.card-pop.pinned .pop-note{padding-bottom:3px}
+@media(min-width:1150px) and (min-height:800px){.hand-zone .game-card{--card-w:57px;--card-h:77px}}
+@media(max-width:1000px){.masthead-actions{flex-wrap:wrap;justify-content:flex-end}.masthead-actions button{font-size:10px;padding:4px 6px}.stack-items{max-height:220px}.stack-activity{max-height:96px}}
+@media(max-width:570px){.masthead{height:auto;min-height:69px;flex-wrap:wrap;gap:5px;padding:7px 9px}.masthead-actions{width:100%;justify-content:flex-start}.hand-status{margin-left:0}}
 </style></head>
 <body>
 <header class="masthead">
   <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>cEDH <span class="muted">/</span> GAME REPLAY</h1><p id="subtitle">Spectator table</p></div></div>
   <div class="match"><div><label>Turn</label><strong id="turn">—</strong></div><div><label>Active seat</label><strong id="active">—</strong></div><div><label>Phase</label><strong id="phase">—</strong></div></div>
-  <div class="live"><i></i><span id="snapshot-status">POSTGAME RECONSTRUCTION</span></div><button id="hands-toggle" aria-pressed="false" title="Reveal private logged hands for post-game analysis">Show hands</button>
+  <div class="live"><i></i><span id="snapshot-status">POSTGAME RECONSTRUCTION</span></div><div class="masthead-actions"><button id="hands-toggle" aria-pressed="false" title="Reveal recorded private hands for local post-game analysis" hidden>Show hands</button><button id="art-toggle" aria-pressed="false" title="Opt in to Scryfall image requests">Images off</button><button id="save-copy" title="Download the public-safe standalone HTML" hidden>Save HTML</button><button id="copy-link" title="Copy this hosted public replay URL" hidden>Copy link</button></div>
 </header>
 <main class="shell">
  <section id="arena" class="arena" aria-label="Four-player board state">
@@ -50,13 +82,13 @@ dialog{background:#202c37;color:var(--ink);padding:20px;border:1px solid #687c8d
   <div class="life-hub" id="life" aria-label="Life totals"></div>
  </section>
  <aside class="rail" aria-label="Game context">
-  <section class="rail-panel"><div class="rail-title"><h2>Stack</h2><span id="stack-count" class="rail-count"></span></div><div class="stack-items" id="stack"></div></section>
+  <section class="rail-panel stack-panel" aria-label="Stack and observed activity"><div class="rail-title"><h2>Stack</h2><span id="stack-count" class="rail-count"></span></div><div id="stack-snapshot" class="stack-snapshot"></div><div class="stack-items" id="stack"></div><div class="stack-nav"><button type="button" id="stack-prev">Previous stack</button><button type="button" id="stack-next">Next stack</button></div><div class="stack-recent-heading">Recent casts / resolutions (first observed)</div><div class="stack-activity" id="stack-activity"></div></section>
   <section class="rail-panel events-panel"><div class="rail-title"><h2>Game activity</h2><span class="rail-count" id="event-count"></span></div><div class="event-list" id="events"></div></section>
   <section class="rail-panel voice-panel"><div class="rail-title"><h2>Pilot audio</h2><span id="voice-state" class="rail-count">Off</span></div><div id="voice-meta" class="voice-meta"></div><div id="voice-line" class="voice-line">Turn on voice to hear recorded pilot messages as synthesized speech.</div><div class="voice-controls"><button id="voice-toggle" aria-pressed="false">Enable voice</button><select id="voice-mode" aria-label="Voice content"><option value="talk">Table talk only</option><option value="all">Talk + decisions</option></select><label class="small muted">Vol <input aria-label="Voice volume" id="voice-volume" type="range" min="0" max="1" step=".1" value="1" style="width:58px;vertical-align:middle"></label></div></section>
  </aside>
  <section class="transport" aria-label="Replay controls">
   <div class="transport-top"><button id="prev" aria-label="Previous frame" title="Previous frame (←)">|‹</button><button id="play" class="play" aria-label="Play replay">▶ Play</button><button id="next" aria-label="Next frame" title="Next frame (→)">›|</button><span id="clock" class="clock">00:00 / 00:00</span><div class="track"><input class="scrubber" id="scrubber" aria-label="Replay timeline" type="range" min="0" max="1" step=".01" value="0"></div><label class="sr-only" for="speed">Playback speed</label><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select><button id="reset" title="Return to start" aria-label="Reset replay">↺</button></div>
-  <div class="transport-help">Space: play/pause · ←/→: step · Hover or focus cards to inspect · Select zones for details · Text-only card representations</div>
+  <div id="hand-status" class="hand-status"></div><div class="transport-help">Space: play/pause · ←/→: step · Hover or focus cards to inspect · Select zones for details · Click to pause and pin card zoom · Images optional</div>
  </section>
 </main>
 <div class="card-pop" id="card-pop" role="tooltip" aria-hidden="true"></div>
