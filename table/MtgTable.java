@@ -27,8 +27,8 @@ import java.util.concurrent.locks.LockSupport;
  *       Decision} (prompts and answers).
  *   <li>{@link Talk}, {@link Deal}, {@link Takeback} and {@link Loop}: table talk, deals, takebacks
  *       and shortcuts.
- *   <li>{@link StackWatch}, {@link GameEnd}, {@link Transcript} and {@link CardText}: engine
- *       events, the result, the log files, and cards as text.
+ *   <li>{@link StackWatch}, {@link PlayerTurn}, {@link GameEnd}, {@link Transcript} and {@link
+ *       CardText}: engine events, the turn number, the result, the log files, and cards as text.
  * </ul>
  *
  * <p>Threads: the engine has its own, each seat has one that runs {@link Seat#pump}, and each HTTP
@@ -168,7 +168,7 @@ public class MtgTable {
         Talk.tick();
         if (GameEnd.over == null && game != null) Deal.expire();
         GameEnd.enforceTimeLimit();
-        if (GameEnd.over == null && game != null && game.getPhaseHandler().getTurn() > maxTurns)
+        if (GameEnd.over == null && game != null && PlayerTurn.now().number() > maxTurns)
           GameEnd.draw("Draw by turn limit", "The game reached the turn limit.");
       } catch (RuntimeException e) {
         if (!fault.equals("" + e)) {

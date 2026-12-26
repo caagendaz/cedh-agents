@@ -25,6 +25,7 @@ docker compose run --rm --build test python3 tests/fight.py 8210               #
 docker compose run --rm --build test python3 tests/deals.py 8215               # deals are offered, recorded, shown and ended, but never enforced
 docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server
 docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
+docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player
 ```
 
-`mk.py` and `mk2.py` write the starting positions (`*.state`).
+`mk.py` and `mk2.py` write the starting positions (`*.state`). Their `turn=` is Forge's count, one for each player's turn: 5 is P0's part of turn 2 if P0 went first, and 8 is P0's part of turn 2 if P1 did.

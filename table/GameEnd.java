@@ -22,7 +22,7 @@ final class GameEnd {
         "Aborted by "
             + why
             + ". Turn "
-            + MtgTable.game.getPhaseHandler().getTurn()
+            + PlayerTurn.now().number()
             + ".\nThis game has no result. Tell the person who runs the league.\n";
     end(t, t);
   }
@@ -30,11 +30,11 @@ final class GameEnd {
   /** Ends the game as a draw, unless the engine has already decided it. */
   static void draw(String how, String detail) {
     if (MtgTable.game.isGameOver()) return;
-    int tn = MtgTable.game.getPhaseHandler().getTurn();
+    int id = PlayerTurn.now().id();
     String s =
         how
             + ". Turn "
-            + (called != 0 ? Math.min(tn, finalTurn) : tn)
+            + PlayerTurn.of(called != 0 ? Math.min(id, lastId) : id).number()
             + ".\n"
             + detail
             + "\n"
@@ -61,44 +61,45 @@ final class GameEnd {
 
   /**
    * Time limit as in TopDeck's rules (MTRA 2.4): when time is called the active player finishes the
-   * turn and there are no additional turns. If time is called in the end step, the next turn is the
-   * final one. Without a winner by the end of the final turn, or 20 minutes after the call, it is a
+   * turn and there are no additional turns. If time is called in the end step, the next player's
+   * turn is the last one. Without a winner by the end of it, or 20 minutes after the call, it is a
    * draw.
    */
   private static final long LIMIT_MS = Long.getLong("timeLimitMs", 80 * 60_000L),
       OVERTIME_MS = Long.getLong("overtimeMs", 20 * 60_000L);
 
   private static long gameStart, called;
-  private static int finalTurn;
+
+  /** The {@link PlayerTurn} after which the game is a draw. */
+  private static int lastId;
 
   static void enforceTimeLimit() {
     Game g = MtgTable.game;
     if (over != null || g == null || g.isGameOver()) return;
     long now = System.currentTimeMillis();
     if (gameStart == 0) gameStart = now;
-    int turn = g.getPhaseHandler().getTurn();
+    int id = PlayerTurn.now().id();
     if (called == 0 && now - gameStart >= LIMIT_MS) {
       called = now;
       PhaseType p = g.getPhaseHandler().getPhase();
-      finalTurn =
-          Math.max(1, turn + (p == PhaseType.END_OF_TURN || p == PhaseType.CLEANUP ? 1 : 0));
+      lastId = Math.max(1, id + (p == PhaseType.END_OF_TURN || p == PhaseType.CLEANUP ? 1 : 0));
       synchronized (Talk.LOCK) {
         Talk.line(
             null,
             "TIME IS CALLED. "
-                + (finalTurn == turn ? "This is the final turn" : "The next turn is the final turn")
-                + ": there are no additional turns, extra turns included. If nobody has won when"
-                + " turn "
-                + finalTurn
-                + " ends, the game is a draw.");
+                + (lastId == id
+                    ? "P" + MtgTable.seatOf(g.getPhaseHandler().getPlayerTurn()) + "'s turn"
+                    : "The next player's turn")
+                + " is the last one. Nobody gets another, extra turns included. If nobody has won"
+                + " when it ends, the game is a draw.");
       }
     }
-    if (called != 0 && (turn > finalTurn || now - called >= OVERTIME_MS))
+    if (called != 0 && (id > lastId || now - called >= OVERTIME_MS))
       draw(
           "Draw by time limit",
-          turn > finalTurn
-              ? "Time was called and nobody won by the end of the final turn."
-              : "Time was called and the final turn was not finished 20 minutes later.");
+          id > lastId
+              ? "Time was called and nobody won by the end of the last player's turn."
+              : "Time was called and the last player's turn was not finished 20 minutes later.");
   }
 
   /** Takes the result from the engine, unless the table has already ended the game. */
@@ -115,7 +116,7 @@ final class GameEnd {
       for (Seat q : MtgTable.SEATS.values()) if (q.deckName.equals(wn)) win = q.idx;
       s.append(o.isDraw() ? "Draw." : "Winner: " + (wn == null ? "?" : wn))
           .append(" Turn ")
-          .append(MtgTable.game.getPhaseHandler().getTurn())
+          .append(PlayerTurn.now().number())
           .append(".\n");
       for (String x : o.getOutcomeStrings()) s.append(x).append("\n");
       s.append(outcomes(o.isDraw() ? -1 : win));
@@ -127,7 +128,7 @@ final class GameEnd {
     end(
         s.toString(),
         s
-            + "LAST TURN, public log:\n"
+            + "THE LAST PLAYER'S TURN, public log:\n"
             + (last.length() > 14000 ? "  ...\n" + last.substring(last.length() - 14000) : last));
   }
 
@@ -136,7 +137,8 @@ final class GameEnd {
     Files.write(
         Transcript.out.resolve("game.log"),
         MtgTable.game.getGameLog().getAllEntries().stream()
-            .map(e -> e.type() + ": " + CardText.clean(e.message()))
+            .filter(e -> !CardText.isForgeTurnTotal(e))
+            .map(e -> e.type() + ": " + CardText.line(e))
             .toList());
     StringBuilder st = new StringBuilder(summary).append("\n");
     for (Seat s : MtgTable.SEATS.values())

@@ -162,7 +162,9 @@ final class Loop {
     var mp = owner.me.getManaPool();
     for (byte c : ManaAtom.MANATYPES)
       m.put("floating " + MagicColor.toShortString(c), mp.getAmountOfColor(c));
-    m.put("spells cast this turn", MtgTable.game.getStack().getSpellsCastThisTurn().size());
+    m.put(
+        "spells cast in this player's turn",
+        MtgTable.game.getStack().getSpellsCastThisTurn().size());
     for (Player p : MtgTable.game.getRegisteredPlayers()) {
       if (!p.isInGame()) continue;
       String n = "P" + MtgTable.seatOf(p) + " ";
@@ -226,11 +228,7 @@ final class Loop {
   }
 
   private String key() {
-    return owner.idx
-        + "|"
-        + MtgTable.game.getPhaseHandler().getTurn()
-        + "|"
-        + String.join(" ", body);
+    return owner.idx + "|" + PlayerTurn.now() + "|" + String.join(" ", body);
   }
 
   /**
@@ -277,8 +275,8 @@ final class Loop {
         s.view.tell(
             "P"
                 + owner.idx
-                + " repeats the loop you stopped earlier this turn without acting, so you were"
-                + " not asked again.");
+                + " repeats the loop you stopped earlier in this player's turn without"
+                + " acting, so you were not asked again.");
         continue;
       }
       Ask a = new Ask();
@@ -307,8 +305,8 @@ final class Loop {
               + " or more; stop:"
               + done
               + " = now). You then get priority in the next repetition and are expected to"
-              + " respond. If you do not, the loop ends there and you cannot stop it again this"
-              + " turn with the same hand.";
+              + " respond. If you do not, the loop ends there and you cannot stop it again"
+              + " in this player's turn with the same hand.";
       s.gui.vote = a;
     }
     for (; ; ) {

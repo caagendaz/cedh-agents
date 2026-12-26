@@ -44,6 +44,12 @@ repos:
         entry: python .github/google_java_format.py
         types: [java]
         require_serial: true
+      - id: turn-number
+        name: turn numbers come from PlayerTurn.java, not from Forge
+        language: pygrep
+        entry: '\bgetTurn\(\)'
+        files: ^table/.*\.java$
+        exclude: ^table/PlayerTurn\.java$
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1

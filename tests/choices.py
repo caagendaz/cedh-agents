@@ -20,7 +20,7 @@ L[5] = f"p0battlefield=Forest;{INIT};{INIT};{INIT}"
 L[6] = "p0hand=Adventurous Impulse"
 st = f"/tmp/cedh-tests/choices{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=6"])
+t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok = []
 
 

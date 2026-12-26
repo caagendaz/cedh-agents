@@ -9,7 +9,7 @@ OUT=$(mktemp -d /tmp/cedh-smoke-XXXXXX)
 SEATS=(rog-thras:Bot0:a0 blue-farm:Bot1:a1 rog-si:Bot2:a2 yuriko:Bot3:a3)
 
 cd "$FORGE_DIR/forge-gui" || exit 1
-java -Djava.awt.headless=true -Dlinger=3000 -DmaxTurns=8 -DcheckTakeback=true "-Dseed=$SEED" -Xmx3g \
+java -Djava.awt.headless=true -Dlinger=3000 -DmaxTurns=2 -DcheckTakeback=true "-Dseed=$SEED" -Xmx3g \
   -cp "$CLASSES:$JAR" MtgTable "$PORT" "$OUT" "$ROOT/league/decks" "${SEATS[@]}" > "$OUT/stdout.txt" 2>&1 &
 TABLE=$!
 trap 'kill $TABLE 2>/dev/null' EXIT

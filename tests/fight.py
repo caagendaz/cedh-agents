@@ -21,13 +21,13 @@ SEATS = [  # hand and board
     ("Opt", "Island"),
     ("Opt", "Island"),
 ]
-L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i, (hand, board) in enumerate(SEATS):
     L += [f"p{i}life=40", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
     L += [f"p{i}library={islands(40)}"]
 state = f"/tmp/cedh-tests/fight{port}.state"
 open(state, "w").write("\n".join(L) + "\n")
-t = T(port, state, cls, opts=["-DmaxTurns=5"])
+t = T(port, state, cls, opts=["-DmaxTurns=2"])
 ok = []
 seen = {i: [] for i in range(4)}
 did = set()

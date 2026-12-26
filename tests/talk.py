@@ -51,7 +51,7 @@ def start(i):
 
 W = [bg(start, i) for i in (1, 2, 3)]
 r0 = start(0)
-while not ("You have priority" in r0 and "TURN 5" in r0 and "  pass" in r0):
+while not ("You have priority" in r0 and "TURN 2" in r0 and "  pass" in r0):
     r0 = t.act(0, *passive(r0))
 card = {"draw": "Underworld Breach", "win": "Thassa's Oracle", "kill": "Exsanguinate"}[st]
 if st == "draw":
@@ -209,14 +209,14 @@ else:
         )
     elif case == "limit":
         r = t.wait(0)
-        check("told that time is called", "TIME IS CALLED. This is the final turn" in r, r)
+        check("told that time is called", "TIME IS CALLED. P0's turn is the last one" in r, r)
         for _ in range(20):
             if "GAME OVER" in r:
                 break
             r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
         check(
-            "draw at end of the turn",
-            "Draw by time limit. Turn 5" in r and r.count(": draw") == 4,
+            "draw at the end of P0's turn",
+            "Draw by time limit. Turn 2" in r and r.count(": draw") == 4,
             r,
         )
     else:
@@ -226,7 +226,7 @@ else:
                 break
             r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
         check(
-            "a win on the final turn still wins",
+            "a win in the last player's turn still wins",
             "Winner: RogThras" in r and "P0 RogThras: win" in r and r.count(": loss") == 3,
             r,
         )

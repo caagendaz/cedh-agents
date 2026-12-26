@@ -74,7 +74,7 @@ def say(
         list[str], Field(description='Only for a deal: who you offer it to, for example ["p1"].')
     ] = (),
     until: Annotated[
-        int, Field(description="Only for a deal: the last game turn on which it holds.")
+        int, Field(description="Only for a deal: the last turn on which it holds.")
     ] = 0,
 ) -> str:
     """Talks to the whole table, out loud, then blocks until you have to answer again. Prompts write this as: say KIND show="Card Name" "TEXT"."""

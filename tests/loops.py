@@ -46,7 +46,7 @@ for i in (1, 2, 3):
     t.opp(i, p1 if i == 1 and case == "swords" else stop if case == "spent" and i < 3 else passive)
 r = t.wait(0)
 for _ in range(6):
-    if "You have priority" in r and "TURN 5" in r:
+    if "You have priority" in r and "TURN 2" in r:
         break
     r = t.act(0, *passive(r))
 m = ids(r)

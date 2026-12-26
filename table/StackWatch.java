@@ -2,7 +2,7 @@ import forge.game.event.*;
 import forge.game.spellability.*;
 import forge.util.*;
 
-/** Listens to the engine and counts what each player puts on the stack. */
+/** Listens to the engine: records each turn, and counts what each player puts on the stack. */
 final class StackWatch {
   static volatile int stackNo = 0;
 
@@ -28,6 +28,11 @@ final class StackWatch {
   @com.google.common.eventbus.Subscribe
   public void on(forge.game.event.GameEvent e) {
     if (gameThread == null && ThreadUtil.isGameThread()) gameThread = Thread.currentThread();
+  }
+
+  @com.google.common.eventbus.Subscribe
+  public void on(GameEventTurnBegan e) {
+    PlayerTurn.now(); // records it, so that none is missed
   }
 
   @com.google.common.eventbus.Subscribe

@@ -182,8 +182,8 @@ final class Decision {
                     + " | ignore = pass, and never ask again this game about this same source"
                     + " (unignore undoes that)")
         .append(
-            " | yield = pass for the rest of this turn, attacks included (never skips your own"
-                + " main phase from upkeep) unless an opponent casts or activates something"
+            " | yield = pass until this player's turn ends, attacks included (never skips your"
+                + " own main phase from upkeep) unless an opponent casts or activates something"
                 + " | nextturn = pass until your next turn, whatever happens. You still hear table"
                 + " talk; if you say something there, nextturn ends\n"
                 + "  When you cast or activate, you also pass priority. To keep it, end that answer"

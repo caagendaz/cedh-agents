@@ -1,4 +1,4 @@
-"""passing.py PORT [CLASSES] : checks who is asked for priority and who is passed for, over nine turns. No agents are used."""
+"""passing.py PORT [CLASSES] : checks who is asked for priority and who is passed for, from turn 2 to turn 4. No agents are used."""
 
 import os
 import re
@@ -29,7 +29,7 @@ for i, (hand, board) in enumerate(SEATS):
     L += [f"p{i}library={islands(40)}"]
 state = f"/tmp/cedh-tests/passing{port}.state"
 open(state, "w").write("\n".join(L) + "\n")
-t = T(port, state, cls, opts=["-DmaxTurns=13"])
+t = T(port, state, cls, opts=["-DmaxTurns=4"])
 ok = []
 seen = {i: [] for i in range(4)}
 talks = {i: [] for i in range(4)}
@@ -46,14 +46,15 @@ def once(k):
 
 
 class Prompt:
-    """One prompt: its turn, phase, active player, the stack and the name on top of it, and the answer."""
+    """One prompt: its turn and active player, phase, the stack and the name on top of it, and the answer."""
 
-    now: ClassVar = {i: ("", "", "") for i in range(4)}
+    now: ClassVar = {i: ("", "") for i in range(4)}
 
     def __init__(self, i, r):
-        if m := re.search(r"TURN (\d+) - active: P(\d) - ([^\n]+)", r):
+        if m := re.search(r"TURN (\d+ - active: P\d) - ([^\n]+)", r):
             Prompt.now[i] = m.groups()
-        self.turn, self.active, self.phase = Prompt.now[i]
+        turn, self.phase = Prompt.now[i]
+        self.turn = turn.replace(" - active: ", " ")  # such as "2 P0"
         self.r = r
         self.last = r.split("--- DECISION")[-1]
         self.prio = "You have priority" in self.last
@@ -66,12 +67,12 @@ class Prompt:
 
 def cast(i, p, name, *rest):
     m = re.search(r"^  (#\d+\.\d+)  Cast " + re.escape(name), p.last, re.MULTILINE)
-    if p.empty and m and p.active == str(i) and once((name, p.turn)):
+    if p.empty and m and p.turn.endswith(f"P{i}") and once((name, p.turn)):
         return [m[1], "ok", *rest]
 
 
 def p0(p):
-    if p.turn == "5":
+    if p.turn == "2 P0":
         for c in (
             ("Sol Ring",),
             ("Reach Through Mists", "hold"),
@@ -84,7 +85,7 @@ def p0(p):
                 return a
         if p.empty and once("upkeep"):
             return ["upkeep:on"]
-    if p.turn in ("9", "13"):
+    if p.turn in ("3 P0", "4 P0"):
         return cast(0, p, "Runeclaw Bear")
 
 
@@ -93,16 +94,16 @@ def p1(p):
         return ["yield"]
     if p.top.startswith("Runeclaw"):
         return ["ignore"]
-    if p.turn == "6" and p.empty and once("hello"):
+    if p.turn == "2 P1" and p.empty and once("hello"):
         return ["SAY", "Hello table."]
-    if p.turn == "6" and p.empty and once("draw"):
+    if p.turn == "2 P1" and p.empty and once("draw"):
         return ["SAY", "draw", "Shall we?"]
-    if p.turn == "10" and p.empty and once("unignore"):
+    if p.turn == "3 P1" and p.empty and once("unignore"):
         return ["unignore"]
 
 
 def p2(p):
-    if p.top and p.turn == "5":
+    if p.top and p.turn == "2 P0":
         return ["nextturn"]
 
 
@@ -175,7 +176,7 @@ check(
 )
 check(
     "and is back in the main phase after it",
-    any(p.empty and p.turn == "5" and "Sol Ring#" in p.r for p in seen[0]),
+    any(p.empty and p.turn == "2 P0" and "Sol Ring#" in p.r for p in seen[0]),
     show(0),
 )
 z = after(0, lambda a: a[-1] == "hold")
@@ -192,11 +193,11 @@ check(
     show(1),
 )
 
-x = tops(1, "5")
+x = tops(1, "2 P0")
 grizzly = next(k for k, n in enumerate(x) if n.startswith("Grizzly"))
 elvish = next(k for k, n in enumerate(x) if n.startswith("Elvish"))
 check(
-    "yield is stopped by a trigger the first time in a turn, not again",
+    "yield is stopped by a trigger the first time in a player's turn, not again",
     "gain 1 life" in x[grizzly + 1] and x[elvish + 1].startswith("Thassa's Oracle -"),
     show(1),
 )
@@ -209,20 +210,20 @@ check(
 
 check(
     "ignore lasts into later turns",
-    not has(tops(1, "9"), "Runeclaw") and has(tops(3, "9"), "Runeclaw"),
+    not has(tops(1, "3 P0"), "Runeclaw") and has(tops(3, "3 P0"), "Runeclaw"),
     show(1),
 )
 check(
     "what is ignored is listed",
-    any("You ignore: " in p.r and "Runeclaw Bear" in p.r for p in seen[1] if p.turn == "10"),
+    any("You ignore: " in p.r and "Runeclaw Bear" in p.r for p in seen[1] if p.turn == "3 P1"),
     show(1),
 )
-check("unignore works", has(tops(1, "13"), "Runeclaw"), show(1))
+check("unignore works", has(tops(1, "4 P0"), "Runeclaw"), show(1))
 
 z = after(2, lambda a: a == ["nextturn"])
 check(
-    "nextturn passes until the next turn, even with a usable answer",
-    z.turn == "7" and z.active == "2" and any("Swan Song" in p.r for p in seen[2] if p.turn == "5"),
+    "nextturn passes until the player's own next turn, even with a usable answer",
+    z.turn == "2 P2" and any("Swan Song" in p.r for p in seen[2] if p.turn == "2 P0"),
     show(2),
 )
 check("and shows what was missed", "Thassa's Oracle" in z.r, z.r)
@@ -234,15 +235,17 @@ check(
 z = [p.r for i in range(4) for p in seen[i] if p.prio and '  say "TEXT" = speak' not in p.last]
 check("every priority prompt offers to speak", not z, z[:1])
 z = after(3, lambda a: a == ["nextturn"])
-check("saying something there ends nextturn", z.turn == "6" and z.prio, show(3))
+check("saying something there ends nextturn", z.turn == "2 P1" and z.prio, show(3))
 
 
 def upkeeps(i):
-    return {p.turn for p in seen[i] if "Upkeep" in p.phase and p.active != str(i) and p.empty}
+    return {
+        p.turn for p in seen[i] if "Upkeep" in p.phase and not p.turn.endswith(f"P{i}") and p.empty
+    }
 
 
 check("opponents' upkeeps are skipped", not any(upkeeps(i) for i in (1, 2, 3)), show(1))
-check("upkeep:on asks there", {"6", "7", "8"} <= upkeeps(0), show(0))
+check("upkeep:on asks there", {"2 P1", "2 P2", "2 P3"} <= upkeeps(0), show(0))
 log = open(t.out + "/transcript.log").read()
 check("no faults", not re.search("HARNESS|TIMED|ngine error", log))
 print("PASS" if all(ok) else "FAIL", flush=True)

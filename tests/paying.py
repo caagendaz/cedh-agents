@@ -8,7 +8,7 @@ from drv import *
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
-L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i in range(4):
     L += [f"p{i}life=40", f"p{i}battlefield=Island", f"p{i}hand="]
     L += [f"p{i}library=" + ";".join(["Island"] * 20)]
@@ -28,7 +28,7 @@ L[5] = "p0battlefield=" + ";".join(
 L[6] = "p0hand=Kiora's Follower;Mind Stone;Red Elemental Blast;Redirect;Clone"
 st = f"/tmp/cedh-tests/paying{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=5"])
+t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok = []
 
 

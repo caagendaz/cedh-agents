@@ -20,9 +20,9 @@ final class PassPolicy {
    * How long this player passes without being asked. phase and turn: when they said so. stackMark:
    * the newest item an opponent had on the stack then; anything newer ends it.
    */
-  record Mode(Kind kind, PhaseType phase, int turn, int stackMark) {}
+  record Mode(Kind kind, PhaseType phase, PlayerTurn turn, int stackMark) {}
 
-  static final Mode NONE = new Mode(Kind.NONE, null, -1, 0);
+  static final Mode NONE = new Mode(Kind.NONE, null, null, 0);
 
   private final Seat seat;
   volatile Mode mode = NONE;
@@ -73,13 +73,13 @@ final class PassPolicy {
 
   private Mode now(Kind k) {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    return new Mode(k, ph.getPhase(), ph.getTurn(), oppStackMax());
+    return new Mode(k, ph.getPhase(), PlayerTurn.now(), oppStackMax());
   }
 
-  /** Whether they passed for the rest of this turn. */
+  /** Whether they passed for the rest of this player's turn. */
   boolean yielding() {
     return (mode.kind == Kind.YIELD || mode.kind == Kind.NEXT_TURN)
-        && mode.turn == MtgTable.game.getPhaseHandler().getTurn();
+        && mode.turn == PlayerTurn.now();
   }
 
   /** From now on, passes without asking when this source is on top of the stack. */
@@ -154,13 +154,13 @@ final class PassPolicy {
   }
 
   private String turnKey(SpellAbilityStackInstance si) {
-    return MtgTable.game.getPhaseHandler().getTurn() + "|" + key(si);
+    return PlayerTurn.now() + "|" + key(si);
   }
 
   /** Null if this priority should be passed without asking; otherwise the actions on offer. */
   List<LegalActions.Act> priorityActions() {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    int turn = ph.getTurn();
+    PlayerTurn turn = PlayerTurn.now();
     boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
     boolean justPlayed = justPlayed();
     askedAgain = !empty && again == top();
@@ -247,7 +247,7 @@ final class PassPolicy {
   /**
    * True if an opponent has cast or activated something since this player's resolve or yield. A
    * trigger counts only if it targets this player or something of theirs, or if they have not seen
-   * it this turn.
+   * it in this player's turn.
    */
   private boolean stirred() {
     for (SpellAbilityStackInstance si : MtgTable.game.getStack())
