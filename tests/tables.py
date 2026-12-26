@@ -1,9 +1,11 @@
-"""tables.py : opens tables 1 and 10 with start.sh, as for real games. Tokens reach their own table, and finish.sh closes only one and saves its logs. No agents are used."""
+"""tables.py : opens tables 1 and 10 with start.sh, as for real games. Tokens reach their own table, finish.sh closes only one and saves its logs, and shorten.py can read what the table writes. No agents are used."""
 
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -26,8 +28,8 @@ def run(*command, **env):
     return r.returncode, r.stdout + r.stderr
 
 
-def start(table, game, **env):
-    _, text = run("scripts/start.sh", str(table), game, **env)
+def start(table, game, *seed, **env):
+    _, text = run("scripts/start.sh", str(table), game, *seed, **env)
     out = re.search(r"^OUT (\S+)", text, re.MULTILINE)
     if not out:
         sys.exit(f"Table {table} did not open:\n{text}")
@@ -40,13 +42,58 @@ def read(path):
     return open(path).read()
 
 
-print(run("scripts/draw.py", "--pilots", "8", "--games", "2")[1])
+def answer(token, *answers):
+    """Answers this player's open prompt, and returns that prompt. The next one can need another player first."""
+    prompt = TableClient(token).wait()
+    code = re.search(r"^Answer code: (\d+)$", prompt, re.MULTILINE)[1]
+    TableClient(token, wait_ms=500).act(code, answers)
+    return prompt
+
+
+def check_short_logs(out, tokens):
+    """The first moves of a game: scripts/shorten.py looks for words that table/*.java writes."""
+    answer(tokens[0], "nonsense")
+    for token in tokens:
+        answer(token, "ok")
+    prompt = TableClient(tokens[0]).wait()
+    # Something in its hand that P0 can play: a land, or a spell that costs nothing.
+    play = r"^  (#\S+)  ((?:Play land|Cast) ([^\[{\n]+?))(?: \{cost: .*)?$"
+    code, label, card = re.search(play, prompt, re.MULTILINE).groups()
+    answer(tokens[0], code)
+    with tempfile.TemporaryDirectory() as temp:
+        source, short = Path(temp, "source"), Path(temp, "short")
+        source.mkdir()
+        short.mkdir()
+        shutil.copy(out + "/transcript.log", source)
+        Path(source, "game.log").touch()  # the table writes it when the game ends
+        failed, text = run("scripts/shorten.py", str(source), str(short))
+        check("the transcript of a table can be shortened", not failed, text)
+        text = "" if failed else (short / "transcript.log").read_text()
+    hands = re.findall(r"^\[.*?\] (P\d) HAND: (.+)", text, re.MULTILINE)
+    check("it shows all four hands", {seat for seat, _ in hands} == {"P0", "P1", "P2", "P3"}, text)
+    check("with their cards", hands and card in hands[0][1].split("; "), (card, hands))
+    check(
+        "why an answer was refused",
+        re.search(r"^\[.*?\] P0 !! 'nonsense' ", text, re.MULTILINE),
+        text,
+    )
+    said = re.findall(r"^\[.*?\] (P\d.*) -> (.*)", text, re.MULTILINE)
+    check("every answer", len(said) == 6, said)
+    kept = [question for question, meaning in said if meaning == "ok [Keep]"]
+    check(
+        "the question before it", len(kept) == 4 and all("keep your hand?" in q for q in kept), said
+    )
+    check("and its meaning", ("P0", f"{code} [{label}]") in said, said)
+
+
+# The seeds give table 10 the same hands every time.
+print(run("scripts/draw.py", "--seed", "1", "--pilots", "8", "--games", "2")[1])
 with open(ROOT + "/league/pilots.txt") as f:
     pilots = f.read().split()
 with open(ROOT + "/league/pilots.txt", "w") as f:
     f.writelines(f"{pilot} claude:model-{i}\n" for i, pilot in enumerate(pilots))
 # Time is called in the first game after 20 seconds, so that it ends by itself.
-games = {1: start(1, "0", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "1")}
+games = {1: start(1, "0", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "1", "1")}
 decks = sorted(path.split("/")[-1] for path in notebooks)
 check(
     "eight pilots, two of them with the same deck", len(decks) == 8 and len(set(decks)) == 7, decks
@@ -78,6 +125,7 @@ for table, (out, tokens) in games.items():
     check(f"table {table} hears its own four players and no others", set(heard) == want, heard)
 
 out, tokens = games[10]
+check_short_logs(out, tokens)
 code, text = run("scripts/finish.sh", "10", "1", out)
 check("a running game cannot be finished", code and "still running" in text, text)
 out, tokens = games[1]
