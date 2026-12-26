@@ -22,6 +22,7 @@ FORGE = Path(os.environ.get("FORGE_DIR", ROOT / "forge"))
 PORT = os.environ.get("MTG_PORT", "8099")
 OUT = Path(f"/tmp/practice-{PORT}")
 PID = OUT / "pid"
+ZONES = ("hand", "play", "graveyard", "exile", "top")
 OPPONENTS = ("p1", "p2", "p3")  # their tokens. The deck's own is "me"
 
 
@@ -36,19 +37,25 @@ def code(prompt):
 
 
 def passive(prompt):
-    """The answer of a player who does nothing: passes, agrees to loops, and takes the first option of a question."""
+    """The answer of a player who does nothing: passes, declines, agrees to loops, and else picks what is listed first."""
     question = prompt.split("--- DECISION")[-1]
     if "You have priority" in question:
         return "nextturn"
     if "proposes a shortcut" in question:
         return "agree"
+    if "  cancel = No" in question or "Pay Mana Cost" in question:
+        return "cancel"
     if "  ok =" in question:
         return "ok"
-    if "Answer with" in question:
-        return "0"
-    chosen = "".join(re.findall(r"chosen so far.*", question))
+    if lowest := re.search(r"whole number from (-?\d+)", question):
+        return lowest[1]
+    if picks := re.search(r"Answer with (\d+)(?: to \d+)? numbers", question):
+        return ",".join(map(str, range(int(picks[1])))) or "none"
+    if "Answer with one number" in question:
+        return "1" if re.search(r"^  1: No$", question, re.MULTILINE) else "0"
+    chosen = re.findall(r"#\d+|p\d", "".join(re.findall(r"chosen so far.*", question)))
     listed = re.findall(r"^  (#\d+|p\d)", question, re.MULTILINE)
-    return next((x for x in listed if x not in re.findall(r"#\d+", chosen)), "cancel")
+    return next((x for x in listed if x not in chosen), "cancel")
 
 
 def play_opponent(token):
@@ -79,30 +86,40 @@ def read_deck(name):
 def position(args, commanders, main):
     """The lines of a Forge game state. Every card must be in the deck, so that a line cannot use one that it lacks."""
     command, library, zones = list(commanders), list(main), {}
-    for zone in ("hand", "play", "graveyard", "top"):
+    for zone in ZONES:
         zones[zone] = []
         for entry in filter(None, (x.strip() for x in (getattr(args, zone) or "").split(";"))):
-            name, _, details = entry.partition("|")
+            name, *details = (x.strip() for x in entry.split("|"))
             if name in library:
                 library.remove(name)
             elif name in command:
                 command.remove(name)
-                details = "IsCommander" + (f"|{details}" if details else "")
+                details.append("IsCommander")
+                print(
+                    f"{name} starts outside the command zone, as if it had never been cast: no tax."
+                )
             else:
                 sys.exit(f"{name}: not in the deck, or used twice. Copy names from the decklist.")
-            zones[zone].append(f"{name}|{details}" if details else name)
+            if zone == "play":  # else Forge asks for its choices halfway through the setup
+                details.append("NoETBTrigs")
+            zones[zone].append("|".join([name, *details]))
     random.Random(args.seed).shuffle(library)
-    lines = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+    lines = ["turn=5", "activeplayer=p0", "activephase=MAIN1"]
     lines += [
         "p0life=40",
         "p0command=" + ";".join(f"{name}|IsCommander" for name in command),
         "p0battlefield=" + ";".join(zones["play"]),
         "p0hand=" + ";".join(zones["hand"]),
         "p0graveyard=" + ";".join(zones["graveyard"]),
+        "p0exile=" + ";".join(zones["exile"]),
         "p0library=" + ";".join(zones["top"] + library),
     ]
     for p in OPPONENTS:
-        lines += [f"{p}life=40", f"{p}hand=", f"{p}library=" + ";".join(["Wastes"] * 90)]
+        lines += [f"{p}life=40", f"{p}hand=" + ";".join(["Wastes"] * 7)]
+        lines.append(f"{p}library=" + ";".join(["Wastes"] * 85))
+    for line in args.set:
+        if re.match(r"p0(command|battlefield|play|hand|graveyard|exile|library)=", line):
+            sys.exit(f"{line}: use the options for the deck's own zones, which check the cards.")
     return lines + args.set
 
 
@@ -162,6 +179,7 @@ parser.add_argument("--hands", type=int, help="only print this many opening hand
 parser.add_argument("--hand", help='cards, as "Sol Ring; Island"')
 parser.add_argument("--play", help='cards on the battlefield, as "Island|Tapped; Sol Ring"')
 parser.add_argument("--graveyard")
+parser.add_argument("--exile")
 parser.add_argument("--top", help="cards on top of the library, first one first")
 parser.add_argument("--set", action="append", default=[], help="any line of a Forge game state")
 parser.add_argument("--opponent", help=argparse.SUPPRESS)
@@ -177,7 +195,7 @@ if args.hands:
     for i in range(args.hands):
         print(f"{i + 1}. " + "; ".join(sorted(dealer.sample(main, 7))))
     sys.exit()
-zones = args.hand or args.play or args.graveyard or args.top or args.set
+zones = args.set or any(getattr(args, zone) for zone in ZONES)
 open_table(args.deck, args.seed, position(args, commanders, main) if zones else None)
 prompt = mtg("me", "wait")
 while "STILL WAITING" in prompt:

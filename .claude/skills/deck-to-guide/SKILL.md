@@ -28,7 +28,11 @@ docker exec -i practice-NAME scripts/new_deck.py NAME --title "TITLE" --source "
 
 Add `--commander "CARD"` for each commander if the export does not mark them. If the script refuses the list, show the user its message. Do not swap or add cards yourself.
 
-If the deck is already in `league/decks/`, skip this step and keep its notebook. Look up cards with `docker exec practice-NAME table/mtg me card "CARD"` once a table is open.
+If the deck is already in `league/decks/`, keep its files and write only its cards file:
+
+```bash
+docker exec practice-NAME scripts/new_deck.py NAME --cards-only
+```
 
 Save a primer as `league/primers/NAME-AUTHOR.txt` and add its row to `PRIMERS.md`. Git ignores the text, because it belongs to its author.
 
@@ -55,7 +59,14 @@ docker exec practice-NAME scripts/practice.py NAME --hand "Dark Ritual; Doomsday
 docker exec practice-NAME table/mtg me act CODE '#54.0' ok         # CODE is at the end of the latest prompt
 ```
 
-`--graveyard` works like `--hand`. A commander that you do not place is in the command zone. `--set` adds any line of a Forge game state, such as `--set "p1battlefield=Cursed Totem"`, `--set "p2life=20"` or `--set "p0manapool=B B B"`.
+`--graveyard` and `--exile` work like `--hand`. `--set` adds any line of a Forge game state, such as `--set "p1battlefield=Cursed Totem"`, `--set "p2life=20"` or `--set "p0manapool=B B B"`.
+
+A set position can make a line look cheaper or faster than it is:
+
+- Creatures in `--play` can attack and use {T} at once. Put a creature that the line casts this turn in `--hand`, or add `|SummonSick`.
+- Cards in `--play` skip everything that happens as they enter. Add their counters, as in `Wishclaw Talisman|Counters:WISH=3`, `Kaito, Bane of Nightmares|Counters:LOYALTY=4` or `Cavern of Souls|ChosenType:Elf`, and attach an Aura with `Forest|Id:1; Wild Growth|AttachedTo:1`. Cast Chrome Mox and clones from `--hand`.
+- A commander that you do not place is in the command zone. One that you place elsewhere has no commander tax yet, so cast it first if the line casts it again.
+- Opponents never block, never pay, and pick what is listed first. If a line depends on their choice, as with Intuition, work out every choice yourself.
 
 Read each prompt before you answer it. Write each result in the practice file: the command with its seed, your answers, and what happened.
 
@@ -63,7 +74,7 @@ Read each prompt before you answer it. Write each result in the practice file: t
 2. **Mulligans.** Print 20 hands. Decide keep or mulligan for each with the rule you plan to write, and change the rule where it gives an answer you do not believe.
 3. **Goldfish.** Play at least five seeds from the opening hand until you win or turn 6 is over. Decide as you would in a real pod, and write down the turn on which you had the win and what was missing before that.
 
-Opponents who do nothing make the deck look faster than it is. Goldfishing shows when the deck can win, not when it will. A handful of games gives a range, not a rate.
+Goldfishing shows when the deck can win, not when it will. Opponents who do nothing make most decks look faster, but they make Rhystic Study, Fellwar Stone and other cards that need an active opponent look dead. The deck also always goes first. A handful of games gives a range, not a rate.
 
 ## 5. Write the guide
 

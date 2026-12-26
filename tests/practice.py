@@ -16,10 +16,8 @@ def check(n, c, x=""):
     print("ok " if c else "BAD", n, "" if c else str(x)[-2500:], flush=True)
 
 
-def practice(*args):
-    r = subprocess.run(
-        [ROOT + "/scripts/practice.py", "yuriko", *args], capture_output=True, text=True
-    )
+def practice(*args, deck="yuriko"):
+    r = subprocess.run([ROOT + "/scripts/practice.py", deck, *args], capture_output=True, text=True)
     return r.stdout + r.stderr
 
 
@@ -59,6 +57,9 @@ check("the same seed gives the same hand", hand(again) == hand(first), again)
 r = practice("--hand", "Black Lotus")
 check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
 
+r = practice("--set", "p0hand=Black Lotus")
+check("and cannot come in through --set", "use the options" in r, r)
+
 r = practice(
     *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
     *("--play", "Underground Sea; Island; Swamp|Tapped; Snow-Covered Swamp"),
@@ -71,6 +72,28 @@ check("extra lines set the opponents", re.search(r"Opponent1 \| life 5 ", r), r)
 r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
 r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
 check("the line wins", "Me has won" in r, r)
+
+with open(ROOT + "/league/decks/questions.txt", "w") as deck:
+    print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)
+    cards = [
+        "Gifts Ungiven",
+        "Smothering Tithe",
+        "Mox Diamond",
+        "Watery Grave",
+        "Birds of Paradise",
+    ]
+    cards += ["Sol Ring", "Mana Vault", "Lotus Petal", "Llanowar Elves"]
+    print("1 " + "\n1 ".join(cards), file=deck)
+r = practice(
+    *("--hand", "Gifts Ungiven", "--set", "p1battlefield=Island;Island"),
+    *("--play", "Smothering Tithe; Mox Diamond; Watery Grave; Birds of Paradise; Island; Island"),
+    deck="questions",
+)
+check("no card asks for anything on the way in", "Cast Gifts Ungiven" in r, r)
+r = act(r, cast(r, "Gifts Ungiven"), "p1", "ok", *("=" + card for card in cards[-4:]))
+check("an opponent who must pick two cards picks two", len(hand(r)) == 2, r)
+r = act(r, "nextturn")
+check("an opponent with lands does not pay", r.count("Treasure Token#") >= 3, r)
 
 os.killpg(int(open(f"/tmp/practice-{sys.argv[1]}/pid").read()), signal.SIGKILL)
 print("PASS" if all(ok) else "FAIL", flush=True)

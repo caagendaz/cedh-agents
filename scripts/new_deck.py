@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """new_deck.py NAME --source TEXT [--title TITLE] [--commander CARD]... < EXPORT : adds a deck to the league.
+new_deck.py NAME --cards-only : only writes the text of every card of a deck that is already there.
 
 EXPORT is a decklist as text, as Moxfield, Archidekt and Arena export it. Give --commander if it does not mark the
 commanders. Writes the decklist, an empty guide in the standard format, an empty notebook, and the text of every card."""
@@ -77,9 +78,13 @@ def card_text(name, faces):
     return "\n//\n".join(out)
 
 
-args = argparse.ArgumentParser(usage=__doc__.split(" : ")[0])
+args = argparse.ArgumentParser(
+    usage=" or ".join(re.findall("^new_deck.* (?=: )", __doc__, re.MULTILINE))
+)
 args.add_argument("name")
-args.add_argument("--source", required=True)
+what = args.add_mutually_exclusive_group(required=True)
+what.add_argument("--source")
+what.add_argument("--cards-only", action="store_true")
 args.add_argument("--title")
 args.add_argument("--commander", action="append", default=[])
 args = args.parse_args()
@@ -94,11 +99,15 @@ files = [
     LEAGUE / f"guides/{args.name}.md",
     LEAGUE / f"notebooks/{args.name}.md",
 ]
-for path in files:
-    if path.exists():
-        sys.exit(f"{path} already exists")
+if args.cards_only:
+    export = files[0].read_text(encoding="utf-8")
+else:
+    for path in files:
+        if path.exists():
+            sys.exit(f"{path} already exists")
+    export = sys.stdin.buffer.read().decode("utf-8")
 
-found = read_export(sys.stdin.buffer.read().decode("utf-8"))
+found = read_export(export)
 cards = load_cards()
 commanders = {key(name) for name in args.commander}
 deck, unknown = {"commander": {}, "main": {}}, {}
@@ -151,9 +160,11 @@ notebook = (
 sheet = LEAGUE / f"briefs/{args.name}-cards.md"
 sheet.parent.mkdir(exist_ok=True)
 texts = [card_text(*cards[key(name)]) for section in names for name in names[section]]
-for path, text in zip(
-    [*files, sheet], ["\n".join(decklist) + "\n", guide, notebook, "\n\n".join(texts) + "\n"]
-):
+written = {sheet: "\n\n".join(texts) + "\n"}
+if not args.cards_only:
+    written |= zip(files, ["\n".join(decklist) + "\n", guide, notebook])
+for path, text in written.items():
     path.write_text(text, encoding="utf-8", newline="\n")
     print("wrote", path.relative_to(ROOT).as_posix())
-print("Next: write the guide, then run scripts/check_decks.py. See README.md, Add a deck.")
+if not args.cards_only:
+    print("Next: write the guide, then run scripts/check_decks.py. See README.md, Add a deck.")
