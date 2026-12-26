@@ -1,0 +1,81 @@
+Do not compare the effects of keyword counters with each other.
+
+Forge gives each creature with a keyword counter a continuous effect of its own. Before it applies one effect it applies
+and removes all the others, to see whether one depends on another (CR 613.8). With hundreds of creatures that takes
+seconds at each step. Tayam, Luminous Enigma puts such a counter on every creature.
+
+The effect of a counter depends on nothing: it always applies to its own card, and Forge does not count it among the
+abilities that another effect can remove. Another effect depends on it only if what it applies to can change with a
+keyword, so those are still compared. tests/wide_speed.py checks both.
+
+diff --git a/forge-game/src/main/java/forge/game/GameAction.java b/forge-game/src/main/java/forge/game/GameAction.java
+index 0165b50..71a1e02 100644
+--- a/forge-game/src/main/java/forge/game/GameAction.java
++++ b/forge-game/src/main/java/forge/game/GameAction.java
+@@ -1375,6 +1375,15 @@ public class GameAction {
+                 continue;
+             }
+
++            if (layer == StaticAbilityLayer.ABILITIES && isHiddenSelfEffect(stAb)) {
++                // It is not among the static abilities that another effect can take away, and always applies to its host
++                if (dependencyGraph.edgeSet().isEmpty() && stAb == first) {
++                    return stAb;
++                }
++                continue;
++            }
++            final boolean ignoresKeywords = layer == StaticAbilityLayer.ABILITIES && ignoresKeywords(stAb);
++
+             boolean exists = stAb.getHostCard().getStaticAbilities().contains(stAb);
+             boolean compareAffected = false;
+             CardCollectionView affectedHere = affectedPerAbility.get(stAb);
+@@ -1388,6 +1397,10 @@ public class GameAction {
+                 if (stAb == otherStAb) {
+                     continue;
+                 }
++                if (ignoresKeywords && stAb.getHostCard() != otherStAb.getHostCard() && isKeywordCounterEffect(otherStAb)) {
++                    // A keyword on another card changes neither this ability nor what it applies to
++                    continue;
++                }
+
+                 boolean removeFull = true;
+                 CardCollectionView affectedOther = affectedPerAbility.get(otherStAb);
+@@ -1466,6 +1479,39 @@ public class GameAction {
+         return statics.get(0);
+     }
+
++    /** The parts of an "Affected" that no keyword can change the answer to. */
++    private static final Set<String> KEYWORD_FREE = Set.of("Creature", "Card", "Permanent", "Artifact", "Enchantment",
++            "Equipment", "Land", "Planeswalker", "Legendary", "nonCreature", "nonLand", "token", "!token",
++            "YouCtrl", "OppCtrl", "YouOwn", "Other", "Self", "HasCounters", "You", "Player", "Opponent");
++
++    /** Whether the cards that this ability applies to stay the same when a card gains a keyword. */
++    private static boolean ignoresKeywords(StaticAbility stAb) {
++        if (stAb.hasParam("AffectedDefined")) {
++            return stAb.getParam("AffectedDefined").equals("Self") && !stAb.hasParam("Affected");
++        }
++        if (!stAb.hasParam("Affected")) {
++            return true;
++        }
++        for (String part : stAb.getParam("Affected").split("[,.+]")) {
++            if (!KEYWORD_FREE.contains(part) && !part.matches("counters_[A-Z]{2}\\d+_\\w+")) {
++                return false;
++            }
++        }
++        return true;
++    }
++
++    /** Whether this comes from a counter on its host or from being suspected, and applies to its host alone. */
++    private static boolean isHiddenSelfEffect(StaticAbility stAb) {
++        return "Self".equals(stAb.getParam("AffectedDefined")) && !stAb.hasParam("Affected")
++                && stAb.getHostCard().getHiddenStaticAbilities().contains(stAb);
++    }
++
++    /** Whether all this does is to give its host the keyword of a counter. */
++    private static boolean isKeywordCounterEffect(StaticAbility stAb) {
++        return stAb.hasParam("AddKeyword") && !stAb.hasParam("RemoveAllAbilities") && !stAb.hasParam("AddStaticAbility")
++                && stAb.getLayers().size() == 1 && isHiddenSelfEffect(stAb);
++    }
++
+     private Iterable<Object> generateContinuousEffectChanges(StaticAbilityLayer layer, StaticAbility stAb) {
+         List<Object> result = Collections.emptyList();
+         if (layer == StaticAbilityLayer.CONTROL) {
