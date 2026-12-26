@@ -63,6 +63,73 @@ if st == "draw":
         re.search(r"cannot pay or target[^\n]*Force of Will", r1),
         r1,
     )
+    if case == "vote-resume":
+        B = bg(say, 1, "Let's discuss this.")
+        [w[0].join(30) for w in (A, W[1], W[2])]
+        C = bg(say, 0, "draw")
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        B[0].join(30)
+        r1 = B[1]["r"]
+        check("owner hears formal vote after initial replies", "Open vote" in r1, r1)
+        x = t.call(1, "say", "resume")
+        check("cannot cut off a formal vote", "formal proposal is still open" in x, x)
+        [w[0].join(30) for w in (D, E)]
+        B = bg(say, 1, "agree")
+        D = bg(say, 2, "agree")
+        E = bg(say, 3, "agree")
+        [w[0].join(30) for w in (B, C, D, E)]
+        check(
+            "unanimous draw still applies",
+            all("Draw by agreement" in w[1].get("r", "") for w in (B, C, D, E)),
+        )
+        t.close()
+        passed = bool(ok) and all(ok)
+        print(case, "PASS" if passed else "FAIL", flush=True)
+        os._exit(0 if passed else 1)
+    if case == "resume":
+        code = t.codes[1]
+        x = t.call(1, "say", "resume")
+        check("cannot resume before a conversation", "Only the player" in x, x)
+        B = bg(say, 1, "Let's discuss this.")
+        [w[0].join(30) for w in (A, W[1], W[2])]
+        r0, r2, r3 = A[1]["r"], W[1][1]["r"], W[2][1]["r"]
+        check(
+            "all three opponents get a first reply",
+            all("TABLE TALK ---" in r for r in (r0, r2, r3)),
+        )
+        x = t.call(0, "say", "resume")
+        check("non-owner cannot resume", "Only the player" in x, x)
+        x = t.call(1, "say", "resume", code=code)
+        check("stale engine code cannot close talk", "not the answer code" in x, x)
+        C = bg(say, 0, "x" * 650)
+        D = bg(say, 2, "nothing")
+        E = bg(say, 3, "nothing")
+        B[0].join(30)
+        r1 = B[1]["r"]
+        check(
+            "500-character text limit including ellipsis",
+            "x" * 499 + "\u2026" in r1 and "x" * 500 not in r1,
+            r1,
+        )
+        check("owner can resume after initial round", "say resume" in r1, r1)
+        x = t.call(1, "say", "resume", "extra")
+        check("resume does not accept extra text", "takes no words" in x, x)
+        r1 = say(1, "resume")
+        check("owner regains decision without further replies", "DECISION" in r1 and "chose to resume gameplay" in r1, r1)
+        x = t.call(1, "say", "open another conversation")
+        check("cannot reopen the same pending decision", "make your pending decision" in x, x)
+        r1 = t.act(1, "hold")
+        x = t.call(1, "say", "open after hold")
+        check("hold does not reset resume lockout", "make your pending decision" in x, x)
+        r1 = t.act(1, "watch:on")
+        x = t.call(1, "say", "open after watch preference")
+        check("watch preference does not reset resume lockout", "make your pending decision" in x, x)
+        check("pace telemetry", "PACE talk owner=P1" in open(t.out + "/transcript.log").read())
+        t.close()
+        passed = bool(ok) and all(ok)
+        print(case, "PASS" if passed else "FAIL", flush=True)
+        os._exit(0 if passed else 1)
     x = t.call(1, "say", "show=Pact of Negation", "hi")
     check("cannot show card not held", "you have no Pact" in x, x)
     x = t.call(2, "say", "hello") if False else ""
