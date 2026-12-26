@@ -297,17 +297,23 @@ t.close()
 
 # The others have empty hands and mana abilities that sacrifice or exile. P0 plays one spell after another.
 BOARDS = [
-    ";".join(["Plateau", "Volcanic Island", "Bayou"] * 18),
-    "Phyrexian Altar;Sol Ring;Spellbook;Runeclaw Bear;Balduvian Bears;Forest Bear",
-    "Food Chain;Krark-Clan Ironworks;Transmogrant Altar;Worn Powerstone;Ivory Tower;Grizzly Bears;Bear Cub;Ashcoat Bear;Alpine Grizzly;Wall of Stone",
-    "Lotus Petal;Lotus Bloom;Lion's Eye Diamond;Jeweled Lotus;Blood Pet;Skirk Prospector;Elvish Mystic",
+    ";".join(["Plateau", "Volcanic Island", "Bayou"] * 20),
+    "Phyrexian Altar;Phyrexian Tower;Hill Giant;Sol Ring;Spellbook;Runeclaw Bear;Balduvian Bears;Forest Bear",
+    "Food Chain;Hill Giant;Krark-Clan Ironworks;Transmogrant Altar;Worn Powerstone;Ivory Tower;Grizzly Bears;Bear Cub;Ashcoat Bear;Alpine Grizzly;Wall of Stone",
+    "Lotus Petal;Lotus Bloom;Lion's Eye Diamond;Jeweled Lotus;Blood Pet;Blood Vassal;Skirk Prospector;Elvish Mystic",
 ]
 ALTAR, CHAIN, KCI = "Phyrexian Altar", "Food Chain", "Krark-Clan Ironworks"
 PLAYS = [  # a spell, its target, and who must be asked: the outlets on offer and the answer, prompt by prompt
-    ("Swords to Plowshares", "Runeclaw Bear", {1: [(ALTAR, "use")]}),
+    ("Swords to Plowshares", "Runeclaw Bear", {1: [("Phyrexian Altar; Phyrexian Tower", "use")]}),
     # A player whom a spell targets is always asked once, because they could ask to take it back.
     ("Lightning Bolt", "p1", {1: [("", "pass")]}),
     ("Manic Vandal", "Sol Ring", {}),
+    # Each opponent loses the creature with the greatest mana value: a Hill Giant, or P3's Blood Vassal.
+    (
+        "Flare of Malice",
+        None,
+        {1: [(ALTAR, "pass")], 2: [(CHAIN, "pass")], 3: [("Blood Vassal", "pass")]},
+    ),
     # What could only sacrifice itself is no answer to removal.
     ("Flametongue Kavu", "Elvish Mystic", {}),
     ("Flametongue Kavu", "Blood Pet", {}),
@@ -387,7 +393,7 @@ def outlet(i):
         answer = want[len(prompts) - 1][1] if len(prompts) <= len(want) else "pass"
         if answer != "use" or not m:
             return ["pass" if answer == "use" else answer]
-        code = m[1].split()[0]
+        code = m[1].split("; ")[-1 if i == 1 else 0].split()[0]  # P1 has the Tower as the last one
         return [code, codes[aim], "ok"] if i < 3 else [code]  # P3's sacrifice only themselves
 
     return rule
@@ -409,6 +415,61 @@ want = [("1", "60", "57"), ("2", "60", "62"), ("2", "62", "64")]
 check("no life from Swords for what was given up", lives == want, lives)
 log = open(t.out + "/transcript.log").read()
 check("no faults here", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
+t.close()
+
+# P1 and P3 watch every spell from the Lightning Bolt on. P3 has only lands. P2 has a Lotus Petal but does not watch.
+BOARDS = [
+    ";".join(["Taiga"] * 12) + ";Soul Warden",
+    "Lotus Petal;Forest",
+    "Lotus Petal;Forest",
+    "Forest",
+]
+SPELLS = [("Lightning Bolt", "p1"), ("Lightning Bolt", "p3"), ("Grizzly Bears",)]
+SPELLS += [("Runeclaw Bear",), ("Forest Bear",), ("Balduvian Bears",)]
+L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+for i, board in enumerate(BOARDS):
+    hand = ";".join(spell[0] for spell in SPELLS) if i == 0 else ""
+    L += [f"p{i}life=60", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
+    L += [f"p{i}library=" + ";".join(["Evermind"] * 40)]
+open(state, "w").write("\n".join(L) + "\n")
+t = T(port, state, cls, opts=["-DmaxTurns=2"])
+seen = {i: [] for i in range(4)}
+left = iter(SPELLS)
+
+
+def spells(p):
+    if p.empty and p.turn == "2 P0" and (spell := next(left, None)):
+        code = re.search(rf"^  (#\d+\.\d+)  Cast {spell[0]}", p.last, re.MULTILINE)[1]
+        return [code, *spell[1:], "ok"]
+
+
+def watcher(i):
+    def rule(p):
+        if p.top.startswith("Lightning Bolt") and once(f"P{i} watches"):
+            return ["watch:on"]
+        if p.top.startswith("Forest Bear"):
+            return ["watch:off", "pass"]
+
+    return rule
+
+
+rules = [spells, watcher(1), lambda p: None, watcher(3)]
+threads = [threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate(rules)]
+for x in threads:
+    x.start()
+for x in threads:
+    x.join(60)
+bolt, gain = "Lightning Bolt", "Whenever another creature"
+z = [next((n for n in (bolt, gain) if x.startswith(n)), x.split(" - ")[0]) for x in tops(1)]
+check(
+    "watch:on asks about every spell, and once in a player's turn about a trigger, until watch:off",
+    z == [bolt, bolt, "Grizzly Bears", gain, "Runeclaw Bear", "Forest Bear"],
+    (z, show(1)),
+)
+check("nobody else with a Lotus Petal is asked", not tops(2), show(2))
+check("watching without such a mana ability changes nothing", len(tops(3)) == 1, show(3))
+log = open(t.out + "/transcript.log").read()
+check("no faults while watching", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()
 os._exit(0 if all(ok) else 1)

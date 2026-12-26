@@ -48,6 +48,9 @@ record Reach(Set<Card> hit, Set<Card> gain) {
           for (Card c :
               AbilityUtils.filterListByType(own, sa.getParam("SacValid").replace(" & ", ","), sa))
             r.gain.add(c);
+      if (sa.getApi() == ApiType.RepeatEach && sa.getSubAbility() != null)
+        (sa.getSubAbility().getApi() == ApiType.SacrificeAll ? r.gain : r.hit)
+            .addAll(chosen(sa, p, own));
       for (String n : amounts(sa))
         if (n.startsWith("Count$Valid ")) {
           String what = n.substring("Count$Valid ".length()).split("[/$]")[0];
@@ -55,6 +58,31 @@ record Reach(Set<Card> hit, Set<Card> gain) {
         }
     }
     return r;
+  }
+
+  /**
+   * What could be chosen where a card first goes round the players to choose permanents and then
+   * removes those, such as Flare of Malice. Until it resolves, nothing is chosen. The choice is
+   * written for the player whose turn it is to choose, whom the card remembers.
+   */
+  private static Collection<Card> chosen(SpellAbility each, Player p, CardCollectionView own) {
+    SpellAbility pick = each.getAdditionalAbility("RepeatSubAbility");
+    String then = untargeted(each.getSubAbility());
+    if (pick == null
+        || pick.getApi() != ApiType.ChooseCard
+        || !pick.hasParam("Choices")
+        || then == null
+        || !then.contains(".IsRemembered")) return List.of();
+    Card host = each.getHostCard();
+    if (host.isRemembered(p)
+        || !AbilityUtils.getDefinedPlayers(host, each.getParam("RepeatPlayers"), each).contains(p))
+      return List.of();
+    host.addRemembered(p);
+    try {
+      return new ArrayList<>(AbilityUtils.filterListByType(own, pick.getParam("Choices"), pick));
+    } finally {
+      host.removeRemembered(p);
+    }
   }
 
   /** What the item does, step by step, and what its card does as it enters, such as a clone's. */

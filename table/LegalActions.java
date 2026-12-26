@@ -22,6 +22,18 @@ final class LegalActions {
       return mana && no == null && sa.getPayCosts().hasSpecificCostType(CostPutCounter.class);
     }
 
+    /**
+     * A mana ability that gives up or changes something besides mana and life, such as those of
+     * Lotus Petal, Phyrexian Tower or Wall of Roots.
+     */
+    boolean manaAtACost() {
+      return mana
+          && no == null
+          && sa.getPayCosts().getCostParts().stream()
+              .anyMatch(p ->
+                  !(p instanceof CostPartMana || p instanceof CostTap || p instanceof CostPayLife));
+    }
+
     /** A mana ability that can sacrifice or exile this permanent, such as Phyrexian Altar's. */
     boolean manaFrom(Card c) {
       if (!mana || no != null) return false;
@@ -133,6 +145,11 @@ final class LegalActions {
       Transcript.checkFailed("what could be sacrificed in response", e);
     }
     return List.of();
+  }
+
+  /** Whether this player has something to respond with if they watch every spell. */
+  boolean canWatch(List<Act> acts) {
+    return acts.stream().anyMatch(x -> x.manaAtACost() && affordable(x.sa));
   }
 
   private boolean affordable(SpellAbility sa) {
