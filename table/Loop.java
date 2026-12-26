@@ -283,10 +283,7 @@ final class Loop {
       a.text = true;
       a.opts = List.of();
       a.msg =
-          "P"
-              + owner.idx
-              + " "
-              + owner.me.getName()
+          owner.name()
               + " demonstrates a loop and proposes a shortcut.\nOne repetition: "
               + words()
               + "\nIt has now been done "

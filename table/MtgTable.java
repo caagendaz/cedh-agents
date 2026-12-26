@@ -116,7 +116,7 @@ public class MtgTable {
       RegisteredPlayer rp =
           RegisteredPlayer.forCommander(
                   deck((x[0].startsWith("/") ? Path.of(x[0]) : dd.resolve(x[0] + ".txt"))))
-              .setPlayer(new TakebackPlayer(x[1]));
+              .setPlayer(new TakebackPlayer(s.name()));
       ps.add(rp);
       guis.put(rp, s.gui);
       SEATS.put(x[2], s);

@@ -87,6 +87,8 @@ def say(
         words.append("deal=" + ",".join(partners))
     elif kind != "talk":
         words.append(kind)
+    elif not show and text.strip(" .").lower() in ("", "nothing", "say nothing"):
+        words, text = ["nothing"], ""
     if until:
         words.append(f"until={until}")
     if text:

@@ -55,12 +55,12 @@ check(
     "the number goes up after each trip around the table",
     begun[-6:]
     == [
-        "Turn 2, extra turn 1 (RogThras)",
-        "Turn 2, extra turn 2 (RogThras)",
-        "Turn 3 (RogSi)",  # P1 went first and is out
-        "Turn 3 (Yuriko)",
-        "Turn 3 (RogThras)",
-        "Turn 4 (RogSi)",
+        "Turn 2, extra turn 1 (P0 RogThras)",
+        "Turn 2, extra turn 2 (P0 RogThras)",
+        "Turn 3 (P2 RogSi)",  # P1 went first and is out
+        "Turn 3 (P3 Yuriko)",
+        "Turn 3 (P0 RogThras)",
+        "Turn 4 (P2 RogSi)",
     ],
     begun,
 )
@@ -74,7 +74,7 @@ check(
 )
 check(
     "a player who was not asked in between sees both extra turns",
-    any(all(f"  Turn 2, extra turn {n} (RogThras)\n" in r for n in (1, 2)) for r in prompts),
+    any(all(f"  Turn 2, extra turn {n} (P0 RogThras)\n" in r for n in (1, 2)) for r in prompts),
     prompts,
 )
 check("so does the result", "Draw by turn limit. Turn 4." in end.get(0, ""), end)
