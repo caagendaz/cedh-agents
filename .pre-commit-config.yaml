@@ -56,6 +56,12 @@ repos:
         entry: python tests/shorten.py
         files: ^(scripts/(shorten|report)\.py|tests/shorten\.py)$
         pass_filenames: false
+      - id: share
+        name: games are shared and fetched, and nothing personal is uploaded
+        language: python
+        entry: python tests/share.py
+        files: ^(scripts/(share|shorten|get_games)\.py|tests/share\.py|\.gitmodules)$
+        pass_filenames: false
       - id: pilot-files
         name: pilots can open only their own files
         language: python

@@ -58,7 +58,7 @@ Each pilot has its own notebook, and it is all that the pilot remembers from one
 - **Opponents see the ID, but not the model.** So they can remember who broke a deal, even if several pilots play the same deck.
 - **Pilots learn only from their own games.** `pilot-05/kinnan` writes to `league/notebooks/pilots/pilot-05/kinnan.md`, and no other pilot can open that file, not even one with the same deck. What a pilot knows about a deck it has not met comes from its decklist and the guides.
 - **Give a pilot only its prompt.** Anything that you add from another game reaches it too.
-- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs.
+- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs. `scripts/share.py --league FOLDER` can still share the old league.
 - **The folder with the logs** has the ID of the league as its name, such as `league/20261225-2238-3f9a/`: when the league began, in UTC, and four random hex digits. In a league from before IDs, the logs are in `league/games/`. Rename that folder to such an ID before the next draw.
 
 ## The pilot agent
@@ -104,7 +104,7 @@ for n in 0 1 2 3; do docker compose exec table scripts/start.sh $((n + 1)) $n; d
 
 ## Other models
 
-[play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. It needs the prompt, read access to `league/`, and one of these:
+[play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. Start any other in a checkout where [gamelogs/](README.md#share-the-games-of-a-league) is empty, because those logs show every hand. It needs the prompt, read access to `league/`, and one of these:
 
 - the MCP server for one seat, `docker compose exec -T -e MTG_TOKEN table python3 table/mcp_server.py --pilot ID/DECK`, with the seat's token in the environment variable `MTG_TOKEN`. It adds `list_files`, `read_file` and `edit_notebook`, which reach only the files that LEAGUE.md lists for that pilot, so the agent needs no other access. If its calls may not block for long, add `--wait-ms 50000`. A program that calls a model's API itself can use the same tools from [table/pilot_tools.py](table/pilot_tools.py).
 - the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.

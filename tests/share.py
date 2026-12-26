@@ -1,0 +1,459 @@
+"""share.py [CHECK] : checks what scripts/share.py uploads and scripts/get_games.py downloads, with local copies of the repositories and a stand-in for gh. Needs no container and no network.
+
+gamelogs has its own check.py. This uses a small one in its place, or the file CHECK, such as gamelogs/check.py."""
+
+import json
+import lzma
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PR = "https://github.com/someone/gamelogs/pull/7"
+ID, NEWER = "20261225-2238-3f9a", "20270102-0915-a07c"
+ok = []
+
+CHECK = """\
+import lzma, pathlib, sys
+for folder in sys.argv[1:]:
+    for path in pathlib.Path(folder).rglob("*.*"):
+        data = path.read_bytes()
+        text = lzma.decompress(data) if path.suffix == ".xz" else data
+        for number, line in enumerate(text.split(b"\\n"), 1):
+            if b"/home/" in line:
+                sys.exit(f"{path.as_posix()}:{number}: has a home folder")
+"""
+
+GH = f"""\
+import json, pathlib, sys
+file = pathlib.Path(__file__).with_name("gh.json")
+state = json.loads(file.read_text())
+call = " ".join(sys.argv[1:3])
+if call == state["fails"]:
+    sys.exit("no network")
+if call == "pr list":
+    print(json.dumps([{{"url": url}} for url in state["open"]]))
+else:
+    state["calls"].append(sys.argv[1:])
+if call == "pr create":
+    state["open"] = ["{PR}"]
+    print("{PR}")
+file.write_text(json.dumps(state))
+"""
+
+GIT = """\
+[user]
+	name = Someone
+	email = someone@example.org
+[protocol "file"]
+	allow = always
+[uploadpack]
+	allowFilter = true
+[maintenance]
+	auto = false
+[core]
+	autocrlf = true
+	excludesFile = {ignored}
+"""
+
+TRANSCRIPT = """\
+[   2.4] P0 ASKED (Kinnan)
+    --- TABLE ---
+    YOUR HAND: Sol Ring#1, Lim-Dûl's Vault#2
+    --- DECISION 1 ---
+    Keep your hand?
+      ok = Keep
+
+[   3.0] P0 REASON: A fine hand.
+[   3.1] P0 ANSWERED ok
+[   9.0] GAME OVER Winner: Kinnan Turn 5.
+"""
+
+SHORT = """\
+[   2.4] P0 HAND: Sol Ring; Lim-Dûl's Vault
+[   3.0] P0 REASON: A fine hand.
+[   3.1] P0: Keep your hand? -> ok [Keep]
+[   9.0] GAME OVER Winner: Kinnan Turn 5.
+"""
+
+PILOTS = """\
+pilot-01/kinnan claude:opus
+pilot-02/sisay claude:haiku
+pilot-03/rog-si
+pilot-04/yuriko claude:haiku
+pilot-05/winota claude:haiku
+"""
+
+SEATING = """\
+game,seat1,seat2,seat3,seat4,sits_out
+0,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,pilot-04/yuriko,pilot-05/winota
+1,pilot-05/winota,pilot-04/yuriko,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si
+2,pilot-03/rog-si,pilot-01/kinnan,pilot-04/yuriko,pilot-05/winota,pilot-02/sisay
+"""
+
+RESULTS = """\
+game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed
+1,pilot-05/winota,pilot-04/yuriko,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,draw,9,22
+0,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,pilot-04/yuriko,pilot-05/winota,P0 Kinnan,5,11
+"""
+
+GAME_2 = "2,pilot-03/rog-si,pilot-01/kinnan,pilot-04/yuriko,pilot-05/winota,pilot-02/sisay,aborted,3,33\n"
+
+# Game 1 was played with play.py, by other models than pilots.txt has.
+PILOT_RESULTS = """\
+game,p0_pilot,p0_model,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,result,turn,seed
+1,pilot-05/winota,codex,pilot-04/yuriko,Opus | high,pilot-01/kinnan,ollama:qwen3,pilot-02/sisay,claude:haiku,draw,9,22
+"""
+
+PLAYED = {
+    "game": "1",
+    "table": 1,
+    "started": "2026-12-25T23:38:00+0100",
+    "mcp_mode": "docker",
+    "notebooks": "by-pilot",
+    "seats": [
+        {
+            "seat": "P0",
+            "deck": "winota",
+            "pilot_label": "codex",
+            "kind": "codex",
+            "model": None,
+            "status": "error",
+            "exit_code": 1,
+            "duration_s": 61.5,
+            "final_reply": "I read /home/someone/notes.txt",
+            "error": "someone@example.org is not signed in",
+            "usage": {
+                "input_tokens": 900,
+                "output_tokens": 30,
+                "cached_tokens": 700,
+                "cost_usd": 2,
+            },
+            "log": "P0-winota.jsonl",
+            "id": "pilot-05",
+            "settings": {"timeout_s": 7200},
+            "notebook": "notebooks/by-pilot/codex/pilot-05/winota.md",
+        }
+    ],
+}
+
+SHARED = {
+    "seats": [
+        {
+            "seat": "P0",
+            "id": "pilot-05",
+            "deck": "winota",
+            "pilot_label": "codex",
+            "kind": "codex",
+            "model": None,
+            "duration_s": 61.5,
+            "input_tokens": 900,
+            "cached_tokens": 700,
+            "output_tokens": 30,
+        }
+    ]
+}
+
+PAGE = f"""\
+# League {ID}
+
+P0 to P3 are the seats. Below each pilot is its model, and its name leads to its notebook.
+The logs show every hand.
+The notebooks of single models are in [notebooks/by-pilot](notebooks/by-pilot).
+
+| Game | P0 | P1 | P2 | P3 | Result | Turn | Logs |
+|---|---|---|---|---|---|---|---|
+| 0 | [pilot-01/kinnan](notebooks/pilots/pilot-01/kinnan.md)<br>claude:opus | pilot-02/sisay<br>claude:haiku | pilot-03/rog-si | pilot-04/yuriko<br>claude:haiku | P0 Kinnan won | 5 | [transcript](game-0/transcript.log), [talk](game-0/talk.log), [game log](game-0/game.log), [result](game-0/result.txt), [full transcript](game-0/transcript-full.log.xz) |
+| 1 | pilot-05/winota<br>codex | pilot-04/yuriko<br>Opus \\| high | [pilot-01/kinnan](notebooks/pilots/pilot-01/kinnan.md)<br>ollama:qwen3 | pilot-02/sisay<br>claude:haiku | Draw | 9 | [transcript](game-1/transcript.log), [game log](game-1/game.log), [result](game-1/result.txt), [full transcript](game-1/transcript-full.log.xz), [time and tokens](game-1/pilots.json) |
+"""
+
+LISTED = f"{ID}  2026-12-25  3 games  kinnan, rog-si, sisay, winota, yuriko (Opus | high, claude:haiku, claude:opus, codex, ollama:qwen3)\n"
+
+TABLES = {"README.md", "pilots.txt", "seating.csv", "results.csv", "pilot_results.csv"}
+LOGS = {"transcript.log", "transcript-full.log.xz", "game.log", "result.txt"}
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    if not c:
+        print("BAD", n, str(x)[-1500:], flush=True)
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+
+
+def paths(folder, *files):
+    return {f"leagues/{ID}/{folder}{file}" for file in files}
+
+
+class World:
+    """GitHub, and somebody's clone of cedh-agents with a league."""
+
+    def __init__(self, top, check_py):
+        self.top, self.github, self.temp = top, top / "github/gamelogs.git", top / "temp"
+        self.agents, self.league = top / "cedh-agents", top / "cedh-agents/league"
+        self.gamelogs = self.agents / "gamelogs"
+        self.temp.mkdir()
+        write(top / "ignored", "*.log\n")
+        write(top / "gitconfig", GIT.format(ignored=(top / "ignored").as_posix()))
+        write(top / "bin/gh.py", GH)
+        write(top / "bin/gh", f'#!/bin/sh\nexec "{sys.executable}" "{top / "bin/gh.py"}" "$@"\n')
+        write(top / "bin/gh.cmd", f'@"{sys.executable}" "{top / "bin/gh.py"}" %*\r\n')
+        (top / "bin/gh").chmod(0o755)
+        self.gh(fails=None, open=[], calls=[])
+        # pre-commit sets variables such as GIT_INDEX_FILE, which are for the real repository
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env |= {"GIT_CONFIG_GLOBAL": str(top / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}
+        self.env |= dict.fromkeys(("TMPDIR", "TEMP", "TMP"), str(self.temp))
+        self.env["PATH"] = str(top / "bin") + os.pathsep + self.env["PATH"]
+
+        first = top / "first"
+        write(first / ".gitattributes", "* -text\n")
+        write(first / "check.py", check_py)
+        self.commit(first)
+        self.git("clone", "-q", "--bare", first, self.github, cwd=top)
+
+        source = top / "source"
+        for script in ("share.py", "shorten.py", "get_games.py"):
+            write(source / "scripts" / script, (ROOT / "scripts" / script).read_text("utf-8"))
+        modules = (ROOT / ".gitmodules").read_text("utf-8")
+        url = "https://github.com/feimaomiao/gamelogs"
+        check("the submodule is gamelogs", url in modules, modules)
+        write(source / ".gitmodules", modules.replace(url, self.github.as_uri()))
+        self.commit(source, link=self.git("rev-parse", "main", cwd=first).strip())
+        self.git("clone", "-q", source, self.agents, cwd=top)
+        write(self.agents / ".git/info/exclude", "/league/\n__pycache__/\n")
+
+    def git(self, *args, cwd=None):
+        command = ["git", *map(str, args)]
+        r = subprocess.run(
+            command, cwd=cwd or self.github, env=self.env, capture_output=True, encoding="utf-8"
+        )
+        if r.returncode:
+            sys.exit(f"{' '.join(command)}\n{r.stderr}")
+        return r.stdout
+
+    def commit(self, folder, link=None):
+        self.git("init", "-q", "-b", "main", cwd=folder)
+        self.git("add", "-A", cwd=folder)
+        if link:
+            entry = f"160000,{link},gamelogs"
+            self.git("update-index", "--add", "--cacheinfo", entry, cwd=folder)
+        self.git("commit", "-q", "-m", "first", cwd=folder)
+
+    def gh(self, **changed):
+        file = self.top / "bin/gh.json"
+        state = json.loads(file.read_text()) if file.exists() else {}
+        file.write_text(json.dumps(state | changed))
+        return state
+
+    def finish(self, game, transcript=TRANSCRIPT, talk=True, ident=ID):
+        """Saves a game, as finish.sh does."""
+        saved = self.league / ident / f"game-{game}"
+        write(saved / "transcript.log", transcript)
+        write(saved / "game.log", "TURN: Turn 1 (Kinnan)\nPHASE: a\nPHASE: b\nLAND: c\n")
+        write(saved / "result.txt", f"Winner of game {game}\n")
+        if talk:
+            write(saved / "talk.log", 'P0 Kinnan: "Hello"\n')
+
+    def run(self, script, *args, folder=None):
+        command = [sys.executable, f"scripts/{script}", *args]
+        cwd = folder or self.agents
+        r = subprocess.run(command, cwd=cwd, env=self.env, capture_output=True, encoding="utf-8")
+        return r.returncode, r.stdout + r.stderr
+
+    def share(self, *args):
+        """Runs share.py. Gives its exit code, its output, and the calls that changed something on GitHub."""
+        self.gh(calls=[])
+        code, text = self.run("share.py", *args)
+        return code, text, self.gh()["calls"]
+
+    def get_games(self, *args, folder=None):
+        """Runs get_games.py. Gives its exit code, its output, and the games that are in gamelogs/ afterwards."""
+        code, text = self.run("get_games.py", *args, folder=folder)
+        leagues = (folder or self.agents) / "gamelogs/leagues"
+        games = [p.parent.relative_to(leagues).as_posix() for p in leagues.glob("*/*/result.txt")]
+        return code, text, sorted(games)
+
+    def branches(self):
+        return self.git("for-each-ref", "--format=%(refname:short) %(objectname)")
+
+    def uploaded(self):
+        """The files that the pull request changes."""
+        return set(self.git("diff", "--name-only", f"main...share-{ID}").split())
+
+    def read(self, path):
+        blob = ["git", "cat-file", "blob", f"share-{ID}:leagues/{ID}/{path}"]
+        return subprocess.run(blob, cwd=self.github, env=self.env, capture_output=True).stdout
+
+    def merge(self, ident=ID):
+        """Merges the pull request and deletes its branch, as GitHub does when its check passes."""
+        tree = f"share-{ident}^{{tree}}"
+        merged = self.git("commit-tree", tree, "-p", "main", "-m", "merged").strip()
+        self.git("update-ref", "refs/heads/main", merged)
+        self.git("update-ref", "-d", f"refs/heads/share-{ident}")
+        self.gh(open=[])
+
+
+def check_share(x):
+    write(x.league / "pilots.txt", PILOTS)
+    write(x.league / "seating.csv", SEATING)
+    write(x.league / "results.csv", RESULTS)
+    write(x.league / "notebooks/pilots/pilot-01/kinnan.md", "# pilot-01/kinnan notebook\n")
+    write(x.league / "notebooks/by-pilot/codex/pilot-05/winota.md", "# pilot-05/winota notebook\n")
+    write(x.league / "notebooks/ephemeral/1-20261225-233800/p0-winota.md", "for one game\n")
+    write(x.league / "notebooks/_template.md", "# {PILOT} notebook\n")
+    write(x.league / "pilot-logs/1-20261225-233800/P0-winota.jsonl", "{}\n")
+    write(x.league / "pilot_results.csv", PILOT_RESULTS)
+    x.finish(0)
+    x.finish(1, talk=False)
+    write(x.league / ID / "game-1/pilots.json", json.dumps(PLAYED))
+    write(x.league / ID / "game-2/transcript.log", "[   2.4] P0 HAND: a game without a result")
+    before = x.branches()
+
+    code, text, calls = x.share("--dry-run")
+    (kept,) = x.temp.iterdir()
+    shown = (kept / "leagues" / ID / "README.md").read_text("utf-8")
+    check("a dry run shows the files", code == 0 and shown == PAGE and kept.name in text, text)
+    check("and uploads nothing", x.branches() == before and calls == [], calls)
+
+    code, text, calls = x.share()
+    check("a league is shared", code == 0 and PR in text, text)
+    want = paths("", *TABLES)
+    want |= paths("notebooks/", "pilots/pilot-01/kinnan.md", "by-pilot/codex/pilot-05/winota.md")
+    want |= paths("game-0/", *LOGS, "talk.log") | paths("game-1/", *LOGS, "pilots.json")
+    check("with these files", x.uploaded() == want, x.uploaded() ^ want)
+    packed = x.read("game-0/transcript-full.log.xz")
+    check("the whole transcript comes back", lzma.decompress(packed) == TRANSCRIPT.encode())
+    short = x.read("game-0/transcript.log").decode()
+    check("the other one is short", short == SHORT, short)
+    page = x.read("README.md").decode()
+    check("the page lists the games", page == PAGE, page)
+    about = json.loads(x.read("game-1/pilots.json"))
+    check("only who played, time and tokens are shared", about == SHARED, about)
+    seating, two = x.read("seating.csv").decode(), SEATING[: SEATING.index("2,pilot-03")]
+    check("a game that is not finished stays out", seating == two, seating)
+    made = [" ".join(call[:2]) for call in calls]
+    check("one pull request is opened, to merge by itself", made == ["pr create", "pr merge"], made)
+    check("the right one", calls[0][-4:] == ["--base", "main", "--head", f"share-{ID}"], calls)
+    check("in the right way", calls[1][2:] == [PR, "--auto", "--squash"], calls)
+    check("the clone is deleted", [*x.temp.iterdir()] == [kept], [*x.temp.iterdir()])
+    check("cedh-agents stays as it was", not x.git("status", "--porcelain", cwd=x.agents))
+    check("gamelogs too", not any(x.gamelogs.iterdir()))
+
+    result = x.league / ID / "game-0/result.txt"
+    for where in ("a pull request", "main"):
+        before = x.branches()
+        write(result, "Another game 0\n")
+        code, text, calls = x.share()
+        check(f"another game 0 than in {where} is refused", code and "another game-0" in text, text)
+        check("before anything is uploaded", x.branches() == before and calls == [], calls)
+        write(result, "Winner of game 0\n")
+        if where == "a pull request":
+            x.merge()
+
+    before = x.branches()
+    code, text, calls = x.share()
+    check("nothing new", code == 0 and "nothing new" in text, text)
+    check("so nothing is opened", calls == [] and x.branches() == before, calls)
+
+    x.finish(2, TRANSCRIPT + "[  10.0] P1 REASON: I read /home/someone/notes.txt\n")
+    write(x.league / "results.csv", RESULTS + GAME_2)
+    code, text, calls = x.share()
+    check(
+        "a personal path is found", code and "transcript-full.log.xz:11: has a home" in text, text
+    )
+    check("before it is uploaded", calls == [] and x.branches() == before, calls)
+
+    x.finish(2)
+    x.gh(fails="pr create")
+    code, text, calls = x.share()
+    check("a run stops after the push", code and calls == [] and x.branches() != before, text)
+    write(x.league / "notebooks/pilots/pilot-01/kinnan.md", "# A new lesson\n")
+    x.gh(fails="pr merge")
+    code, text, calls = x.share()
+    check("the next one opens the pull request, and stops", code and len(calls) == 1, calls)
+    x.gh(fails=None)
+    code, text, calls = x.share()
+    made = [" ".join(call[:2]) for call in calls]
+    check("the third one opens no other", code == 0 and made == ["pr merge"], (text, made))
+    want = paths("game-2/", *LOGS, "talk.log")
+    want |= paths(
+        "", "README.md", "seating.csv", "results.csv", "notebooks/pilots/pilot-01/kinnan.md"
+    )
+    check("one more game adds one", x.uploaded() == want, x.uploaded() ^ want)
+    page = x.read("README.md").decode()
+    check("the page has it too", page.startswith(PAGE) and "| Aborted | 3 |" in page, page)
+    x.merge()
+
+    (x.league / NEWER).mkdir()
+    code, text, calls = x.share()
+    check("two leagues at once are refused", code and "It has 2" in text, text)
+    (x.league / ID).rename(x.top / ID)
+    code, text, calls = x.share()
+    check("so is a league without a finished game", code and "no finished game" in text, text)
+
+
+def check_get_games(x):
+    """After check_share: one league with games 0 to 2, and another that has begun."""
+    code, text, games = x.get_games()
+    check("the leagues are listed", code == 0 and text.startswith(LISTED), text)
+    check("which gets no game", games == [], games)
+    code, text, games = x.get_games(f"{ID}/1")
+    folder = x.gamelogs / "leagues" / ID
+    check("one game", code == 0 and text == f"{folder / 'game-1'}\n", text)
+    check("and not another", games == [f"{ID}/game-1"], games)
+    check("with the tables of its league", all((folder / name).exists() for name in TABLES))
+    objects = x.git("rev-list", "--objects", "--missing=print", "HEAD", cwd=x.gamelogs)
+    check("the others are not even downloaded", "\n?" in objects, objects)
+    check("cedh-agents stays as it was", not x.git("status", "--porcelain", cwd=x.agents))
+    for bad, why in (("ffff", "no league ffff"), (f"{ID}/7", "no game 7. It has 0, 1, 2.")):
+        code, text, games = x.get_games(bad)
+        check(f"{bad} is refused", code and why in text and len(games) == 1, text)
+    code, text, games = x.get_games("3f9a")
+    whole = [f"{ID}/game-{n}" for n in range(3)]
+    check("the end of an ID gets the league", code == 0 and games == whole, (text, games))
+
+    write(x.league / "seating.csv", SEATING)
+    write(x.league / "results.csv", RESULTS)
+    (x.league / "pilot_results.csv").unlink()  # a league that never used play.py
+    x.finish(0, ident=NEWER)
+    x.finish(1, ident=NEWER)
+    code, text, _ = x.share()
+    check("another league is shared", code == 0, text)
+    x.merge(NEWER)
+    code, text, games = x.get_games()
+    newer = f"{NEWER}  2027-01-02  2 games  kinnan, rog-si, sisay, winota, yuriko (claude:haiku, claude:opus)\n"
+    check("the newest league comes first", text.startswith(newer), text)
+    check("then the other one", text.endswith(LISTED) and games == whole, text)
+    code, text, games = x.get_games("20")
+    check("20 fits both", code and "more than one" in text, text)
+    code, text, games = x.get_games("2027/0", "2027/1")
+    both = [*whole, f"{NEWER}/game-0", f"{NEWER}/game-1"]
+    check("two games of the new league", code == 0 and games == both, (text, games))
+
+    plain, everything, worktree = (x.top / name for name in ("plain", "everything", "worktree"))
+    for folder in (plain, everything):
+        x.git("clone", "-q", x.agents, folder, cwd=x.top)
+    x.git("submodule", "--quiet", "update", "--init", "--remote", cwd=plain)
+    code, text, games = x.get_games("--all", folder=everything)
+    check("--all gets everything", code == 0 and games == both, (text, games))
+    for folder in (plain, everything):
+        code, text, games = x.get_games("2027/1", folder=folder)
+        check(f"in {folder.name}, one game hides no other", code == 0 and games == both, text)
+    x.git("worktree", "add", "-q", worktree, cwd=x.agents)
+    code, text, games = x.get_games("2027/1", folder=worktree)
+    check("a worktree has games of its own", games == [f"{NEWER}/game-1"], (text, games))
+
+
+with tempfile.TemporaryDirectory() as temp:
+    check_py = Path(sys.argv[1]).read_text("utf-8") if sys.argv[1:] else CHECK
+    world = World(Path(temp).resolve(), check_py)
+    check_share(world)
+    check_get_games(world)
+print("PASS" if all(ok) else "FAIL", flush=True)
+sys.exit(not all(ok))

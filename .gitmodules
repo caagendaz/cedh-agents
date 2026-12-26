@@ -1,0 +1,5 @@
+[submodule "gamelogs"]
+	path = gamelogs
+	url = https://github.com/feimaomiao/gamelogs
+	branch = main
+	ignore = all

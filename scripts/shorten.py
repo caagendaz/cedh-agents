@@ -5,7 +5,7 @@ transcript-full.log.xz  the whole transcript, packed
 transcript.log          the short one: the hands, the answers with their meaning, the players' notes and talk, and all faults
 game.log                without the phases in which nothing happened, and without the talk, which is in the transcript
 
-If SOURCE has a transcript-full.log.xz, the short transcript is made from that one."""
+If SOURCE has a transcript-full.log.xz, the short transcript is made from that one. share.py runs this."""
 
 from __future__ import annotations  # for the Python 3.9 of macOS
 
