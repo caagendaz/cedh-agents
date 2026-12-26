@@ -441,7 +441,6 @@ def check_share(x):
     want += ["--repo", "github/gamelogs", "--base", "main", "--head", f"share-{ID}"]
     check("a pull request is opened, although a fork has one of this name", create == want, create)
     want = ["pr", "merge", PR, "--auto", "--squash", "--match-head-commit", x.head()]
-    want += ["--author-email", NOREPLY]
     check("which merges by itself, with this commit", merge == want, merge)
     made = x.git(
         "log", "-1", "--format=%an <%ae> %ad, %cn <%ce> %cd, %B", "--date=format:%z", x.head()

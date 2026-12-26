@@ -71,7 +71,7 @@ python3 scripts/get_games.py 3f9a/3   # gets only game 3 of it, with the tables 
 
 Share your own league once, when it has ended. **gamelogs is public,** so do not share a league that is still being played.
 
-You need git, the [GitHub CLI](https://cli.github.com) and write access to gamelogs. To get access, open an issue in this repository and accept the invitation that GitHub sends you. Then set up git once on each machine:
+You need git, the [GitHub CLI](https://cli.github.com) and write access to gamelogs. To get access, open an issue in this repository and accept the invitation that GitHub sends you. On GitHub, turn on **Keep my email addresses private** in your [email settings](https://github.com/settings/emails). Without it, GitHub writes your address into gamelogs when it merges, and the script cannot prevent that. Then set up git once on each machine:
 
 ```bash
 gh auth login       # signs in to GitHub
@@ -89,7 +89,7 @@ If a run stops halfway, run it again.
 
 - **What is shared:** the finished games, the results and the notebooks, also those in `by-pilot/`. For a game of `play.py`, also who played each seat, how long, and the tokens. The rest of its `pilots.json` stays with you, because errors and replies can name accounts and local paths. The full logs stay in `league/ID/`. The shared `transcript.log` and `game.log` are short: they leave out the table and the options that each prompt repeats, and the phases in which nothing happened. The whole transcript is next to them, packed. Look for faults of the table in that one.
 - **Unfinished games:** the script stops and names the games that are drawn but not finished. If you gave the league up, `--unfinished` shares the finished ones.
-- **Personal data:** the script uploads nothing if it finds the path of a home folder, an email address, a key or a seat token, or your user name, the name of your machine, or a part of your name or address in git. The commit has your GitHub login and GitHub's no-reply address. If one of these names is only a word of the game, allow it with `--public NAME`. For other names that nobody should see, such as those of your other machines, run `git config --global --add gamelogs.private NAME` once for each.
+- **Personal data:** the script uploads nothing if it finds the path of a home folder, an email address, a key or a seat token, or your user name, the name of your machine, or a part of your name or address in git. The commit that it uploads has your GitHub login and GitHub's no-reply address. If one of these names is only a word of the game, allow it with `--public NAME`. For other names that nobody should see, such as those of your other machines, run `git config --global --add gamelogs.private NAME` once for each.
 - **The rule of gamelogs:** its `main` branch must require the status check `check`. Without that rule, GitHub would merge unchecked files, so the script stops. An admin of gamelogs can turn it on again.
 
 ### Add a deck

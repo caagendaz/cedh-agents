@@ -303,7 +303,7 @@ def commit(folder, title):
     tree = run("git", "write-tree", cwd=folder).strip()
     # Unlike git commit, this runs no hooks and adds no signature, which could name somebody.
     made = run("git", "commit-tree", tree, "-p", "HEAD", "-m", title, cwd=folder, **who)
-    return made.strip(), email
+    return made.strip()
 
 
 def open_pull_request(repository, branch, head, folder):
@@ -325,7 +325,7 @@ def upload(folder, branch, title):
     """Opens a pull request that merges by itself, or changes the one that is open."""
     repository = "/".join(re.split("[/:]", address().removesuffix(".git"))[-2:])
     require_check(repository, folder)
-    head, email = commit(folder, title)
+    head = commit(folder, title)
     # The branch is there already if an earlier run stopped, or if its pull request has not merged yet.
     push = ["push", "--quiet", "--force", "origin", f"{head}:refs/heads/{branch}"]
     run("git", *push, cwd=folder)
@@ -334,8 +334,9 @@ def upload(folder, branch, title):
         about = ["--title", title, "--body", "Made by scripts/share.py of cedh-agents."]
         about += ["--repo", repository, "--base", "main", "--head", branch]
         url = run("gh", "pr", "create", *about, cwd=folder).split()[-1]
-    # GitHub makes the commit in main itself, with the account's own address if it gets no other.
-    merge = ["--auto", "--squash", "--match-head-commit", head, "--author-email", email]
+    # GitHub makes the commit in main itself, with the address that the settings of the account say. It refuses a
+    # no-reply address from here, so the README asks for the setting that makes GitHub use it.
+    merge = ["--auto", "--squash", "--match-head-commit", head]
     run("gh", "pr", "merge", url, *merge, cwd=folder)
     print(f"{url}\nIt merges by itself when its check passes.")
 
