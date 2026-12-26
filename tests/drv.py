@@ -104,6 +104,14 @@ class T:
         t = threading.Thread(target=run, daemon=True)
         t.start()
 
+    def game_log(s):
+        """The public log. The table writes it just after the players hear of the end, and result.txt after it."""
+        for _ in range(50):
+            if os.path.exists(s.out + "/result.txt"):
+                break
+            time.sleep(0.2)
+        return open(s.out + "/game.log").read()
+
     def close(s):
         s.closed = True
         try:

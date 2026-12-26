@@ -61,13 +61,13 @@ for _ in range(40):
 log = open(t.out + "/transcript.log").read()
 if os.environ.get("V"):
     print(*asked)
+end = t.game_log()
 t.close()
 check(
     "P1 blocked every attacker with two creatures", asked and log.count("Grizzly Bears") > 6, asked
 )
 life = re.findall(r"BlueFarm \| life (-?\d+)", log)
 check("only the trampler's 2 extra damage reaches P1", life and life[-1] == "38", life)
-end = open(t.out + "/game.log").read()
 dmg = lambda n: re.findall(n + r" \(\d+\) deals (\d+) damage[^\n]* to Grizzly", end)
 check("damage divided by the player", dmg("Gigantosaurus") == ["8", "2"], end)
 check("deathtouch gives 1 to each", dmg("Gifted Aetherborn") == ["1", "1"], end)

@@ -3,7 +3,6 @@
 import re
 import sys
 import threading
-import time
 
 from drv import *
 
@@ -50,11 +49,7 @@ for x in threads:
     x.start()
 for x in threads:
     x.join(60)
-for _ in range(50):  # the table writes its files just after the players hear of the end
-    if "GAME OVER" in open(t.out + "/transcript.log").read():
-        break
-    time.sleep(0.2)
-log = open(t.out + "/game.log").read()
+log = t.game_log()
 begun = re.findall(r"^TURN: (.*)", log, re.MULTILINE)
 check(
     "the number goes up after each trip around the table",
