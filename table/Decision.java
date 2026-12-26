@@ -171,6 +171,15 @@ final class Decision {
                   + " ")
           .append(m)
           .append("\n");
+    String counters =
+        acts.stream()
+            .filter(LegalActions.Act::manaWithCounter)
+            .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
+            .collect(Collectors.joining("; "));
+    if (!counters.isEmpty())
+      s.append("  These mana abilities also put a counter, which stays when the mana is gone: ")
+          .append(counters)
+          .append("\n");
     if (Talk.left() > 0)
       s.append(
           "  say \"TEXT\" = speak to the whole table first; you get this decision back after"
