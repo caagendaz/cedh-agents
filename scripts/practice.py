@@ -54,7 +54,7 @@ def passive(prompt):
         return "nextturn"
     if "proposes a shortcut" in question:
         return "agree"
-    if "  cancel = No" in question or "Pay Mana Cost" in question:
+    if "  cancel =" in question and "  cancel = Mulligan" not in question:
         return "cancel"
     if "  ok =" in question:
         return "ok"
@@ -62,6 +62,8 @@ def passive(prompt):
         return lowest[1]
     if picks := re.search(r"Answer with (\d+)(?: to \d+)? numbers", question):
         return ",".join(map(str, range(int(picks[1])))) or "none"
+    if "or none" in question:
+        return "none"
     if "Answer with one number" in question:
         return "1" if re.search(r"^  1: No$", question, re.MULTILINE) else "0"
     chosen = re.findall(r"#\d+|p\d", "".join(re.findall(r"chosen so far.*", question)))
@@ -129,7 +131,7 @@ def position(args, commanders, main):
         lines += [f"{p}life=40", f"{p}hand=" + ";".join(["Wastes"] * 7)]
         lines.append(f"{p}library=" + ";".join(["Wastes"] * 85))
     for line in args.set:
-        if re.match(r"p0(command|battlefield|play|hand|graveyard|exile|library)=", line):
+        if re.match(r"\s*(p0|human)(?!life|counters|landsplayed|manapool)", line, re.IGNORECASE):
             sys.exit(f"{line}: use the options for the deck's own zones, which check the cards.")
     return lines + args.set
 
@@ -155,7 +157,7 @@ def play_line(args, answers):
         prompt = mtg("me", "act", code(prompt)[1], *shlex.split(answer))
         while "STILL WAITING" in prompt:
             prompt = mtg("me", "wait")
-        if prompt.startswith("!!"):
+        if re.search("^!!|^NOTE: LOOP .* was not available", prompt, re.MULTILINE):
             return prompt, answer
     return prompt, None
 
@@ -167,7 +169,11 @@ def replay(deck, wanted):
         sys.exit(f"{path} does not exist. See --help for its format.")
     results = []
     for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        if "\n" not in block:  # a comment, or an empty file
+            continue
         name, options, *answers = block.splitlines()
+        if not answers:
+            sys.exit(f"{name}: has no answers")
         if wanted.lower() not in name.lower():
             continue
         args = parser.parse_args([deck, *shlex.split(options)])
@@ -184,7 +190,7 @@ def replay(deck, wanted):
             print(f"stopped at: {refused}" if refused else f'did not end with "{goal}"')
             print(prompt[-3000:])
     if not results:
-        sys.exit(f"{path} has no line named {wanted}")
+        sys.exit(f"{path} has no line with this name: {wanted}")
     return all(results)
 
 

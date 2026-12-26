@@ -57,8 +57,9 @@ check("the same seed gives the same hand", hand(again) == hand(first), again)
 r = practice("--hand", "Black Lotus")
 check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
 
-r = practice("--set", "p0hand=Black Lotus")
-check("and cannot come in through --set", "use the options" in r, r)
+for line in ("p0hand=Black Lotus", "P0Hand=Black Lotus", "humanprecast=Black Lotus"):
+    r = practice("--set", line)
+    check("and cannot come in through --set " + line, "use the options" in r, r)
 
 r = practice(
     *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
@@ -79,7 +80,9 @@ START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Under
 END = '#406.0 ok "=Black Lotus" pass pass\n'
 os.makedirs(ROOT + "/league/lines", exist_ok=True)
 with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
+    print("# Lines for the check\n", file=lines)
     print("# Whole\n" + START + END, file=lines)
+    print("# Half refused\n" + START.replace("ok pass", "ok nonsense") + END, file=lines)
     print("# Early\n" + START + "shows STACK\n", file=lines)
     print("# Unfinished\n" + START, file=lines)
     print("# Wrong\n" + START + END.replace("#406.0", "#999.0"), file=lines)
@@ -87,7 +90,20 @@ r = practice("--replay")
 check("a saved line that wins passes", "PASS Whole" in r, r)
 check("a line can stop at what it shows", "PASS Early" in r, r)
 check("a line that does not win fails", "FAIL Unfinished" in r and "did not end" in r, r)
+check("so does one that is refused after others were used", "FAIL Half refused" in r, r)
 check("a refused answer fails", "FAIL Wrong" in r and "stopped at: #999.0" in r, r)
+
+LOOP = """--seed 1 --play "Kinnan, Bonder Prodigy; Pili-Pala; Cryptolith Rite"
+#503.m0 g
+loop 1000 until u:50 #503.m0 g g u #503.m0 g
+shows 50U
+"""
+with open(ROOT + "/league/lines/kinnan.txt", "w") as lines:
+    print("# Mana\n" + LOOP, file=lines)
+    print("# Broken\n" + LOOP.replace("g\nshows 50U", "g nonsense\nshows Kinnan"), file=lines)
+r = practice("--replay", deck="kinnan")
+check("a loop is played again", "PASS Mana" in r, r)
+check("a loop that stops early fails", "FAIL Broken" in r, r)
 
 with open(ROOT + "/league/decks/questions.txt", "w") as deck:
     print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)

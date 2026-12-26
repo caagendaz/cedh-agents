@@ -93,13 +93,15 @@ args = args.parse_args()
 if not re.fullmatch(r"[a-z]+(-[a-z]+)*", args.name):
     sys.exit("NAME must be lowercase letters, with - between words, such as blue-farm")
 if not CARDS.is_dir():
-    sys.exit("Run this in the container: docker compose exec -T table scripts/new_deck.py ...")
+    sys.exit("Run this in a container. See README.md, Add a deck.")
 files = [
     LEAGUE / f"decks/{args.name}.txt",
     LEAGUE / f"guides/{args.name}.md",
     LEAGUE / f"notebooks/{args.name}.md",
 ]
 if args.cards_only:
+    if not files[0].exists():
+        sys.exit(f"{files[0]} does not exist")
     export = files[0].read_text(encoding="utf-8")
 else:
     for path in files:
