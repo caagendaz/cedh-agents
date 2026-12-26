@@ -5,6 +5,7 @@ import re
 import signal
 import subprocess
 import sys
+import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ["MTG_PORT"] = sys.argv[1]
@@ -36,6 +37,18 @@ def cast(r, name):
     return re.search(r"^  (#\d+\.\d+)  Cast " + name, r, re.MULTILINE)[1]
 
 
+def stand_in(seconds):
+    """A process that looks like a table on this port, and goes away by itself."""
+    name = "MtgTable " + sys.argv[1]
+    return subprocess.Popen(["bash", "-c", f"exec -a '{name}' sleep {seconds}"])
+
+
+game = stand_in(60)
+r = practice("--seed", "1")
+check("a game that is not its own is left alone", "A game is open" in r and not game.poll(), r)
+game.kill()
+game.wait()
+
 hands = practice("--seed", "1", "--hands", "3")
 check("three hands of seven", [x.count(";") for x in hands.splitlines()[1:]] == [6] * 3, hands)
 
@@ -51,6 +64,7 @@ for _ in range(20):
     r = act(r, "nextturn" if "You have priority" in r else discard[1])
 check("reaches turn 4 against opponents who do nothing", "TURN 4" in r, r)
 
+threading.Thread(target=stand_in(2).wait).start()  # a killed table that is slow to go away
 again = practice("--seed", "1")
 check("the same seed gives the same hand", hand(again) == hand(first), again)
 
