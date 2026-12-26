@@ -81,6 +81,9 @@ SHORT = """\
 """
 
 PILOTS = """\
+# The pilots of this league
+an odd line
+pilot-06
 pilot-01/kinnan claude:opus
 pilot-02/sisay claude:haiku
 pilot-03/rog-si
@@ -210,6 +213,7 @@ class World:
         # pre-commit sets variables such as GIT_INDEX_FILE, which are for the real repository
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env |= {"GIT_CONFIG_GLOBAL": str(top / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}
+        self.env["GIT_TRACE"] = str(top / "trace")
         self.env |= dict.fromkeys(("TMPDIR", "TEMP", "TMP"), str(self.temp))
         self.env["PATH"] = str(top / "bin") + os.pathsep + self.env["PATH"]
 
@@ -268,6 +272,13 @@ class World:
         r = subprocess.run(command, cwd=cwd, env=self.env, capture_output=True, encoding="utf-8")
         return r.returncode, r.stdout + r.stderr
 
+    def requests(self):
+        """How often git downloaded something from GitHub since the last time."""
+        trace = self.top / "trace"
+        count = trace.read_text("utf-8").count("built-in: git upload-pack")
+        trace.unlink()
+        return count
+
     def share(self, *args):
         """Runs share.py. Gives its exit code, its output, and the calls that changed something on GitHub."""
         self.gh(calls=[])
@@ -317,14 +328,29 @@ def check_share(x):
     write(x.league / ID / "game-2/transcript.log", "[   2.4] P0 HAND: a game without a result")
     before = x.branches()
 
-    code, text, calls = x.share("--dry-run")
+    code, text, calls = x.share()
+    check("a league that is still played is refused", code and "finished: game-2." in text, text)
+    lost = (x.league / "pilots.txt", x.league / ID / "game-1/game.log")
+    for file in lost:
+        file.rename(x.top / file.name)
+    code, text, calls = x.share("--unfinished")
+    check("missing files are named", code and all(str(file) in text for file in lost), text)
+    for file in lost:
+        (x.top / file.name).rename(file)
+    write(x.league / "results.csv", RESULTS[: RESULTS.index("0,pilot-01")])
+    code, text, calls = x.share("--unfinished")
+    check("so is a missing result", code and "no row for game-0." in text, text)
+    write(x.league / "results.csv", RESULTS)
+    check("all before anything is downloaded", not any(x.temp.iterdir()))
+
+    code, text, calls = x.share("--unfinished", "--dry-run")
     (kept,) = x.temp.iterdir()
     shown = (kept / "leagues" / ID / "README.md").read_text("utf-8")
     check("a dry run shows the files", code == 0 and shown == PAGE and kept.name in text, text)
     check("and uploads nothing", x.branches() == before and calls == [], calls)
 
-    code, text, calls = x.share()
-    check("a league is shared", code == 0 and PR in text, text)
+    code, text, calls = x.share("--unfinished")
+    check("a league that was given up is shared", code == 0 and PR in text, text)
     want = paths("", *TABLES)
     want |= paths("notebooks/", "pilots/pilot-01/kinnan.md", "by-pilot/codex/pilot-05/winota.md")
     want |= paths("game-0/", *LOGS, "talk.log") | paths("game-1/", *LOGS, "pilots.json")
@@ -347,20 +373,32 @@ def check_share(x):
     check("cedh-agents stays as it was", not x.git("status", "--porcelain", cwd=x.agents))
     check("gamelogs too", not any(x.gamelogs.iterdir()))
 
-    result = x.league / ID / "game-0/result.txt"
+    result, game = x.league / ID / "game-0/result.txt", x.league / ID / "game-1"
     for where in ("a pull request", "main"):
         before = x.branches()
         write(result, "Another game 0\n")
-        code, text, calls = x.share()
+        code, text, calls = x.share("--unfinished")
         check(f"another game 0 than in {where} is refused", code and "another game-0" in text, text)
         check("before anything is uploaded", x.branches() == before and calls == [], calls)
         write(result, "Winner of game 0\n")
+        game.rename(x.top / "game-1")
+        code, text, calls = x.share("--unfinished")
+        check(
+            f"a game that is only in {where} is named", code and "not here: game-1." in text, text
+        )
+        check("and it stays there", x.branches() == before and calls == [], calls)
+        (x.top / "game-1").rename(game)
         if where == "a pull request":
             x.merge()
 
     before = x.branches()
-    code, text, calls = x.share()
+    x.requests()
+    code, text, calls = x.share("--unfinished")
     check("nothing new", code == 0 and "nothing new" in text, text)
+    asked = x.requests()
+    check(
+        "git downloads the clone, its first files and the league, not each game", asked == 3, asked
+    )
     check("so nothing is opened", calls == [] and x.branches() == before, calls)
 
     x.finish(2, TRANSCRIPT + "[  10.0] P1 REASON: I read /home/someone/notes.txt\n")
@@ -425,7 +463,7 @@ def check_get_games(x):
     (x.league / "pilot_results.csv").unlink()  # a league that never used play.py
     x.finish(0, ident=NEWER)
     x.finish(1, ident=NEWER)
-    code, text, _ = x.share()
+    code, text, _ = x.share("--unfinished")
     check("another league is shared", code == 0, text)
     x.merge(NEWER)
     code, text, games = x.get_games()

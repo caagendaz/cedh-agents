@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""share.py [--league DIR] [--dry-run] : shares the finished games of a league in the public repository gamelogs.
+"""share.py [--league DIR] [--unfinished] [--dry-run] : shares a league that has ended in the public repository gamelogs.
 
 DIR is the folder of the league, league/ if you give none. The logs are shortened in a temporary clone of gamelogs, and
 a pull request that merges by itself brings them to GitHub. Games that are already there are left as they are. If a run
-stops halfway, run it again. --dry-run uploads nothing, and keeps the clone so that you can look at the files.
+stops halfway, run it again.
+
+--unfinished  shares the finished games of a league that was given up, although others are drawn and not finished
+--dry-run     uploads nothing, and keeps the clone so that you can look at the files
 
 Runs on your machine, not in the container, and needs git and gh."""
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import shutil
@@ -17,8 +21,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from shorten import shorten
+
 ROOT = Path(__file__).resolve().parent.parent
-ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{4}"  # draw.py makes it
+PILOT = r"pilot-[0-9]+/[a-z-]+"
 NOTEBOOKS = ("notebooks/pilots/pilot-*/*.md", "notebooks/by-pilot/*/pilot-*/*.md")
 PLAYED = ("seat", "id", "deck", "pilot_label", "kind", "model", "duration_s")
 TOKENS = ("input_tokens", "cached_tokens", "output_tokens")
@@ -50,28 +56,45 @@ def clone(folder, *options):
 
 
 def models(pilots):
-    """The model of each pilot in the text of a pilots.txt."""
+    """The model of each pilot in the text of a pilots.txt. Skips a line that does not begin with ID/DECK."""
     lines = [line.split() for line in pilots.lstrip("\ufeff").splitlines()]
-    return {line[0]: " ".join(line[1:]) for line in lines if line and not line[0].startswith("#")}
+    return {line[0]: " ".join(line[1:]) for line in lines if line and re.fullmatch(PILOT, line[0])}
 
 
-def number(game):
-    """Sorts the folders game-0 to game-10."""
-    return len(game.name), game.name
+def number(name):
+    """Sorts the names game-0 to game-10."""
+    return len(name), name
 
 
-def refuse_another_game(folder, branch, ident, games):
-    """Stops if GitHub has another game with this number, in main or in a pull request that has not merged."""
-    for game in games:
-        path = f"leagues/{ident}/{game.name}/result.txt"
-        for ref in ("origin/main", f"origin/{branch}"):
-            blob = ["git", "cat-file", "blob", f"{ref}:{path}"]
-            theirs = subprocess.run(blob, cwd=folder, capture_output=True, check=False)
-            if theirs.returncode == 0 and theirs.stdout != (game / "result.txt").read_bytes():
-                sys.exit(
-                    f"gamelogs has another {game.name} of the league {ident}. Two copies of a league cannot both be "
-                    f"shared. If this is the copy, give the folder {game.parent} an ID of its own."
-                )
+def blob(file):
+    """The name that git gives to the content of a file."""
+    data = file.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def compare_with_github(folder, here, branch, games):
+    """Stops if main or a pull request that has not merged has another game, or one that is not here.
+
+    Compares the names that git gives to the results, so that git does not have to download a file for each game."""
+    refs = ["--format=%(refname)", "refs/remotes/origin/main", f"refs/remotes/origin/{branch}"]
+    theirs = {}
+    for ref in run("git", "for-each-ref", *refs, cwd=folder).split():
+        for line in run("git", "ls-tree", "-r", ref, f"{here}/", cwd=folder).splitlines():
+            details, path = line.split("\t")
+            if path.endswith("/result.txt"):
+                theirs.setdefault(path.split("/")[2], set()).add(details.split()[2])
+    ours = {game.name: blob(game / "result.txt") for game in games}
+    league = games[0].parent
+    if other := [name for name in ours if theirs.get(name, {ours[name]}) != {ours[name]}]:
+        sys.exit(
+            f"gamelogs has another {', '.join(other)} of the league {league.name}. Two copies of a league cannot both "
+            f"be shared. If this is the copy, give the folder {league} an ID of its own."
+        )
+    if missing := sorted(theirs.keys() - ours.keys(), key=number):
+        sys.exit(
+            f"GitHub has games of the league {league.name} that are not here: {', '.join(missing)}. Share it from the "
+            f"machine that has all of them, or copy them to {league}, with their rows in the tables."
+        )
 
 
 def who_played(pilots):
@@ -85,8 +108,7 @@ def who_played(pilots):
 
 def copy_game(source, target):
     target.mkdir(parents=True)
-    shorten = str(ROOT / "scripts/shorten.py")
-    run(sys.executable, shorten, str(source), str(target), cwd=ROOT)
+    shorten(source, target)
     for name in ("result.txt", "talk.log"):
         if (source / name).exists():  # a game without table talk has no talk.log
             shutil.copyfile(source / name, target / name)
@@ -105,7 +127,8 @@ def read_rows(file):
 
 def page(target, games):
     """The README.md of a league, which GitHub shows."""
-    model = models((target / "pilots.txt").read_text(encoding="utf-8"))
+    # check.py names the file if it is not in UTF-8.
+    model = models((target / "pilots.txt").read_text(encoding="utf-8", errors="replace"))
     rows, played = read_rows(target / "results.csv"), read_rows(target / "pilot_results.csv")
     own = "The notebooks of single models are in [notebooks/by-pilot](notebooks/by-pilot)."
     lines = [
@@ -119,8 +142,6 @@ def page(target, games):
         "|---|---|---|---|---|---|---|---|",
     ]
     for game in games:
-        if game.name not in rows:
-            sys.exit(f"results.csv has no row for {game.name}. Run finish.sh for it.")
         row = rows[game.name]
         seats = []
         for i in range(4):
@@ -152,48 +173,68 @@ def copy_tables(league, target):
     header, *rows = (league / "seating.csv").read_text(encoding="utf-8-sig").splitlines()
     rows = [row for row in rows if (target / f"game-{row.split(',')[0]}").exists()]
     (target / "seating.csv").write_bytes("\n".join([header, *rows, ""]).encode())
-    games = sorted(target.glob("game-*"), key=number)
+    games = sorted(target.glob("game-*"), key=lambda game: number(game.name))
     (target / "README.md").write_bytes(page(target, games).encode())
 
 
-def share(league, folder, dry_run):
-    found = [path for path in league.iterdir() if re.fullmatch(ID, path.name)]
+def read_league(league, unfinished):
+    """The folders of the finished games. Stops if the league has not ended, or if something is missing."""
+    found = [path for path in league.glob("[0-9]*") if path.is_dir()]
     if len(found) != 1:
         sys.exit(
             f"{league} must have one folder with the logs of the league, such as 20261225-2238-3f9a. It has {len(found)}."
         )
-    ident = found[0].name
-    finished = [game for game in found[0].glob("game-*") if (game / "result.txt").exists()]
-    if not finished:
+    games = [game for game in found[0].glob("game-*") if (game / "result.txt").exists()]
+    games.sort(key=lambda game: number(game.name))
+    if not games:
         sys.exit(f"{found[0]} has no finished game.")
-    if not dry_run and not shutil.which("gh"):
-        sys.exit("share.py needs gh, the GitHub CLI: https://cli.github.com")
+    needed = [league / table for table in ("pilots.txt", "seating.csv", "results.csv")]
+    needed += [game / log for game in games for log in ("transcript.log", "game.log")]
+    if missing := [str(file) for file in needed if not file.exists()]:
+        sys.exit(
+            "\n".join(["The league cannot be shared, because these files are missing:", *missing])
+        )
+    names = [game.name for game in games]
+    rows = read_rows(league / "results.csv")
+    if missing := [name for name in names if name not in rows]:
+        sys.exit(f"results.csv has no row for {', '.join(missing)}. Run finish.sh for each.")
+    playing = [name for name in read_rows(league / "seating.csv") if name not in names]
+    if playing and not unfinished:
+        sys.exit(
+            f"Drawn, but not finished: {', '.join(playing)}. gamelogs is public, so share a league when it has ended. "
+            "If this one was given up, add --unfinished."
+        )
+    return games
 
-    here, branch, target = f"leagues/{ident}", f"share-{ident}", folder / "leagues" / ident
+
+def build(league, games, folder):
+    """Puts the league in a clone of gamelogs in this folder, and checks it. Gives the title for the change, if there is one."""
+    ident = games[0].parent.name
+    here = f"leagues/{ident}"
+    target = folder / here
     # Windows cannot delete the clone while git still tidies it up in the background.
     clone(folder, "--config", "maintenance.auto=false")
+    compare_with_github(folder, here, f"share-{ident}", games)
     run("git", "sparse-checkout", "add", here, cwd=folder)
-    refuse_another_game(folder, branch, ident, finished)
-    run("git", "switch", "--quiet", "-c", branch, cwd=folder)
-    new = [game for game in finished if not (target / game.name).exists()]
+    new = [game for game in games if not (target / game.name).exists()]
     for game in new:
         copy_game(game, target / game.name)
     copy_tables(league, target)
     run("git", "add", "--force", "--all", "--", here, cwd=folder)
     if not run("git", "diff", "--cached", "--no-renames", "--name-only", cwd=folder):
-        print("There is nothing new to share.")
-        return
+        return None
 
     # gamelogs is public, so this has to pass before anything leaves the machine.
     check = [sys.executable, "check.py", here]
     if subprocess.run(check, cwd=folder, check=False).returncode:
         sys.exit(f"Nothing was shared. Correct this in {league}, then run share.py again.")
-    if dry_run:
-        print(f"Nothing was uploaded. The files are in {target}")
-        return
-
     count = f"{len(new)} game{'s' * (len(new) != 1)}"
-    title = f"Add {count} of league {ident}" if new else f"Update league {ident}"
+    return f"Add {count} of league {ident}" if new else f"Update league {ident}"
+
+
+def upload(folder, branch, title):
+    """Opens a pull request that merges by itself, or changes the one that is open."""
+    run("git", "switch", "--quiet", "-c", branch, cwd=folder)
     run("git", "commit", "--quiet", "-m", title, cwd=folder)
     # The branch is there already if an earlier run stopped, or if its pull request has not merged yet.
     run("git", "push", "--quiet", "--force", "origin", branch, cwd=folder)
@@ -208,17 +249,32 @@ def share(league, folder, dry_run):
     print(f"{url}\nIt merges by itself when its check passes.")
 
 
+def share(league, games, folder, dry_run):
+    ident = games[0].parent.name
+    title = build(league, games, folder)
+    if not title:
+        print("There is nothing new to share.")
+    elif dry_run:
+        print(f"Nothing was uploaded. The files are in {folder / 'leagues' / ident}")
+    else:
+        upload(folder, f"share-{ident}", title)
+
+
 def main():
-    args = argparse.ArgumentParser(usage="share.py [--league DIR] [--dry-run]")
+    args = argparse.ArgumentParser(usage="share.py [--league DIR] [--unfinished] [--dry-run]")
     args.add_argument("--league", type=Path, default=ROOT / "league")
+    args.add_argument("--unfinished", action="store_true")
     args.add_argument("--dry-run", action="store_true")
     args = args.parse_args()
     league = args.league.resolve()
+    games = read_league(league, args.unfinished)
     if args.dry_run:
-        share(league, Path(tempfile.mkdtemp(prefix="gamelogs-")), dry_run=True)
-    else:
-        with tempfile.TemporaryDirectory(prefix="gamelogs-") as folder:
-            share(league, Path(folder), dry_run=False)
+        share(league, games, Path(tempfile.mkdtemp(prefix="gamelogs-")), dry_run=True)
+        return
+    if not shutil.which("gh"):
+        sys.exit("share.py needs gh, the GitHub CLI: https://cli.github.com")
+    with tempfile.TemporaryDirectory(prefix="gamelogs-") as folder:
+        share(league, games, Path(folder), dry_run=False)
 
 
 if __name__ == "__main__":  # get_games.py uses parts of it

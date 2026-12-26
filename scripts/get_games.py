@@ -50,7 +50,7 @@ def describe(ident, games):
     played, table = set(model.values()), f"leagues/{ident}/pilot_results.csv"
     if git("ls-tree", "HEAD", table):  # a league with games that play.py played
         rows = csv.DictReader(git("show", f"HEAD:{table}").splitlines())
-        played |= {row[f"p{i}_model"] for row in rows for i in range(4)}
+        played |= {row.get(f"p{i}_model") or "" for row in rows for i in range(4)}
     played = ", ".join(sorted(played - {""})) or "no models given"
     began = f"{ident[:4]}-{ident[4:6]}-{ident[6:8]}"
     return f"{ident}  {began}  {len(games)} game{'s' * (len(games) != 1)}  {decks} ({played})"
