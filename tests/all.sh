@@ -1,26 +1,34 @@
 #!/bin/bash
-# all.sh : runs the smoke test and every scripted check, one after the other. Exits with 1 if any of them fails.
+# all.sh [JOBS] : runs the smoke test and every scripted check, JOBS at a time (one for each processor, at most 8). Exits with 1 if any of them fails.
 cd "$(dirname "$0")" || exit 1
-P=8300
-BAD=0
-LOG=$(mktemp)
-run() { # NAME COMMAND...
-  local n=$1 t=$SECONDS
+CPUS=$(nproc)
+JOBS=${1:-$((CPUS < 8 ? CPUS : 8))} # each needs about 0.6 GB of memory
+P=8300                              # each check gets a port of its own, and names its files after it
+DIR=$(mktemp -d)
+check() { # NAME COMMAND...
+  local n=$1 t=$SECONDS log
   shift
-  if timeout 300 "$@" > "$LOG" 2>&1; then
+  log=$(mktemp -p "$DIR")
+  if timeout 300 "$@" > "$log" 2>&1; then
     echo "PASS  $n  $((SECONDS - t))s"
   else
-    echo "FAIL  $n  $((SECONDS - t))s, exit code $?"
-    cat "$LOG"
-    BAD=$((BAD + 1))
+    echo "FAIL  $n  $((SECONDS - t))s, exit code $?" | cat - "$log" > "$log.failed"
+    flock "$DIR" cat "$log.failed" # one at a time, so that their outputs do not mix
   fi
 }
-for s in 1 2 3; do run "smoke $s" ../scripts/smoke.sh $s; done
-for c in swords spent thrasios bad rhystic; do run "loops $c" python3 loops.py $((++P)) $c; done
+run() {
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
+  check "$@" &
+}
+# The longest ones first, so that none of them is left to run alone at the end.
+run mistakes python3 mistakes.py $((++P))
+for c in thrasios spent rhystic swords bad; do run "loops $c" python3 loops.py $((++P)) $c; done
+for c in time over limit final dead slow agree refuse; do run "talk $c" python3 talk.py $c $((++P)); done
+for s in 1 2 3; do run "smoke $s" ../scripts/smoke.sh $s $((++P)); done
+for c in stall client passing blocked fight deals choices copies combat dialogs mcp_tools paying; do run $c python3 $c.py $((++P)); done
 for c in free pitch brass cmdr bolt respond land stale key again refuse silent nextturn; do run "takeback $c" python3 takeback.py $c $((++P)); done
-for c in agree refuse time slow dead limit final over; do run "talk $c" python3 talk.py $c $((++P)); done
-run blocked python3 blocked.py $((++P))
-for c in passing fight deals choices copies combat client dialogs mistakes mcp_tools paying; do run $c python3 $c.py $((++P)); done
-rm -f "$LOG"
-echo "$BAD failed"
-[ $BAD = 0 ]
+wait
+BAD=$(find "$DIR" -name '*.failed' | wc -l)
+rm -rf "$DIR"
+echo "$BAD failed, $SECONDS seconds"
+[ "$BAD" = 0 ]

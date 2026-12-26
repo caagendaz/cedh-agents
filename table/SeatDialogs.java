@@ -9,6 +9,7 @@ import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.*;
+import forge.gamemodes.match.input.Input;
 import forge.interfaces.*;
 import forge.item.*;
 import forge.localinstance.skin.FSkinProp;
@@ -33,6 +34,9 @@ final class SeatDialogs extends AbstractGuiGame {
   private volatile List<CardView> affected = List.of();
   String okL = "OK", caL = "Cancel";
   boolean okE, caE;
+
+  /** The prompt that the text and the buttons belong to. A newer one may be open already. */
+  volatile Input shown;
 
   SeatDialogs(Seat s) {
     seat = s;
@@ -148,6 +152,7 @@ final class SeatDialogs extends AbstractGuiGame {
   public void showPromptMessage(PlayerView o, String m, CardView c) {
     prompt = CardText.clean(m);
     about = c;
+    shown = seat.pc.getInputQueue().getInput();
   }
 
   /** The cards a yes-or-no question is about, if Forge names them only in its window. */
@@ -188,7 +193,13 @@ final class SeatDialogs extends AbstractGuiGame {
     caL = l2;
     okE = e1;
     caE = e2;
+    shown = seat.pc.getInputQueue().getInput();
   }
+
+  /**
+   * Forge's window says "Waiting for opponent" here, and disables the buttons of the next prompt.
+   */
+  public void awaitNextInput() {}
 
   public void flashIncorrectAction() {
     seat.err = "The engine rejected that selection.";

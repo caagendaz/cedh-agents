@@ -3,10 +3,10 @@
 These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check takes a port and prints PASS or FAIL.
 
 ```bash
-docker compose run --rm --build test    # the smoke test and every check below, one after the other
+docker compose run --rm --build test    # the smoke test and every check below, several at a time
 ```
 
-`all.sh` prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
+`all.sh` runs one check for each processor, at most 8 at a time. To run fewer, add `tests/all.sh 2` to the command. It prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
 
 ```bash
 docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
@@ -15,6 +15,7 @@ docker compose run --rm --build test python3 tests/talk.py agree 8203          #
 docker compose run --rm --build test python3 tests/blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
 docker compose run --rm --build test python3 tests/choices.py 8205             # "ok" and "no" never pick a card you did not name
 docker compose run --rm --build test python3 tests/copies.py 8214              # a copy keeps its target unless you pick another
+docker compose run --rm --build test python3 tests/stall.py 8216              # a slow machine: no answer is used on a prompt that Forge has not shown yet
 docker compose run --rm --build test python3 tests/combat.py 8206              # damage to several blockers, deathtouch, trample
 docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, text with @, an engine crash
 docker compose run --rm --build test python3 tests/dialogs.py 8208             # questions show and allow what Forge's own window does

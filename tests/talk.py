@@ -10,9 +10,9 @@ opts = {
     "time": ["-DtalkCapMs=12000"],
     "slow": ["-DtalkReplyMs=3000"],
     "dead": ["-DtalkReplyMs=5000"],
-    "limit": ["-DtimeLimitMs=9000"],
-    "final": ["-DtimeLimitMs=9000"],
-    "over": ["-DtimeLimitMs=9000", "-DovertimeMs=5000"],
+    "limit": ["-DtimeLimitMs=15000"],
+    "final": ["-DtimeLimitMs=15000"],
+    "over": ["-DtimeLimitMs=15000", "-DovertimeMs=5000"],
 }.get(case, [])
 st = {"dead": "kill", "limit": "win", "final": "win", "over": "win"}.get(case, "draw")
 t = T(port, st + ".state", opts=opts)
