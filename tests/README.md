@@ -26,6 +26,7 @@ docker compose run --rm --build test python3 tests/deals.py 8215               #
 docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server, which also serves the 40 pilots of ten tables at once
 docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
 docker compose run --rm --build test python3 tests/counters.py 8220            # costs that remove counters from among several creatures
+docker compose run --rm --build test python3 tests/costs.py 8221              # the prompt names the card that forbids a way to pay
 docker compose run --rm --build test python3 tests/prompts.py 8219            # the prompts for attacks, blocks, payment, targets and mulligans, which pilots misread
 docker compose run --rm --build test python3 tests/practice.py 8218           # scripts/practice.py: a deck alone at a table, from an opening hand or a set position
 docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player

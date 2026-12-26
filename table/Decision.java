@@ -640,6 +640,8 @@ final class Decision {
       default:
         List<LegalActions.Act> m =
             acts.stream().filter(x -> x.tok().equals(t) || x.tok().startsWith(t + ".")).toList();
+        if (m.size() > 1 && m.stream().anyMatch(x -> x.no() == null))
+          m = m.stream().filter(x -> x.no() == null).toList();
         if (m.size() > 1) {
           List<LegalActions.Act> nm = m.stream().filter(x -> !x.mana()).toList();
           if (nm.size() == 1) m = nm;
