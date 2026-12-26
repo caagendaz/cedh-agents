@@ -116,7 +116,11 @@ if st == "draw":
         x = t.call(1, "say", "resume", "extra")
         check("resume does not accept extra text", "takes no words" in x, x)
         r1 = say(1, "resume")
-        check("owner regains decision without further replies", "DECISION" in r1 and "chose to resume gameplay" in r1, r1)
+        check(
+            "owner regains decision without further replies",
+            "DECISION" in r1 and "chose to resume gameplay" in r1,
+            r1,
+        )
         x = t.call(1, "say", "open another conversation")
         check("cannot reopen the same pending decision", "make your pending decision" in x, x)
         r1 = t.act(1, "hold")
@@ -124,7 +128,9 @@ if st == "draw":
         check("hold does not reset resume lockout", "make your pending decision" in x, x)
         r1 = t.act(1, "watch:on")
         x = t.call(1, "say", "open after watch preference")
-        check("watch preference does not reset resume lockout", "make your pending decision" in x, x)
+        check(
+            "watch preference does not reset resume lockout", "make your pending decision" in x, x
+        )
         check("pace telemetry", "PACE talk owner=P1" in open(t.out + "/transcript.log").read())
         t.close()
         passed = bool(ok) and all(ok)
