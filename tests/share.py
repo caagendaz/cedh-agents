@@ -16,15 +16,23 @@ ID, NEWER = "20261225-2238-3f9a", "20270102-0915-a07c"
 ok = []
 
 CHECK = """\
-import lzma, pathlib, sys
+import argparse, lzma, pathlib, re, sys
+args = argparse.ArgumentParser()
+args.add_argument("--private", action="append", default=[])
+args.add_argument("folders", nargs="*")
+args = args.parse_args()
+private = [re.compile(rf"(?<!\\w){re.escape(word)}(?!\\w)", re.I) for word in args.private]
 found = False
-for folder in sys.argv[1:]:
+for folder in args.folders:
     for path in sorted(pathlib.Path(folder).rglob("*.*")):
         data = path.read_bytes()
-        text = lzma.decompress(data) if path.suffix == ".xz" else data
-        for number, line in enumerate(text.split(b"\\n"), 1):
-            if b"/home/" in line:
-                found = print(f"{path.as_posix()}:{number}: has a home folder") or True
+        text = (lzma.decompress(data) if path.suffix == ".xz" else data).decode("utf-8")
+        for number, line in enumerate(text.split("\\n"), 1):
+            where = f"{path.as_posix()}:{number}: has"
+            if "/home/" in line:
+                found = print(f"{where} a home folder") or True
+            if any(word.search(line) for word in private):
+                found = print(f"{where} a private name") or True
 sys.exit(found)
 """
 
@@ -69,10 +77,23 @@ if call == "pr create":
 file.write_text(json.dumps(state))
 """
 
-# Python runs this first in every script, so that no check has to wait.
+# Python runs this first in every script, so that no check has to wait, and every machine has the same name.
 CUSTOMIZE = """\
-import time
+import socket, time
 time.sleep = lambda seconds: None
+socket.gethostname = lambda: "Cellar-17.example"
+"""
+
+LOGIN = ("LOGNAME", "USER", "LNAME", "USERNAME")  # Python looks here for the name of the login
+
+NAMES = """\
+# pilot-01/kinnan notebook
+Ask somelogin.
+It ran on CELLAR-17,
+or on cellar-17.example.
+Some body wrote this.
+Write to some.body@example.org
+The somelogins of cellar-170 are somebody else's.
 """
 
 GIT = """\
@@ -244,6 +265,7 @@ class World:
         # pre-commit sets variables such as GIT_INDEX_FILE, which are for the real repository
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env |= {"GIT_CONFIG_GLOBAL": str(top / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}
+        self.env |= dict.fromkeys(LOGIN, "SomeLogin")
         self.env["GIT_TRACE"] = str(top / "trace")
         self.env |= {"PYTHONPATH": str(top / "python"), "TZ": "XYZ-9"}
         self.env |= dict.fromkeys(("TMPDIR", "TEMP", "TMP"), str(self.temp))
@@ -454,8 +476,37 @@ def check_share(x):
     )
     check("so nothing is opened", calls == [] and x.branches() == before, calls)
 
-    x.finish(2, TRANSCRIPT + "[  10.0] P1 REASON: I read /home/someone/notes.txt\n")
+    notebook = x.league / "notebooks/pilots/pilot-01/kinnan.md"
+    write(notebook, NAMES)
+    code, text, calls = x.share("--unfinished")
+    lines = [n for n in range(1, 8) if f"/pilot-01/kinnan.md:{n}: " in text]
+    check(
+        "the names of the machine and its user are found", code and lines == [2, 3, 4, 5, 6], text
+    )
+    check("before they are uploaded", x.branches() == before and calls == [], calls)
+    told = ("somelogin", "cellar", "some body", "some.body")
+    check(
+        "and not printed", "private name" in text and not any(w in text.lower() for w in told), text
+    )
+    write(notebook, "Kinnan is somelogin.\n")
+    code, text, calls = x.share("--unfinished", "--dry-run")
+    check("the message names the way out", code and "--public NAME" in text, text)
+    code, text, calls = x.share("--unfinished", "--dry-run", "--public", "SomeLogin")
+    check("a name can be allowed", code == 0, text)
+    write(notebook, "The root of the plan. The user is al.\n")
+    for login in ("root", "al"):
+        x.env |= dict.fromkeys(LOGIN, login)
+        code, text, calls = x.share("--unfinished", "--dry-run")
+        check(f"the login {login} stops no game", code == 0, text)
+    x.env |= dict.fromkeys(LOGIN, "SomeLogin")
+    write(notebook, "# pilot-01/kinnan notebook\n")
+
     write(x.league / "results.csv", RESULTS + GAME_2)
+    x.finish(2, TRANSCRIPT.replace("YOUR HAND:", "IN HAND:"))
+    code, text, calls = x.share()
+    where = str(x.league / ID / "game-2")
+    check("a game that cannot be shortened is named", code and f"{where}: This" in text, text)
+    x.finish(2, TRANSCRIPT + "[  10.0] P1 REASON: I read /home/someone/notes.txt\n")
     code, text, calls = x.share()
     check(
         "a personal path is found", code and "transcript-full.log.xz:11: has a home" in text, text
@@ -466,7 +517,7 @@ def check_share(x):
     x.gh(fails="pr create")
     code, text, calls = x.share()
     check("a run stops after the push", code and calls == [] and x.branches() != before, text)
-    write(x.league / "notebooks/pilots/pilot-01/kinnan.md", "# A new lesson\n")
+    write(notebook, "# A new lesson\n")
     x.gh(fails="pr merge")
     code, text, calls = x.share()
     check("the next one opens the pull request, and stops", code and len(calls) == 1, calls)

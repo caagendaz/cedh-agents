@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""share.py [--league DIR] [--unfinished] [--dry-run] : shares a league that has ended in the public repository gamelogs.
+"""share.py [--league DIR] [--unfinished] [--public NAME]... [--dry-run] : shares a league that has ended in the public repository gamelogs.
 
 DIR is the folder of the league, league/ if you give none. The logs are shortened in a temporary clone of gamelogs, and
 a pull request that merges by itself brings them to GitHub. Games that are already there are left as they are. If a run
-stops halfway, run it again.
+stops halfway, run it again. gamelogs is public, so nothing is uploaded if a file has a personal detail, such as the
+name of your login, of this machine, or the name or address that git has for you.
 
---unfinished  shares the finished games of a league that was given up, although others are drawn and not finished
---dry-run     uploads nothing, and keeps the clone so that you can look at the files
+--unfinished   shares the finished games of a league that was given up, although others are drawn and not finished
+--public NAME  allows one of these names, for example if your login is also a word that players use
+--dry-run      uploads nothing, and keeps the clone so that you can look at the files
 
 Runs on your machine, not in the container, and needs git and gh."""
 
 import argparse
 import csv
+import getpass
 import hashlib
 import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -30,6 +34,8 @@ PILOT = r"pilot-[0-9]+/[a-z-]+"
 NOTEBOOKS = ("notebooks/pilots/pilot-*/*.md", "notebooks/by-pilot/*/pilot-*/*.md")
 PLAYED = ("seat", "id", "deck", "pilot_label", "kind", "model", "duration_s")
 TOKENS = ("input_tokens", "cached_tokens", "output_tokens")
+# Logins and machines with these names say nothing about a person, and honest games can have these words.
+GENERIC = {"admin", "administrator", "guest", "localhost", "root", "runner", "ubuntu", "user"}
 LOGS = {  # of each game, with their names on the league's page
     "transcript.log": "transcript",
     "talk.log": "talk",
@@ -119,7 +125,10 @@ def who_played(pilots):
 
 def copy_game(source, target):
     target.mkdir(parents=True)
-    shorten(source, target)
+    try:
+        shorten(source, target)
+    except (SystemExit, UnicodeError) as problem:
+        sys.exit(f"{source}: {problem}")
     for name in ("result.txt", "talk.log"):
         if (source / name).exists():  # a game without table talk has no talk.log
             shutil.copyfile(source / name, target / name)
@@ -218,7 +227,17 @@ def read_league(league, unfinished):
     return games
 
 
-def build(league, games, folder):
+def private_names(public):
+    """The names of this machine and of its user that no shared file may have."""
+    host = socket.gethostname()
+    git = [run("git", "config", "--default", "", f"user.{k}", cwd=ROOT) for k in ("name", "email")]
+    names = {name.strip().lower() for name in (getpass.getuser(), host, host.split(".")[0], *git)}
+    allowed = GENERIC | {name.lower() for name in public}
+    # Shorter ones, such as al or pi, are also parts of a game.
+    return sorted(name for name in names - allowed if len(name) >= 4)
+
+
+def build(league, games, folder, public):
     """Puts the league in a clone of gamelogs in this folder, and checks it. Gives the title for the change, if there is one."""
     ident = games[0].parent.name
     here = f"leagues/{ident}"
@@ -236,9 +255,17 @@ def build(league, games, folder):
         return None
 
     # gamelogs is public, so this has to pass before anything leaves the machine.
-    check = [sys.executable, "check.py", here]
+    names = [word for name in private_names(public) for word in ("--private", name)]
+    check = [sys.executable, "check.py", *names, here]
     if subprocess.run(check, cwd=folder, check=False).returncode:
-        sys.exit(f"Nothing was shared. Correct this in {league}, then run share.py again.")
+        sys.exit(
+            f"Nothing was shared. Correct the lines above in {league}, then run share.py again.\n"
+            f"The files of a game are in {games[0].parent}. For transcript-full.log.xz, look at the same line of "
+            "transcript.log there.\n"
+            "A private name is your login, the name of this machine, or the name or address that git has for you. If "
+            "it is only a word of the game, allow it with --public NAME. For any other false alarm, change check.py "
+            "in gamelogs."
+        )
     count = f"{len(new)} game{'s' * (len(new) != 1)}"
     return f"Add {count} of league {ident}" if new else f"Update league {ident}"
 
@@ -305,9 +332,9 @@ def upload(folder, branch, title):
     print(f"{url}\nIt merges by itself when its check passes.")
 
 
-def share(league, games, folder, dry_run):
+def share(league, games, folder, public, dry_run):
     ident = games[0].parent.name
-    title = build(league, games, folder)
+    title = build(league, games, folder, public)
     if not title:
         print("There is nothing new to share.")
     elif dry_run:
@@ -317,20 +344,23 @@ def share(league, games, folder, dry_run):
 
 
 def main():
-    args = argparse.ArgumentParser(usage="share.py [--league DIR] [--unfinished] [--dry-run]")
+    usage = "share.py [--league DIR] [--unfinished] [--public NAME]... [--dry-run]"
+    args = argparse.ArgumentParser(usage=usage)
     args.add_argument("--league", type=Path, default=ROOT / "league")
     args.add_argument("--unfinished", action="store_true")
+    args.add_argument("--public", action="append", default=[])
     args.add_argument("--dry-run", action="store_true")
     args = args.parse_args()
     league = args.league.resolve()
     games = read_league(league, args.unfinished)
     if args.dry_run:
-        share(league, games, Path(tempfile.mkdtemp(prefix="gamelogs-")), dry_run=True)
+        folder = Path(tempfile.mkdtemp(prefix="gamelogs-"))
+        share(league, games, folder, args.public, dry_run=True)
         return
     if not shutil.which("gh"):
         sys.exit("share.py needs gh, the GitHub CLI: https://cli.github.com")
     with tempfile.TemporaryDirectory(prefix="gamelogs-") as folder:
-        share(league, games, Path(folder), dry_run=False)
+        share(league, games, Path(folder), args.public, dry_run=False)
 
 
 if __name__ == "__main__":  # get_games.py uses parts of it
