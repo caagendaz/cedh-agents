@@ -127,19 +127,20 @@ FILE_SPECS = [
 TOOL_SPECS = TABLE_SPECS + FILE_SPECS
 
 
-def is_allowed_read(rel_posix: str, deck: str) -> bool:
-    """Whether the pilot of this deck may read this path under league/. .claude/hooks/pilot_files.py asks this too."""
+def is_allowed_read(rel_posix: str, pilot: str) -> bool:
+    """Whether this pilot, such as pilot-05/kinnan, may read this path under league/. .claude/hooks/pilot_files.py asks this too."""
     if "\\" in rel_posix or "\0" in rel_posix or ".." in rel_posix.split("/"):
         return False
-    mine = ("BRIEF.md", "LEAGUE.md", "guides/_how-to-play-cedh.md", f"guides/{deck}.md")
-    mine += (f"notebooks/{deck}.md", f"briefs/{deck}-full-brief.md")
-    others = rf"decks/[a-z-]+\.txt|primers/{re.escape(deck)}[^/]*\.txt"
+    deck = pilot.rpartition("/")[2]
+    mine = ("BRIEF.md", "LEAGUE.md", "guides/_how-to-play-cedh.md")
+    mine += (f"notebooks/pilots/{pilot}.md", f"briefs/{pilot}.md")
+    others = rf"decks/[a-z-]+\.txt|guides/[a-z-]+\.md|primers/{re.escape(deck)}[^/]*\.txt"
     return rel_posix in mine or bool(re.fullmatch(others, rel_posix))
 
 
-def _locate(league_dir: Path, rel_posix: str, deck: str) -> Path | None:
+def _locate(league_dir: Path, rel_posix: str, pilot: str) -> Path | None:
     """The real file behind an allowed path. None if the path is not allowed, or is a link to a file that is not."""
-    if not is_allowed_read(rel_posix, deck):
+    if not is_allowed_read(rel_posix, pilot):
         return None
     league_dir = league_dir.resolve()
     try:
@@ -148,14 +149,18 @@ def _locate(league_dir: Path, rel_posix: str, deck: str) -> Path | None:
         return None
     if not file.is_relative_to(league_dir):
         return None
-    return file if is_allowed_read(file.relative_to(league_dir).as_posix(), deck) else None
+    return file if is_allowed_read(file.relative_to(league_dir).as_posix(), pilot) else None
 
 
-def allowed_read_paths(league_dir: Path, deck: str) -> list[str]:
-    """The files under league/ that exist and that the pilot of this deck may read."""
+def allowed_read_paths(league_dir: Path, pilot: str) -> list[str]:
+    """The files under league/ that exist and that this pilot may read."""
     league_dir = Path(league_dir)
-    found = (p.relative_to(league_dir).as_posix() for x in ("*", "*/*") for p in league_dir.glob(x))
-    located = ((rel, _locate(league_dir, rel, deck)) for rel in found)
+    found = (
+        p.relative_to(league_dir).as_posix()
+        for x in ("*", "*/*", "*/*/*", "*/*/*/*")
+        for p in league_dir.glob(x)
+    )
+    located = ((rel, _locate(league_dir, rel, pilot)) for rel in found)
     return sorted(rel for rel, file in located if file and file.is_file())
 
 
@@ -259,9 +264,9 @@ class TableClient:
     ):
         self.token = token
         self.host = host
-        # a token of the second table ends in -2
-        first = int(os.environ.get("MTG_PORT") or 8099)
-        self.port = port or (8100 if token.endswith("-2") else first)
+        # start.sh ends each token with the port of its table
+        own = re.search(r"-(\d{4})$", token)
+        self.port = port or int(own[1] if own else os.environ.get("MTG_PORT") or 8099)
         self.wait_ms = min(max(int(wait_ms), MIN_WAIT_MS), MAX_WAIT_MS)
 
     def _post(self, command: str, *lines: str, code: str = "", blocks: bool = False) -> str:
@@ -306,6 +311,8 @@ class TableClient:
             words.append("deal=" + ",".join(partners))
         elif kind != "talk":
             words.append(kind)
+        elif not show and text.strip(" .").lower() in ("", "nothing", "say nothing"):
+            words, text = ["nothing"], ""
         if until:
             words.append(f"until={until}")
         if text:
@@ -331,44 +338,47 @@ class TableClient:
 
 
 class SeatTools(TableClient):
-    """Everything the pilot of one deck may do in one game: the table commands, its files and its notebook."""
+    """Everything one pilot may do in one game: the table commands, its files and its notebook."""
 
     specs = TOOL_SPECS
 
     def __init__(
         self,
         token: str,
-        deck: str,
+        pilot: str,
         league_dir: Path,
         host: str = "127.0.0.1",
         port: int | None = None,
         wait_ms: int = MAX_WAIT_MS,
         notebook_path: Path | None = None,
     ):
-        """notebook_path puts the notebook elsewhere. It starts as a copy of the one in league_dir."""
+        """pilot is an ID and a deck, such as pilot-05/kinnan.
+
+        notebook_path puts the notebook elsewhere. It starts as a copy of the one in league_dir."""
         super().__init__(token, host, port, wait_ms)
-        self.deck = deck
+        if not re.fullmatch(r"pilot-[0-9]+/[a-z-]+", pilot):
+            raise SeatToolError(f"{pilot!r} is not a pilot, pilot-NUMBER/DECK.")
+        self.pilot = pilot
+        self.deck = deck = pilot.split("/")[1]
         self.league_dir = Path(league_dir).resolve()
-        self._brief = f"briefs/{deck}-full-brief.md"  # brief.py copies the shared notebook into it
-        self._notebook = f"notebooks/{deck}.md"
+        self._brief = f"briefs/{pilot}.md"  # brief.py copies the usual notebook into it
+        self._notebook = f"notebooks/pilots/{pilot}.md"
         self._moved = notebook_path is not None
         self.notebook_path = Path(notebook_path or self.league_dir / self._notebook).absolute()
-        if not re.fullmatch(r"[a-z-]+", deck):
-            raise SeatToolError(f"{deck!r} is not the file name of a deck.")
         if not (self.league_dir / f"decks/{deck}.txt").is_file():
             raise SeatToolError(f"There is no deck {deck} in {self.league_dir / 'decks'}.")
 
     def _file(self, path: str) -> Path:
-        file = _locate(self.league_dir, path, self.deck)
+        file = _locate(self.league_dir, path, self.pilot)
         if file is None:
             raise SeatToolError(
                 f"Pilots may not read {path}. You play {self.deck}: read only the files that list_files names. "
-                "Opponents' decklists are open, their guides and notebooks are not."
+                "Opponents' decklists and guides are open, their notebooks are not."
             )
         if self._moved and file == self.league_dir / self._brief:
             raise SeatToolError(
-                f"Pilots may not read {path} here: it holds the notebook that other pilots share, and you keep your "
-                "own. Read your guide, notebook and decklist one by one."
+                f"Pilots may not read {path} here: it holds another notebook than the one you "
+                "keep in this game. Read your guide, notebook and decklist one by one."
             )
         return file
 
@@ -385,12 +395,16 @@ class SeatTools(TableClient):
         return file
 
     def list_files(self) -> str:
-        paths = set(allowed_read_paths(self.league_dir, self.deck)) | {self._notebook}
+        paths = set(allowed_read_paths(self.league_dir, self.pilot)) | {self._notebook}
         if self._moved:
             paths.discard(self._brief)
         groups = (
             ("The rules of the game and of the league. Read both in full", r"(BRIEF|LEAGUE)\.md"),
-            ("How to play, in general and with your deck", r"guides/.*"),
+            (
+                "How to play, in general and with your deck",
+                rf"guides/(_how-to-play-cedh|{self.deck})\.md",
+            ),
+            ("How other decks play. Read those of your three opponents", r"guides/.*"),
             ("Your notebook. Change it with edit_notebook", r"notebooks/.*"),
             ("Your 100 cards", rf"decks/{self.deck}\.txt"),
             ("Other decks. Read those of your three opponents", r"decks/.*"),

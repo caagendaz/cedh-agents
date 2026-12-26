@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_decks.py : checks that every deck has a list, a notebook and a guide in the format of guides/_template.md."""
+"""check_decks.py : checks that every deck has a list and a guide in the format of guides/_template.md."""
 
 import re
 import sys
@@ -52,15 +52,14 @@ def check_guide(path):
 
 TEMPLATE = shape((LEAGUE / "guides/_template.md").read_text(encoding="utf-8"))
 decks = {path.stem for path in (LEAGUE / "decks").glob("*.txt")}
-for folder, check in (("guides", check_guide), ("notebooks", None), ("decks", check_deck)):
+for folder, check in (("guides", check_guide), ("decks", check_deck)):
     ending = ".txt" if folder == "decks" else ".md"
     files = {p.stem: p for p in (LEAGUE / folder).glob("*" + ending) if p.stem[0] != "_"}
     for name in sorted(decks ^ files.keys()):
         path = LEAGUE / folder / (name + ending)
         problem(path, "is missing" if name in decks else "has no decklist in league/decks")
     for path in files.values():
-        if check:
-            check(path)
+        check(path)
 
 print("\n".join(problems) or f"{len(decks)} decks are complete")
 sys.exit(bool(problems))

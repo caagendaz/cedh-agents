@@ -2,11 +2,13 @@
 /build/
 /league/games/
 /league/briefs/
+/league/pilots.txt
 /league/seating.csv
 /league/results.csv
 /league/pilot_results.csv
-/league/notebooks/.*
-/league/notebooks/pilots/
+/league/notebooks/**/.*
+/league/notebooks/by-model/
+/league/notebooks/_ephemeral/
 /pilots.toml
 /league/primers/*.txt
 __pycache__/

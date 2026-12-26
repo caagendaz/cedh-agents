@@ -1,7 +1,8 @@
-"""The table as an MCP server. Each pilot starts its own copy.
+"""The table as an MCP server.
 
-With a token and --deck it serves one seat: nine tools, for the table, the pilot's files and its notebook, and no tool
-asks for the token. Without them it serves the six table tools, which do what the mtg command does and take the token."""
+With a token and --pilot it serves one seat: nine tools, for the table, the pilot's files and its notebook, and no tool
+asks for the token. Without them it serves the six table tools, which do what the mtg command does and take the token: the pilots of one
+Claude Code session share one copy."""
 
 import argparse
 import functools
@@ -9,6 +10,7 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
+import anyio
 import anyio.to_thread
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -71,33 +73,41 @@ def options() -> argparse.ArgumentParser:
         default=os.environ.get("MTG_TOKEN") or None,
         help="serve only the seat of this token. Better set MTG_TOKEN, which other programs cannot read",
     )
-    args.add_argument("--deck", help="the file name of that seat's deck")
+    args.add_argument("--pilot", help="who sits there, as in league/seating.csv: pilot-05/kinnan")
     args.add_argument("--league-dir", type=Path, default=LEAGUE)
-    args.add_argument("--notebook-path", type=Path, help="the seat's notebook, if not the deck's")
+    args.add_argument(
+        "--notebook-path", type=Path, help="the seat's notebook, if not the pilot's usual one"
+    )
     args.add_argument("--host", default="127.0.0.1", help="where the table is")
-    # TableClient reads MTG_PORT, which does not count for a token of the second table
-    args.add_argument("--port", type=int, help="the table's port, if not MTG_PORT, 8099 or 8100")
+    # TableClient finds it out by itself: start.sh ends each token with the port of its table
+    args.add_argument("--port", type=int, help="the table's port, if not the one in the token")
     args.add_argument("--wait-ms", type=int, default=MAX_WAIT_MS)
     return args
+
+
+async def serve(server: ToolServer) -> None:
+    # A waiting pilot keeps a thread busy. The default of 40 is too few for ten tables: the player to act could not answer.
+    anyio.to_thread.current_default_thread_limiter().total_tokens = 200
+    await server.run_stdio_async()
 
 
 def main() -> None:
     parser = options()
     args = parser.parse_args()
     table = {"host": args.host, "port": args.port, "wait_ms": args.wait_ms}
-    if bool(args.token) != bool(args.deck):
-        parser.error("give both a token, in MTG_TOKEN or --token, and --deck, or neither")
+    if bool(args.token) != bool(args.pilot):
+        parser.error("give both a token, in MTG_TOKEN or --token, and --pilot, or neither")
     if args.token:
         try:
             seat = SeatTools(
-                args.token, args.deck, args.league_dir, notebook_path=args.notebook_path, **table
+                args.token, args.pilot, args.league_dir, notebook_path=args.notebook_path, **table
             )
         except SeatToolError as e:
             parser.error(str(e))
         server = seat_server(seat)
     else:
         server = token_server(functools.partial(TableClient, **table))
-    server.run()
+    anyio.run(serve, server)
 
 
 if __name__ == "__main__":

@@ -21,6 +21,7 @@ import play
 from pilot_helpers import (
     DECKS,
     OUT,
+    PILOTS,
     TOKENS,
     GameTable,
     World,
@@ -50,7 +51,7 @@ def script(root, name, *args):
     """In the place of the container. draw.py writes the row, as the real one does."""
     ran.append((name, args))
     if name == "draw.py":
-        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{args[-1]}," + ",".join(DECKS) + ",\n"
+        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{args[-1]}," + ",".join(PILOTS) + ",\n"
         world.write("seating.csv", row)
     return json.dumps(manifest(port, game="8")) if name == "start.sh" else "done"
 

@@ -10,6 +10,7 @@ from pilot_helpers import (
     DECKS,
     KEY,
     OUT,
+    PILOTS,
     ROOT,
     TOKENS,
     World,
@@ -42,7 +43,11 @@ done = command_line(*play, "--seat", "p2=agy:a/b", "--wait-ms", "1234")
 check("a dry run", done.returncode == 0 and "Nothing was started" in done.stdout, done)
 for part in ("claude", "codex", "agy:a/b", "openrouter", "--strict-mcp-config", "1234"):
     check(f"a dry run shows {part}", part in done.stdout, done.stdout)
-check("the roster's defaults count", "notebooks/pilots/opus-high" in done.stdout, done.stdout)
+check(
+    "the roster's defaults count",
+    "notebooks/by-model/opus-high/pilot-01" in done.stdout,
+    done.stdout,
+)
 check("a dry run shows no secrets", not any(x in done.stdout for x in (*TOKENS, OUT, KEY)))
 
 roster = {
@@ -62,7 +67,7 @@ check("hides command, extra_args and env", "secret-" not in output, output)
 check("and says so", "(from the roster)" in output, output)
 
 # A drawn game whose table is not open: there are no tokens, and none are made up.
-world.write("seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(DECKS) + ",\n")
+world.write("seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(PILOTS) + ",\n")
 code = f"""
 import asyncio, sys
 sys.path.insert(0, {str(ROOT)!r})

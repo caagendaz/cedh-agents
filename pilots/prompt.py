@@ -26,8 +26,8 @@ You are the lasting pilot of the deck {x.deck_name} (file name: {x.deck}) in a l
 This is game {x.game}, and you are in seat {x.seat}. Seats in turn order: {x.seats_summary}.{primer}
 
 1. Call list_files. Then read BRIEF.md and LEAGUE.md in full, your guide guides/{x.deck}.md, the general guide \
-guides/_how-to-play-cedh.md, your list decks/{x.deck}.txt, your notebook notebooks/{x.deck}.md, and the decklists of \
-your three opponents.
+guides/_how-to-play-cedh.md, your list decks/{x.deck}.txt, your notebook notebooks/pilots/{x.pilot}.md, and the \
+decklists and guides of your three opponents.
 2. Call wait, and play until GAME OVER.
 3. After GAME OVER, read your notebook again and update it with edit_notebook, as LEAGUE.md says.
 4. Then send your final reply of at most 200 words: the result, the turning points from your seat, your worst mistake, \

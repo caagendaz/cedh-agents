@@ -3,6 +3,8 @@
 import os
 import re
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import anyio
 from drv import *
@@ -124,6 +126,51 @@ async def main():
 
 
 anyio.run(main)
+
+
+class Waits(BaseHTTPRequestHandler):
+    """A table where nobody has a decision until a player leaves a note."""
+
+    noted = threading.Event()
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        if "/note/" in self.path:
+            self.noted.set()
+        in_time = self.noted.wait(20)
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"in time" if in_time else b"late")
+
+    def log_message(self, *_):
+        pass
+
+
+async def forty_pilots():
+    """The pilots of ten tables share one server. While they wait, the player to act must get through."""
+    ThreadingHTTPServer.request_queue_size = 64
+    table = ThreadingHTTPServer(("127.0.0.1", 0), Waits)
+    threading.Thread(target=table.serve_forever, daemon=True).start()
+    server = StdioServerParameters(
+        command="python3",
+        args=[ROOT + "/table/mcp_server.py"],
+        env={"MTG_PORT": str(table.server_port), "PATH": os.environ["PATH"]},
+    )
+    replies = []
+    async with Client(server) as c:
+
+        async def wait(i):
+            replies.append((await c.call_tool("wait", {"token": f"a{i}"})).content[0].text)
+
+        async with anyio.create_task_group() as tasks:
+            for i in range(40):
+                tasks.start_soon(wait, i)
+            await anyio.sleep(3)
+            await c.call_tool("note", {"token": "a40", "reason": "my move"})
+    check("forty waiting pilots do not hold up another", replies == ["in time"] * 40, replies)
+
+
+anyio.run(forty_pilots)
 log = open(t.out + "/transcript.log").read()
 check(
     "note is in the log whole",

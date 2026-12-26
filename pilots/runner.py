@@ -221,7 +221,7 @@ def _describe(ctx: SeatContext, adapter: PilotAdapter) -> dict:
     """What a dry run shows of one seat."""
     spec = ctx.spec
     about = {"seat": ctx.assignment.seat, "deck": ctx.assignment.deck, "pilot": spec.label}
-    about |= {"kind": spec.kind, "notebook": ctx.notebook_rel_path or "the deck's own"}
+    about |= {"kind": spec.kind, "notebook": ctx.notebook_rel_path or "the pilot's usual one"}
     program = (spec.command or [""])[0]  # a problem may name it
     problems = [redact(x, program, mark=FROM_ROSTER) for x in adapter.problems(spec)]
     about |= {"wait_ms": spec.table_wait_ms, "problems": problems}

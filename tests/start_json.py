@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEATING = ROOT / "league/seating.csv"
+PILOTS = ["pilot-1/blue-farm", "pilot-2/rog-si", "pilot-3/kinnan", "pilot-4/yuriko"]
 DECKS = ["blue-farm", "rog-si", "kinnan", "yuriko"]
 ok = []
 
@@ -31,7 +32,7 @@ def asked(token):
 
 
 before = SEATING.read_text() if SEATING.exists() else None
-SEATING.write_text(f"game,seat1,seat2,seat3,seat4,sits_out\njson,{','.join(DECKS)},\n")
+SEATING.write_text(f"game,seat1,seat2,seat3,seat4,sits_out\njson,{','.join(PILOTS)},\n")
 try:
     done = start("none")
     good = done.returncode == 1 and not done.stdout and "not drawn" in done.stderr
@@ -44,14 +45,16 @@ try:
     got = (said["table"], said["game"], said["port"], os.path.isdir(said["out"]))
     check("the table, the game, the port and OUT", got == (2, "json", 8100, True), got)
     seats = said["seats"]
-    got = [(x["seat"], x["index"], x["deck"], x["name"]) for x in seats]
+    got = [(x["seat"], x["index"], x["pilot"], x["deck"], x["name"]) for x in seats]
     names = ["BlueFarm", "RogSi", "Kinnan", "Yuriko"]
-    check("the seats", got == [(f"P{i}", i, DECKS[i], names[i]) for i in range(4)], got)
+    check("the seats", got == [(f"P{i}", i, PILOTS[i], DECKS[i], names[i]) for i in range(4)], got)
     tokens = [x["token"] for x in seats]
-    good = len(set(tokens)) == 4 and all(x.endswith("-2") for x in tokens)
+    good = len(set(tokens)) == 4 and all(x.endswith("-8100") for x in tokens)
     check("each seat has a token of its own, for table 2", good)
     own = [[t for t in tokens if t in x["prompt"]] == [x["token"]] for x in seats]
     check("each prompt has its seat's token and no other", all(own), own)
+    own = [f"league/notebooks/pilots/{p}.md" in x["prompt"] for x, p in zip(seats, PILOTS)]
+    check("and names its own notebook", all(own), own)
     check("the table knows the tokens", all("Unknown" not in asked(x) for x in tokens))
     check("and no other", asked("bad").strip() == "Unknown token.")
     check("the table has removed its copy", not Path(said["out"], "seats").exists())

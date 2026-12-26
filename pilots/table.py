@@ -88,7 +88,7 @@ async def to_the_end(
 
 
 async def draw_game(repo_root: Path, game: str, seed: int | None) -> str:
-    """Draws the decks and seats of a game into league/seating.csv, and returns what draw.py prints."""
+    """Draws the pilots and seats of a game into league/seating.csv, and returns what draw.py prints."""
     seeded = [] if seed is None else ["--seed", str(seed)]
     return await in_thread(table_script, repo_root, "draw.py", *seeded, game)
 
@@ -156,11 +156,14 @@ def read_manifest(source: Path | Mapping) -> dict:
 def _assignments(manifest: Mapping, host: str) -> list[SeatAssignment]:
     try:
         seats = sorted(manifest["seats"], key=lambda x: x["index"])
-        summary = ", ".join(f"{x['seat']} {x['name']} ({x['deck']})" for x in seats)
+        summary = ", ".join(
+            f"{x['seat']} {x['name']} ({x['deck']}, {x['pilot'].split('/')[0]})" for x in seats
+        )
         return [
             SeatAssignment(
                 seat=x["seat"],
                 index=x["index"],
+                pilot=x["pilot"],
                 deck=x["deck"],
                 deck_name=x["name"],
                 token=x.get("token", ""),
@@ -189,14 +192,19 @@ def unopened_seats(league_dir: Path, game: str, table: int, host: str) -> list[S
     """The seats of a drawn game before its table is open, as start.sh will name them. They have no tokens."""
     seating = league_dir / "seating.csv"
     rows = seating.read_text("utf-8").splitlines() if seating.is_file() else []
-    decks = next((x.split(",")[1:5] for x in rows if x.split(",")[0] == game), [])
-    if len(decks) != 4:
+    pilots = next((x.split(",")[1:5] for x in rows if x.split(",")[0] == game), [])
+    if len(pilots) != 4:
         raise GameError(f"Game {game} is not drawn. Use --draw, or run scripts/draw.py {game}.")
     seats = []
-    for i, deck in enumerate(decks):
+    for i, pilot in enumerate(pilots):
+        if not re.fullmatch(r"pilot-[0-9]+/[a-z-]+", pilot):
+            raise GameError(
+                f"Game {game}: {pilot} in league/seating.csv is not a pilot, pilot-NUMBER/DECK."
+            )
+        deck = pilot.split("/")[1]
         name = "".join(x[:1].upper() + x[1:] for x in deck.split("-"))
         primers = sorted((league_dir / "primers").glob(f"{deck}*.txt"))
-        seat = {"seat": f"P{i}", "index": i, "deck": deck, "name": name}
+        seat = {"seat": f"P{i}", "index": i, "pilot": pilot, "deck": deck, "name": name}
         seats.append({**seat, "primers": [f"league/primers/{x.name}" for x in primers]})
     return _assignments({"table": table, "game": game, "port": 8098 + table, "seats": seats}, host)
 

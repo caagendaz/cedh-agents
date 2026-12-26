@@ -12,6 +12,7 @@ from pilot_helpers import (
     KEY,
     NOTEBOOK,
     OUT,
+    PILOTS,
     TOKENS,
     GameTable,
     World,
@@ -47,10 +48,13 @@ class Brain:
         if not tools:
             return self.reply("Summary: I keep my hand.")
         deck = re.search(r"\(file name: ([a-z-]+)\)", messages[0].content)[1]
-        own = f"notebooks/{deck}.md"
+        own = f"notebooks/pilots/{PILOTS[DECKS.index(deck)]}.md"
         plan = [
             ("list_files", {}),
-            ("read_file", {"path": "guides/kinnan.md" if deck == "rog-si" else "BRIEF.md"}),
+            (
+                "read_file",
+                {"path": "notebooks/pilots/pilot-03/kinnan.md" if deck == "rog-si" else "BRIEF.md"},
+            ),
             ("read_file", {"path": "LEAGUE.md"}),
             ("wait", {}),
             ("note", {"reason": f"I am {TOKENS[DECKS.index(deck)]}"}),  # must not reach the logs
@@ -104,7 +108,7 @@ got = [(x.seat, x.status, x.final_reply) for x in outcome.results]
 want = [(f"P{i}", "ok", f"{deck} is done.") for i, deck in enumerate(DECKS)]
 check("four pilots play to the end, at the same time", got == want and outcome.ok, outcome)
 for i, deck in enumerate(DECKS):
-    mine = world.league / f"notebooks/pilots/openai-model-{i}/{deck}.md"
+    mine = world.league / f"notebooks/by-model/openai-model-{i}/{PILOTS[i]}.md"
     text = mine.read_text("utf-8") if mine.is_file() else "missing"
     check(f"{deck} has its own notebook", text == NOTEBOOK.format(deck) + deck + "\n", text)
 after = {x: x.read_bytes() for x in before}
@@ -116,8 +120,8 @@ trace = [
     json.loads(x) for x in (world.top / "game/P1-rog-si.jsonl").read_text("utf-8").splitlines()
 ]
 got = [x for x in trace if x["event"] == "tool" and x["is_error"]]
-good = len(got) == 1 and "may not read guides/kinnan.md" in got[0]["result"]
-check("an opponent's guide is refused, and the pilot plays on", good, got)
+good = len(got) == 1 and "may not read notebooks/pilots/pilot-03/kinnan.md" in got[0]["result"]
+check("an opponent's notebook is refused, and the pilot plays on", good, got)
 got = [x["reply"] for x in trace if x["event"] == "model"]
 check("the log numbers the model's replies", got == list(range(1, 12)), got)
 used = [x.usage for x in outcome.results]
@@ -217,7 +221,7 @@ async def stopped():
 check("a run can be stopped", asyncio.run(stopped()) and not scripts)
 about = json.loads((world.top / "stopped/pilots.json").read_text("utf-8"))
 check("which is on record", {x["status"] for x in about["seats"]} == {"cancelled"}, about)
-ephemeral = world.league / "notebooks/pilots/_ephemeral"
+ephemeral = world.league / "notebooks/_ephemeral"
 check("and leaves no folders", pilot_folders() == old and not ephemeral.exists())
 
 world.close()

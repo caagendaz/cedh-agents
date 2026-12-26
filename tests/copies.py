@@ -103,7 +103,7 @@ check(
 check("ok+ keeps the target of the others", "Flusterstorm (copy) - Counter Opt" in log, log)
 check(
     "the prompt names a player as target",
-    any("copy has now: p2 RogSi\n" in d for d in asked),
+    any("copy has now: p2 P2 RogSi\n" in d for d in asked),
     asked[-1:],
 )
 check("all of Brain Freeze hits P2", re.search(r"RogSi \| [^\n]*library 25\b", log), log)

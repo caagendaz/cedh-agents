@@ -17,7 +17,7 @@ for i, line in enumerate(log):
 start, number, player = turns[-1]
 print(f"Ended on turn {number}, in {player}'s part of it.")
 
-won = re.search(r"Winner: (\S+) Turn", result)
+won = re.search(r"Winner: (.+?) Turn", result)
 print(f"Winner: {won[1]}" if won else "No winner: " + result.splitlines()[0])
 for line in result.splitlines():
     if "has lost" in line:
