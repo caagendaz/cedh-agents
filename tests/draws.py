@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from schedule import Entrant, Tournament, schedule
 
+# Always these seven, so that a new deck in the league does not change what the checks count.
+DECKS = ("blue-farm", "kinnan", "rog-si", "rog-thras", "sisay", "winota", "yuriko")
 ok = []
 
 
@@ -24,14 +26,16 @@ def check(n, c, x=""):
 
 
 class League:
-    """An empty league with the real decks."""
+    """An empty league with seven real decks."""
 
     def __init__(self, folder, pilots=None):
         self.root = Path(folder)
         (self.root / "scripts").mkdir()
         for script in ("draw.py", "league.py", "schedule.py", "standings.py"):
             shutil.copy(ROOT / "scripts" / script, self.root / "scripts")
-        shutil.copytree(ROOT / "league/decks", self.root / "league/decks")
+        (self.root / "league/decks").mkdir(parents=True)
+        for name in DECKS:
+            shutil.copy(ROOT / f"league/decks/{name}.txt", self.root / "league/decks")
         if pilots:
             (self.root / "league/pilots.txt").write_text("\n".join(pilots) + "\n")
 
