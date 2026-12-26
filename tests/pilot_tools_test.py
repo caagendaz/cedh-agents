@@ -235,6 +235,8 @@ check("say writes a deal as the table reads it", got == want, got)
 got = [asked(slow.say, "1", x)[1] for x in ("", "Nothing.", "say nothing", "Nothing yet")]
 want = ["nothing"] * 3 + ["text=Nothing yet"]
 check("a pilot that says nothing is silent", got == want, got)
+check("resume is sent as a command", asked(slow.say, "1", kind="resume")[1] == "resume")
+check("resume as speech remains text", asked(slow.say, "1", "resume")[1] == "text=resume")
 PretendTable.replies[:] = ["!! Not used: old code.\n", "!! Nothing was said: no.\nprompt"]
 check("an unused answer is an error", refused(slow.act, "1", ["ok"]) == "!! Not used: old code.\n")
 check("other complaints of the table are not", slow.say("1", "x").startswith("!! Nothing"))
