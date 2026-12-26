@@ -6,6 +6,7 @@ import forge.game.player.*;
 import forge.gamemodes.match.*;
 import forge.gui.*;
 import forge.item.*;
+import forge.localinstance.properties.ForgeConstants;
 import forge.localinstance.properties.ForgePreferences.FPref;
 import forge.model.FModel;
 import java.io.*;
@@ -88,6 +89,8 @@ public class MtgTable {
     Path dd = Path.of(a[2]);
     if (System.getProperty("maxTurns") != null) maxTurns = Integer.getInteger("maxTurns");
     GuiBase.setInterface(new GuiDesktop());
+    // Forge stops if another table creates one of its folders at the same moment. This does not.
+    for (String folder : ForgeConstants.PROFILE_DIRS) Files.createDirectories(Path.of(folder));
     FModel.initialize(
         null,
         p -> {
