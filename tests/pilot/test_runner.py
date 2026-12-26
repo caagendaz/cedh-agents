@@ -85,7 +85,7 @@ scripts = []
 
 def script(root, name, *args):
     """In the place of the container."""
-    staged = world.league / "games/.pilots-7.json"
+    staged = world.league / "pilot-logs/.pilots-7.json"
     scripts.append((name, args, staged.is_file() and json.loads(staged.read_text("utf-8"))))
     return "result"
 
@@ -138,10 +138,11 @@ for file in (world.top / "game").iterdir():
     check(f"no secrets in {file.name}", not any(x in text for x in (*TOKENS, OUT, KEY)), text)
 name, args, staged = scripts[0]
 labels = ",".join(f"openai:model-{i}" for i in range(4))
-want = ("--pilots", labels, "--pilots-file", "/repo/league/games/.pilots-7.json", "1", "7", OUT)
+seen = "/repo/league/pilot-logs/.pilots-7.json"
+want = ("--pilots", labels, "--pilots-file", seen, "1", "7", OUT)
 check("finish.sh gets the names and the file", (name, args) == ("finish.sh", want), scripts)
 check("the file is there for finish.sh", staged == about, staged)
-check("and gone afterwards", not list((world.league / "games").glob(".pilots-*")))
+check("and gone afterwards", not list((world.league / "pilot-logs").glob(".pilots-*")))
 check("the pilots' folders are gone", pilot_folders() == old, pilot_folders() - old)
 
 

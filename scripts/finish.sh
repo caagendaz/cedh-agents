@@ -1,5 +1,5 @@
 #!/bin/bash
-# finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
+# finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/ID, adds the result to league/results.csv and closes the table.
 # --pilots names who played for the pilot in each seat, for example the models, and adds the game to league/pilot_results.csv.
 # --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
@@ -25,9 +25,14 @@ if [ ! -f "$OUT/result.txt" ]; then
   pgrep -f "$PROCESS" > /dev/null && fail "No result yet: the game is still running."
   fail "This table was closed before the game ended, so there is no result. Its logs are in $OUT. To play the game again, run start.sh."
 fi
-DIR=$ROOT/league/games/game-$GAME
+# draw.py makes the folder of the league, league/ID, such as league/20261225-2238-3f9a.
+LEAGUES=$(find "$ROOT/league" -maxdepth 1 -type d -regextype posix-extended -regex '.*/[0-9]{8}-[0-9]{4}-[0-9a-f]{4}')
+[ -n "$LEAGUES" ] || fail "league/ has no folder for the logs of this league. Make one, then run this again: mkdir league/$(date -u +%Y%m%d-%H%M)-$(openssl rand -hex 2)"
+[ -d "$LEAGUES" ] || fail "league/ has the logs of more than one league. Move all but the current one away, then run this again:
+$LEAGUES"
+DIR=$LEAGUES/game-$GAME
 [ -f "$DIR/result.txt" ] && ! cmp -s "$OUT/result.txt" "$DIR/result.txt" &&
-  fail "league/games/game-$GAME already holds another game. Check the game number, or move that folder and its rows in league/results.csv and league/pilot_results.csv away first."
+  fail "${DIR#"$ROOT/"} already holds another game. Check the game number, or move that folder and its rows in league/results.csv and league/pilot_results.csv away first."
 
 mkdir -p "$DIR"
 cp "$OUT"/{transcript.log,game.log,result.txt,talk.log} "$DIR/" 2> /dev/null # a game without table talk has no talk.log

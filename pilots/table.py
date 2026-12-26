@@ -216,10 +216,10 @@ def finish_game(
     repo_root: Path, league_dir: Path, manifest: Mapping, labels: list[str], pilots_file: Path
 ) -> str:
     """Runs finish.sh. The container sees league/, so pilots.json goes there for the moment."""
-    staged = league_dir / "games" / f".pilots-{manifest['game']}.json"
+    staged = league_dir / "pilot-logs" / f".pilots-{manifest['game']}.json"
     staged.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(pilots_file, staged)
-    seen = str(staged) if _here(repo_root) else f"/repo/league/games/{staged.name}"
+    seen = str(staged) if _here(repo_root) else f"/repo/league/pilot-logs/{staged.name}"
     where = (str(manifest["table"]), str(manifest["game"]), str(manifest.get("out", "")))
     args = ("--pilots", ",".join(labels), "--pilots-file", seen, *where)
     try:

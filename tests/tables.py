@@ -1,10 +1,11 @@
-"""tables.py : opens tables 1 and 10 with start.sh, as for real games. Tokens reach their own table, and finish.sh closes only one. No agents are used."""
+"""tables.py : opens tables 1 and 10 with start.sh, as for real games. Tokens reach their own table, and finish.sh closes only one and saves its logs. No agents are used."""
 
 import os
 import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + "/table")
@@ -84,14 +85,39 @@ for _ in range(60):
     if os.path.exists(out + "/result.txt"):
         break
     time.sleep(1)
+(league,) = Path(ROOT, "league").glob("20*")
+league.rename(ROOT + "/away")
 code, text = run("scripts/finish.sh", "1", "0", out)
+make = re.search(r"mkdir (league/\d{8}-\d{4}-[0-9a-f]{4})$", text.strip())
+check("a league needs a folder for its logs", code and make, text)
+os.mkdir(f"{ROOT}/{make[1]}")
+Path(ROOT, "away").rename(league)
+code, text = run("scripts/finish.sh", "1", "0", out)
+check("but not two", code and "more than one league" in text, text)
+check("nothing is recorded", not os.path.exists(ROOT + "/league/results.csv"))
+os.rmdir(f"{ROOT}/{make[1]}")
+about = Path(ROOT, "about.json")
+about.write_text("{}\n")
+code, text = run("scripts/finish.sh", "--pilots", "a,b,c,d", "--pilots-file", about, "1", "0", out)
 check(
     "the first game is recorded",
     re.search("^0,.*,draw,", read(ROOT + "/league/results.csv"), re.MULTILINE),
     text,
 )
+for log in ("transcript.log", "game.log", "result.txt"):
+    saved = league / "game-0" / log
+    check(f"{log} is saved in full", saved.read_bytes() == Path(out, log).read_bytes())
+saved = league / "game-0/pilots.json"
+check("and so is what is known of the pilots", saved.read_bytes() == about.read_bytes())
+said = read(ROOT + "/league/pilot_results.csv")
+seats = re.search("^0,(.*)", read(ROOT + "/league/seating.csv"), re.MULTILINE)[1].split(",")[:4]
+who = ",".join(f"{pilot},{model}" for pilot, model in zip(seats, "abcd"))
+check("who played each seat is recorded", f"\n0,{who},draw," in said, said)
 check("its table is closed", run("pgrep", "-f", "MtgTable 8099")[0] == 1)
 check("the other table is still open", "Noted" in TableClient(games[10][1][0]).note("still here"))
+run("scripts/finish.sh", "1", "5", out)  # the same logs again, as another game
+folders = sorted(p.name for p in league.iterdir())
+check("two games go to one folder", folders == ["game-0", "game-5"], folders)
 with open(ROOT + "/league/seating.csv") as f:
     row = next(line for line in f if line.startswith("1,"))
 with open(ROOT + "/league/seating.csv", "a") as f:

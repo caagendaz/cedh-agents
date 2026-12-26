@@ -2,6 +2,8 @@
 """draw.py [--seed N] [--pilots N] [--games N | GAME...] : draws pilots and seats for games that are played at once, and adds them to league/seating.csv.
 
 Games are numbered from 0. Without a GAME, this draws the next one, or the next N with --games N.
+The first draw makes the folder for the logs, league/ID. ID is the time in UTC and four random hex digits, such as
+20261225-2238-3f9a, so that the leagues of two machines never have the same one.
 Nobody plays in two of them, and no table has the same deck twice. The pilots with the fewest games come first.
 The pilots of the league are in league/pilots.txt, one ID/DECK on each line, such as
 pilot-05/kinnan, and then the model that plays it. If there is no such file, the first draw
@@ -12,7 +14,9 @@ import argparse
 import os
 import random
 import re
+import secrets
 import sys
+import time
 from collections import Counter
 from contextlib import suppress
 from pathlib import Path
@@ -23,9 +27,12 @@ PILOTS = LEAGUE / "pilots.txt"
 DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
 
 
-def create(path, text):
-    """Writes a file that people edit outside the container, where they are not root."""
-    path.write_text(text)
+def create(path, text=None):
+    """Writes a file, or makes a folder, that people can change outside the container, where they are not root."""
+    if text is None:
+        path.mkdir()
+    else:
+        path.write_text(text)
     owner = LEAGUE.stat()
     with suppress(AttributeError, OSError):  # Windows has no chown
         os.chown(path, owner.st_uid, owner.st_gid)
@@ -107,6 +114,9 @@ pilots = read_pilots() if PILOTS.exists() else new_pilots(args.pilots or len(DEC
 played = Counter(pilot for row in rows for pilot in row[1:5])
 tables = draw(args.game, pilots, played, rng)
 
+ids = [p for p in LEAGUE.iterdir() if re.fullmatch(r"[0-9]{8}-[0-9]{4}-[0-9a-f]{4}", p.name)]
+if not ids:  # not from rng: the same seed would give two leagues the same digits
+    create(LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}")
 if not PILOTS.exists():
     create(PILOTS, "\n".join(pilots) + "\n")
 if not SEATING.exists():

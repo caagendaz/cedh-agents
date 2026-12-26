@@ -323,7 +323,7 @@ def stop_during(stopped, fails=False):
         signal.raise_signal(signal.SIGINT)
         time.sleep(0.5)
         if name == "finish.sh":
-            finished.append((world.league / "games/.pilots-8.json").is_file())
+            finished.append((world.league / "pilot-logs/.pilots-8.json").is_file())
         if fails:
             raise table.GameError("finish.sh failed with exit code 1:\nNo result yet")
         return script(root, name, *args)
@@ -346,7 +346,7 @@ def ctrl_c(fake, *args):
 
 
 def staging():
-    return list((world.league / "games").glob(".pilots-*"))
+    return list((world.league / "pilot-logs").glob(".pilots-*"))
 
 
 def stopped_cleanly(got, end):

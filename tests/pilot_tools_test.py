@@ -36,6 +36,8 @@ NOT_MINE += ["briefs/pilot-09/rog-si.md", "briefs/rog-si-cards.md", "guides/_tem
 NOT_MINE += [RIVAL, "notebooks/pilots/pilot-01/kinnan.md", "notebooks/_template.md"]
 NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md"]
 NOT_MINE += ["primers/kinnan-author.txt", "games/game-1/transcript.log"]
+NOT_MINE += [f"20261225-2238-3f9a/game-0/{x}" for x in ("transcript.log", "game.log", "talk.log")]
+NOT_MINE += ["pilot-logs/0-20261225-223800/P0-kinnan.jsonl"]
 for name in MINE + NOT_MINE:
     file = LEAGUE / name
     file.parent.mkdir(parents=True, exist_ok=True)

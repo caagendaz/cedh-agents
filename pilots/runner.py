@@ -363,7 +363,7 @@ async def run_game(
     plan = await _plan(asked, choice, settings, adapters)
     outcome = GameResult(game=plan.game, table=plan.table)
     run_id = f"{plan.game}-{time.strftime('%Y%m%d-%H%M%S')}"
-    log_dir = settings.log_dir or settings.league_dir / "games" / "pilot-logs" / run_id
+    log_dir = settings.log_dir or settings.league_dir / "pilot-logs" / run_id
     log_dir = Path(log_dir).resolve()
     if settings.dry_run:
         with _seat_folders(plan, settings, run_id, log_dir) as contexts:

@@ -42,6 +42,8 @@ docker compose exec table scripts/finish.sh 1 0 /var/tmp/...   # saves the logs,
 
 After you change `table/` or `scripts/`, run `docker compose run --rm --build test`. It runs every check in a new container, so it is safe during a game. To play with the change, run `docker compose up -d --build` again, but not during a game: it replaces the table's container. GitHub runs the [pre-commit](https://pre-commit.com) hooks and the same checks on every pull request.
 
+The logs are then in `league/ID/game-0/`. ID stands for your league, such as `20261225-2238-3f9a`. The first draw makes that folder, and all games of the league go into it.
+
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
 | Folder | What is in it |

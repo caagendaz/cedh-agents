@@ -1,9 +1,12 @@
-"""draws.py : checks who draw.py puts at which table, and how it numbers games. Needs no container."""
+"""draws.py : checks who draw.py puts at which table, and how it numbers games and leagues. Needs no container."""
 
+import calendar
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -32,6 +35,11 @@ class League:
         command = [sys.executable, "scripts/draw.py", *map(str, args)]
         r = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
         return r.returncode, r.stdout + r.stderr
+
+    def ids(self):
+        return [
+            p.name for p in (self.root / "league").iterdir() if p.is_dir() and p.name != "decks"
+        ]
 
     def games(self):
         rows = (self.root / "league/seating.csv").read_text().splitlines()[1:]
@@ -117,6 +125,13 @@ with tempfile.TemporaryDirectory() as TEMP:
     x, y = league(), league()
     draws = [z.draw("--seed", 3, *number)[0] or z.games() for z, number in ((x, []), (y, [0]))]
     check("a seed gives the same draw without a number", draws[0] == draws[1], draws)
+    (ident,), (other,) = x.ids(), y.ids()
+    check("a league has an ID", re.fullmatch(r"\d{8}-\d{4}-[0-9a-f]{4}", ident), ident)
+    age = time.time() - calendar.timegm(time.strptime(ident[:13], "%Y%m%d-%H%M"))
+    check("with the time in UTC", 0 <= age < 300, (ident, age))
+    check("the seed does not give the random part", ident[-4:] != other[-4:], (ident, other))
+    x.draw()
+    check("a league keeps its ID", x.ids() == [ident], x.ids())
 
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(not all(ok))

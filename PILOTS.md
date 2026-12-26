@@ -20,7 +20,7 @@
 - **Several games at once:** draw them together with `draw.py`, then run one `play.py GAME --table N` for each, without `--draw`. The tables are 1 to 10.
 - **A table that is open already:** save the output of `start.sh --json` in a file, and give it as `--manifest FILE`. `--no-finish` leaves the table open and does not run `finish.sh`.
 - **If a run fails or you stop it** after it has opened a table, the table stays open. `play.py` saves what `start.sh` printed in a temporary file that only you can read, and prints where it is, the output folder, and the commands to go on or to save the result. The file holds the seats' tokens, so delete it after the game. Ctrl-C while `start.sh` or `finish.sh` runs waits for the script to end. A second Ctrl-C does not wait.
-- **Results:** `finish.sh` adds the names of the pilots to `league/pilot_results.csv` and keeps `pilots.json` with the logs: who played, how long, and the tokens. What each pilot did is in `league/games/pilot-logs/`.
+- **Results:** `finish.sh` adds the names of the pilots to `league/pilot_results.csv` and keeps `pilots.json` with the logs: who played, how long, and the tokens. What each pilot did is in `league/pilot-logs/`.
 - **`--mcp-mode local`** runs the agents' MCP server with this machine's Python instead of in the container. That Python needs the package `mcp`. Models behind an API need no MCP server.
 
 Claude Code 2.1.358, OpenCode 1.19.6 and Gemini CLI 0.74.1 were tried with a pretend table and a pretend model, and were offered only the nine tools. Gemini CLI refused calls of `read_file` and `run_shell_command` as not found. The API kinds are checked the same way. `agy` and `codex` are set up from their documentation and flags, and still await such a try: once the program is installed and signed in, look at a `--dry-run` and watch the logs of its first game.
@@ -28,7 +28,7 @@ Claude Code 2.1.358, OpenCode 1.19.6 and Gemini CLI 0.74.1 were tried with a pre
 Each coding agent is shut in differently. Seat tokens reach the MCP server in the environment variable `MTG_TOKEN`, never on a command line.
 
 - `gemini` gets an allowlist, `tools.core`, that names only the table's tools, so it has no built-in ones.
-- `agy` is allowed the table's tools and denied commands, files and the web. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. In its first live game, look at the list of tools in the `init` event of a seat's `.stdout.log` in `league/games/pilot-logs/`: no built-in tool, such as `search_transcript`, may have slipped past the deny rules.
+- `agy` is allowed the table's tools and denied commands, files and the web. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. In its first live game, look at the list of tools in the `init` event of a seat's `.stdout.log` in `league/pilot-logs/`: no built-in tool, such as `search_transcript`, may have slipped past the deny rules.
 
 Models behind an API have no agent that keeps the conversation short, so `play.py` does it: at 72% of `max_context_tokens`, the model summarizes the older part of its game. Set this limit for models with less than 128,000 tokens. Ollama cuts longer prompts without a word unless you start it with a higher `OLLAMA_CONTEXT_LENGTH`.
 
@@ -58,7 +58,8 @@ Each pilot has its own notebook, and it is all that the pilot remembers from one
 - **Opponents see the ID, but not the model.** So they can remember who broke a deal, even if several pilots play the same deck.
 - **Pilots learn only from their own games.** `pilot-05/kinnan` writes to `league/notebooks/pilots/pilot-05/kinnan.md`, and no other pilot can open that file, not even one with the same deck. What a pilot knows about a deck it has not met comes from its decklist and the guides.
 - **Give a pilot only its prompt.** Anything that you add from another game reaches it too.
-- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `games/`, `notebooks/pilots/` and `notebooks/by-pilot/` out of `league/`.
+- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs.
+- **The folder with the logs** has the ID of the league as its name, such as `league/20261225-2238-3f9a/`: when the league began, in UTC, and four random hex digits. In a league from before IDs, the logs are in `league/games/`. Rename that folder to such an ID before the next draw.
 
 ## The pilot agent
 
