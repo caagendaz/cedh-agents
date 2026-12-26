@@ -215,8 +215,9 @@ final class PassPolicy {
         a.stream()
             .anyMatch(x ->
                 !x.mana()
-                    && x.no() == null
-                    && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols)));
+                        && x.no() == null
+                        && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
+                    || x.manaWithCounter() && (main || !mine && empty));
     Takeback tk = Takeback.last;
     if (tk != null
         && tk.hits(seat)

@@ -248,6 +248,51 @@ check("opponents' upkeeps are skipped", not any(upkeeps(i) for i in (1, 2, 3)), 
 check("upkeep:on asks there", {"2 P1", "2 P2", "2 P3"} <= upkeeps(0), show(0))
 log = open(t.out + "/transcript.log").read()
 check("no faults", not re.search("HARNESS|TIMED|ngine error", log))
+t.close()
+
+# Nobody has anything but mana abilities. Wall of Roots has five uses, and P0 leaves it alone in P1's turns.
+L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+for i in range(4):
+    walls = "Wall of Roots;Llanowar Elves;" if i == 0 else "Llanowar Elves;"
+    L += [f"p{i}life=60", f"p{i}battlefield={walls}Forest;Forest", f"p{i}hand="]
+    L += [f"p{i}library=" + ";".join(["Evermind"] * 40)]  # a card without a mana cost
+open(state, "w").write("\n".join(L) + "\n")
+t = T(port, state, cls, opts=["-DmaxTurns=3"])
+seen = {i: [] for i in range(4)}
+
+
+def wall(p):
+    m = re.search(r"also put a counter.*?: (#\S+) Wall of Roots", p.last)
+    return [m[1]] if p.empty and m and not p.turn.endswith("P1") else None
+
+
+rules = [wall] + [lambda p: None] * 3
+threads = [threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate(rules)]
+for x in threads:
+    x.start()
+for x in threads:
+    x.join(280)
+z = [(p.turn, p.phase) for p in seen[0] if p.prio]
+check(
+    "a mana ability that puts a counter is offered once in every player's turn",
+    [turn for turn, _ in z] == ["2 P0", "2 P1", "2 P2", "2 P3", "3 P0", "3 P1", "3 P2"],
+    show(0),
+)
+check(
+    "in the own main phase and in opponents' end steps",
+    all(phase.startswith("Main phase" if turn.endswith("P0") else "End") for turn, phase in z),
+    z,
+)
+check(
+    "and the counters stay",
+    re.search(r"Wall of Roots#\d+ 0/1", seen[0][-1].r),
+    seen[0][-1].r,
+)
+check(
+    "other mana abilities do not get anyone asked",
+    not [p for i in (1, 2, 3) for p in seen[i] if p.prio],
+    show(1),
+)
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()
 os._exit(0 if all(ok) else 1)

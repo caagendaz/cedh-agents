@@ -1,5 +1,6 @@
 import forge.ai.*;
 import forge.game.card.*;
+import forge.game.cost.*;
 import forge.game.mana.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
@@ -12,7 +13,15 @@ import java.util.function.*;
 /** What one player could cast or activate now, and what it would take to pay for it. */
 final class LegalActions {
   /** tok: its code. no: the card that forbids this action, or null. */
-  record Act(String tok, SpellAbility sa, boolean mana, boolean can, String no) {}
+  record Act(String tok, SpellAbility sa, boolean mana, boolean can, String no) {
+    /**
+     * A mana ability that puts a counter on something, such as that of Wall of Roots. The counter
+     * stays when the mana is gone, so it can be worth using with nothing to pay for.
+     */
+    boolean manaWithCounter() {
+      return mana && no == null && sa.getPayCosts().hasSpecificCostType(CostPutCounter.class);
+    }
+  }
 
   private final Seat seat;
 
