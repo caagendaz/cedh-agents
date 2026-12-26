@@ -54,7 +54,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `scripts/` | `play.py` for a whole game, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `share.py` and `get_games.py` for [sharing leagues](#share-the-games-of-a-league), `shorten.py`, which makes the shared logs small, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
-| `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+| `records/` | Decks, guides, code and notebooks from our first games. The games are in gamelogs. See [records/README.md](records/README.md) |
 | `gamelogs/` | Leagues that people have shared, from [another repository](https://github.com/feimaomiao/gamelogs). Empty until you [get some](#share-the-games-of-a-league) |
 
 ### Share the games of a league
