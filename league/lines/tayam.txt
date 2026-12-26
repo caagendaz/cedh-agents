@@ -1,0 +1,284 @@
+# The finish: infinite mana, Tayam, Carrion Feeder and Orcish Bowmasters in the graveyard
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|Counters:P1P1=5" --graveyard "Orcish Bowmasters; Forest" --set "p0manapool=B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B"
+#503.0 b b b #504 #504 #504
+"=Orcish Bowmasters"
+p1 pass
+#503.0 b b b #501 #504 #504 hold
+#504.0 #501
+pass
+"=Orcish Bowmasters"
+p1 pass
+loop 200 until p1.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p1 pass
+loop 200 until p2.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p2 pass
+loop 200 until p3.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p3 pass
+
+# Marvin with Patrol Signaler and Bloom Tender, Tayam in play
+--seed 1 --play "Marvin, Murderous Mimic; Tayam, Luminous Enigma|SummonSick; Forest; Plains; Bayou; Command Tower" --hand "Patrol Signaler; Bloom Tender"
+#406.0 #501.m0 #503.m1
+#499.m0 #405.0 w g
+#499.0 #502 b
+#499.m0 #499.1 w g
+loop 30 '#499.m0' '#499.1' w g
+shows floating 31B
+
+# Patrol Signaler with Earthcraft and Plains, then Gaea's Cradle
+--seed 1 --play "Patrol Signaler; Tayam, Luminous Enigma|SummonSick; Forest; Plains; Bayou; Gaea's Cradle" --hand "Earthcraft"
+#405.0 #501 #503.m0
+#502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#405.0 #502 #783 pass #502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#405.0 #502 #785 pass #502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#405.0 #502 #787 pass #502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#405.0 #502 #789 pass #502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#405.0 #502 #791 pass #502.m0 #405.0 #502 #499 pass #502.m0 #499.0 w w pass
+#504.m0
+shows floating 8G
+
+# Devoted Druid with Centaur Garden and Tayam, to the win
+--seed 1 --play "Tayam, Luminous Enigma; Devoted Druid; Centaur Garden; Forest" --graveyard "Windswept Heath; Misty Rainforest; Crop Rotation; Avacyn's Pilgrim; Carrion Feeder; Orcish Bowmasters; Verdant Catacombs"
+#503.0 #502 #504 ok
+#502.m0 #502.0 pass #502.m0 #502.0 pass #502.m0 #502.0 pass
+#501.0 g g g #502 #502 #502
+"=Carrion Feeder"
+#502.m0 #502.0 pass #502.m0 #502.0 pass #502.m0 #502.0 pass
+#501.0 g g g #502 #502 #502
+"=Orcish Bowmasters"
+p1 #498.0 #499 pass pass
+loop 200 until p1.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p1 '#498.0' '#499' pass pass
+loop 200 until p2.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p2 '#498.0' '#499' pass pass
+loop 200 until p3.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p3 '#498.0' '#499' pass pass
+
+# Young Wolf, Carrion Feeder, Lion's Eye Diamond and a basic land, with Tayam from the command zone, to the win
+--seed 1 --play "Birds of Paradise; Elvish Mystic; Carrion Feeder; Forest; Bayou; Command Tower" --hand "Young Wolf; Lion's Eye Diamond"
+#504.0 #502.m0 #498.m0 w #501 #499
+#405.0 #503 g
+#406.0
+#500.0 #405 pass pass
+#406.m0 ok ok b
+loop 40 until me.library:0 '#504.0' b b b '#500' '#405' 0 '#405' pass "=Lion's Eye Diamond" '#500.0' '#405' pass pass '#406.m0' ok ok b
+#504.0 b b b #500 #405 0 #405
+"=Earthcraft"
+#471.0 #501 #504 pass #501.m0 #471.0 #501 #500 pass #501.m0 #471.0 #501 #405 pass #501.m0
+loop 400 until mana:380 '#500.0' '#405' pass pass '#471.0' '#501' '#405' pass '#501.m0' '#504.0' g g g '#500' '#405' 0 '#405' pass "=Lion's Eye Diamond" '#406.m0' ok ok g
+#500.0 #405 pass pass #504.0 g g g #500 #405 0 #405
+"=Orcish Bowmasters"
+p1 #500.0 #491 pass pass
+loop 60 until p1.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p1 '#500.0' '#491' pass pass
+loop 60 until p2.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p2 '#500.0' '#491' pass pass
+loop 60 until p3.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p3 '#500.0' '#491' pass pass
+
+# Hermit Druid with no basic land in the library, then Shifting Woodland as Necrotic Ooze, to the win
+--seed 1 --play "Birds of Paradise; Elvish Mystic; Hermit Druid; Forest; Bayou; Plains; Shifting Woodland"
+#499.0 #500
+#503.0 #435 #501.m1 #498 #502 #497 g
+#503.m0 w
+#503.2 w w
+#503.m5
+#503.2 w b
+loop 8 '#503.m5' '#503.2' w g
+loop 8 '#503.m5' '#503.2' w b
+#503.m5 #504.0 w b g b
+#503.5 pass
+#503.m5
+#503.2 w g
+loop 6 '#503.m5' '#503.2' w g
+#504.0 b b b #503 #819 #821
+"=Carrion Feeder"
+#504.0 b b b #823 #825 #827
+"=Orcish Bowmasters" p1 pass
+#503.m5
+#503.5 pass #504.0 w b g #503 #459 #833
+0 hold
+#492.0 #459
+pass
+"=Orcish Bowmasters" p1 pass
+#503.m5
+loop 60 until p1.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p1 pass '#503.m5'
+loop 60 until p2.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p2 pass '#503.m5'
+loop 60 until p3.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p3 pass '#503.m5'
+
+# Necrotic Ooze with Patrol Signaler and Bloom Tender in the graveyard
+--seed 1 --play "Forest; Bayou; Command Tower; Birds of Paradise; Necrotic Ooze" --graveyard "Patrol Signaler; Bloom Tender"
+#503.m0 #503.0 #501 b
+loop 20 '#503.m0' '#503.0' w g
+shows floating 20B 1G
+
+# Devoted Druid with Shang-Chi, Carrion Feeder and Tayam, to infinite mana
+--seed 1 --play "Shang-Chi, Master of Kung Fu; Birds of Paradise; Carrion Feeder; Tayam, Luminous Enigma; Forest; Bayou; Command Tower" --hand "Devoted Druid"
+#405.0 #503.m1 #504
+#499.m0 g
+#500.0 #499
+#502.m0 #498.m0 g
+loop 40 until me.library:0 '#405.m0' '#405.0' pass '#405.m0' '#501.0' g g g '#500' '#405' 0 '#405' '#405.0' pass '#405.m0' '#500.0' '#405' pass pass "=Devoted Druid"
+#405.m0 #405.0 pass #405.m0 #501.0 g g g #500 #405 0 #405 hold
+#405.0
+#405.m0 #500.0 #405
+pass
+"=Young Wolf"
+#500.0 #422 pass pass #501.0 g g g #500 #422 0 #422
+"=Earthcraft"
+#487.0 #502 #501 pass #502.m0 #487.0 #502 #500 pass #502.m0 #487.0 #502 #422 pass #502.m0
+#500.0 #422 pass pass #501.0 g g g #500 #422 0 #422
+"=Lion's Eye Diamond"
+#445.m0 ok ok g
+loop 30 '#500.0' '#422' pass pass '#487.0' '#502' '#422' pass '#502.m0' '#501.0' g g g '#500' '#422' 0 '#422' pass "=Lion's Eye Diamond" '#445.m0' ok ok g
+shows floating 34G
+
+# Agatha's Soul Cauldron exiles Patrol Signaler for Bloom Tender, Tayam in play
+--seed 1 --play "Agatha's Soul Cauldron; Bloom Tender; Tayam, Luminous Enigma|SummonSick; Forest; Plains; Bayou" --graveyard "Patrol Signaler"
+#500.m0 #499.0 #498
+#500
+#500.0 w g hold
+#500.m0 pass
+loop 20 '#500.0' w g '#500.m0' pass
+shows floating 1W 22B 1G
+
+# Marvin and Patrol Signaler cast in the same turn, with Shang-Chi and Bloom Tender in play
+--seed 1 --play "Shang-Chi, Master of Kung Fu; Bloom Tender; Tayam, Luminous Enigma; Forest; Plains; Bayou; Command Tower" --hand "Marvin, Murderous Mimic; Patrol Signaler"
+#405.0 #501 #503.m1
+#405.m0 w
+#406.0 #502 #504 b
+#405.0 w w hold
+#405.m1 pass
+loop 20 '#405.1' w g '#405.m1' pass
+shows floating 1W 21B 1G
+
+# Gaea's Cradle with Sylvan Safekeeper, Young Wolf, Carrion Feeder and Tayam
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder; Sylvan Safekeeper; Birds of Paradise; Gaea's Cradle; Forest" --hand "Young Wolf"
+#405.0 #504
+#503.m0 #500.0 #405 pass pass
+#501.0 #405 #503 pass
+loop 20 '#499.0' g g g '#500' '#405' 0 '#405' pass "=Gaea's Cradle" '#503.m0' '#500.0' '#405' pass pass '#501.0' '#405' '#503' pass
+shows floating 45G
+
+# Young Wolf loop with Earthcraft, then Lion's Eye Diamond
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|SummonSick; Young Wolf|SummonSick; Earthcraft; Forest|Tapped; Bayou"
+#504.m1
+loop 40 until me.library:0 '#502.0' '#503' '#501' pass '#503.m0' '#500.0' '#501' pass pass '#502.0' '#503' '#501' pass '#503.m0' '#499.0' g g g '#500' '#501' 0 '#501' '#500.0' '#501' pass pass '#502.0' '#503' '#501' pass '#503.m0' '#500.0' '#501' pass pass '=Young Wolf'
+'#502.0' '#503' '#501' pass '#503.m0' '#500.0' '#501' pass pass '#502.0' '#503' '#501' pass '#503.m0' '#499.0' g g g '#500' '#501' 0 '#501' '#500.0' '#501' pass pass '#502.0' '#503' '#501' pass '#503.m0' pass "=Lion's Eye Diamond" '#484.m0' ok ok g
+loop 20 '#499.0' g g g '#500' '#501' 0 '#501' '#500.0' '#501' pass pass '#502.0' '#503' '#501' pass '#503.m0' pass "=Lion's Eye Diamond" '#484.m0' ok ok g
+shows floating 24G
+
+# Young Wolf loop with Cryptolith Rite and Tyvar
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|SummonSick; Young Wolf|SummonSick; Cryptolith Rite; Tyvar, Jubilant Brawler|Counters:LOYALTY=3; Bayou"
+#504.m1
+loop 40 until me.library:0 '#501.m0' g '#500.0' '#501' pass pass '#501.m0' g '#499.0' g g g '#500' '#501' 0 '#501' '#500.0' '#501' pass pass '#501.m0' g '#500.0' '#501' pass pass '=Young Wolf'
+shows library 0 | floating 1G
+
+# Young Wolf loop with Rishkar and Shang-Chi
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|SummonSick; Rishkar, Peema Renegade|SummonSick; Shang-Chi, Master of Kung Fu|SummonSick; Bayou; Forest" --hand "Young Wolf"
+#405.0 #504
+#503.m1
+loop 40 until me.library:0 '#405.m0' '#500.0' '#405' pass pass '#405.m0' '#499.0' g g g '#500' '#405' 0 '#405' '#500.0' '#405' pass pass '#405.m0' '#500.0' '#405' pass pass '=Young Wolf'
+shows library 0 | floating 1G
+
+# Devoted Druid with Earthcraft, one repetition for each spare counter
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|SummonSick|Counters:P1P1=6; Devoted Druid|SummonSick|Tapped; Earthcraft; Forest|Tapped; Bayou; Plains; Command Tower"
+'#497.0' '#502.m0' '#503' '#504' '#498' '#498' '#498' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass pass '=Devoted Druid' '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0'
+loop 3 '#497.0' g g g '#498' '#499' 0 '#499' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass pass '=Devoted Druid' '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0'
+shows library 80 | floating 3G
+
+# Devoted Druid with Earthcraft and Carrion Feeder, endless
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|SummonSick|Counters:P1P1=4; Devoted Druid|SummonSick|Tapped; Earthcraft; Forest|Tapped; Bayou; Plains; Command Tower"
+'#497.0' '#502.m0' '#503' '#504' '#498' '#498' '#498' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass pass '=Devoted Druid' '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0'
+loop 40 until me.library:0 '#497.0' g g g '#498' '#499' 0 '#499' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0' '#498.0' '#499' pass pass '=Devoted Druid' '#500.0' '#501' '#499' pass '#501.m0' '#499.0' pass '#500.0' '#501' '#499' pass '#501.m0'
+shows library 0 | floating 3G
+
+# Answer: Tayam returns Aven Interrupter in response to the Oracle spell
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Aven Interrupter" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"
+pass
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Aven Interrupter"
+ok
+pass
+pass
+shows TURN 3
+
+# Answer: Tayam returns Aven Interrupter in response to Demonic Consultation
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Aven Interrupter" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"
+pass
+pass
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Aven Interrupter"
+ok
+pass
+pass
+shows TURN 3
+
+# Answer: Tayam returns Aven Interrupter in response to Ad Nauseam
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Aven Interrupter" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+pass
+pass
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Aven Interrupter"
+ok
+pass
+pass
+shows TURN 3
+
+# Answer: Tayam returns Eidolon of Rhetoric in the end step before the Oracle turn
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Eidolon of Rhetoric" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Eidolon of Rhetoric"
+pass
+pass
+pass
+shows TURN 3
+
+# Answer: Tayam returns Eidolon of Rhetoric in response to a ritual
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Eidolon of Rhetoric" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+pass
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Eidolon of Rhetoric"
+pass
+pass
+shows TURN 3
+
+# Answer: Ranger-Captain of Eos sacrificed in response to a ritual
+--seed 1 --play "Ranger-Captain of Eos|SummonSick; Plains" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+pass
+pass
+pass
+#502.0 ok
+shows TURN 3
+
+# Wall of Roots pays for Tayam and then for his ability in an opponent's end step
+--seed 1 --play "Wall of Roots|Counters:M0M1=3; Birds of Paradise; Elvish Mystic; Savannah; Forest" --hand Bayou --graveyard "Eidolon of Rhetoric"
+#405.0 #504.0 #499.m0 #502.m0 #405.m0 #503.m0
+pass
+ok
+#504.0 #500.m0 g #501.m0 #499.m0 #499 #499 #499
+"=Eidolon of Rhetoric"
+pass
+pass
+shows TURN 3
+
+# Answer: Ranger-Captain of Eos sacrificed in the upkeep before the Oracle
+--seed 1 --play "Ranger-Captain of Eos|SummonSick; Plains" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"
+upkeep:on
+pass
+pass
+pass
+#502.0 ok
+shows TURN 3
+
+# Answer: Tayam returns Talon Gates of Madara, which phases him out in response to removal
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Talon Gates of Madara" --threat "Swords to Plowshares|#501"
+pass
+pass
+pass
+#501.0 #502.m0 #503.m1 #504.m0 #502 #502 #502
+"=Talon Gates of Madara"
+#501 ok
+pass
+pass
+shows board: Tayam, Luminous Enigma#501
