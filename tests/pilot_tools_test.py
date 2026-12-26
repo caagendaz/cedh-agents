@@ -36,11 +36,16 @@ NOT_MINE += ["briefs/pilot-09/rog-si.md", "briefs/rog-si-cards.md", "guides/_tem
 NOT_MINE += [RIVAL, "notebooks/pilots/pilot-01/kinnan.md", "notebooks/_template.md"]
 NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md"]
 NOT_MINE += ["primers/kinnan-author.txt", "games/game-1/transcript.log"]
+NOT_MINE += [f"20261225-2238-3f9a/game-0/{x}" for x in ("transcript.log", "game.log", "talk.log")]
+NOT_MINE += ["pilot-logs/0-20261225-223800/P0-kinnan.jsonl"]
 for name in MINE + NOT_MINE:
     file = LEAGUE / name
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(NOTEBOOK if name == OWN else f"text of {name} é\n", "utf-8")
 (TOP / "secret.txt").write_text("secret")
+SHARED = "gamelogs/leagues/20261225-2238-3f9a/game-0/transcript.log"  # next to league/
+(TOP / SHARED).parent.mkdir(parents=True)
+(TOP / SHARED).write_text("every hand")
 seat = SeatTools("tok", PILOT, LEAGUE, port=1)
 
 # --- which files a pilot may read
@@ -53,6 +58,7 @@ TRICKS += ["decks\\..\\seating.csv", "primers/rog-si\\..\\..\\seating.csv"]
 TRICKS += [str(TOP / "secret.txt"), str(LEAGUE / "BRIEF.md"), "/etc/passwd", "C:/Windows/win.ini"]
 TRICKS += ["league/league/BRIEF.md", "primers/rog-si/../../seating.csv", "decks/a\0.txt"]
 TRICKS += ["primers/rog-si\0.txt", "BRIEF.md\n"]
+TRICKS += [SHARED, f"../{SHARED}", f"league/../{SHARED}", str(TOP / SHARED)]
 for path in NOT_MINE + TRICKS:
     check(f"refuses {path!r}", "may not read" in refused(seat.read_file, path), path)
 check("says that a file is missing", "does not exist" in refused(seat.read_file, "decks/none.txt"))
