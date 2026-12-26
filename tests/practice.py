@@ -73,6 +73,22 @@ r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
 r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
 check("the line wins", "Me has won" in r, r)
 
+START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
+#405.0 ok pass
+"""
+END = '#406.0 ok "=Black Lotus" pass pass\n'
+os.makedirs(ROOT + "/league/lines", exist_ok=True)
+with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
+    print("# Whole\n" + START + END, file=lines)
+    print("# Early\n" + START + "shows STACK\n", file=lines)
+    print("# Unfinished\n" + START, file=lines)
+    print("# Wrong\n" + START + END.replace("#406.0", "#999.0"), file=lines)
+r = practice("--replay")
+check("a saved line that wins passes", "PASS Whole" in r, r)
+check("a line can stop at what it shows", "PASS Early" in r, r)
+check("a line that does not win fails", "FAIL Unfinished" in r and "did not end" in r, r)
+check("a refused answer fails", "FAIL Wrong" in r and "stopped at: #999.0" in r, r)
+
 with open(ROOT + "/league/decks/questions.txt", "w") as deck:
     print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)
     cards = [

@@ -14,11 +14,11 @@ Run all commands from the top folder of the repository. NAME is the deck's file 
 ## 1. Open a practice container
 
 ```bash
-docker compose build table
-docker compose run -d --rm --name practice-NAME table
+docker build -q --target table -t cedh-practice .
+docker run -d --rm --init --name practice-NAME -v "$PWD/league:/repo/league" cedh-practice
 ```
 
-This container is yours alone. Never practice in the container of a game.
+This container is yours alone. Never practice in the container of a game. Set the Bash timeout to 600000 for every command that plays, because a loop can take minutes.
 
 ## 2. Import the deck
 
@@ -53,7 +53,7 @@ Then start `league/briefs/NAME-practice.md`, which git ignores. List every win y
 `scripts/practice.py` seats the deck against three opponents who do nothing. Each run closes the last table and prints the first prompt:
 
 ```bash
-docker exec practice-NAME scripts/practice.py NAME --hands 20      # only prints 20 opening hands
+docker exec practice-NAME scripts/practice.py NAME --hands 20      # only prints 20 opening hands, not those of a game with that seed
 docker exec practice-NAME scripts/practice.py NAME --seed 7        # a game from the opening hand, with mulligans
 docker exec practice-NAME scripts/practice.py NAME --hand "Dark Ritual; Doomsday" --play "Swamp; Island|Tapped" --top "Gush"   # your main phase, with these cards
 docker exec practice-NAME table/mtg me act CODE '#54.0' ok         # CODE is at the end of the latest prompt
@@ -68,9 +68,13 @@ A set position can make a line look cheaper or faster than it is:
 - A commander that you do not place is in the command zone. One that you place elsewhere has no commander tax yet, so cast it first if the line casts it again.
 - Opponents never block, never pay, and pick what is listed first. If a line depends on their choice, as with Intuition, work out every choice yourself.
 
-Read each prompt before you answer it. Write each result in the practice file: the command with its seed, your answers, and what happened.
+Read each prompt before you answer it. When your spell or ability has resolved, do not send `pass`: you would leave the phase and lose your mana. Write each result in the practice file as you go.
 
-1. **Lines.** Play every win that will be in the guide from its set position to the end, with exactly the mana and cards you will list. For a loop, play one repetition by hand, then use the loop shortcut and finish the game. If a line fails, find out whether the claim, your play or the position was wrong before you change the guide.
+1. **Lines.** Play every win that will be in the guide from its set position, with exactly the mana and cards you will list. For a loop, play one repetition by hand, then use the loop shortcut.
+   - Show once how infinite mana wins the game. Other lines can stop when they have the mana.
+   - A loop that empties libraries gets slower with every card. Give each opponent a small one, with `--set "p1library=Wastes;Wastes;Wastes"`.
+   - If a line fails, find out whether the claim, your play or the position was wrong before you change the guide.
+   - Save each line that works in `league/lines/NAME.txt`, without your detours. `scripts/practice.py --help` shows the format. Then run `docker exec practice-NAME scripts/practice.py NAME --replay "NAME OF THE LINE"`. It plays the line again and prints PASS only if the line works.
 2. **Mulligans.** Print 20 hands. Decide keep or mulligan for each with the rule you plan to write, and change the rule where it gives an answer you do not believe.
 3. **Goldfish.** Play at least five seeds from the opening hand until you win or turn 6 is over. Decide as you would in a real pod, and write down the turn on which you had the win and what was missing before that.
 
@@ -81,7 +85,7 @@ Goldfishing shows when the deck can win, not when it will. Opponents who do noth
 Fill in every TODO in `league/guides/NAME.md` and keep its headings. The file needs 1,000 to 1,500 words, so choose what changes a decision at the table.
 
 - The second line says where the guide comes from: the primer and its author, or "no primer", and that Claude tested it in Forge.
-- Mark a line with (played) only if you played it to the win from the cards and mana that the guide lists. Leave a line that failed out, or put it in Traps if a pilot would be tempted by it.
+- Mark a line with (played) only if `--replay` passes for it, and its position has no card or mana that the guide leaves out. Leave a line that failed out, or put it in Traps if a pilot would be tempted by it.
 - Where Forge and the card text differ, write what Forge does, because the pilots play in Forge. Put it in Traps.
 - Where the primer is wrong or names cards that the list does not have, follow the cards and say so on the second line.
 - Write advice against archetypes, never against one deck of this league.
@@ -91,6 +95,7 @@ Fill in every TODO in `league/guides/NAME.md` and keep its headings. The file ne
 
 1. Go through the guide sentence by sentence with the cards file open. Check each card name, cost, color, type and timing.
 2. Run `python3 scripts/check_decks.py`.
-3. Run `docker stop practice-NAME`, which also removes the container.
+3. Run `docker exec practice-NAME scripts/practice.py NAME --replay`. Every line must print PASS.
+4. Run `docker stop practice-NAME`, which also removes the container.
 
 Tell the user which wins you played, which you could not make work, the range of winning turns with the number of games behind it, and where you left the primer.

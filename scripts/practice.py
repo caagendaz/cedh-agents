@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""practice.py DECK [--seed N] [--hands N | --hand CARDS --play CARDS ...] : one deck alone at a table, to try it out.
+"""practice.py DECK [--seed N] [--hands N | --replay [NAME] | --hand CARDS --play CARDS ...] : one deck alone at a table.
 
 Plain, it opens a game with an opening hand to keep or mulligan. The three opponents play nothing and answer nothing.
 With any of the zone options, it opens in the main phase of the deck's own turn, with those cards in those zones.
 Then play with `table/mtg me act CODE ANSWER...`. A new run closes the last table.
+
+--replay plays the lines in league/lines/DECK.txt and says which of them still work. An empty line ends each one:
+
+    # Oracle with Demonic Consultation
+    --seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
+    #405.0 ok pass
+    #406.0 ok "=Black Lotus" pass pass
+
+First its name, then the options that open its position, then the answers, one line for each act. The line works if every
+answer is accepted and the deck wins, or if the last prompt has the text of a final line such as `shows floating 300G`.
 
 Run it in a container of its own, never in the container of a game. The skill deck-to-guide says how."""
 
@@ -11,6 +21,7 @@ import argparse
 import os
 import random
 import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -123,6 +134,60 @@ def position(args, commanders, main):
     return lines + args.set
 
 
+def open_practice(args):
+    """Opens the table and returns the first prompt."""
+    zones = args.set or any(getattr(args, zone) for zone in ZONES)
+    open_table(args.deck, args.seed, position(args, *read_deck(args.deck)) if zones else None)
+    prompt = mtg("me", "wait")
+    while "STILL WAITING" in prompt:
+        prompt = mtg("me", "wait")
+    if zones:  # the position replaces the opening hand
+        prompt = mtg("me", "act", code(prompt)[1], "ok")
+    return prompt
+
+
+def play_line(args, answers):
+    """Returns the last prompt, and the first answer that the table refused or that came after the end."""
+    prompt = open_practice(args)
+    for answer in answers:
+        if not code(prompt):
+            return prompt, answer
+        prompt = mtg("me", "act", code(prompt)[1], *shlex.split(answer))
+        while "STILL WAITING" in prompt:
+            prompt = mtg("me", "wait")
+        if prompt.startswith("!!"):
+            return prompt, answer
+    return prompt, None
+
+
+def replay(deck, wanted):
+    """Plays the saved lines whose name contains wanted. Returns whether all of them work."""
+    path = ROOT / f"league/lines/{deck}.txt"
+    if not path.is_file():
+        sys.exit(f"{path} does not exist. See --help for its format.")
+    results = []
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        name, options, *answers = block.splitlines()
+        if wanted.lower() not in name.lower():
+            continue
+        args = parser.parse_args([deck, *shlex.split(options)])
+        if args.seed is None:
+            sys.exit(f"{name}: needs --seed, or its cards get other numbers each time")
+        goal = "Me has won"
+        if answers[-1].startswith("shows "):
+            goal = answers.pop().removeprefix("shows ")
+        prompt, refused = play_line(args, answers)
+        works = not refused and goal in prompt
+        results.append(works)
+        print("PASS" if works else "FAIL", name.removeprefix("# "), flush=True)
+        if not works:
+            print(f"stopped at: {refused}" if refused else f'did not end with "{goal}"')
+            print(prompt[-3000:])
+    if not results:
+        sys.exit(f"{path} has no line named {wanted}")
+    return all(results)
+
+
 def open_table(name, seed, state):
     if PID.exists():
         try:
@@ -174,8 +239,9 @@ parser = argparse.ArgumentParser(
     description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
 )
 parser.add_argument("deck")
-parser.add_argument("--seed", type=int, default=random.randrange(10**6))
+parser.add_argument("--seed", type=int)
 parser.add_argument("--hands", type=int, help="only print this many opening hands of seven cards")
+parser.add_argument("--replay", nargs="?", const="", metavar="NAME", help="play the saved lines")
 parser.add_argument("--hand", help='cards, as "Sol Ring; Island"')
 parser.add_argument("--play", help='cards on the battlefield, as "Island|Tapped; Sol Ring"')
 parser.add_argument("--graveyard")
@@ -188,18 +254,15 @@ args = parser.parse_args()
 if args.opponent:
     play_opponent(args.opponent)
     sys.exit()
-commanders, main = read_deck(args.deck)
+if args.replay is not None:
+    sys.exit(not replay(args.deck, args.replay))
+if args.seed is None:
+    args.seed = random.randrange(10**6)
 print("seed", args.seed)
 if args.hands:
     dealer = random.Random(args.seed)
+    _, main = read_deck(args.deck)
     for i in range(args.hands):
         print(f"{i + 1}. " + "; ".join(sorted(dealer.sample(main, 7))))
     sys.exit()
-zones = args.set or any(getattr(args, zone) for zone in ZONES)
-open_table(args.deck, args.seed, position(args, commanders, main) if zones else None)
-prompt = mtg("me", "wait")
-while "STILL WAITING" in prompt:
-    prompt = mtg("me", "wait")
-if zones:  # the position replaces the opening hand
-    prompt = mtg("me", "act", code(prompt)[1], "ok")
-print(prompt)
+print(open_practice(args))

@@ -45,7 +45,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 
 ### Add a deck
 
-Give Claude Code the exported decklist, and the primer if there is one, and ask for a guide: `/deck-to-guide export.txt primer.txt`. The [skill](.claude/skills/deck-to-guide/SKILL.md) imports the deck, tries out its mulligans, turns and winning lines in Forge, and writes the guide. To do it by hand:
+Give Claude Code the exported decklist, and the primer if there is one, and ask for a guide: `/deck-to-guide export.txt primer.txt`. The [skill](.claude/skills/deck-to-guide/SKILL.md) imports the deck, tries out its mulligans, turns and winning lines in Forge, and writes the guide. It saves the winning lines in `league/lines/`, and `scripts/practice.py DECK --replay` plays them again. To do it by hand:
 
 1. Export the deck as text, for example from Moxfield, and save it as `export.txt`.
 2. Import it. The name is lowercase letters, with `-` between words. Add `--commander "CARD"` for each commander if the export does not mark them.
