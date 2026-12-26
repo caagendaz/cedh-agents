@@ -87,10 +87,13 @@ async def to_the_end(
     return job, stopped
 
 
-async def draw_game(repo_root: Path, game: str, seed: int | None) -> str:
-    """Draws the pilots and seats of a game into league/seating.csv, and returns what draw.py prints."""
+async def draw_game(repo_root: Path, game: str | None, seed: int | None) -> str:
+    """Draws the pilots and seats of a game into league/seating.csv, and returns what draw.py prints.
+
+    That starts with the number of the game. Without a game, draw.py takes the next number."""
     seeded = [] if seed is None else ["--seed", str(seed)]
-    return await in_thread(table_script, repo_root, "draw.py", *seeded, game)
+    named = [] if game is None else [game]
+    return await in_thread(table_script, repo_root, "draw.py", *seeded, *named)
 
 
 def _out_folder(printed: str) -> str:

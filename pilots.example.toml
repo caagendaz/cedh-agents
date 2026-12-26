@@ -1,8 +1,8 @@
 # Who plays. Copy this to pilots.toml, which git ignores, and change it:
 #
-#   python3 scripts/play.py 1 --draw --roster pilots.toml              each seat has its pilot, from [seats]
-#   python3 scripts/play.py 1 --draw --roster pilots.toml --by-deck    each deck has its pilot, from [decks]
-#   python3 scripts/play.py 1 --roster pilots.toml --dry-run           shows what would start, for a drawn game
+#   python3 scripts/play.py --draw --roster pilots.toml                each seat has its pilot, from [seats]
+#   python3 scripts/play.py --draw --roster pilots.toml --by-deck      each deck has its pilot, from [decks]
+#   python3 scripts/play.py 0 --roster pilots.toml --dry-run           shows what would start, for a drawn game
 #
 # Never write an API key here. Name the environment variable that holds it.
 # A pilot takes only the settings that its kind honors, and play.py names any other. A setting in [defaults]

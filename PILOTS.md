@@ -4,7 +4,7 @@
 
 ## With play.py
 
-`python3 scripts/play.py GAME --draw --all SPEC` plays one game from the draw to the saved result. It runs on your machine, needs Python 3.11 or later, and also runs on Windows itself, without WSL. A SPEC is a kind of pilot, `KIND:MODEL`, or the name of a profile in a roster:
+`python3 scripts/play.py --draw --all SPEC` plays the next game from the draw to the saved result. It runs on your machine, needs Python 3.11 or later, and also runs on Windows itself, without WSL. A SPEC is a kind of pilot, `KIND:MODEL`, or the name of a profile in a roster:
 
 | Kind | What plays | It needs |
 |---|---|---|
@@ -39,7 +39,7 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 ## By hand, from Claude Code
 
 1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Trust in a parent folder does not count. Without it, Claude Code leaves out the pilots' table tools and the hook that guards the files, and says so only in its debug log. A session that never shows the question, such as `claude -p` or another app, needs the same: run `claude` in this folder once and accept.
-2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
+2. Run `docker compose exec table scripts/draw.py`. It prints the number of the next game and who plays it. Then run `docker compose exec table scripts/start.sh TABLE GAME`, which prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
 3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
 4. Before the first game on a machine, have one `pilot` subagent list its tools and stop. It must name `wait`, `act`, `say`, `note`, `table` and `card`. Pilots without them read all their files before they find out, which wastes tokens.
 5. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt and the model named above it. They must run in parallel, because every player waits for the others.
@@ -84,11 +84,11 @@ The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the word
 
 ## Up to ten games at once
 
-Tables 2 to 10 work the same way as table 1. Each token ends in the port of its table, so the pilots' tools find the right one. For games 1 to 4 with 16 pilots:
+Tables 2 to 10 work the same way as table 1. Each token ends in the port of its table, so the pilots' tools find the right one. For the first four games of a league with 16 pilots:
 
 ```bash
-docker compose exec table scripts/draw.py --pilots 16 1 2 3 4   # --pilots only for the first draw of a league
-for n in 1 2 3 4; do docker compose exec table scripts/start.sh $n $n; done   # table, then game
+docker compose exec table scripts/draw.py --pilots 16 --games 4   # games 0 to 3. --pilots only for the first draw of a league
+for n in 0 1 2 3; do docker compose exec table scripts/start.sh $((n + 1)) $n; done   # table, then game
 ```
 
 - **Memory:** a table takes about 0.5 GB in a game of normal length and 1.1 GB in a very long one. Give Docker 8 GB for up to six tables and 12 GB for ten. `start.sh` refuses to open another table when less than 900 MB is left.

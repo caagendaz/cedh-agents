@@ -1,4 +1,4 @@
-"""draws.py : checks who draw.py puts at which table. Needs no container."""
+"""draws.py : checks who draw.py puts at which table, and how it numbers games. Needs no container."""
 
 import shutil
 import subprocess
@@ -98,6 +98,25 @@ with tempfile.TemporaryDirectory() as TEMP:
     check("an ID belongs to one pilot", code and "same ID twice" in text, text)
     code, text = league(["pilot-1/kinnan"]).draw("--pilots", 16, 1)
     check("--pilots does not replace the list", code and "already lists" in text, text)
+
+    x = league()
+    for args, numbers in (([], ["0"]), ([], ["1"]), ([9], ["9"]), ([], ["10"])):
+        before = x.games() if numbers != ["0"] else {}
+        code, text = x.draw(*args)
+        check("a draw takes the next number", [*x.games()] == [*before, *numbers], text)
+    x = league()
+    x.draw("--pilots", 16, "--games", 2)
+    x.draw("--games", 3)
+    check("--games draws the next ones", [*x.games()] == ["0", "1", "2", "3", "4"], x.games())
+    seats = [p for g in "234" for p in x.games()[g]]
+    check("which are played at once", len(set(seats)) == 12, seats)
+    for bad in (["first"], ["01"], ["-1"], ["--games", 0], ["--games", 2, 7]):
+        code, text = x.draw(*bad)
+        check(f"{bad} is refused", code and len(x.games()) == 5, text)
+
+    x, y = league(), league()
+    draws = [z.draw("--seed", 3, *number)[0] or z.games() for z, number in ((x, []), (y, [0]))]
+    check("a seed gives the same draw without a number", draws[0] == draws[1], draws)
 
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(not all(ok))

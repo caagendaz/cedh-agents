@@ -51,8 +51,11 @@ def script(root, name, *args):
     """In the place of the container. draw.py writes the row, as the real one does."""
     ran.append((name, args))
     if name == "draw.py":
-        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{args[-1]}," + ",".join(PILOTS) + ",\n"
+        named = args[2:] if args[:1] == ("--seed",) else args
+        game = named[0] if named else "8"  # the next one
+        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{game}," + ",".join(PILOTS) + ",\n"
         world.write("seating.csv", row)
+        return f"{game} {' '.join(PILOTS)}\nsits out: nobody\n"
     return json.dumps(manifest(port, game="8")) if name == "start.sh" else "done"
 
 
@@ -80,7 +83,9 @@ for text, k in (
     ("not what start.sh --json prints", {"manifest": {"game": "7"}}),
     ("each with a token", {"manifest": {**manifest(), "seats": []}, "all_spec": "ollama:x"}),
     ("Game 8 is not drawn", {"manifest": None, "game": "8", "all_spec": "ollama:x"}),
-    ("not the name of a game", {"manifest": None, "game": "../8", "all_spec": "ollama:x"}),
+    ("not the number of a game", {"manifest": None, "game": "../8", "all_spec": "ollama:x"}),
+    ("not the number of a game", {"manifest": None, "game": "08", "all_spec": "ollama:x"}),
+    ("draw the next one", {"manifest": None, "all_spec": "ollama:x"}),
     (
         "a dry run cannot",
         {"manifest": None, "game": "8", "draw": True, "dry_run": True, "all_spec": "ollama:x"},
@@ -181,6 +186,15 @@ got = [(name, args[:4]) for name, args in ran]
 want = [("draw.py", ("--seed", "5", "8")), ("start.sh", ("--json", "1", "8", "5"))]
 check("draws, opens the table, plays and saves", got[:2] == want and len(got) == 3, got)
 check("a saved table leaves no manifest", "Manifest:" not in errors.getvalue(), errors.getvalue())
+
+GameTable.decisions.clear()
+ran.clear()
+with contextlib.redirect_stderr(io.StringIO()):
+    outcome = start(**{**new, "game": None})
+got = [(name, args[:4]) for name, args in ran]
+want = [("draw.py", ("--seed", "5")), ("start.sh", ("--json", "1", "8", "5"))]
+check("plays the next game, whose number draw.py names", got[:2] == want, got)
+check("and says which one that is", outcome.game == "8", outcome.game)
 
 
 # --- a table that was opened and not closed

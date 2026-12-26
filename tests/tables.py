@@ -39,13 +39,13 @@ def read(path):
     return open(path).read()
 
 
-print(run("scripts/draw.py", "--pilots", "8", "first", "second")[1])
+print(run("scripts/draw.py", "--pilots", "8", "--games", "2")[1])
 with open(ROOT + "/league/pilots.txt") as f:
     pilots = f.read().split()
 with open(ROOT + "/league/pilots.txt", "w") as f:
     f.writelines(f"{pilot} claude:model-{i}\n" for i, pilot in enumerate(pilots))
 # Time is called in the first game after 20 seconds, so that it ends by itself.
-games = {1: start(1, "first", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "second")}
+games = {1: start(1, "0", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "1")}
 decks = sorted(path.split("/")[-1] for path in notebooks)
 check(
     "eight pilots, two of them with the same deck", len(decks) == 8 and len(set(decks)) == 7, decks
@@ -62,10 +62,10 @@ for i, pilot in enumerate(pilots):
     check("all four at its table see its ID", text.count(f"({deck}, {ident})") == 4, text)
 said = [line for p in prompts for line in p.splitlines() if line.startswith("You are the lasting")]
 check("no prompt tells a model", len(said) == 8 and "claude:" not in "".join(said), said)
-code, text = run("scripts/start.sh", "10", "second")
+code, text = run("scripts/start.sh", "10", "1")
 check("a table that is open is busy", code and "busy" in text, text)
 
-code, text = run("scripts/start.sh", "2", "third", MIN_FREE_MB="99999999")
+code, text = run("scripts/start.sh", "2", "2", MIN_FREE_MB="99999999")
 check("no table opens when memory is short", code and "too little for another table" in text, text)
 
 for table, (out, tokens) in games.items():
@@ -77,29 +77,29 @@ for table, (out, tokens) in games.items():
     check(f"table {table} hears its own four players and no others", set(heard) == want, heard)
 
 out, tokens = games[10]
-code, text = run("scripts/finish.sh", "10", "second", out)
+code, text = run("scripts/finish.sh", "10", "1", out)
 check("a running game cannot be finished", code and "still running" in text, text)
 out, tokens = games[1]
 for _ in range(60):
     if os.path.exists(out + "/result.txt"):
         break
     time.sleep(1)
-code, text = run("scripts/finish.sh", "1", "first", out)
+code, text = run("scripts/finish.sh", "1", "0", out)
 check(
     "the first game is recorded",
-    re.search("^first,.*,draw,", read(ROOT + "/league/results.csv"), re.MULTILINE),
+    re.search("^0,.*,draw,", read(ROOT + "/league/results.csv"), re.MULTILINE),
     text,
 )
 check("its table is closed", run("pgrep", "-f", "MtgTable 8099")[0] == 1)
 check("the other table is still open", "Noted" in TableClient(games[10][1][0]).note("still here"))
 with open(ROOT + "/league/seating.csv") as f:
-    second = next(line for line in f if line.startswith("second,"))
+    row = next(line for line in f if line.startswith("1,"))
 with open(ROOT + "/league/seating.csv", "a") as f:
-    f.write(second.replace("second", "third"))
-code, text = run("scripts/start.sh", "1", "third")
+    f.write("2" + row[1:])
+code, text = run("scripts/start.sh", "1", "2")
 check("nobody plays at two tables", code and "still plays at another table" in text, text)
 mine, *others = notebooks
-start(1, "first")
+start(1, "0")
 check("a pilot finds its own lessons in its next game", read(f"{ROOT}/{mine}").endswith("a lesson"))
 check("nobody else finds them", not any("a lesson" in read(f"{ROOT}/{path}") for path in others))
 run("pkill", "-f", "MtgTable 8099")

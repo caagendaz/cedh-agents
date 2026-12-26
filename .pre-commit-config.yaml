@@ -45,7 +45,7 @@ repos:
         files: ^(league/(decks|guides)/|scripts/check_decks\.py$)
         pass_filenames: false
       - id: draws
-        name: nobody is drawn for two games at once
+        name: nobody is drawn for two games at once, and games are numbered
         language: python
         entry: python tests/draws.py
         files: ^(scripts/draw\.py|tests/draws\.py|league/decks/.*)$
