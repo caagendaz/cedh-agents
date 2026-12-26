@@ -16,12 +16,13 @@ final class Takeback {
   /** The spell that can be taken back now, and the one whose caster has agreed to do so. */
   static volatile Takeback last, agreed;
 
-  /** Cards already taken back, as {@link PlayerTurn} id|card number. */
+  /** Cards already taken back, as turn|card number. */
   static final Set<String> done = ConcurrentHashMap.newKeySet();
 
   final Seat caster;
   private final GameMemento before;
-  final int si, cardId, turn;
+  final int si, cardId;
+  private final PlayerTurn turn;
   final String card, libs;
   final Set<Integer> asked = ConcurrentHashMap.newKeySet(),
       prompted = ConcurrentHashMap.newKeySet();
@@ -34,7 +35,7 @@ final class Takeback {
     si = i.getId();
     card = i.getSourceCard().getName();
     cardId = i.getSourceCard().getId();
-    turn = PlayerTurn.now().id();
+    turn = PlayerTurn.now();
     for (Seat q : MtgTable.SEATS.values()) modes.put(q, q.passing.mode);
   }
 

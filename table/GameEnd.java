@@ -137,7 +137,7 @@ final class GameEnd {
     Files.write(
         Transcript.out.resolve("game.log"),
         MtgTable.game.getGameLog().getAllEntries().stream()
-            .filter(e -> !CardText.isTwoPlayerTurn(e))
+            .filter(e -> !CardText.isForgeTurnTotal(e))
             .map(e -> e.type() + ": " + CardText.line(e))
             .toList());
     StringBuilder st = new StringBuilder(summary).append("\n");

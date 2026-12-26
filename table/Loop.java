@@ -162,7 +162,9 @@ final class Loop {
     var mp = owner.me.getManaPool();
     for (byte c : ManaAtom.MANATYPES)
       m.put("floating " + MagicColor.toShortString(c), mp.getAmountOfColor(c));
-    m.put("spells cast this turn", MtgTable.game.getStack().getSpellsCastThisTurn().size());
+    m.put(
+        "spells cast in this player's turn",
+        MtgTable.game.getStack().getSpellsCastThisTurn().size());
     for (Player p : MtgTable.game.getRegisteredPlayers()) {
       if (!p.isInGame()) continue;
       String n = "P" + MtgTable.seatOf(p) + " ";
@@ -226,7 +228,7 @@ final class Loop {
   }
 
   private String key() {
-    return owner.idx + "|" + PlayerTurn.now().id() + "|" + String.join(" ", body);
+    return owner.idx + "|" + PlayerTurn.now() + "|" + String.join(" ", body);
   }
 
   /**

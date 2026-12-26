@@ -15,7 +15,8 @@ import java.util.stream.*;
 final class BoardView {
   private final Seat seat;
   private final List<String> notes = new ArrayList<>();
-  private int logSeen = 0, fullAt = -99;
+  private int logSeen = 0;
+  private PlayerTurn fullAt;
   private String lastBoard = "";
   private final Set<String> seenText = new HashSet<>();
 
@@ -85,7 +86,7 @@ final class BoardView {
   }
 
   private String boardDiff(String b) {
-    int t = PlayerTurn.now().id();
+    PlayerTurn t = PlayerTurn.now();
     if (lastBoard.isEmpty() || t != fullAt) {
       fullAt = t;
       return "--- TABLE ---\n" + b;

@@ -1,4 +1,4 @@
-"""passing.py PORT [CLASSES] : checks who is asked for priority and who is passed for, over nine players' turns. No agents are used."""
+"""passing.py PORT [CLASSES] : checks who is asked for priority and who is passed for, from turn 2 to turn 4. No agents are used."""
 
 import os
 import re
@@ -222,7 +222,7 @@ check("unignore works", has(tops(1, "4 P0"), "Runeclaw"), show(1))
 
 z = after(2, lambda a: a == ["nextturn"])
 check(
-    "nextturn passes until the next turn, even with a usable answer",
+    "nextturn passes until the player's own next turn, even with a usable answer",
     z.turn == "2 P2" and any("Swan Song" in p.r for p in seen[2] if p.turn == "2 P0"),
     show(2),
 )

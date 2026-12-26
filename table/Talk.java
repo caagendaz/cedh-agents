@@ -78,7 +78,7 @@ final class Talk {
   private static String interaction() {
     try {
       return MtgTable.game.getStack().isEmpty()
-          ? "turn " + PlayerTurn.now().id()
+          ? "turn " + PlayerTurn.now()
           : "stack " + StackWatch.stackNo;
     } catch (RuntimeException e) {
       return "turn 0";
@@ -198,7 +198,7 @@ final class Talk {
     Offer o = null;
     if (!until.isEmpty() && !kind.equals("deal"))
       return "Nothing was said: until= belongs to a deal, for example: say deal=p1 until="
-          + (Deal.turn() + Deal.USUAL)
+          + (PlayerTurn.now().number() + Deal.USUAL)
           + " \"TERMS\".";
     if (kind.equals("draw") || kind.equals("takeback") || kind.equals("deal")) {
       if (t != null && t.offer != null)
@@ -317,7 +317,7 @@ final class Talk {
 
   /** Fills in the offer of a deal. Returns what is wrong with it, or null. */
   private static String terms(Offer o, String partners, String until, String text) {
-    int now = Deal.turn();
+    int now = PlayerTurn.now().number();
     if (!partners.matches("p[0-3](,p[0-3])*"))
       return "name the players you offer the deal to, for example deal=p1 or deal=p1,p2";
     for (String p : partners.split(","))

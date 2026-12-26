@@ -92,8 +92,8 @@ final class CardText {
             .replace("NICKNAME", "this");
   }
 
-  /** Forge's last line on the turn, which it counts as if there were two players. */
-  static boolean isTwoPlayerTurn(GameLogEntry g) {
+  /** The line in Forge's result that gives its own count of turns, halved as for two players. */
+  static boolean isForgeTurnTotal(GameLogEntry g) {
     return g.type() == GameLogEntryType.GAME_OUTCOME && g.message().matches("Turn \\d+");
   }
 
@@ -103,7 +103,7 @@ final class CardText {
     if (g.type() != GameLogEntryType.TURN) return t;
     String[] w = t.split(" ", 3); // Turn 9 (Name)
     PlayerTurn p = PlayerTurn.of(Integer.parseInt(w[1]));
-    return "Turn " + p.number() + (p.extra() ? ", extra turn " : " ") + w[2];
+    return "Turn " + p.number() + (p.extra() > 0 ? ", extra turn " + p.extra() + " " : " ") + w[2];
   }
 
   /**
@@ -117,7 +117,7 @@ final class CardText {
     for (GameLogEntry g : l)
       if (g.type() != GameLogEntryType.PHASE
           && g.type() != GameLogEntryType.MANA
-          && !isTwoPlayerTurn(g)) {
+          && !isForgeTurnTotal(g)) {
         // Forge writes this line after the card has taken the name of what it copies.
         String t =
             line(g)

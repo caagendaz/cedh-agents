@@ -14,17 +14,13 @@ final class Deal {
 
   private final Set<Seat> parties;
   private final String terms;
-  private final int from = turn(), until;
+  private final int from = PlayerTurn.now().number(), until;
   private volatile boolean ended;
 
   private Deal(Set<Seat> parties, String terms, int until) {
     this.parties = parties;
     this.terms = terms;
     this.until = until;
-  }
-
-  static int turn() {
-    return PlayerTurn.now().number();
   }
 
   /** Everyone has agreed. Call with Talk.LOCK held. */
@@ -46,7 +42,7 @@ final class Deal {
     for (Deal d : all) {
       if (d.ended) continue;
       List<Seat> out = d.parties.stream().filter(s -> !s.me.isInGame()).toList();
-      if (turn() <= d.until && out.isEmpty()) continue;
+      if (PlayerTurn.now().number() <= d.until && out.isEmpty()) continue;
       synchronized (Talk.LOCK) {
         d.ended = true;
         Talk.line(
@@ -64,7 +60,7 @@ final class Deal {
   /** The deals this player is in now, for their prompts. */
   static String reminder(Seat s) {
     return all.stream()
-        .filter(d -> !d.ended && turn() <= d.until && d.parties.contains(s))
+        .filter(d -> !d.ended && PlayerTurn.now().number() <= d.until && d.parties.contains(s))
         .map(d ->
             "  Your deal with "
                 + Talk.who(d.parties.stream().filter(x -> x != s).toList())

@@ -1,4 +1,4 @@
-"""turns.py PORT [CLASSES] : a turn is one trip around the table, also with an extra turn and after the player who went first is out. No agents are used."""
+"""turns.py PORT [CLASSES] : a turn is one trip around the table, also with extra turns and after the player who went first is out. No agents are used."""
 
 import re
 import sys
@@ -12,7 +12,7 @@ cls = sys.argv[2] if len(sys.argv) > 2 else CP
 L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]  # P1 began
 for i in range(4):
     L += [f"p{i}life={3 if i == 1 else 40}", f"p{i}library=" + ";".join(["Island"] * 20)]
-    L += [f"p{i}hand=" + ("Time Warp;Lightning Bolt" if i == 0 else "")]
+    L += [f"p{i}hand=" + ("Time Warp;Time Warp;Lightning Bolt" if i == 0 else "")]
     L += [f"p{i}battlefield=" + ("Island;" * 5 + "Mountain" if i == 0 else "Island")]
 st = f"/tmp/cedh-tests/turns{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
@@ -58,9 +58,10 @@ log = open(t.out + "/game.log").read()
 begun = re.findall(r"^TURN: (.*)", log, re.MULTILINE)
 check(
     "the number goes up after each trip around the table",
-    begun[-5:]
+    begun[-6:]
     == [
-        "Turn 2, extra turn (RogThras)",
+        "Turn 2, extra turn 1 (RogThras)",
+        "Turn 2, extra turn 2 (RogThras)",
         "Turn 3 (RogSi)",  # P1 went first and is out
         "Turn 3 (Yuriko)",
         "Turn 3 (RogThras)",
@@ -75,6 +76,11 @@ check(
     <= heads
     <= {f"TURN {n} - active: P{p}" for n, p in ((2, 0), (3, 2), (3, 3), (3, 0), (4, 2))},
     heads,
+)
+check(
+    "a player who was not asked in between sees both extra turns",
+    any(all(f"  Turn 2, extra turn {n} (RogThras)\n" in r for n in (1, 2)) for r in prompts),
+    prompts,
 )
 check("so does the result", "Draw by turn limit. Turn 4." in end.get(0, ""), end)
 check(

@@ -27,7 +27,7 @@ def table(hand, creatures, opts=(), classes=cls):
         ]
     st = f"/tmp/cedh-tests/mistakes{port}.state"
     open(st, "w").write("\n".join(L) + "\n")
-    return T(port, st, classes, opts=["-DmaxTurns=6", *opts])
+    return T(port, st, classes, opts=["-DmaxTurns=2", *opts])
 
 
 def prompt(r):
