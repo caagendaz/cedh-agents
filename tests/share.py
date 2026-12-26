@@ -17,13 +17,15 @@ ok = []
 
 CHECK = """\
 import lzma, pathlib, sys
+found = False
 for folder in sys.argv[1:]:
-    for path in pathlib.Path(folder).rglob("*.*"):
+    for path in sorted(pathlib.Path(folder).rglob("*.*")):
         data = path.read_bytes()
         text = lzma.decompress(data) if path.suffix == ".xz" else data
         for number, line in enumerate(text.split(b"\\n"), 1):
             if b"/home/" in line:
-                sys.exit(f"{path.as_posix()}:{number}: has a home folder")
+                found = print(f"{path.as_posix()}:{number}: has a home folder") or True
+sys.exit(found)
 """
 
 GH = f"""\
