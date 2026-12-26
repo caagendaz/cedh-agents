@@ -72,10 +72,11 @@ def create_seat_context(
     mcp_mode: str = "docker",
     notebook_mode: str = "shared",
     run_id: str = "run",
+    about: str = "",
 ) -> SeatContext:
-    """Makes the pilot's empty folder. It writes nothing under league/."""
+    """Makes the pilot's empty folder. It writes nothing under league/. about is for the pilot's first prompt."""
     notebook = notebook_rel_path(notebook_mode, spec, seat, run_id)
-    system_prompt, user_prompt = build_prompts(seat)
+    system_prompt, user_prompt = build_prompts(seat, about)
     command, env = build_mcp_command(
         mcp_mode, seat, spec.table_wait_ms, repo_root, league_dir, notebook
     )
@@ -99,7 +100,7 @@ def create_seat_context(
 
 
 def seat_tools(ctx: SeatContext) -> SeatTools:
-    """The nine tools of this seat, without an MCP server."""
+    """The tools of this seat, without an MCP server."""
     seat, notebook = ctx.assignment, ctx.notebook_rel_path
     return SeatTools(
         seat.token,

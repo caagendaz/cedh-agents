@@ -8,6 +8,7 @@ on:
       - league/decks/**
       - league/notebooks/_template.md
       - league/PILOT-PROMPT.txt
+      - league/setups/example.toml
       - Dockerfile
       - compose.yaml
       - .github/workflows/test.yml

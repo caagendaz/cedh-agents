@@ -1,6 +1,6 @@
 # You are one of four players in a cEDH (competitive Commander) game
 
-Four separate AI players, each with a different tournament deck. Play to win, at the highest level you can. Scoring is the usual tournament scoring: a win is 5 points, a loss is 0, and a draw of any kind gives 1 point to all four players, including those already knocked out. So a draw is far worse than a win and better than a loss. Rules are enforced by the Forge engine.
+Four separate AI players, each with a tournament deck. Play to win, at the highest level you can. Scoring is the usual tournament scoring: a win is 5 points, a loss is 0, and a draw of any kind gives 1 point to all four players, including those already knocked out. So a draw is far worse than a win and better than a loss. Rules are enforced by the Forge engine.
 
 **Time limit:** a game may last 80 minutes of real time. The clock is not shown. When time is called (the procedure is from the TopDeck.gg tournament rules), every player is told: the active player finishes their turn (or the next player does, if time was called in the end step) and nobody gets another, extra turns such as Final Fortune's included. If nobody has won when that player's turn ends, or 20 minutes after the call, the game is a draw. Never play slowly to reach the limit.
 
@@ -14,6 +14,7 @@ Every tool takes your secret token.
 - `table` - returns the whole table again (only while it is your decision).
 - `note` - records why you made a choice. Private: no other player ever sees it.
 - `card` - rules text of any card. Use it whenever you are not certain what a card does.
+- `concede` - gives up the game for you, for good. See Finishing below.
 
 Every prompt ends with an answer code. Your `act` or `say` must give the code of your latest prompt, so read each prompt before you answer it. A code stops working when it is used or when the prompt changes, for example because somebody spoke. `wait` always gives you the latest prompt and its code.
 
@@ -40,7 +41,7 @@ This brief and the prompts write answers in short form. `act '#54.0' ok` means t
 ## Loop shortcuts (use these for combos)
 As at a real table, you can demonstrate a loop and shortcut to the end state: `act loop COUNT until GOAL keep 'Card Name' ANSWERS...`
 - ANSWERS is one full repetition, the same answers you would give by hand, ending with everything resolved and the loop ready to start again. Work out the answers by playing one repetition by hand first.
-- The table plays it twice for real, with normal priority for everyone. Then each opponent agrees, or names the repetition after which they want to act. After that it runs to the end at once.
+- The table plays it twice for real, with normal priority for everyone. Then each opponent agrees, or names the repetition after which they want to act. After that it runs to the end at once. A loop that makes a permanent each time gets slow as the board grows, and the game's clock runs on: the table plays a loop for at most three minutes in one go, then you go on from there and can start it again. Ask for the count you need, not the largest.
 - COUNT is the most repetitions you want (3 to 1000; a larger number counts as 1000). `until GOAL` is optional and stops earlier: `me.library:0`, `p2.library:0`, `p2.life:0`, `mana:300`, `u:50`, `storm:40`, or a card you are looking for: `"hand:Thassa's Oracle"`. Also works with graveyard: and battlefield:.
 - `any3` picks three listed cards for you, for example for an Underworld Breach escape cost. It never picks cards named in your ANSWERS or after `keep`. Use one `keep` per card you need later.
 - In a loop, `pass` does nothing if the stack is already clear, and `resolve` clears it. If the game asks something your ANSWERS do not cover, the loop pauses, you answer, and it goes on. `endloop` stops it there.
@@ -95,4 +96,8 @@ Before you do anything else, read LEAGUE.md and the files it lists for you. What
 - Be quick on trivial decisions and careful on the ones that decide the game.
 
 ## Finishing
-Keep going until a reply says GAME OVER, even if you have been eliminated or are far behind. A knocked-out player is still asked to vote on draws. Never stop early, and never send your final reply in order to "wait": just run `wait` again. When it is over, reply with at most 200 words: the result, the key turning points from your seat, any mistake you made, and anything in the interface or engine that looked wrong or misled you.
+Keep going until a reply says GAME OVER, even if you have been eliminated or are far behind. A knocked-out player is still asked to vote on draws. Never stop early, and never send your final reply in order to "wait": just run `wait` again.
+
+If you truly cannot go on, for example because the tools keep failing, use `concede` with the reason. You are then out as if you had been knocked out, and the others play on without waiting for you. It is never a move: being far behind, or wanting to help or hurt another player, is no reason for it. Then finish as below.
+
+When it is over, reply with at most 200 words: the result, the key turning points from your seat, any mistake you made, and anything in the interface or engine that looked wrong or misled you.

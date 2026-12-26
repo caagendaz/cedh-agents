@@ -153,6 +153,7 @@ final class GameEnd {
               + s.answers
               + ", timeouts "
               + s.timeouts
+              + (s.conceding ? ", conceded" : "")
               + "\n");
     Files.writeString(Transcript.out.resolve("result.txt"), st);
     Transcript.log("GAME OVER " + st);

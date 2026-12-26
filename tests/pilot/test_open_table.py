@@ -37,6 +37,8 @@ from pilot_helpers import (
 from pilots import runner, table
 from pilots.adapters.cmd import CmdAdapter
 from pilots.config import RosterConfig
+from pilots.prompt import build_prompts
+from pilots.table import seat_assignments
 from pilots.types import Outcome, PilotSpec
 
 clean_environment()
@@ -186,6 +188,8 @@ got = [(name, args[:4]) for name, args in ran]
 want = [("draw.py", ("--seed", "5", "8")), ("start.sh", ("--json", "1", "8", "5"))]
 check("draws, opens the table, plays and saves", got[:2] == want and len(got) == 3, got)
 check("a saved table leaves no manifest", "Manifest:" not in errors.getvalue(), errors.getvalue())
+told = build_prompts(seat_assignments(manifest(1))[0], "This game is the final.")[1]
+check("a pilot is told what the game decides", "This game is the final." in told, told)
 
 GameTable.decisions.clear()
 ran.clear()

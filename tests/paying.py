@@ -23,9 +23,9 @@ L[5] = "p0battlefield=" + ";".join(
     + ["Lotus Petal"] * 5
     + ["Tropical Island"]
     + ["Volcanic Island"] * 8
-    + ["Merfolk of the Pearl Trident", "Coral Merfolk"]
+    + ["Merfolk of the Pearl Trident", "Coral Merfolk", "Botanical Sanctum", "Island"]
 )
-L[6] = "p0hand=Kiora's Follower;Mind Stone;Red Elemental Blast;Redirect;Clone"
+L[6] = "p0hand=Kiora's Follower;Mind Stone;Red Elemental Blast;Redirect;Clone;Trygon Predator"
 st = f"/tmp/cedh-tests/paying{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
 t = T(port, st, cls, opts=["-DmaxTurns=2"])
@@ -72,6 +72,17 @@ check("a color that is not offered is refused", "not a valid answer" in r, r)
 r = t.act(0, "g", petal[0], "u")
 check("a color after each source", "!!" not in r and "Kiora's Follower" in t.call(0, "table"), r)
 r = free(r)
+
+# Forge asks nothing here: the land can pay both colors, and it would make blue, the first of them.
+# The g is the land's color, so the green that floats is not spent with it.
+sanctum = re.search(r"Botanical Sanctum(#\d+)", board)[1]
+island = re.search(r"(?<!Tropical )(?<!Volcanic )Island(#\d+)", board)[1]
+r = t.act(0, petal[2], "g", "hold")
+r = t.act(0, cast(r, "Trygon Predator"), sanctum, "g", island)
+check("a color after a source that Forge picks for", "!!" not in r and "picked {G}" in r, r)
+left = "Pay Mana Cost: {1}" in last(r) and "Floating: 1G" in last(r)
+check("that color is not also paid from the pool", left, r)
+r = free(t.act(0, "g"))
 
 
 def automatic(r):

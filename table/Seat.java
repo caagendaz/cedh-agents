@@ -57,6 +57,13 @@ final class Seat {
   String err;
 
   int answers = 0, timeouts = 0;
+
+  /**
+   * Whether this player has conceded. The table then answers for them at once, and they leave the
+   * game when they next have priority, because only then is nothing half done.
+   */
+  volatile boolean conceding;
+
   private int seqMark = 0;
 
   /** How many answers the player sent at once. */
@@ -164,6 +171,8 @@ final class Seat {
     Ask a = gui.cur();
     Input in = null;
     List<LegalActions.Act> acts = null;
+    if (conceding && Loop.current != null && Loop.current.owner == this)
+      Loop.current.end("P" + idx + " conceded");
     if (a == null) {
       in = settled();
       if (in == null) {
@@ -176,6 +185,10 @@ final class Seat {
         return;
       }
       if (in instanceof InputPassPriority pp) {
+        if (conceding) {
+          leave(pp);
+          return;
+        }
         Loop lp = Loop.current;
         if (lp != null && lp.passes(this)) {
           pass(pp);
@@ -185,9 +198,11 @@ final class Seat {
         boolean looping = lp != null && lp.owner == this && !queue.isEmpty();
         Talk fight = looping ? null : Talk.fight(this);
         if (fight != null) {
+          Runnable resume = Loop.stopClock();
           synchronized (mon) {
             while (Talk.current == fight && GameEnd.over == null) mon.wait(1000);
           }
+          resume.run();
           undo(in);
           return;
         }
@@ -277,8 +292,13 @@ final class Seat {
       published = txt;
       newPrompt();
       long since = System.currentTimeMillis();
+      Runnable resume = Loop.stopClock();
       mon.notifyAll();
       while (queue.isEmpty() && GameEnd.over == null) {
+        if (conceding && Talk.current == null) { // during talk the game stands still for them too
+          queue.add(decision.fallback(in));
+          break;
+        }
         mon.wait(1000);
         if (Talk.current != null) since = System.currentTimeMillis();
         if (System.currentTimeMillis() - since > MtgTable.seatTimeoutMs) {
@@ -288,12 +308,42 @@ final class Seat {
           queue.add(decision.fallback(in));
         }
       }
+      resume.run();
       published = null;
       newPrompt();
       markSequence();
       seqLen = queue.size();
     }
     undo(in);
+  }
+
+  /** Takes the player who has conceded out of the game. They have priority. */
+  private void leave(InputPassPriority pp) throws InterruptedException {
+    synchronized (Talk.LOCK) {
+      if (Talk.current == null) {
+        queue.clear();
+        Talk.line(null, name() + " CONCEDES and leaves the game.");
+        onEdt(() -> {
+          pc.concede();
+          if (!MtgTable.game.isGameOver()) pp.passPriority();
+        });
+      }
+    }
+    Thread.sleep(20);
+    while (!edt.isDone()) Thread.sleep(1);
+  }
+
+  /** The player gives up, or has already lost and does not stay to vote. */
+  String concede(String why) throws InterruptedException {
+    synchronized (mon) {
+      if (GameEnd.over == null && !conceding) {
+        Transcript.log("P" + idx + " GIVES UP: " + CardText.clean(why));
+        conceding = true;
+        if (published != null) cancelDecision();
+        mon.notifyAll();
+      }
+    }
+    return await(0);
   }
 
   void pass(InputPassPriority pp) {
@@ -435,6 +485,8 @@ final class Seat {
     long end = System.currentTimeMillis() + ms;
     synchronized (mon) {
       while (GameEnd.over == null) {
+        if (conceding)
+          return "GAME OVER\nYou conceded, so the game is over for you. The others play on.\n";
         if (Talk.current != null) {
           if (talkMsg != null) return deliver(talkMsg);
         } else if (published != null) return deliver(published);

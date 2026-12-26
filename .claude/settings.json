@@ -3,6 +3,11 @@
     "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
   },
   "permissions": {
-    "allow": ["mcp__table__*", "Edit(/league/notebooks/**)"]
+    "allow": [
+      "mcp__table__*",
+      "Edit(/league/notebooks/**)",
+      "Bash(docker compose exec -T table scripts/start.sh --setup *)",
+      "Bash(docker compose exec -T table scripts/finish.sh *)"
+    ]
   }
 }

@@ -6,7 +6,7 @@ import json
 import re
 import sys
 import time
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -95,6 +95,7 @@ class GameRequest:
     seed: int | None
     draw: bool
     manifest: Path | Mapping | None  # join this open table
+    about: Sequence[str] = ("", "", "", "")  # for each seat's first prompt
 
 
 @dataclass
@@ -108,6 +109,7 @@ class Plan:
     specs: list[PilotSpec]
     players: list[PilotAdapter]
     manifest: dict | None  # what start.sh --json printed. None: this run opens the table
+    about: Sequence[str] = ("", "", "", "")  # what each seat is told about this game
 
 
 @dataclass
@@ -132,7 +134,8 @@ class GameResult:
         return not self.finish_error and all(x.status == "ok" for x in self.results)
 
 
-def _check_pilots(pilots: Iterable[tuple[str, PilotSpec]], adapters: Adapters) -> None:
+def check_pilots(pilots: Iterable[tuple[str, PilotSpec]], adapters: Adapters) -> None:
+    """Raises GameError that says why, if any of these cannot start. Each comes with where it was asked for."""
     problems = [
         f"{where} ({spec.label}): {why}"
         for where, spec in pilots
@@ -160,7 +163,7 @@ async def _plan(
         if settings.dry_run:
             raise GameError("--draw changes league/seating.csv, so a dry run cannot do it.")
         # Before the draw, which stays in league/seating.csv
-        _check_pilots(possible_specs(choice), adapters)
+        check_pilots(possible_specs(choice), adapters)
         drawn = await draw_game(settings.repo_root, game, asked.seed)
         say(f"Drawn: {drawn.strip()}")
         game = drawn.split()[0]
@@ -174,8 +177,12 @@ async def _plan(
     players = [adapters(x.kind) for x in specs]
     if not settings.dry_run:
         # Now, because a table that is open cannot be used for another try.
-        _check_pilots(((x.seat, spec) for x, spec in zip(seats, specs, strict=True)), adapters)
-    return Plan(game, seats[0].table, asked.seed, seats, specs, players, manifest)
+        check_pilots(((x.seat, spec) for x, spec in zip(seats, specs, strict=True)), adapters)
+    if len(asked.about) != 4:
+        raise GameError(
+            "What the pilots are told about the game is one text for each of the four seats."
+        )
+    return Plan(game, seats[0].table, asked.seed, seats, specs, players, manifest, asked.about)
 
 
 def _join(plan: Plan, printed: str, settings: RunSettings) -> None:
@@ -194,7 +201,7 @@ def _seat_folders(
     """Each pilot's own folder, removed afterwards."""
     contexts: list[SeatContext] = []
     try:
-        for seat, spec in zip(plan.seats, plan.specs, strict=True):
+        for seat, spec, about in zip(plan.seats, plan.specs, plan.about, strict=True):
             contexts.append(
                 create_seat_context(
                     seat,
@@ -205,6 +212,7 @@ def _seat_folders(
                     mcp_mode=settings.mcp_mode,
                     notebook_mode=settings.notebooks,
                     run_id=run_id,
+                    about=about,
                 )
             )
         yield contexts
@@ -345,6 +353,7 @@ async def run_game(
     seed: int | None = None,
     draw: bool = False,
     manifest: Path | Mapping | None = None,
+    about: Sequence[str] = ("", "", "", ""),
     all_spec: str | PilotSpec | None = None,
     seat_overrides: Mapping[str, str | PilotSpec] | None = None,
     roster: RosterConfig | None = None,
@@ -354,12 +363,13 @@ async def run_game(
 ) -> GameResult:
     """Plays one game to its end. Opens the table with start.sh, or joins the one of a manifest.
 
-    how holds fields of RunSettings. Raises GameError or ValueError if the game cannot start. Afterwards the pilots'
-    troubles are in the result."""
+    about is what each of the four seats is told about this game, such as what it decides in a tournament. how holds
+    fields of RunSettings. Raises GameError or ValueError if the game cannot start. Afterwards the pilots' troubles are
+    in the result."""
     roster = roster or RosterConfig()
     settings = RunSettings.of(roster, **how)
     choice = PilotChoice(roster, all_spec, seat_overrides, by_deck)
-    asked = GameRequest(game, table, seed, draw, manifest)
+    asked = GameRequest(game, table, seed, draw, manifest, about)
     plan = await _plan(asked, choice, settings, adapters)
     outcome = GameResult(game=plan.game, table=plan.table)
     run_id = f"{plan.game}-{time.strftime('%Y%m%d-%H%M%S')}"

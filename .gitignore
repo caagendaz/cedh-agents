@@ -6,6 +6,10 @@
 /league/briefs/
 /league/pilots.txt
 /league/seating.csv
+/league/setups/*
+!/league/setups/example.toml
+/league/tournaments/*
+!/league/tournaments/example.toml
 /league/results.csv
 /league/pilot_results.csv
 /league/notebooks/**/.*

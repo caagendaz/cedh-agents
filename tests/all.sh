@@ -23,11 +23,11 @@ run() {
 # The longest ones first, so that none of them is left to run alone at the end.
 run mistakes python3 mistakes.py $((++P))
 run tables python3 tables.py # on the ports of real games
-for c in thrasios spent rhystic swords bad; do run "loops $c" python3 loops.py $((++P)) $c; done
+for c in thrasios spent rhystic swords bad long slow; do run "loops $c" python3 loops.py $((++P)) $c; done
 for c in time over limit final dead slow agree refuse; do run "talk $c" python3 talk.py $c $((++P)); done
 run start_json python3 start_json.py # opens table 2, so it takes no port
 for s in 1 2 3; do run "smoke $s" ../scripts/smoke.sh $s $((++P)); done
-for c in stall client passing blocked fight deals choices copies costs counters combat dialogs mcp_tools mcp_scoped paying prompts practice turns; do run $c python3 $c.py $((++P)); done
+for c in stall client concede passing blocked fight deals choices copies costs counters combat dialogs mcp_tools mcp_scoped paying prompts practice turns wide; do run $c python3 $c.py $((++P)); done
 for c in free pitch brass cmdr bolt respond land stale key again refuse silent nextturn; do run "takeback $c" python3 takeback.py $c $((++P)); done
 wait
 BAD=$(find "$DIR" -name '*.failed' | wc -l)

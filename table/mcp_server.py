@@ -1,7 +1,7 @@
 """The table as an MCP server.
 
-With a token and --pilot it serves one seat: nine tools, for the table, the pilot's files and its notebook, and no tool
-asks for the token. Without them it serves the six table tools, which do what the mtg command does and take the token. The
+With a token and --pilot it serves one seat: tools for the table, the pilot's files and its notebook, and no tool
+asks for the token. Without them it serves the table tools, which do what the mtg command does and take the token. The
 pilots of one Claude Code session share one such copy in the container."""
 
 import argparse
@@ -41,12 +41,12 @@ class ToolServer(MCPServer):
 
 
 def seat_server(seat: SeatTools) -> ToolServer:
-    """All nine tools, for one seat."""
+    """All the tools, for one seat."""
     return ToolServer(seat.specs, seat.dispatch_tool)
 
 
 def token_server(client: Callable[[str], TableClient]) -> ToolServer:
-    """The six table tools, for whoever gives a token. client makes the TableClient of a token."""
+    """The table tools, for whoever gives a token. client makes the TableClient of a token."""
     specs = []
     for spec in TABLE_SPECS:
         schema = spec["input_schema"]

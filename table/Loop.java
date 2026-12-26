@@ -20,6 +20,14 @@ final class Loop {
   private static final Set<String> spentStops = ConcurrentHashMap.newKeySet();
 
   private static final int MAX = 1000, SHOWN = 2;
+
+  /**
+   * How long the engine plays an agreed loop in one go. Forge works out every static ability for
+   * every permanent at each step, so a loop that adds a permanent each time gets slower as it runs,
+   * and with hundreds of them it would use up the game's time limit.
+   */
+  private static final long RUN_MS = Long.getLong("loopMs", 180_000L);
+
   final Seat owner;
   int count, done, base = -1, mark;
   private List<String> body;
@@ -32,7 +40,7 @@ final class Loop {
   private int goalStart, tries; /* a prompt can appear a moment before its choices do */
   Map<String, Integer> last;
   private Map<String, Integer> d1, d2;
-  private long t0;
+  private volatile long t0;
 
   Loop(Seat o) {
     owner = o;
@@ -338,6 +346,17 @@ final class Loop {
     t0 = System.currentTimeMillis();
   }
 
+  /**
+   * The limit is for the engine's time, so a seat that waits for its pilot while the loop runs
+   * stops the clock. Run the result when the wait is over.
+   */
+  static Runnable stopClock() {
+    Loop l = current;
+    if (l == null || !l.run) return () -> {};
+    long asked = System.currentTimeMillis();
+    return () -> l.t0 += System.currentTimeMillis() - asked;
+  }
+
   private int stopAt() {
     return votes.values().stream().min(Integer::compare).orElse(Integer.MAX_VALUE);
   }
@@ -376,6 +395,14 @@ final class Loop {
       }
       if (met()) return end("the goal " + goal + " is reached");
       if (done >= count) return end("all repetitions are done");
+      if (run && System.currentTimeMillis() - t0 >= RUN_MS)
+        return end(
+            "the table plays a loop for at most "
+                + RUN_MS / 1000
+                + " seconds in one go, and this one is slow on a board this large. The position is"
+                + " as the engine reached it. P"
+                + owner.idx
+                + " goes on from here, and can start the loop again");
       if (run && done == stopAt())
         for (var e : votes.entrySet())
           if (e.getValue() == done) {
