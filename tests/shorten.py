@@ -199,49 +199,56 @@ def same_lines(name, got, want):
 
 
 with tempfile.TemporaryDirectory() as temp:
-    source, saved, broken = Path(temp, "out"), Path(temp, "game-1"), Path(temp, "broken")
-    for folder in (source, saved, broken):
-        folder.mkdir()
-    whole = TRANSCRIPT.encode("utf-8")
-    (source / "transcript.log").write_bytes(whole)
-    (source / "game.log").write_bytes(GAME.encode("utf-8"))
-    (source / "result.txt").write_bytes(RESULT.encode("utf-8"))
-    before, report = files(source), run("report.py", source)
+    source, target = Path(temp, "out"), Path(temp, "short")
+    source.mkdir()
+    target.mkdir()
 
-    code, text = run("shorten.py", source, saved)
+    def shorten(transcript):
+        (source / "transcript.log").write_bytes(transcript.encode())
+        return run("shorten.py", source, target)
+
+    whole = TRANSCRIPT.encode()
+    (source / "game.log").write_bytes(GAME.encode())
+    code, text = shorten(TRANSCRIPT)
     check("a finished game is shortened", code == 0, text)
-    first = files(saved)
+    first = files(target)
     names = {"transcript-full.log.xz", "transcript.log", "game.log"}
     check("only the three logs are written", set(first) == names, set(first))
-    check("the source is not touched", files(source) == before)
+    check(
+        "the source is not touched",
+        files(source) == {"transcript.log": whole, "game.log": GAME.encode()},
+    )
     check(
         "the whole transcript comes back", lzma.decompress(first["transcript-full.log.xz"]) == whole
     )
     same_lines("the short transcript", first["transcript.log"], SHORT)
     same_lines("the short game log", first["game.log"], SHORT_GAME)
 
-    run("shorten.py", saved)
-    check("shortening it again changes nothing", files(saved) == first)
-    (saved / "transcript.log").write_bytes(whole)  # as if it had stopped after the packed copy
-    run("shorten.py", saved)
-    check("it goes on where it stopped", files(saved) == first)
-
-    run("shorten.py", source)
-    changed = files(source)
-    check(
-        "a game saved before is shortened in place",
-        changed == first | {"result.txt": before["result.txt"]},
-    )
+    (source / "result.txt").write_bytes(RESULT.encode())
+    (target / "result.txt").write_bytes(RESULT.encode())
+    report = run("report.py", source)
     check(
         "the report works",
         report[0] == 0 and b"Ended on turn 1, in Kinnan's part" in report[1],
         report,
     )
-    check("the report stays the same", run("report.py", source) == report, report)
+    check("the report stays the same", run("report.py", target) == report, report)
 
-    code, text = run("shorten.py", broken, saved)
-    check("a folder without logs is an error", code)
-    check("and the saved game stays as it was", files(saved) == first)
+    code, text = run("shorten.py", source, source)
+    check(
+        "the full logs are not replaced",
+        code and b"same folder" in text and files(source)["transcript.log"] == whole,
+        text,
+    )
+
+    before = files(target)
+    for words, missing in (("YOUR HAND:", b"no hand"), ("--- DECISION", b"no question")):
+        code, text = shorten(TRANSCRIPT.replace(words, "NEW WORDS"))
+        check(f"without {words} it stops", code and missing in text, text)
+    check("and writes nothing", files(target) == before)
+    early = TRANSCRIPT[: TRANSCRIPT.index("[  29.2]")].replace("YOUR HAND:", "NEW WORDS")
+    code, text = shorten(early)
+    check("a game that ended before the first answer is shortened", code == 0, text)
 
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(not all(ok))

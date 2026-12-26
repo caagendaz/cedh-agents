@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""shorten.py SOURCE [TARGET] : makes the logs of a finished game small. Reads them in the folder SOURCE and writes to TARGET, or back to SOURCE.
+"""shorten.py SOURCE TARGET : makes the logs of a finished game small. Reads them in the folder SOURCE and writes to the folder TARGET.
 
 transcript-full.log.xz  the whole transcript, packed
 transcript.log          the short one: the hands, the answers with their meaning, the players' notes and talk, and all faults
 game.log                without the phases in which nothing happened, and without the talk, which is in the transcript
 
-If SOURCE has a transcript-full.log.xz, the short transcript is made from that one. share.py runs this."""
+share.py uses this. It knows the table's words from BoardView, Decision and Seat in table/."""
 
 from __future__ import annotations  # for the Python 3.9 of macOS
 
@@ -16,7 +16,6 @@ from dataclasses import dataclass, field
 from itertools import dropwhile, takewhile
 from pathlib import Path
 
-FULL, SHORT, GAME = "transcript-full.log.xz", "transcript.log", "game.log"
 LONGEST_QUESTION, LONGEST_LABEL = 160, 80
 
 
@@ -58,7 +57,6 @@ CARD = re.compile(
 )
 COMMANDER = re.compile(r" \| command zone: ([^#|]+)(#\d+)")
 STACK = re.compile(r" +(s\d+) (.+)")
-CHOICE = re.compile(r"  (#\d+) (.+?) \1\b.*")
 OPTIONS = (
     re.compile(r"  (#\d+\.\d+)  (.+?)(?: \{cost: .*)?"),
     re.compile(r"  (\d+): (.+)"),
@@ -80,7 +78,7 @@ def read_prompt(entry):
                 shown.hand = [name for name, _ in found]
         shown.names.update((code, name) for name, code in found)
     for line in body:
-        if m := STACK.fullmatch(line) or CHOICE.fullmatch(line):
+        if m := STACK.fullmatch(line):
             shown.names[m[1]] = m[2]
     if decision:
         shown.question = decision[0]
@@ -127,6 +125,7 @@ def short_transcript(text):
     names = {}  # the newest one for each code, because copies and cards with two faces change it
     hands = {}  # by seat
     prompts = {}  # by seat: the open one
+    answers = questions = 0
     for entry in entries(text):
         who = f"{entry.time} {entry.seat}"
         if entry.kind == "ASKED":
@@ -135,12 +134,14 @@ def short_transcript(text):
             names["p" + entry.seat[1]] = re.search(r"\((.*)\)", entry.lines[0])[1]
             if shown.question is not None:  # a prompt stays open while the table talks
                 prompts[entry.seat] = shown
+                questions += 1
             if shown.errors:
                 out += [f"{who} {shown.errors[0]}", *shown.errors[1:]]
-            if shown.hand is not None and sorted(shown.hand) != hands.get(entry.seat):
-                hands[entry.seat] = sorted(shown.hand)
+            if shown.hand not in (None, hands.get(entry.seat)):
+                hands[entry.seat] = shown.hand
                 out.append(f"{who} HAND: {'; '.join(shown.hand) or 'empty'}")
         elif entry.kind == "ANSWERED":
+            answers += 1
             prompt = prompts.pop(entry.seat, Prompt([], None, {}))
             tokens = entry.lines[0].split(" ANSWERED ", 1)[1].split(" ")
             plain = prompt.question in (None, "", "You have priority.")
@@ -149,6 +150,11 @@ def short_transcript(text):
             out += entry.lines[1:]
         else:
             out += entry.lines
+    if answers and not (hands and questions):  # every player sees both before their first answer
+        sys.exit(
+            f"This transcript has {answers} answers, but no {'question' if hands else 'hand'}. The table may word them "
+            "in a new way. Then change scripts/shorten.py too, or the short transcript leaves them out."
+        )
     return "\n".join(out) + "\n"
 
 
@@ -161,32 +167,20 @@ def short_game(text):
     )
 
 
-def decode(data):
-    return data.decode("utf-8", "surrogateescape").replace("\r\n", "\n")
+def shorten(source: Path, target: Path) -> None:
+    transcript = short_transcript((source / "transcript.log").read_text(encoding="utf-8"))
+    game = short_game((source / "game.log").read_text(encoding="utf-8"))
+    whole = (source / "transcript.log").read_bytes()
+    (target / "transcript-full.log.xz").write_bytes(lzma.compress(whole))
+    # Not write_text, which would write \r\n on Windows.
+    (target / "transcript.log").write_bytes(transcript.encode())
+    (target / "game.log").write_bytes(game.encode())
 
 
-def save(path, data):
-    """Replaces the file only when the new one is complete."""
-    new = path.with_name(path.name + ".new")
-    new.write_bytes(data)
-    new.replace(path)
-
-
-def main():
-    if len(sys.argv) not in (2, 3):
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    source, target = Path(sys.argv[1]), Path(sys.argv[-1])
-    if (source / FULL).exists():
-        packed = (source / FULL).read_bytes()
-        whole = lzma.decompress(packed)
-    else:
-        whole = (source / SHORT).read_bytes()
-        packed = lzma.compress(whole)
-    transcript = short_transcript(decode(whole))
-    game = short_game(decode((source / GAME).read_bytes()))
-    save(target / FULL, packed)  # first, so that the whole transcript is never lost
-    save(target / SHORT, transcript.encode("utf-8", "surrogateescape"))
-    save(target / GAME, game.encode("utf-8", "surrogateescape"))
-
-
-main()
+    folders = [Path(folder) for folder in sys.argv[1:]]
+    if folders[0].samefile(folders[1]):
+        sys.exit("SOURCE and TARGET are the same folder, so the full transcript would be lost.")
+    shorten(*folders)
