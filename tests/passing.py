@@ -293,6 +293,102 @@ check(
     not [p for i in (1, 2, 3) for p in seen[i] if p.prio],
     show(1),
 )
+t.close()
+
+# The others have empty hands and mana abilities that sacrifice or exile. P0 plays one spell after another.
+BOARDS = [
+    ";".join(["Plateau", "Volcanic Island"] * 20),
+    "Phyrexian Altar;Sol Ring;Runeclaw Bear;Balduvian Bears;Forest Bear",
+    "Food Chain;Krark-Clan Ironworks;Transmogrant Altar;Grizzly Bears;Bear Cub;Ashcoat Bear;Alpine Grizzly;Wall of Stone",
+    "Lotus Petal;Blood Pet;Elvish Mystic",
+]
+PLAYS = [  # a spell, its target, and who must be asked: the outlet on offer, and an answer for each prompt
+    ("Swords to Plowshares", "Runeclaw Bear", {1: ("Phyrexian Altar", "use")}),
+    # A player whom a spell targets is always asked once, because they could ask to take it back.
+    ("Lightning Bolt", "p1", {1: ("", "pass")}),
+    ("Manic Vandal", "Sol Ring", {}),
+    ("Flametongue Kavu", "Elvish Mystic", {}),
+    ("Flametongue Kavu", "Blood Pet", {}),
+    ("Flametongue Kavu", "Balduvian Bears", {1: ("Phyrexian Altar", "yield")}),
+    ("Swords to Plowshares", "Grizzly Bears", {2: ("Food Chain", "use")}),
+    ("Swords to Plowshares", "Bear Cub", {2: ("Food Chain", "ignore")}),
+    ("Swords to Plowshares", "Ashcoat Bear", {}),
+    (
+        "Dockside Extortionist",
+        "Transmogrant Altar",
+        {2: ("Krark-Clan Ironworks", "use", "pass"), 3: ("Lotus Petal", "use")},
+    ),
+    ("Pyroclasm", None, {1: ("Phyrexian Altar", "nextturn"), 2: ("Food Chain", "resolve")}),
+    ("Evacuation", None, {2: ("Food Chain", "pass")}),
+    ("Cyclonic Rift", "overload", {2: ("Krark-Clan Ironworks", "pass")}),
+]
+ENTERS = ("Flametongue Kavu", "Manic Vandal")  # these ask for the target later
+L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+for i, board in enumerate(BOARDS):
+    hand = ";".join(play[0] for play in PLAYS) if i == 0 else ""
+    L += [f"p{i}life=60", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
+    L += [f"p{i}library=" + ";".join(["Evermind"] * 40)]
+open(state, "w").write("\n".join(L) + "\n")
+t = T(port, state, cls, opts=["-DmaxTurns=2"])
+seen = {i: [] for i in range(4)}
+play = -1  # the number of the spell that P0 has cast last
+asked = {}  # by play and player: the outlets offered, prompt by prompt
+codes = {}
+
+
+def caster(p):
+    global play
+    codes.update(ids(p.r))
+    if p.empty and p.turn == "2 P0" and play < len(PLAYS) - 1:
+        play += 1
+        spell, aim, _ = PLAYS[play]
+        code = re.findall(rf"^  (#\d+\.\d+)  Cast {spell}", p.last, re.MULTILINE)
+        if aim == "overload":
+            return [code[1], "ok"]
+        if aim is None or spell in (*ENTERS, "Dockside Extortionist"):
+            return [code[0], "ok"]
+        return [code[0], codes.get(aim, aim), "ok"]
+    if not p.prio and p.last.count("enters") and PLAYS[play][0] in ENTERS:
+        return [codes[PLAYS[play][1]], "ok"]
+
+
+def outlet(i):
+    def rule(p):
+        if not p.top:
+            return None
+        m = re.search(r"would hit or count, before it resolves: (.*)", p.last)
+        prompts = asked.setdefault((play, i), [])
+        prompts.append(re.sub(r"#\S+ ", "", m[1]) if m else "")
+        _, aim, who = PLAYS[play]
+        answers = who.get(i, ())[1:]
+        answer = answers[len(prompts) - 1] if len(prompts) <= len(answers) else "pass"
+        if answer != "use" or not m:
+            return ["pass" if answer == "use" else answer]
+        code = m[1].split()[0]
+        return [code] if "Petal" in m[1] else [code, codes[aim], "ok"]
+
+    return rule
+
+
+rules = [caster] + [outlet(i) for i in (1, 2, 3)]
+threads = [threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate(rules)]
+for x in threads:
+    x.start()
+for x in threads:
+    x.join(100)
+check("every spell was played", play == len(PLAYS) - 1, show(0))
+for n, (spell, aim, who) in enumerate(PLAYS):
+    want = {i: [offer] * len(answers) for i, (offer, *answers) in who.items()}
+    got = {i: v for (k, i), v in sorted(asked.items()) if k == n}
+    check(f"who is asked, and offered which outlet: {spell}, {aim}", got == want, (got, want))
+z = seen[0][-1].r + seen[1][-1].r + seen[2][-1].r
+life = [re.findall(rf"^P{i} .*?life (\d+)", z, re.MULTILINE)[-1] for i in (1, 2)]
+check("Swords gives no life for a creature that was sacrificed or exiled", life == ["57", "64"], z)
+check(
+    "nor does Dockside count what is gone", len(set(re.findall(r"Treasure Token#\d+", z))) == 3, z
+)
+log = open(t.out + "/transcript.log").read()
+check("no faults here", not re.search("HARNESS|TIMED|ngine error", log))
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()
 os._exit(0 if all(ok) else 1)

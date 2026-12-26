@@ -21,6 +21,25 @@ final class LegalActions {
     boolean manaWithCounter() {
       return mana && no == null && sa.getPayCosts().hasSpecificCostType(CostPutCounter.class);
     }
+
+    /**
+     * A mana ability that can sacrifice or exile this permanent, such as that of Phyrexian Altar.
+     * itself: whether to count one that uses up its own card, such as Lotus Petal.
+     */
+    boolean manaFrom(Card c, boolean itself) {
+      if (!mana || no != null) return false;
+      for (CostPart p : sa.getPayCosts().getCostParts())
+        if ((p instanceof CostSacrifice && c.canBeSacrificedBy(sa, false)
+                || p instanceof CostExile e
+                    && e.getFrom().contains(ZoneType.Battlefield)
+                    && c.canExiledBy(sa, false))
+            && (p.payCostFromSource()
+                ? itself && c.equals(sa.getHostCard())
+                : c.isValid(
+                    p.getType().split(";"), sa.getActivatingPlayer(), sa.getHostCard(), sa)))
+          return true;
+      return false;
+    }
   }
 
   private final Seat seat;
@@ -96,7 +115,7 @@ final class LegalActions {
     return new ArrayList<>(r);
   }
 
-  private boolean affordable(SpellAbility sa) {
+  boolean affordable(SpellAbility sa) {
     boolean[] r = {true};
     try {
       seat.me.runWithController(

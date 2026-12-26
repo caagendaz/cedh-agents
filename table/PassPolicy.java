@@ -213,11 +213,12 @@ final class PassPolicy {
     String cols = seat.actions.colours(a);
     boolean any =
         a.stream()
-            .anyMatch(x ->
-                !x.mana()
-                        && x.no() == null
-                        && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
-                    || x.manaWithCounter() && (main || !mine && empty));
+                .anyMatch(x ->
+                    !x.mana()
+                            && x.no() == null
+                            && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
+                        || x.manaWithCounter() && (main || !mine && empty))
+            || !sacrifices(a).isEmpty();
     Takeback tk = Takeback.last;
     if (tk != null
         && tk.hits(seat)
@@ -271,6 +272,28 @@ final class PassPolicy {
       Transcript.checkFailed("the targets on the stack", e);
     }
     return false;
+  }
+
+  /**
+   * The mana abilities that can sacrifice or exile a permanent of this player before an opponent's
+   * item on top of the stack hits or counts it. That is an answer even if nothing needs the mana.
+   * What only uses itself up, such as a Treasure, is offered only where it would be counted.
+   */
+  List<LegalActions.Act> sacrifices(List<LegalActions.Act> acts) {
+    SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
+    if (si == null || si.getActivatingPlayer() == seat.me) return List.of();
+    try {
+      Set<Card> hit = Reach.hits(si, seat.me), counted = Reach.counts(si, seat.me);
+      return acts.stream()
+          .filter(x ->
+              (hit.stream().anyMatch(c -> x.manaFrom(c, false))
+                      || counted.stream().anyMatch(c -> x.manaFrom(c, true)))
+                  && seat.actions.affordable(x.sa()))
+          .toList();
+    } catch (RuntimeException e) {
+      Transcript.checkFailed("what could be sacrificed in response", e);
+    }
+    return List.of();
   }
 
   /** One player has answered another. by: the seat that did. text: what happened. */

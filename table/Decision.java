@@ -180,6 +180,16 @@ final class Decision {
       s.append("  These mana abilities also put a counter, which stays when the mana is gone: ")
           .append(counters)
           .append("\n");
+    String gone =
+        seat.passing.sacrifices(acts).stream()
+            .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
+            .collect(Collectors.joining("; "));
+    if (!gone.isEmpty())
+      s.append(
+              "  These mana abilities can sacrifice or exile permanents that the top of the stack"
+                  + " would hit or count, before it resolves: ")
+          .append(gone)
+          .append("\n");
     if (Talk.left() > 0)
       s.append(
           "  say \"TEXT\" = speak to the whole table first; you get this decision back after"
