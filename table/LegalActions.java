@@ -7,6 +7,7 @@ import forge.game.staticability.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.input.*;
 import java.util.*;
+import java.util.function.*;
 
 /** What one player could cast or activate now, and what it would take to pay for it. */
 final class LegalActions {
@@ -32,12 +33,18 @@ final class LegalActions {
 
   /**
    * A card's abilities with the codes players use for them: #12.0 and #12.1, or #12.m0 for mana.
-   * Without judge, no legality test is made and all count as possible.
+   * Without judge, no legality test is made and all count as possible. The engine leaves out those
+   * whose cost a card forbids. They come last, so that they change no other code.
    */
   private List<Act> coded(Card c, boolean judge) {
     int k = 0, mk = 0;
     List<Act> r = new ArrayList<>();
-    for (SpellAbility sa : c.getAllPossibleAbilities(seat.me, true)) {
+    List<SpellAbility> all = new ArrayList<>(c.getAllPossibleAbilities(seat.me, true));
+    List<StaticAbility> bans = judge ? costBans() : List.of();
+    if (!bans.isEmpty())
+      for (SpellAbility sa : without(bans, () -> c.getAllPossibleAbilities(seat.me, true)))
+        if (!sa.canPlay(true)) all.add(sa);
+    for (SpellAbility sa : all) {
       boolean m = sa.isManaAbility();
       String no = judge ? blocker(sa) : null;
       r.add(
@@ -134,6 +141,48 @@ final class LegalActions {
     return all.isEmpty() || !payAbilities(c).isEmpty() ? null : blocker(all.get(0));
   }
 
+  /** What can forbid a cost: to pay life, sacrifice, discard, exile or put counters. */
+  private static final Set<StaticAbilityMode> COST_BANS =
+      EnumSet.of(
+          StaticAbilityMode.CantPayLife,
+          StaticAbilityMode.CantLoseLife,
+          StaticAbilityMode.CantChangeLife,
+          StaticAbilityMode.CantSacrifice,
+          StaticAbilityMode.CantDiscard,
+          StaticAbilityMode.CantExile,
+          StaticAbilityMode.CantPutCounter);
+
+  private static List<StaticAbility> costBans() {
+    List<StaticAbility> r = new ArrayList<>();
+    for (Card c : MtgTable.game.getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES))
+      for (StaticAbility st : c.getStaticAbilities())
+        if (COST_BANS.stream().anyMatch(st::checkMode) && st.checkConditions()) r.add(st);
+    return r;
+  }
+
+  /** What the engine would answer without these static abilities. */
+  private static <T> T without(List<StaticAbility> l, Supplier<T> answer) {
+    l.forEach(st -> st.setSuppressed(true));
+    try {
+      return answer.get();
+    } finally {
+      l.forEach(st -> st.setSuppressed(false));
+    }
+  }
+
+  /**
+   * The card that forbids a cost of this, or null if it can be played or fails for other reasons.
+   */
+  private static String costBlocker(SpellAbility sa) {
+    List<StaticAbility> bans = costBans();
+    if (bans.isEmpty() || sa.canPlay(true) || !without(bans, () -> sa.canPlay(true))) return null;
+    for (StaticAbility st : bans) {
+      List<StaticAbility> others = bans.stream().filter(x -> x != st).toList();
+      if (!without(others, () -> sa.canPlay(true))) return st.getHostCard().getName();
+    }
+    return bans.get(0).getHostCard().getName(); // only several together forbid it
+  }
+
   /**
    * The card that forbids casting or activating this now, or null. The engine tests this only after
    * the costs are chosen. With X in the cost, a ban counts only if another X does not avoid it.
@@ -161,6 +210,7 @@ final class LegalActions {
               : st.checkConditions(StaticAbilityMode.CantBeActivated)
                   && StaticAbilityCantBeCast.applyCantBeActivatedAbility(st, sa, h, seat.me))
             return c.getName();
+      return costBlocker(sa);
     } catch (RuntimeException e) {
       Transcript.checkFailed("what forbids " + h.getName(), e);
     }
