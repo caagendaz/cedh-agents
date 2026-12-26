@@ -12,14 +12,14 @@ You can run the same setup: same engine version, decks, guides, rules and prompt
 
 ## Run it
 
-You need Docker with Compose and about 8 GB of memory, git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
+You need Docker with Compose and about 8 GB of memory (10 GB for [four games at once](PILOTS.md#up-to-four-games-at-once)), git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
 
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
 docker compose run --rm --build test scripts/smoke.sh   # four random bots play for up to a minute; no AI model is used
-docker compose exec table scripts/draw.py 1     # draws four decks and their seats for game 1
+docker compose exec table scripts/draw.py 1     # draws four pilots and their seats for game 1
 docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and prints one prompt for each pilot
-curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100
+curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100, table 3 8101, table 4 8102
 ```
 
 Do not start the pilots until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
@@ -38,7 +38,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
-| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a deck to a new pilot, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
+| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
@@ -84,14 +84,15 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 
 - All players share one stream of random numbers, so one extra shuffle changes every later shuffle at the table.
 - Do not tell the pilots the seed. It gives away every hand.
-- To compare pilots, start each game with the same notebooks.
+- The draw also depends on `league/pilots.txt`. To compare pilots, start each game with the same notebooks.
 
 ## Rules of the league
 
 - A win is 5 points. A draw is 1 point for all four players. A loss is 0.
 - A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins before the active player's turn ends.
 - Turn numbers count trips around the table: turn 3 lasts until everyone has had their third turn.
-- Decklists are open. Hands and libraries are hidden, and pilots do not read the guides of their opponents' decks.
+- Each pilot keeps its own notebook, and learns only from the games it played. A deck can have [several pilots](PILOTS.md#who-the-pilots-are).
+- Decklists are open. Hands and libraries are hidden. Pilots may read the guides of their opponents' decks, but not another pilot's notebook.
 - Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
 
 The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](league/LEAGUE.md).
@@ -107,11 +108,11 @@ The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](le
 | RogSi | Opus | 0 | 1 | 0.25 |
 | Winota | Fable | 0 | 1 | 0.25 |
 
-In these games, pilots could also read their opponents' guides. Each deck played four games, so this is a small sample. Each deck had one pilot model, so the table cannot separate a strong deck from a strong model.
+Each deck played four games, so this is a small sample. Each deck had one pilot model, so the table cannot separate a strong deck from a strong model.
 
 ## Known limits
 
-- **Hidden information is safe only with the `pilot` agent.** It has no shell, so it cannot reach the live transcript in the container, and a hook refuses files that are not its own, such as other decks' guides and notebooks. Any other agent is only told not to read them. Use separate machines or users if you need a guarantee there.
+- **Hidden information is safe only with the `pilot` agent.** It has no shell, so it cannot reach the live transcript in the container, and a hook refuses files that are not its own, such as other pilots' notebooks. Any other agent is only told not to read them. Use separate machines or users if you need a guarantee there.
 - **The interface has traps.** The brief lists the ones pilots fell into.
 - **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
 

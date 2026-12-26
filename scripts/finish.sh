@@ -2,7 +2,7 @@
 # finish.sh TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
 . "$(dirname "$0")/env.sh"
 TABLE=$1 GAME=$2 OUT=$3
-[ -d "$OUT" ] || fail "usage: finish.sh 1|2 GAME OUT"
+[ -d "$OUT" ] || fail "usage: finish.sh 1|2|3|4 GAME OUT"
 PROCESS="MtgTable $((8098 + TABLE)) $OUT"
 if [ ! -f "$OUT/result.txt" ]; then
   pgrep -f "$PROCESS" > /dev/null && fail "No result yet: the game is still running."

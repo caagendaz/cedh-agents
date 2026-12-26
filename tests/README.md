@@ -1,6 +1,6 @@
 # Scripted checks
 
-These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check takes a port and prints PASS or FAIL.
+These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check except `draws.py` and `tables.py` takes a port, and all print PASS or FAIL.
 
 ```bash
 docker compose run --rm --build test    # the smoke test and every check below, several at a time
@@ -27,6 +27,8 @@ docker compose run --rm --build test python3 tests/mcp_tools.py 8211           #
 docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
 docker compose run --rm --build test python3 tests/practice.py 8218           # scripts/practice.py: a deck alone at a table, from an opening hand or a set position
 docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player
+docker compose run --rm --build test python3 tests/draws.py                    # draws for games at once: nobody plays twice, no deck twice at a table
+docker compose run --rm --build test python3 tests/tables.py                   # two real tables at once: tokens reach their own table, every pilot has its own notebook, finish.sh closes only one
 ```
 
 `pilot_files.py` checks the hook that limits which files a pilot can open. It needs no container, so pre-commit runs it and `all.sh` does not.

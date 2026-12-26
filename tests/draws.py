@@ -1,0 +1,101 @@
+"""draws.py : checks who draw.py puts at which table. Opens no table."""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ok = []
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    if not c:
+        print("BAD", n, str(x)[-1200:], flush=True)
+
+
+class League:
+    """An empty league with the real decks."""
+
+    def __init__(self, folder, pilots=None):
+        self.root = Path(folder)
+        (self.root / "scripts").mkdir()
+        shutil.copy(ROOT / "scripts/draw.py", self.root / "scripts")
+        shutil.copytree(ROOT / "league/decks", self.root / "league/decks")
+        if pilots:
+            (self.root / "league/pilots.txt").write_text("\n".join(pilots) + "\n")
+
+    def draw(self, *args):
+        command = [sys.executable, "scripts/draw.py", *map(str, args)]
+        r = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    def games(self):
+        rows = (self.root / "league/seating.csv").read_text().splitlines()[1:]
+        return {row.split(",")[0]: row.split(",")[1:5] for row in rows}
+
+
+def league(pilots=None):
+    return League(tempfile.mkdtemp(dir=TEMP), pilots)
+
+
+def deck(pilot):
+    return pilot.split("/")[1]
+
+
+with tempfile.TemporaryDirectory() as TEMP:
+    for seed in range(20):
+        x = league()
+        for first in (1, 5, 9):
+            pilots = ["--pilots", 16] if first == 1 else []
+            code, text = x.draw("--seed", seed, *pilots, *range(first, first + 4))
+            check("sixteen pilots can play four games at once", code == 0, text)
+            seats = [p for g in range(first, first + 4) for p in x.games()[str(g)]]
+            check("everyone plays once in a round", len(set(seats)) == 16, seats)
+        for game, pilots in x.games().items():
+            check(f"game {game} has four decks", len({deck(p) for p in pilots}) == 4, pilots)
+        copies = Counter(map(deck, seats)).values()
+        check("the decks are shared evenly", set(copies) == {2, 3}, copies)
+
+    x = league(
+        [
+            f"pilot-{n}/{d} claude:opus"
+            for n, d in enumerate(4 * ("kinnan", "yuriko", "winota", "sisay"))
+        ]
+    )
+    for first in (1, 5):
+        code, text = x.draw(*range(first, first + 4))
+        check("four decks fill four tables", code == 0, text)
+    tables = [{deck(p) for p in pilots} for pilots in x.games().values()]
+    check("each table has all four decks", all(len(t) == 4 for t in tables), tables)
+
+    x = league()
+    for game in range(7):
+        x.draw(game)
+    played = Counter(p for pilots in x.games().values() for p in pilots)
+    check("without --pilots there is one for each deck", len({*map(deck, played)}) == 7, played)
+    check("games are shared evenly", set(played.values()) == {4}, played)
+    code, text = x.draw(7, 8)
+    check("seven pilots cannot play two games at once", code and "need 8 pilots" in text, text)
+    code, text = x.draw(6)
+    check("a game is drawn once", code and "already drawn" in text, text)
+    check("a refused draw writes nothing", len(x.games()) == 7, x.games())
+
+    same = [league().draw("--seed", 3, "--pilots", 16, 1, 2, 3, 4)[1] for _ in range(2)]
+    check("the same seed gives the same draw", same[0] == same[1], same)
+    code, text = league([f"pilot-{n}/kinnan" for n in range(8)]).draw(1)
+    check("no deck twice at a table", code and "need 4 pilots" in text, text)
+    code, text = league(["pilot-1/kinnan", "pilot-2/no-such-deck"]).draw(1)
+    check("a pilot needs a deck that exists", code and "no such deck" in text, text)
+    code, text = league(["opus/kinnan"]).draw(1)
+    check("an ID does not tell the model", code and "is not pilot-NUMBER" in text, text)
+    code, text = league(["pilot-1/kinnan", "pilot-1/yuriko"]).draw(1)
+    check("an ID belongs to one pilot", code and "same ID twice" in text, text)
+    code, text = league(["pilot-1/kinnan"]).draw("--pilots", 16, 1)
+    check("--pilots does not replace the list", code and "already lists" in text, text)
+
+print("PASS" if all(ok) else "FAIL", flush=True)
+sys.exit(not all(ok))
