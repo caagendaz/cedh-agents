@@ -43,3 +43,27 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/check.py" "$CHECK"
           python3 tests/share.py "$RUNNER_TEMP/check.py"
+
+  # This repository has auto-merge turned off and requires no checks, so `needs` is what makes the merge wait for them.
+  # Nothing here runs code from the pull request, because this job can write to the repository.
+  merge-gamelogs:
+    needs: [pre-commit, share]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.html_url }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Merge if only the link to gamelogs changes
+        run: |
+          files="$(gh pr diff "$PR" --name-only)"
+          if [[ "$files" != gamelogs ]]; then
+            echo "::notice::Not merged, because it changes more than the link to gamelogs."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD"

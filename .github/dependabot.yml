@@ -1,0 +1,10 @@
+# Keeps the link to gamelogs at its newest commit. The merge-gamelogs job in workflows/checks.yml merges the pull request.
+version: 2
+updates:
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: cron # `daily` skips the weekend
+      cronjob: "0 12 * * *"
+    cooldown:
+      default-days: 0 # otherwise a shared league waits three days

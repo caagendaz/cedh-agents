@@ -73,7 +73,7 @@ python3 scripts/get_games.py 3f9a     # gets the league whose ID ends in 3f9a
 python3 scripts/get_games.py 3f9a/3   # gets only game 3 of it, with the tables of the league
 ```
 
-`--all` gets everything. Each run also brings `gamelogs/` up to date. This is for people and agents who study games, never for pilots, because the logs show every hand. It needs git 2.37 or later. `gamelogs/` is a git submodule, and a git worktree that has it filled can only be removed with `git worktree remove --force`.
+`--all` gets everything. Each run also brings `gamelogs/` up to date. The link to it on GitHub follows once a day: Dependabot opens a pull request, which merges by itself when the checks pass. This is for people and agents who study games, never for pilots, because the logs show every hand. It needs git 2.37 or later. `gamelogs/` is a git submodule, and a git worktree that has it filled can only be removed with `git worktree remove --force`.
 
 Share your own league once, when it has ended. **gamelogs is public,** so do not share a league that is still being played.
 
