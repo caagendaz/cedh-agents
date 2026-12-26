@@ -147,7 +147,8 @@ final class Talk {
             + " words, or offer a deal, which the table records but does not enforce: say"
             + " deal=p1 \"TERMS\".";
       else if (l.startsWith("until=")) until = l.substring(6);
-      else if (l.startsWith("deal=") || l.matches("draw|takeback|agree|refuse|nothing|leave|resume")) {
+      else if (l.startsWith("deal=")
+          || l.matches("draw|takeback|agree|refuse|nothing|leave|resume")) {
         if (!kind.isEmpty())
           return "Nothing was said: use only one of draw, takeback, deal, agree, refuse, nothing"
               + ", leave and resume.";
@@ -388,8 +389,7 @@ final class Talk {
     if (initialRepliesComplete()
         && offer == null
         && !gone.contains(opener)
-        && !due.containsKey(opener))
-      due.put(opener, System.currentTimeMillis() + REPLY_MS);
+        && !due.containsKey(opener)) due.put(opener, System.currentTimeMillis() + REPLY_MS);
     ask("");
   }
 
