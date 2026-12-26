@@ -8,7 +8,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + "/table")
-from mcp_server import post
+from pilot_tools import TableClient
 
 ok = []
 notebooks = []
@@ -70,7 +70,7 @@ check("no table opens when memory is short", code and "too little for another ta
 
 for table, (out, tokens) in games.items():
     for i, token in enumerate(tokens):
-        post(token, "note", f"mcp {table} {i}")
+        TableClient(token).note(f"mcp {table} {i}")
         run("table/mtg", token, "note", f"mtg {table} {i}")
     heard = re.findall(r"P(\d) REASON: (\w+) (\d+) (\d)", read(out + "/transcript.log"))
     want = {(str(i), way, str(table), str(i)) for i in range(4) for way in ("mcp", "mtg")}
@@ -91,7 +91,7 @@ check(
     text,
 )
 check("its table is closed", run("pgrep", "-f", "MtgTable 8099")[0] == 1)
-check("the other table is still open", "Noted" in post(games[10][1][0], "note", "still here"))
+check("the other table is still open", "Noted" in TableClient(games[10][1][0]).note("still here"))
 with open(ROOT + "/league/seating.csv") as f:
     second = next(line for line in f if line.startswith("second,"))
 with open(ROOT + "/league/seating.csv", "a") as f:

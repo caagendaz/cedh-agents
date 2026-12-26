@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """pilot_files.py : checks which files the pilot agent's hook lets a pilot read and edit. Needs no container."""
 
+import ast
 import json
 import subprocess
 import sys
@@ -39,6 +40,46 @@ def check(want, tool, file, prompt=ROG_SI, agent="a1"):
         print(f"FAIL  {tool} {file}: exit code {done.returncode}, not {want}\n{done.stderr}")
 
 
+def check_old_python():
+    """The hook runs with the system's python3, which is 3.9 on macOS, and imports table/pilot_tools.py. There a
+    union such as Path | None fails, unless it is in an annotation that is never evaluated."""
+    global failed
+    source = (ROOT / "table/pilot_tools.py").read_text(encoding="utf-8")
+    tree = ast.parse(source, feature_version=(3, 9))
+    later = any(
+        isinstance(x, ast.ImportFrom)
+        and x.module == "__future__"
+        and any(name.name == "annotations" for name in x.names)
+        for x in tree.body
+    )
+    for node in list(ast.walk(tree)):
+        for part in ("annotation", "returns"):
+            if getattr(node, part, None):
+                setattr(node, part, None)
+
+    def is_type(x):
+        if isinstance(x, ast.Constant):
+            return x.value is None
+        builtin = ("bool", "bytes", "dict", "float", "int", "list", "object", "set", "str", "tuple")
+        return isinstance(x, ast.Name) and (
+            x.id in builtin or x.id[:1].isupper() and not x.id.isupper()
+        )
+
+    unions = [
+        x.lineno
+        for x in ast.walk(tree)
+        if isinstance(x, ast.BinOp)
+        and isinstance(x.op, ast.BitOr)
+        and (is_type(x.left) or is_type(x.right))
+    ]
+    if not later or unions:
+        failed += 1
+        print(
+            f"FAIL  table/pilot_tools.py on Python 3.9: annotations from __future__ {later}, unions {unions}"
+        )
+
+
+check_old_python()
 for name in (
     "BRIEF.md",
     "LEAGUE.md",

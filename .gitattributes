@@ -3,3 +3,5 @@ scripts/** text eol=lf
 table/** text eol=lf
 tests/** text eol=lf
 league/** text eol=lf
+pilots/** text eol=lf
+pilots.example.toml text eol=lf

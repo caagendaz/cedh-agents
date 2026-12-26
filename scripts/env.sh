@@ -6,7 +6,7 @@ CLASSES=$ROOT/build/classes
 JAR=$(find "$FORGE_DIR/forge-gui-desktop/target" -maxdepth 1 -name '*-jar-with-dependencies.jar' 2> /dev/null | head -1)
 
 fail() {
-  echo "$1"
+  echo "$1" >&2
   exit 1
 }
 
