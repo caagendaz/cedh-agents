@@ -22,11 +22,8 @@ final class LegalActions {
       return mana && no == null && sa.getPayCosts().hasSpecificCostType(CostPutCounter.class);
     }
 
-    /**
-     * A mana ability that can sacrifice or exile this permanent, such as that of Phyrexian Altar.
-     * itself: whether to count one that uses up its own card, such as Lotus Petal.
-     */
-    boolean manaFrom(Card c, boolean itself) {
+    /** A mana ability that can sacrifice or exile this permanent, such as Phyrexian Altar's. */
+    boolean manaFrom(Card c) {
       if (!mana || no != null) return false;
       for (CostPart p : sa.getPayCosts().getCostParts())
         if ((p instanceof CostSacrifice && c.canBeSacrificedBy(sa, false)
@@ -34,7 +31,7 @@ final class LegalActions {
                     && e.getFrom().contains(ZoneType.Battlefield)
                     && c.canExiledBy(sa, false))
             && (p.payCostFromSource()
-                ? itself && c.equals(sa.getHostCard())
+                ? c.equals(sa.getHostCard())
                 : c.isValid(
                     p.getType().split(";"), sa.getActivatingPlayer(), sa.getHostCard(), sa)))
           return true;
@@ -115,7 +112,30 @@ final class LegalActions {
     return new ArrayList<>(r);
   }
 
-  boolean affordable(SpellAbility sa) {
+  /**
+   * The mana abilities that can sacrifice or exile a permanent of this player before an opponent's
+   * item on top of the stack reaches it. That is an answer even if nothing needs the mana. A source
+   * that would use up itself, such as a Treasure, counts only if the opponent gains from it.
+   */
+  List<Act> sacrifices(List<Act> acts) {
+    SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
+    if (si == null || si.getActivatingPlayer() == seat.me) return List.of();
+    try {
+      Reach r = Reach.of(si, seat.me);
+      return acts.stream()
+          .filter(x ->
+              (r.gain().stream().anyMatch(x::manaFrom)
+                      || r.hit().stream()
+                          .anyMatch(c -> !c.equals(x.sa.getHostCard()) && x.manaFrom(c)))
+                  && affordable(x.sa))
+          .toList();
+    } catch (RuntimeException e) {
+      Transcript.checkFailed("what could be sacrificed in response", e);
+    }
+    return List.of();
+  }
+
+  private boolean affordable(SpellAbility sa) {
     boolean[] r = {true};
     try {
       seat.me.runWithController(

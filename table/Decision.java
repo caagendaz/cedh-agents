@@ -181,13 +181,13 @@ final class Decision {
           .append(counters)
           .append("\n");
     String gone =
-        seat.passing.sacrifices(acts).stream()
+        seat.actions.sacrifices(acts).stream()
             .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
             .collect(Collectors.joining("; "));
     if (!gone.isEmpty())
       s.append(
-              "  These mana abilities can sacrifice or exile permanents that the top of the stack"
-                  + " would hit or count, before it resolves: ")
+              "  These mana abilities can sacrifice or exile a permanent that the top of the stack"
+                  + " would hit, take, copy, count or make you sacrifice, before it resolves: ")
           .append(gone)
           .append("\n");
     if (Talk.left() > 0)
