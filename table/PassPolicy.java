@@ -36,6 +36,12 @@ final class PassPolicy {
   /** Whether this player wants to be asked in opponents' upkeeps. */
   boolean upkeeps;
 
+  /**
+   * Whether this player wants to be asked about every spell and ability of an opponent while they
+   * have a mana ability that gives something up, see {@link LegalActions#canWatch}.
+   */
+  boolean watching;
+
   /** The newest item of their own on the stack that this player has passed or held priority for. */
   private int ownSeen;
 
@@ -213,11 +219,16 @@ final class PassPolicy {
     String cols = seat.actions.colours(a);
     boolean any =
         a.stream()
-            .anyMatch(x ->
-                !x.mana()
-                        && x.no() == null
-                        && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
-                    || x.manaWithCounter() && (main || !mine && empty));
+                .anyMatch(x ->
+                    !x.mana()
+                            && x.no() == null
+                            && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
+                        || x.manaWithCounter() && (main || !mine && empty))
+            || !seat.actions.sacrifices(a).isEmpty()
+            || watching
+                && !empty
+                && isNews(MtgTable.game.getStack().peek())
+                && seat.actions.canWatch(a);
     Takeback tk = Takeback.last;
     if (tk != null
         && tk.hits(seat)
@@ -245,6 +256,12 @@ final class PassPolicy {
     return own == MtgTable.game.getStack().peek();
   }
 
+  /** True for an opponent's item, but for a trigger only the first time in a player's turn. */
+  private boolean isNews(SpellAbilityStackInstance si) {
+    return si.getActivatingPlayer() != seat.me
+        && (!si.isTrigger() || !triggersSeen.contains(turnKey(si)));
+  }
+
   /**
    * True if an opponent has cast or activated something since this player's resolve or yield. A
    * trigger counts only if it targets this player or something of theirs, or if they have not seen
@@ -252,9 +269,8 @@ final class PassPolicy {
    */
   private boolean stirred() {
     for (SpellAbilityStackInstance si : MtgTable.game.getStack())
-      if (si.getActivatingPlayer() != seat.me
-          && si.getId() > mode.stackMark
-          && (!si.isTrigger() || targets(si, seat.me) || !triggersSeen.contains(turnKey(si))))
+      if (si.getId() > mode.stackMark
+          && (isNews(si) || si.getActivatingPlayer() != seat.me && targets(si, seat.me)))
         return true;
     return false;
   }

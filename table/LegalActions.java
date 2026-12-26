@@ -21,6 +21,34 @@ final class LegalActions {
     boolean manaWithCounter() {
       return mana && no == null && sa.getPayCosts().hasSpecificCostType(CostPutCounter.class);
     }
+
+    /**
+     * A mana ability that gives up or changes something besides mana and life, such as those of
+     * Lotus Petal, Phyrexian Tower or Wall of Roots.
+     */
+    boolean manaAtACost() {
+      return mana
+          && no == null
+          && sa.getPayCosts().getCostParts().stream()
+              .anyMatch(p ->
+                  !(p instanceof CostPartMana || p instanceof CostTap || p instanceof CostPayLife));
+    }
+
+    /** A mana ability that can sacrifice or exile this permanent, such as Phyrexian Altar's. */
+    boolean manaFrom(Card c) {
+      if (!mana || no != null) return false;
+      for (CostPart p : sa.getPayCosts().getCostParts())
+        if ((p instanceof CostSacrifice && c.canBeSacrificedBy(sa, false)
+                || p instanceof CostExile e
+                    && e.getFrom().contains(ZoneType.Battlefield)
+                    && c.canExiledBy(sa, false))
+            && (p.payCostFromSource()
+                ? c.equals(sa.getHostCard())
+                : c.isValid(
+                    p.getType().split(";"), sa.getActivatingPlayer(), sa.getHostCard(), sa)))
+          return true;
+      return false;
+    }
   }
 
   private final Seat seat;
@@ -94,6 +122,34 @@ final class LegalActions {
         r.add(p.getCardsIn(ZoneType.Library).get(0));
     }
     return new ArrayList<>(r);
+  }
+
+  /**
+   * The mana abilities that can sacrifice or exile a permanent of this player before an opponent's
+   * item on top of the stack reaches it. That is an answer even if nothing needs the mana. A source
+   * that would use up itself, such as a Treasure, counts only if the opponent gains from it.
+   */
+  List<Act> sacrifices(List<Act> acts) {
+    SpellAbilityStackInstance si = MtgTable.game.getStack().peek();
+    if (si == null || si.getActivatingPlayer() == seat.me) return List.of();
+    try {
+      Reach r = Reach.of(si, seat.me);
+      return acts.stream()
+          .filter(x ->
+              (r.gain().stream().anyMatch(x::manaFrom)
+                      || r.hit().stream()
+                          .anyMatch(c -> !c.equals(x.sa.getHostCard()) && x.manaFrom(c)))
+                  && affordable(x.sa))
+          .toList();
+    } catch (RuntimeException e) {
+      Transcript.checkFailed("what could be sacrificed in response", e);
+    }
+    return List.of();
+  }
+
+  /** Whether this player has something to respond with if they watch every spell. */
+  boolean canWatch(List<Act> acts) {
+    return acts.stream().anyMatch(x -> x.manaAtACost() && affordable(x.sa));
   }
 
   private boolean affordable(SpellAbility sa) {
