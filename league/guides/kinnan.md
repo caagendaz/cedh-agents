@@ -1,5 +1,5 @@
 # Kinnan: many mana creatures, then win through activations
-Built from FOSTER's Kinnan Flips primer, fitted to the list you are playing. It has NO Basalt Monolith, Thrasios or Rhystic Study. The advice on your place at the table comes from the project owner. The matchups are Claude's reading of the primer, past games and the card text.
+Built from FOSTER's Kinnan Flips primer, fitted to the list you are playing. It has NO Basalt Monolith, Thrasios or Rhystic Study. The advice on your place at the table comes from the project owner. The advice against each archetype is Claude's reading of the primer, past games and the card text.
 
 ## The idea
 Play fast mana on turn 1, and Kinnan plus more mana or a hate piece on turn 2. From turn 3, activate Kinnan. {5}{G}{U} looks at your top five cards and puts a NON-HUMAN creature into play. The creature is never cast, so counterspells and Rhystic Study barely matter. You are fast for a creature deck. What beats you is a turbo win before turn 3, losing Kinnan early, or losing your mana creatures.
@@ -9,7 +9,7 @@ Play fast mana on turn 1, and Kinnan plus more mana or a hate piece on turn 2. F
 - Sol Ring, Delighted Halfling, Lotus Petal and Elvish Spirit Guide do not count as that one-drop. They do not cast both Kinnan and a two-mana creature on turn 2.
 - Jaspera Sentinel, Loam Dryad, Saruli Caretaker and Citanul Stalwart need ANOTHER creature to tap. Gene Pollinator needs any other untapped permanent.
 - Do not mulligan for draw engines. If you have one, still play your mana first.
-- With RogSi or Blue Farm in the pod, look for an answer or a hate piece as well. A fast hand is still a keep.
+- With a turbo or fast midrange deck in the pod, look for an answer or a hate piece as well. A fast hand is still a keep.
 
 ## Playing the turns
 - Kinnan adds one mana whenever you tap a nonland permanent for mana.
@@ -55,11 +55,10 @@ You cannot win a fight of counterspells, so win through activations.
 - Seedborn Muse untaps you on every opponent's turn. With Kinnan and seven mana, that is one activation a turn for each of them.
 - Decking an opponent with Clique kills them only when they draw. Cast what you exile, or finish another way if they still get a turn.
 
-## Matchups
-**Your place at the table.** You are like Rog/Thras, but you get ahead faster and are harder to interact with.
-- **RogSi.** It is faster than you. Aim your counterspell or hate piece at Ad Nauseam, Necropotence, Rhystic Study or Mystic Remora. Collector Ouphe, Manglehorn and Mental Misstep all slow it down, and Glen Elendra Archmage covers the later payoffs.
-- **Blue Farm.** Use the same answers, and stop Underworld Breach too. Its Red Elemental Blast hits Kinnan on the stack or in play.
-- **Rog/Thras.** It is usually a turn slower than you. Stormdrake or a counterspell on Oboro Breezecaller, Snap or Crop Rotation buys time. It can play its own Kinnan.
-- **Sisay.** She finds Linvala, which turns off Kinnan and all your mana creatures, and Boseiju for your Cradle. She also has Swords, Path and Solitude for Kinnan. Stormdrake can steal Sisay or Linvala, and you can keep either. Otherwise hold a bounce spell for the turn you win.
-- **Yuriko.** Its free removal is Snuff Out, Deadly Rollick, Submerge, Dismember and Contagion. Cursed Totem turns off Kinnan and your mana creatures. Grafdigger's Cage stops Kinnan's ability from putting anything into play. Remove these or win first. Spread your mana over several creatures and rocks.
-- **Winota.** Cursed Totem and Linvala stop you completely, and Drannith Magistrate keeps Kinnan in the command zone. Cast Kinnan early. Manglehorn and Boseiju destroy Totem, and Stormdrake steals Linvala. Boromir counters a free Force of Vigor, so pay for it. Keep creatures home to block.
+## Against each archetype
+**Your place at the table.** You get ahead faster than most creature decks and are harder to interact with.
+- **Turbo.** It is faster than you. Aim your counterspell or hate piece at Ad Nauseam, Necropotence, Rhystic Study or Mystic Remora. Collector Ouphe, Manglehorn and Mental Misstep all slow it down, and Glen Elendra Archmage covers the later payoffs.
+- **Midrange.** Use the same answers, and stop Underworld Breach too. If it plays red, expect Red Elemental Blast, which hits Kinnan on the stack or in play.
+- **Creature combo.** You are often a turn faster, so race. Stormdrake or a counterspell on the piece that untaps its lands, such as Oboro Breezecaller, Snap or Crop Rotation, buys time. If it plays white, expect Swords, Path or Solitude for Kinnan, and Linvala, who turns off Kinnan and all your mana creatures. Stormdrake can steal Linvala, and you can keep her. Otherwise hold a bounce spell for the turn you win. Boseiju can destroy your Cradle.
+- **Tempo.** Expect free removal for Kinnan, such as Snuff Out, Deadly Rollick or Submerge. Spread your mana over several creatures and rocks. It may also play Cursed Totem or Grafdigger's Cage. Remove these or win first.
+- **Stax.** Cursed Totem and Linvala stop you completely. Grafdigger's Cage stops Kinnan's ability from putting anything into play, and Drannith Magistrate keeps Kinnan in the command zone. Cast Kinnan early. Manglehorn and Boseiju destroy Totem and Cage, and Stormdrake steals Linvala. Boromir counters a free Force of Vigor, so pay for it. Keep creatures home to block.

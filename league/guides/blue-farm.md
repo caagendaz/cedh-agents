@@ -1,8 +1,8 @@
 # Blue Farm (Tymna / Kraum): win early, or out-draw the table
-Built from Tremnek's primer and checked against Tremnek's current decklist, which is what you are playing. The advice against RogSi, Rog/Thras, Kinnan and Yuriko comes from an experienced player. Claude added the card details, the Sisay and Winota matchups, and most of Answers and Traps, from the card text.
+Built from Tremnek's primer and checked against Tremnek's current decklist, which is what you are playing. Claude condensed the advice against each archetype from older matchup notes, partly by an experienced player, and added the card details and most of Answers and Traps from the card text.
 
 ## The idea
-You have the fast mana, tutors and payoffs of a turbo deck, and two commanders that draw cards. Win early if the hand allows it. Otherwise get a draw engine and both commanders into play and win with more cards. You are one of the two strongest decks in the league because you can change plan. If your fast attempt is stopped, switch to engines and commanders instead of forcing a second weak attempt.
+You have the fast mana, tutors and payoffs of a turbo deck, and two commanders that draw cards. Win early if the hand allows it. Otherwise get a draw engine and both commanders into play and win with more cards. Your strength is that you can change plan. If your fast attempt is stopped, switch to engines and commanders instead of forcing a second weak attempt.
 
 ## Keep
 Go as low as four cards for a hand that matters early.
@@ -13,7 +13,7 @@ Go as low as four cards for a hand that matters early.
 - Keep a turn 1 Kraum from permanent mana with Tymna to follow. Kraum from one-shot mana that leaves you a single land is a mulligan.
 - Mulligan engines you cannot cast before turn 3, a turn 2 Mystic Remora with nothing else, and slow setup such as Signet, then Abolisher, then Ad Nauseam on turn 4.
 - Mulligan a hand of answers with no plan.
-- **With RogSi in the pod,** look for a counterspell you can cast by turn 2 next to your plan, or a hand that tries to win on turn 1 or 2. Good engines alone usually go back. Stop looking at about five cards.
+- **With a turbo deck in the pod,** look for a counterspell you can cast by turn 2 next to your plan, or a hand that tries to win on turn 1 or 2. Good engines alone usually go back. Stop looking at about five cards.
 - Wheel of Fortune on turn 1 is strong in seats 1 and 2 and weak in seats 3 and 4 behind turbo decks. Mystic Remora is weak against creature decks and in late seats.
 
 ## Playing the turns
@@ -48,11 +48,10 @@ Underworld Breach is your main win. Oracle is the second.
 - Gamble discards at random. Cast it with a full hand.
 - Valley Floodcaller does not give Oracle flash. Borne Upon a Wind does.
 
-## Matchups
+## Against each archetype
 **Your place at the table.** You can play at either speed, so choose by who else is fast. If you go first with Ad Nauseam or Necropotence, the table may spend its counterspells on you, and the next player wins.
-- **RogSi.** Counter Ad Nauseam, Necropotence, Rhystic Study and usually Mystic Remora. Rhystic is especially dangerous there because so many of its cards have a high impact. Let rituals go and hit the payoff, except with Mental Misstep. Go with protection, or keep one answer back.
-- **Rog/Thras.** This is the other strong deck and the hardest to time. With a big Gaea's Cradle and Thrasios, it wins through abilities. Act earlier. Counter Crop Rotation, which Mental Misstep hits, or Oboro Breezecaller. Red Elemental Blast hits Breezecaller, Thrasios and Snap. In the Eternal Witness loop, counter Snap.
-- **Kinnan.** It is dangerous from turn 2 or 3, and its {5}{G}{U} ability puts creatures into play past your counterspells. Counter Kinnan or destroy him with Red Elemental Blast. Do not rely only on artifact mana, because of Collector Ouphe.
-- **Sisay.** Red Elemental Blast has no targets. Kill or bounce Sisay before she untaps. Karn turns off your artifacts, and Yasharn stops Necropotence, Lion's Eye Diamond and a free Force of Will. Endurance answers both Breach and Oracle, so win behind Silence, Abolisher or Voice.
-- **Yuriko.** It is the least urgent threat and wins on turns 5 to 7. You can often let its Rhystic Study resolve, more so while RogSi is still dangerous. A longer game suits you. Expect a free counterspell for your key spell, and watch your life once several Ninjas connect.
-- **Winota.** Drannith Magistrate stops your commanders, Breach and Sevinne's flashback. Blood Moon hurts because you have no basic lands. Rest in Peace stops Breach. Hushbringer stops Oracle. Keep a bounce spell for the winning turn, and cast it at the end of the turn before yours. Boromir counters a bounce spell that you did not pay mana for.
+- **Turbo.** Counter Ad Nauseam, Necropotence, Rhystic Study and usually Mystic Remora. Rhystic is especially dangerous there because so many of its cards have a high impact. Let rituals go and hit the payoff, except with Mental Misstep. Go with protection, or keep one answer back.
+- **Midrange.** It plays the same long game as you. Counter the draw engine that would put it ahead, and fight Ad Nauseam, Necropotence and Breach. Get both commanders into play, because they are your extra cards.
+- **Creature combo.** It can be dangerous from turn 2 or 3, and it wins through abilities that your counterspells miss, so act early. Counter or kill the commander, or counter the card that finds or untaps Gaea's Cradle. Mental Misstep hits Crop Rotation. Red Elemental Blast hits blue pieces such as Kinnan, Thrasios, Oboro Breezecaller and Snap, but has no targets in a deck without blue. Do not rely only on artifact mana, because of Collector Ouphe and Karn. Endurance answers both Breach and Oracle, so win behind Silence, Abolisher or Voice.
+- **Tempo.** It is usually the least urgent threat. You can often let its Rhystic Study resolve, more so while a turbo deck is still dangerous. A longer game suits you. Expect a free counterspell for your key spell, and watch your life once several creatures connect.
+- **Stax.** Drannith Magistrate stops your commanders, Breach and Sevinne's flashback. Blood Moon hurts because you have no basic lands. Rest in Peace stops Breach, and Hushbringer stops Oracle. Yasharn stops Necropotence, Lion's Eye Diamond and a free Force of Will. Keep a bounce spell for the winning turn, and cast it at the end of the turn before yours. Boromir counters a bounce spell that you did not pay mana for.

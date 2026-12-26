@@ -1,5 +1,5 @@
 # Sisay: a tutor every turn, into Ashaya and infinite mana
-Built from Choirboy2020 and Vasher's Captain Sisay primer, fitted to the list you are playing. **The primer describes an older list.** Kamahl, Elesh Norn, Blind Obedience, Cloud, Umbral Mantle, Thousand-Year Elixir, Beast Within, Drannith Magistrate and Eternal Witness are NOT in your deck. Lines marked (played) were run in the game engine. The others follow from the card text. Keep and the matchups are mostly Claude's judgment.
+Built from Choirboy2020 and Vasher's Captain Sisay primer, fitted to the list you are playing. **The primer describes an older list.** Kamahl, Elesh Norn, Blind Obedience, Cloud, Umbral Mantle, Thousand-Year Elixir, Beast Within, Drannith Magistrate and Eternal Witness are NOT in your deck. Lines marked (played) were run in the game engine. The others follow from the card text. Keep and the advice against each archetype are mostly Claude's judgment.
 
 ## The idea
 Sisay taps to put any LEGENDARY card from your library into your hand. Use her to stop whoever is about to win, or to assemble infinite mana, usually with Ashaya. Your wins are creatures and abilities, which ordinary counterspells mostly miss. What beats you is a turbo win on turn 2 or 3, or losing Sisay before she untaps.
@@ -15,7 +15,7 @@ Sisay taps to put any LEGENDARY card from your library into your hand. Use her t
 - The best hands cast Sisay on turn 2, so that she searches on turn 3. Lightning Greaves makes her search at once.
 - Magus, Hope Tender or Quirion Ranger makes any hand that casts Sisay a combo hand.
 - A turn 2 or 3 Yisan, or Sylvan Library with acceleration, is a plan without Sisay.
-- **With RogSi or Blue Farm in the pod,** look for an early answer too, such as Silence, Deafening Silence, Endurance or Aven Interrupter.
+- **With a turbo or fast midrange deck in the pod,** look for an early answer too, such as Silence, Deafening Silence, Endurance or Aven Interrupter.
 - Mulligan mana creatures with no Sisay, tutor or engine, and a hand that casts Sisay on turn 4 with nothing before.
 
 ## Playing the turns
@@ -58,11 +58,10 @@ Sisay taps to put any LEGENDARY card from your library into your hand. Use her t
 - Decline Emiel's {G/W} offer inside a loop.
 - Kutzil does not stop Otawara or Boseiju.
 
-## Matchups
+## Against each archetype
 **Your place at the table.** You can answer nearly everything, but a turn late. Hold one cheap answer while you develop. Once Sisay untaps, everyone knows that you can win.
-- **RogSi.** It is faster than you. Use Silence, Deafening Silence or Interrupter on Ad Nauseam or Necropotence, then Karn or Yasharn. It has the league's only Opposition Agent, so search when it is tapped out.
-- **Blue Farm.** Use the same answers, plus Endurance and Boseiju for Breach. Respond to Grand Abolisher while it is still on the stack.
-- **Rog/Thras.** Linvala is your best card. Boseiju destroys Cradle. Use Swords or Path on Breezecaller in response to its first untap.
-- **Kinnan.** Use Linvala, and Swords or Path on Kinnan early. Volatile Stormdrake can steal Sisay.
-- **Yuriko.** It has the most removal, and Cursed Totem turns off Sisay and Emiel. Keep Boseiju for Totem. Watch for Orcish Bowmasters before you draw extra cards.
-- **Winota.** Cursed Totem, Linvala, Drannith Magistrate and Aven Mindcensor all stop Sisay. Keep Swords, Path or Boseiju for them. Fetch basic lands early against Blood Moon.
+- **Turbo.** It is faster than you. Use Silence, Deafening Silence or Interrupter on Ad Nauseam or Necropotence, then Karn or Yasharn. If it plays black, it may hold Opposition Agent, so search when it is tapped out.
+- **Midrange.** Use the same answers, plus Endurance and Boseiju for Breach. Respond to Grand Abolisher while it is still on the stack.
+- **Creature combo.** Linvala is your best card. Use Swords or Path early on a commander that makes mana or has the key ability. On Oboro Breezecaller, use them in response to its first untap. Boseiju destroys Cradle. Volatile Stormdrake can steal Sisay.
+- **Tempo.** Expect a lot of removal, so do not count on Sisay surviving. Cursed Totem turns off Sisay and Emiel, so keep Boseiju for it. Watch for Orcish Bowmasters before you draw extra cards.
+- **Stax.** Cursed Totem, Linvala, Drannith Magistrate and Aven Mindcensor all stop Sisay. Keep Swords, Path or Boseiju for them. Fetch basic lands early against Blood Moon.

@@ -4,12 +4,21 @@ Every player gets the same copy. It covers the format in general. What the playe
 ## Read the commanders first
 Commanders are public before anyone decides on a mulligan. They tell you a deck's colors, speed and usual way of winning. For each opponent, ask what the deck is trying to do, how early it can do it, what it needs, and which of your cards matter against it.
 
-- **Turbo.** It plays fast mana, rituals and tutors, and tries to win before the others are set up. It threatens to win from turn 2 and expects to by about turn 3. The usual route is a burst of mana into Ad Nauseam or Necropotence, then Thassa's Oracle with Demonic Consultation or Tainted Pact, or an Underworld Breach loop. If you stop the key spell, it may need several turns to rebuild. Its quiet turns are not safe, because a tutor or a held ritual is often the only warning. With flash effects it can also win outside its main phase. Examples are RogSi, Ral and Etali.
-- **Midrange.** It has the highest average card quality, with draw engines, cheap answers and small combos. It can win early, or out-draw the table and win on turns 4 to 7. Its draw engines are the danger. Examples are Blue Farm and Tymna with Thrasios.
-- **Creature combo.** It uses mana creatures or Gaea's Cradle to make far more mana than its turn number suggests, then wins with activated abilities, which ordinary counterspells do not stop. It usually needs a turn before its creatures can tap. Early removal, losing its commander, and cards that turn off abilities all hurt it. It is often dangerous from turn 3. Examples are Kinnan, Rog/Thras and Sisay.
-- **Stax.** It plays pieces that restrict everyone else more than itself, and wins slowly. Be ready to remove the one piece that stops you. An example is Winota.
+Most decks fit one of these archetypes. Each deck guide has a section on playing against them.
 
-Lists differ, and any deck can have a fast hand.
+- **Turbo.** It plays fast mana, rituals and tutors, and tries to win before the others are set up. It threatens to win from turn 2 and expects to by about turn 3. The usual route is a burst of mana into Ad Nauseam or Necropotence, then Thassa's Oracle with Demonic Consultation or Tainted Pact, or an Underworld Breach loop. Stop the payoff, and it may need several turns to rebuild. Its quiet turns are not safe, because a tutor or a held ritual is often the only warning. With flash effects it can also win outside its main phase. Examples are RogSi, Ral and Etali.
+- **Midrange.** It has the highest average card quality, with draw engines, cheap answers and small combos. It can win early, or out-draw the table and win on turns 4 to 7. Stop the draw engine that puts it ahead, and then the win itself. A Silence effect on its own turn often means that the win is coming. Examples are Blue Farm and Tymna with Thrasios.
+- **Creature combo.** It uses mana creatures or Gaea's Cradle to make far more mana than its turn number suggests, then wins with activated abilities, which ordinary counterspells do not stop. It usually needs a turn before its creatures can tap, and is often dangerous from turn 3. Stop the commander, the first mana creatures, or the card that finds or untaps its best land. Cards that turn off abilities hurt it most. Examples are Kinnan, Rog/Thras and Sisay.
+- **Tempo.** It attacks early with cheap creatures that are hard to block, and gets cards or damage from each hit. It protects them with free counterspells and removal. It often wins on turns 5 to 7, so it is seldom the first deck to stop, but the damage adds up and it may also hold a combo. Block or kill the first attackers, and watch your life total. An example is Yuriko.
+- **Stax.** It plays pieces that restrict everyone else more than itself, and wins slowly, usually in combat. One piece rarely stops everybody, so find the one that stops you and be ready to remove it. Leave a piece in play if it hurts a faster opponent more than you. An example is Winota.
+
+**A deck you have never seen.** Do not guess a full list from a name. Work it out.
+- Read its commanders with `card`. Do they make mana, draw cards, reward attacks, or restrict others? A very cheap commander in black or red often means turbo.
+- If you have its decklist, find the cards that end the game first. Then look for what it needs before them, and for its free counterspells and removal.
+- Its colors tell you what to expect. Blue has free counterspells and bounce. Black has tutors, Ad Nauseam and Necropotence. Red has rituals and Breach. Green has mana creatures and Cradle. White has Silence effects, cheap removal and lock pieces.
+- Watch its first two turns, and change your mind when it does something your guess does not explain.
+
+A deck can fit two archetypes, and any deck can have a fast hand. Play against what it is doing in this game.
 
 ## Mulligans
 Ask "why should I keep this?", not "why should I mulligan?". The first mulligan is free.

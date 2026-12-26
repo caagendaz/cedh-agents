@@ -15,7 +15,7 @@ handover = LEAGUE / f"handover/{deck}.md"
 
 parts = [
     ("YOUR DECKLIST", f"decks/{deck}.txt"),
-    ("YOUR GUIDE: how to win, mulligans, matchups", f"guides/{deck}.md"),
+    ("YOUR GUIDE: how to win, mulligans, archetypes", f"guides/{deck}.md"),
     ("YOUR NOTEBOOK: lessons from the league so far", f"notebooks/{deck}.md"),
 ]
 if handover.exists():
@@ -24,8 +24,6 @@ parts.append(("GENERAL cEDH GUIDE", "guides/_how-to-play-cedh.md"))
 for other in DECKS:
     if other != deck:
         parts.append((f"OPPONENT {other}: decklist", f"decks/{other}.txt"))
-        title = f"OPPONENT {other}: how that deck plays and wins, as its own pilot is told"
-        parts.append((title, f"guides/{other}.md"))
 for primer in (LEAGUE / "primers").glob(deck + "-*"):
     parts.append(("YOUR DECK'S FULL PRIMER", primer))
 

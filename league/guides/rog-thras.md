@@ -1,14 +1,14 @@
 # Rog/Thras (Rograkh / Thrasios): Gaea's Cradle mana into Thrasios, with a Breach backup
-Built from AnthonyD3288's "Thras-and-Silent Rog" primer, fitted to the list you are playing. Keep is Claude's judgment, because the primer has no mulligan section. The advice against RogSi, Blue Farm, Kinnan and Yuriko comes from an experienced player. Claude added the card details, the Sisay and Winota matchups, and most of Answers and Traps, from the card text.
+Built from AnthonyD3288's "Thras-and-Silent Rog" primer, fitted to the list you are playing. Keep is Claude's judgment, because the primer has no mulligan section. Claude condensed the advice against each archetype from older matchup notes, partly by an experienced player, and added the card details and most of Answers and Traps from the card text.
 
 ## The idea
-Infinite mana wins, because Thrasios then draws your whole deck at instant speed, every counterspell included. Do not try to hold all the pieces of a combo. Put creatures into play, make a big Cradle, and use one tutor to find the next. You are one of the two strongest decks in the league, and no other deck turns mana into cards as well. You do not need to hurry. Survive the fast decks, get the key piece, and the long game is yours.
+Infinite mana wins, because Thrasios then draws your whole deck at instant speed, every counterspell included. Do not try to hold all the pieces of a combo. Put creatures into play, make a big Cradle, and use one tutor to find the next. Few decks turn mana into cards as well as you do. You do not need to hurry. Survive the fast decks, get the key piece, and the long game is yours.
 
 ## Keep
 - Keep a route to Cradle with cheap creatures. The routes are Cradle itself, Crop Rotation, Sylvan Scrying, Expedition Map and Sowing Mycospawn.
 - Keep fast mana into Thrasios, Kinnan or a token maker by turn 2, or an early Mystic Remora or Rhystic Study.
 - You have no Ad Nauseam or Necropotence, so you do not need an exact winning turn. Name the piece that puts you ahead and the turn you will have it.
-- **With RogSi in the pod,** look for a counterspell too. With Rograkh in play, Fierce Guardianship is free from turn 1. A development hand with no answer usually goes back at seven cards and often at six. Stop looking at about five.
+- **With a turbo deck in the pod,** look for a counterspell too. With Rograkh in play, Fierce Guardianship is free from turn 1. A development hand with no answer usually goes back at seven cards and often at six. Stop looking at about five.
 - Mulligan slow hands with no engine, no route to Cradle and no acceleration.
 
 ## Playing the turns
@@ -49,11 +49,10 @@ Infinite mana wins, because Thrasios then draws your whole deck at instant speed
 - Summoner's Pact costs {2}{G}{G} at your next upkeep, and Pact of Negation costs {3}{U}{U}. If you cannot pay, you lose.
 - Under a Silence effect, a commander discarded to hand size in cleanup gives you priority after Silence has worn off.
 
-## Matchups
+## Against each archetype
 **Your place at the table.** Opponents find it hard to choose the moment to stop you. Ordinary counterspells do not stop Thrasios activations.
-- **RogSi.** This is the likeliest way to lose. Counter Ad Nauseam, Necropotence, Rhystic Study and Mystic Remora. Let rituals go, except with Mental Misstep. Hold the mana or blue card for that answer during its first three turns.
-- **Blue Farm.** Do not relax after its first attempt fails. Fight Ad Nauseam, Necropotence, Necrodominance, Breach, and Silence effects before a win. Its Rhystic Study is usually worth a counterspell, unless RogSi is the nearer threat.
-- **Kinnan.** It is like you but faster. Counter Kinnan or kill the mana creatures behind him. At seven mana with Kinnan in play, expect a creature from every activation. Collector Ouphe also stops your artifact mana.
-- **Sisay.** She finds Linvala, which turns off Thrasios, Breezecaller and your mana creatures, and Boseiju, which destroys Cradle. Fierce Guardianship cannot stop Sisay or Linvala, so save Force of Will or Chain of Vapor. Use your own loop before she untaps.
-- **Yuriko.** You win a normal long game. What changes that is Cursed Totem, which turns off Thrasios and Breezecaller, and Grafdigger's Cage, which turns off Green Sun's Zenith, Chord, Finale and Breach. Counter or remove them. It has free removal, so do not rely on one creature.
-- **Winota.** Cursed Totem, Linvala, Blood Moon and Drannith Magistrate each stop a main plan. Fetch your basic Forest and Island early. Keep Boseiju for Totem and Chain of Vapor for a creature. Hushbringer blanks Spellseeker, Speaker and Witness.
+- **Turbo.** This is the likeliest way to lose. Counter Ad Nauseam, Necropotence, Rhystic Study and Mystic Remora. Let rituals go, except with Mental Misstep. Hold the mana or blue card for that answer during its first three turns.
+- **Midrange.** Do not relax after its first attempt fails. Fight Ad Nauseam, Necropotence, Necrodominance, Breach, and Silence effects before a win. Its Rhystic Study is usually worth a counterspell, unless a turbo deck is the nearer threat.
+- **Creature combo.** It is like you and may be faster. Counter or kill the commander, or kill the mana creatures behind it. Fierce Guardianship cannot stop a creature, so save Force of Will or Chain of Vapor. If its commander has an activated ability, count its mana every turn and expect an activation as soon as it can pay. Collector Ouphe also stops your artifact mana. If it plays white, expect Linvala, who turns off Thrasios, Breezecaller and your mana creatures. Boseiju destroys Cradle.
+- **Tempo.** You win a normal long game. What changes that is Cursed Totem, which turns off Thrasios and Breezecaller, and Grafdigger's Cage, which turns off Green Sun's Zenith, Chord, Finale and Breach. Counter or remove them. Expect free removal, so do not rely on one creature.
+- **Stax.** Cursed Totem, Linvala, Blood Moon and Drannith Magistrate each stop a main plan. Fetch your basic Forest and Island early. Keep Boseiju for Totem and Chain of Vapor for a creature. Hushbringer blanks Spellseeker, Speaker and Witness.

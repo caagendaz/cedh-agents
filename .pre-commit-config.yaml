@@ -38,6 +38,18 @@ repos:
 
   - repo: local
     hooks:
+      - id: check-decks
+        name: every deck has a guide in the standard format
+        language: python
+        entry: python scripts/check_decks.py
+        files: ^(league/(decks|guides|notebooks)/|scripts/check_decks\.py$)
+        pass_filenames: false
+      - id: pilot-files
+        name: pilots can open only their own files
+        language: python
+        entry: python tests/pilot_files.py
+        files: ^(\.claude/|league/PILOT-PROMPT\.txt$|tests/pilot_files\.py$)
+        pass_filenames: false
       - id: google-java-format
         name: google-java-format
         language: python

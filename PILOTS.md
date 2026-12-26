@@ -2,7 +2,7 @@
 
 There is no program that starts the pilots. In our league, one Claude Code session started them by hand, and you can do the same.
 
-1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Trust in a parent folder does not count. Without it, Claude Code leaves out the pilots' table tools and says so only in its debug log. A session that never shows the question, such as `claude -p` or another app, needs the same: run `claude` in this folder once and accept.
+1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Trust in a parent folder does not count. Without it, Claude Code leaves out the pilots' table tools and the hook that guards the files, and says so only in its debug log. A session that never shows the question, such as `claude -p` or another app, needs the same: run `claude` in this folder once and accept.
 2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
 3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
 4. Before the first game on a machine, have one `pilot` subagent list its tools and stop. It must name `wait`, `act`, `say`, `note`, `table` and `card`. Pilots without them read all their files before they find out, which wastes tokens.
@@ -16,7 +16,7 @@ Pilots edit their own file in `league/notebooks/`. That notebook is all they rem
 
 ## The pilot agent
 
-[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. It can still open other files in this folder, such as other decks' notebooks, so those rest on trust. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts. It also turns off Claude Code's advisor, because a pilot could otherwise ask a stronger model how to play. That applies to every Claude Code session in this folder.
+[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. A hook, [.claude/hooks/pilot_files.py](.claude/hooks/pilot_files.py), refuses every Read of a file that LEAGUE.md does not list for the pilot's deck, such as an opponent's guide, and every Edit outside its own notebook. It takes the deck from the pilot's first prompt, so use the prompt as `start.sh` prints it. It needs `python3` on your machine and Claude Code 2.1.295 or later. If it fails, the call is refused. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts. It also turns off Claude Code's advisor, because a pilot could otherwise ask a stronger model how to play. That applies to every Claude Code session in this folder.
 
 Each pilot starts its own copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each decision it sends with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
 
@@ -46,7 +46,7 @@ Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`.
 
 ## Other models
 
-Any agent that supports MCP or can run shell commands can play. It needs the prompt, read access to `league/`, and one of these:
+Any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust. It needs the prompt, read access to `league/`, and one of these:
 
 - the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.
 - the shell command `table/mtg`. The brief explains how to use it.
