@@ -40,11 +40,9 @@ Then start the four pilots as described in [PILOTS.md](PILOTS.md#by-hand-from-cl
 docker compose exec table scripts/finish.sh 1 0 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
 
+The logs are then in `league/ID/game-0/`. ID stands for your league, such as `20261225-2238-3f9a`. The first draw makes that folder, and all games of the league go into it. When the league has ended, you can [share it](#share-the-games-of-a-league).
+
 After you change `table/` or `scripts/`, run `docker compose run --rm --build test`. It runs every check in a new container, so it is safe during a game. To play with the change, run `docker compose up -d --build` again, but not during a game: it replaces the table's container. GitHub runs the [pre-commit](https://pre-commit.com) hooks and the same checks on every pull request.
-
-The logs are then in `league/ID/game-0/`. ID stands for your league, such as `20261225-2238-3f9a`. The first draw makes that folder, and all games of the league go into it.
-
-To let others see your games, [share the league](#share-the-games-of-a-league).
 
 Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
 
@@ -71,16 +69,28 @@ python3 scripts/get_games.py 3f9a/3   # gets only game 3 of it, with the tables 
 
 `--all` gets everything. Each run also brings `gamelogs/` up to date. This is for people and agents who study games, never for pilots, because the logs show every hand. It needs git 2.37 or later. `gamelogs/` is a git submodule, and a git worktree that has it filled can only be removed with `git worktree remove --force`.
 
-To share your own league, you need git, the [GitHub CLI](https://cli.github.com) and write access to gamelogs:
+Share your own league once, when it has ended. **gamelogs is public,** so do not share a league that is still being played.
+
+You need git, the [GitHub CLI](https://cli.github.com) and write access to gamelogs. To get access, open an issue in this repository and accept the invitation that GitHub sends you. Then set up git once on each machine:
+
+```bash
+gh auth login       # signs in to GitHub
+gh auth setup-git   # lets git push with that login
+```
+
+After the last game:
 
 ```bash
 python3 scripts/share.py --dry-run   # shortens the logs, checks them and prints where they are, but uploads nothing
-python3 scripts/share.py             # opens a pull request, which merges by itself
+python3 scripts/share.py             # opens a pull request, which merges by itself when its check passes
 ```
 
+If a run stops halfway, run it again.
+
 - **What is shared:** the finished games, the results and the notebooks, also those in `by-pilot/`. For a game of `play.py`, also who played each seat, how long, and the tokens. The rest of its `pilots.json` stays with you, because errors and replies can name accounts and local paths. The full logs stay in `league/ID/`. The shared `transcript.log` and `game.log` are short: they leave out the table and the options that each prompt repeats, and the phases in which nothing happened. The whole transcript is next to them, packed. Look for faults of the table in that one.
-- **After more games,** run it again. It adds only the new ones. If it stops halfway, run it again too.
-- **gamelogs is public.** The script stops before it uploads anything if it finds the path of a home folder, an email address or a seat token.
+- **Unfinished games:** the script stops and names the games that are drawn but not finished. If you gave the league up, `--unfinished` shares the finished ones.
+- **Personal data:** the script uploads nothing if it finds the path of a home folder, an email address, a key or a seat token, or your user name, the name of your machine, or your name or address in git. The commit has your GitHub login and GitHub's no-reply address.
+- **The rule of gamelogs:** its `main` branch must require the status check `check`. Without that rule, GitHub would merge unchecked files, so the script stops. An admin of gamelogs can turn it on again.
 
 ### Add a deck
 

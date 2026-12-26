@@ -58,7 +58,8 @@ Each pilot has its own notebook, and it is all that the pilot remembers from one
 - **Opponents see the ID, but not the model.** So they can remember who broke a deal, even if several pilots play the same deck.
 - **Pilots learn only from their own games.** `pilot-05/kinnan` writes to `league/notebooks/pilots/pilot-05/kinnan.md`, and no other pilot can open that file, not even one with the same deck. What a pilot knows about a deck it has not met comes from its decklist and the guides.
 - **Give a pilot only its prompt.** Anything that you add from another game reaches it too.
-- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs. `scripts/share.py --league FOLDER` can still share the old league.
+- **To start a new league,** first [share the old one](README.md#share-the-games-of-a-league). Then move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs. If you have moved the old league before you shared it, use `scripts/share.py --league FOLDER`.
+- **Do not share a league that is still being played.** Shared games are public and show every hand, so a pilot with web access could read them.
 - **The folder with the logs** has the ID of the league as its name, such as `league/20261225-2238-3f9a/`: when the league began, in UTC, and four random hex digits. In a league from before IDs, the logs are in `league/games/`. Rename that folder to such an ID before the next draw.
 
 ## The pilot agent
