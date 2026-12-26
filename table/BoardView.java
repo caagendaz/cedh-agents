@@ -85,7 +85,7 @@ final class BoardView {
   }
 
   private String boardDiff(String b) {
-    int t = MtgTable.game.getPhaseHandler().getTurn();
+    int t = PlayerTurn.now().id();
     if (lastBoard.isEmpty() || t != fullAt) {
       fullAt = t;
       return "--- TABLE ---\n" + b;
@@ -115,7 +115,7 @@ final class BoardView {
     StringBuilder s = new StringBuilder();
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     s.append("TURN ")
-        .append(ph.getTurn())
+        .append(PlayerTurn.now().number())
         .append(" - active: P")
         .append(MtgTable.seatOf(ph.getPlayerTurn()))
         .append(" - ")

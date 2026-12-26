@@ -31,6 +31,11 @@ final class StackWatch {
   }
 
   @com.google.common.eventbus.Subscribe
+  public void on(GameEventTurnBegan e) {
+    PlayerTurn.now();
+  }
+
+  @com.google.common.eventbus.Subscribe
   public void on(GameEventSpellAbilityCast e) {
     try {
       SpellAbilityStackInstance si = MtgTable.game.getStack().peek();

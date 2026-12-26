@@ -8,13 +8,13 @@ from drv import *
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
-L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i in range(4):
     L += [f"p{i}life=40", f"p{i}hand=Opt", f"p{i}library=" + ";".join(["Island"] * 20)]
     L += [f"p{i}battlefield=Island;Island" + (";Grizzly Bears" if i == 0 else "")]
 st = f"/tmp/cedh-tests/deals{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=7"])
+t = T(port, st, cls, opts=["-DmaxTurns=3"])
 ok = []
 seen = {i: [] for i in range(4)}
 said = {}
@@ -35,9 +35,9 @@ REFUSED = [  # what P0 tries first, and why the table does not take it
     (("deal=p0", "x"), "to yourself"),
     (("deal=p7", "x"), "name the players"),
     (("deal=p1",), "needs its terms"),
-    (("deal=p1", "until=4", "x"), "This is turn 5"),
-    (("deal=p1", "until=99", "x"), "until turn 17 at most"),
-    (("until=6", "x"), "belongs to a deal"),
+    (("deal=p1", "until=1", "x"), "This is turn 2"),
+    (("deal=p1", "until=99", "x"), "until turn 5 at most"),
+    (("until=3", "x"), "belongs to a deal"),
 ]
 
 
@@ -64,7 +64,7 @@ def seat(i):
         elif i == 0 and "You have priority" in d and "Cast Opt" in d and once("offers"):
             for words, _ in REFUSED:
                 said[words] = t.call(0, "say", *words)
-            r = t.call(0, "say", "deal=p1", "until=5", FIRST)
+            r = t.call(0, "say", "deal=p1", "until=2", FIRST)
         elif i == 0 and "You have priority" in d and FIRST in d and once("second"):
             r = t.call(0, "say", "deal=p1,p2", SECOND)
         elif i == 0 and "declare Grizzly Bears" in d and once("attack"):
@@ -91,7 +91,7 @@ for words, why in REFUSED:
     check(f"say {' '.join(words)} is refused", why in said.get(words, ""), said.get(words))
 check(
     "everyone hears the offer",
-    f'P0 OFFERS P1 A DEAL until the end of turn 5: "{FIRST}". Only P1 decides.' in talks,
+    f'P0 OFFERS P1 A DEAL until the end of turn 2: "{FIRST}". Only P1 decides.' in talks,
     talks,
 )
 offers = [[last(r) for r in seen[i] if "Open offer" in r and FIRST in last(r)] for i in range(4)]
@@ -104,10 +104,10 @@ check("the others are not asked to agree", offers[2] and "say agree" not in offe
 check("and cannot", "only P1 can answer" in said.get("other", ""), said.get("other"))
 check(
     "the deal is recorded",
-    f'DEAL between P0, P1 until the end of turn 5: "{FIRST}".' in talks,
+    f'DEAL between P0, P1 until the end of turn 2: "{FIRST}".' in talks,
     talks,
 )
-MINE = "  Your deal with P{} until the end of turn 5, which any of you can break: "
+MINE = "  Your deal with P{} until the end of turn 2, which any of you can break: "
 prompts = [[last(r) for r in seen[i] if "--- DECISION" in r] for i in range(4)]
 check(
     "P0 is reminded at priority and in the attack",
@@ -123,19 +123,19 @@ check(
     f'DEAL ENDED between P0, P1: "{FIRST}".' in talks,
     talks,
 )
-after = [d for r in seen[1] if "TURN 6" in r for d in [last(r)]]
+after = [d for r in seen[1] if "TURN 3" in r for d in [last(r)]]
 check("no reminder after that", after and not any("Your deal" in d for d in after), after)
 check(
     "a deal with two players needs both",
-    "until the end of turn 9" in talks
+    "until the end of turn 3" in talks
     and "NO DEAL: P0's offer of a deal to P1, P2 fails, because P2 did not agree" in talks
-    and f'between P0, P1, P2 until the end of turn 9: "{SECOND}"' not in talks,
+    and f'between P0, P1, P2 until the end of turn 3: "{SECOND}"' not in talks,
     talks,
 )
 end = [said.get(("end", i), "") for i in range(4)]
 check(
     "GAME OVER lists the deals that were made",
-    all(f'DEALS IN THIS GAME:\n  P0, P1, turns 5 to 5: "{FIRST}"\n' in r for r in end)
+    all(f'DEALS IN THIS GAME:\n  P0, P1, turns 2 to 2: "{FIRST}"\n' in r for r in end)
     and not any(SECOND in r.split("DEALS IN THIS GAME")[-1] for r in end),
     end[0],
 )

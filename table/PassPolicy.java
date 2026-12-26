@@ -17,8 +17,9 @@ final class PassPolicy {
   }
 
   /**
-   * How long this player passes without being asked. phase and turn: when they said so. stackMark:
-   * the newest item an opponent had on the stack then; anything newer ends it.
+   * How long this player passes without being asked. phase and turn (a {@link PlayerTurn} id): when
+   * they said so. stackMark: the newest item an opponent had on the stack then; anything newer ends
+   * it.
    */
   record Mode(Kind kind, PhaseType phase, int turn, int stackMark) {}
 
@@ -73,13 +74,13 @@ final class PassPolicy {
 
   private Mode now(Kind k) {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    return new Mode(k, ph.getPhase(), ph.getTurn(), oppStackMax());
+    return new Mode(k, ph.getPhase(), PlayerTurn.now().id(), oppStackMax());
   }
 
   /** Whether they passed for the rest of this turn. */
   boolean yielding() {
     return (mode.kind == Kind.YIELD || mode.kind == Kind.NEXT_TURN)
-        && mode.turn == MtgTable.game.getPhaseHandler().getTurn();
+        && mode.turn == PlayerTurn.now().id();
   }
 
   /** From now on, passes without asking when this source is on top of the stack. */
@@ -154,13 +155,13 @@ final class PassPolicy {
   }
 
   private String turnKey(SpellAbilityStackInstance si) {
-    return MtgTable.game.getPhaseHandler().getTurn() + "|" + key(si);
+    return PlayerTurn.now().id() + "|" + key(si);
   }
 
   /** Null if this priority should be passed without asking; otherwise the actions on offer. */
   List<LegalActions.Act> priorityActions() {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    int turn = ph.getTurn();
+    int turn = PlayerTurn.now().id();
     boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
     boolean justPlayed = justPlayed();
     askedAgain = !empty && again == top();

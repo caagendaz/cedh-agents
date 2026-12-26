@@ -19,12 +19,12 @@ seats = {
     2: ("", "Island"),
     3: ("", "Island"),
 }
-L = ["turn=5", "activeplayer=p1", "activephase=MAIN1", "removesummoningsickness=true"]
+L = ["turn=8", "activeplayer=p1", "activephase=MAIN1", "removesummoningsickness=true"]
 for i, (h, b) in seats.items():
     L += [f"p{i}life=40", f"p{i}battlefield={b}", f"p{i}hand={h}", f"p{i}library={LIB}"]
 st = f"/tmp/cedh-tests/blocked{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=8"])
+t = T(port, st, cls, opts=["-DmaxTurns=3"])
 ok = []
 seen = {i: [] for i in range(4)}
 tried = set()
@@ -61,7 +61,7 @@ def answer(i, r):
     if (
         i == 0
         and "You have priority" in d
-        and "TURN 5" not in d
+        and "TURN 2" not in d
         and "Blaze" in d
         and "(moves to the next step)" in d
     ):
@@ -131,7 +131,7 @@ check("a finished cast gives no such note", sum("was not cast" in r for r in P0)
 check(
     "nobody asked when all is forbidden",
     not any(
-        "TURN 5" in r
+        "TURN 2" in r
         and "You have priority" in last(r)
         and "Sanctum Prelate" in r
         and "(moves to the next step)" in last(r)

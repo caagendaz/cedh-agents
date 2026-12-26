@@ -15,7 +15,7 @@ for i in range(4):
 L[6] = "p0hand=Sol Ring;Opt"
 st = f"/tmp/cedh-tests/client{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=6"])
+t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok = []
 
 
@@ -76,7 +76,7 @@ for x in both:
 check("of two acts with one code only one is used", sum(NO in x for x in out) == 1, out)
 t.close()
 
-t = T(port, st, cls, opts=["-DmaxTurns=6", "-DseatTimeoutMs=3000"])
+t = T(port, st, cls, opts=["-DmaxTurns=2", "-DseatTimeoutMs=3000"])
 for i in (1, 2, 3):
     threading.Thread(target=seat, args=(i,), daemon=True).start()
 r = t.wait(0)

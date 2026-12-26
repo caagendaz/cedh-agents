@@ -3,12 +3,12 @@ import java.util.concurrent.*;
 import java.util.stream.*;
 
 /**
- * A deal between players: terms in their own words, until the end of a game turn. The table shows
- * it to them and says when it ends. It never enforces it, because the terms are only text to it.
+ * A deal between players: terms in their own words, until the end of a turn. The table shows it to
+ * them and says when it ends. It never enforces it, because the terms are only text to it.
  */
 final class Deal {
-  /** How many turns a deal lasts if the offer does not say, and at most. */
-  static final int USUAL = 4, MOST = 12;
+  /** How many turns after this one a deal lasts if the offer does not say, and at most. */
+  static final int USUAL = 1, MOST = 3;
 
   private static final List<Deal> all = new CopyOnWriteArrayList<>();
 
@@ -24,7 +24,7 @@ final class Deal {
   }
 
   static int turn() {
-    return MtgTable.game.getPhaseHandler().getTurn();
+    return PlayerTurn.now().number();
   }
 
   /** Everyone has agreed. Call with Talk.LOCK held. */

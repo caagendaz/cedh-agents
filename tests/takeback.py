@@ -14,7 +14,7 @@ LIB = ";".join(["Island"] * 20)
 
 
 def state(name, active, seats):
-    L = ["turn=5", f"activeplayer=p{active}", "activephase=MAIN1", "removesummoningsickness=true"]
+    L = ["turn=8", f"activeplayer=p{active}", "activephase=MAIN1", "removesummoningsickness=true"]
     for i in range(4):
         h, b, g = (seats.get(i, ("", "Island", "")) + ("",))[:3]
         L += [
@@ -135,7 +135,7 @@ def once(k):
     return True
 
 
-def mine(r, n="0", turn="TURN 5"):
+def mine(r, n="0", turn="TURN 2"):
     return prio(r) and (turn in r or st.get("started"))
 
 
@@ -288,13 +288,13 @@ if case == "respond":
 
     F[2] = f2
 _ = [threading.Thread(target=seat, args=(i, F.get(i)), daemon=True).start() for i in range(4)]
-# The reply that is judged below. It can still be on its way when the last turn starts.
+# The reply that is judged below. It can still be on its way when the next player's turn starts.
 reply = {"refuse": "ask2r", "again": "ask3r", "respond": "later"}.get(case)
 end = time.time() + float(os.environ.get("SEC", "28"))
 while time.time() < end:
     time.sleep(0.5)
     L = open(t.out + "/transcript.log").read() if os.path.exists(t.out + "/transcript.log") else ""
-    if ("TURN 7" if case == "stale" else "TURN 6") in L and (not reply or reply in st):
+    if ("TURN 3 - active: P2" if case == "stale" else "TURN 3") in L and (not reply or reply in st):
         break
 done.set()
 print(open(t.out + "/talk.log").read() if os.path.exists(t.out + "/talk.log") else "no talk")
@@ -336,15 +336,15 @@ if case == "again":
 if case == "stale":
     check("P1 was asked about the spell", any("STACK" in x and prio(x) for x in R[1]), R[1])
     check(
-        "P1 gets to play turn 6",
-        any("TURN 6" in x and "Cast Sol Ring" in x and "You have priority" in x for x in R[1]),
+        "P1 gets to play their turn",
+        any("TURN 3" in x and "Cast Sol Ring" in x and "You have priority" in x for x in R[1]),
         R[1][-3:],
     )
 if case == "nextturn":
 
     def asked(i):  # after the takeback, in P1's turn
         n = next((k for k, x in enumerate(R[i]) if x == ">> act nextturn"), len(R[i]))
-        return [x for x in R[i][n + 1 :] if prio(x) and "TURN 5" in x]
+        return [x for x in R[i][n + 1 :] if prio(x) and "TURN 2" in x]
 
     check("P2 spoke, so their nextturn stays ended after the takeback", asked(2), R[2])
     check("P3 kept quiet, so theirs goes on", "next3" in st and not asked(3), R[3])

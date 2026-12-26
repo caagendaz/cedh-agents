@@ -16,7 +16,7 @@ for i in range(4):
     L += [f"p{i}library=" + ";".join(["Island"] * 20)]
 st = f"/tmp/cedh-tests/combat{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=6"])
+t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok, asked = [], []
 
 

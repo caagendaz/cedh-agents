@@ -16,7 +16,7 @@ final class Takeback {
   /** The spell that can be taken back now, and the one whose caster has agreed to do so. */
   static volatile Takeback last, agreed;
 
-  /** Cards already taken back, as turn|card number. */
+  /** Cards already taken back, as {@link PlayerTurn} id|card number. */
   static final Set<String> done = ConcurrentHashMap.newKeySet();
 
   final Seat caster;
@@ -34,7 +34,7 @@ final class Takeback {
     si = i.getId();
     card = i.getSourceCard().getName();
     cardId = i.getSourceCard().getId();
-    turn = MtgTable.game.getPhaseHandler().getTurn();
+    turn = PlayerTurn.now().id();
     for (Seat q : MtgTable.SEATS.values()) modes.put(q, q.passing.mode);
   }
 
@@ -81,7 +81,7 @@ final class Takeback {
     if (t.caster == s) return "it is your own spell. Another player has to ask you to take it back";
     if (!t.caster.me.isInGame()) return "its caster is out of the game";
     if (done.contains(t.turn + "|" + t.cardId))
-      return t.card + " was already taken back once this turn";
+      return t.card + " was already taken back once in this player's turn";
     if (t.asked.contains(s.idx))
       return "you have already asked for " + t.card + " to be taken back";
     try {

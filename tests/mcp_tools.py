@@ -16,7 +16,7 @@ for i in range(4):
     L += [f"p{i}hand=Rhystic Study;Brainstorm", f"p{i}library=" + ";".join(["Island"] * 20)]
 state = f"/tmp/cedh-tests/mcp{port}.state"
 open(state, "w").write("\n".join(L) + "\n")
-t = T(port, state, cls, opts=["-DmaxTurns=7"])
+t = T(port, state, cls, opts=["-DmaxTurns=2"])
 ok = []
 tried = set()
 talks = []
@@ -89,7 +89,7 @@ async def seat(i):
                 check("own say returns a prompt with a new code", code(r) not in (None, k), r)
             elif i == 0 and m and once("deal"):
                 r, _ = await call(
-                    "say", code=k, text="No attacks.", kind="deal", partners=["p1", "p2"], until=6
+                    "say", code=k, text="No attacks.", kind="deal", partners=["p1", "p2"], until=3
                 )
             elif i == 0 and m and once("double"):
                 out = []
@@ -139,7 +139,7 @@ check(
 )
 check(
     "a deal is offered with its partners and its last turn",
-    'P0 OFFERS P1, P2 A DEAL until the end of turn 6: "No attacks."' in log,
+    'P0 OFFERS P1, P2 A DEAL until the end of turn 3: "No attacks."' in log,
     re.findall("TALK.*", log),
 )
 check("all four finished", len(ended) == 4, ended)

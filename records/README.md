@@ -4,6 +4,8 @@ These files are kept as they were used, so their scripts and briefs still contai
 
 `transcript.log` has everything, including hidden hands, each question a player was asked, the answers, and the private notes marked `REASON`. `game.log` is Forge's public log. `talk.log` is the table talk.
 
+The table used to count every player's turn, so turn numbers in these logs and results are about four times too high. Turn 15 in a log is turn 4 in the rest of this repository.
+
 | Folder | Games | What it was |
 |---|---|---|
 | `first-game/` | 1 | First test, with average decklists |
@@ -12,7 +14,7 @@ These files are kept as they were used, so their scripts and briefs still contai
 | `game-4-decks/`, `game-4/` | 4 | Seats rotated |
 | `rotation-1/` | 4 replay, 5 to 7 | Shared general guide added |
 | `rotation-2/` | 8 to 11 | New seating |
-| `rotation-3/` | 12, 13 | Mulligan notes required. Game 12 was stopped on turn 15 |
+| `rotation-3/` | 12, 13 | Mulligan notes required. Game 12 was stopped on turn 4 |
 | `yuriko-set/` | 16 to 25 | Yuriko replaces Kinnan |
 | `league/` | 26 to 43 | Notebooks that last between games. Games 34, 35, 42 and 43 were cut off and do not count |
 | `sixth-deck/` | Test 1 and 2 | Winota's test games, outside the standings |

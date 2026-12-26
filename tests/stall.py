@@ -8,7 +8,7 @@ from drv import *
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
-t = T(port, "win.state", cls, opts=["-DdevStallMs=30", "-DmaxTurns=6"])
+t = T(port, "win.state", cls, opts=["-DdevStallMs=30", "-DmaxTurns=2"])
 ok = []
 end = {}  # what each player was told last
 

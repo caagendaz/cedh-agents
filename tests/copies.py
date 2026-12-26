@@ -20,7 +20,7 @@ for i, (hand, lands) in enumerate(SEATS):
     L += [f"p{i}library=" + ";".join(["Island"] * 40)]
 st = f"/tmp/cedh-tests/copies{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
-t = T(port, st, cls, opts=["-DmaxTurns=6"])
+t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok = []
 asked = []  # what P1 was asked about each copy
 did = set()

@@ -92,6 +92,20 @@ final class CardText {
             .replace("NICKNAME", "this");
   }
 
+  /** Forge's last line on the turn, which it counts as if there were two players. */
+  static boolean isTwoPlayerTurn(GameLogEntry g) {
+    return g.type() == GameLogEntryType.GAME_OUTCOME && g.message().matches("Turn \\d+");
+  }
+
+  /** A public log line, with the table's turn number in place of Forge's. */
+  static String line(GameLogEntry g) {
+    String t = clean(g.message());
+    if (g.type() != GameLogEntryType.TURN) return t;
+    String[] w = t.split(" ", 3); // Turn 9 (Name)
+    PlayerTurn p = PlayerTurn.of(Integer.parseInt(w[1]));
+    return "Turn " + p.number() + (p.extra() ? ", extra turn " : " ") + w[2];
+  }
+
   /**
    * Public log lines in order; a line that repeats is shown once, where it first happened, with a
    * count.
@@ -103,10 +117,10 @@ final class CardText {
     for (GameLogEntry g : l)
       if (g.type() != GameLogEntryType.PHASE
           && g.type() != GameLogEntryType.MANA
-          && !(g.type() == GameLogEntryType.GAME_OUTCOME && g.message().matches("Turn \\d+"))) {
+          && !isTwoPlayerTurn(g)) {
         // Forge writes this line after the card has taken the name of what it copies.
         String t =
-            clean(g.message())
+            line(g)
                 .replaceAll("^You may have (.+?) enter .*as a copy of .*", "$1 entered as a copy.");
         java.util.regex.Matcher q =
             java.util.regex.Pattern.compile("Life: (.+) (\\d+) > (-?\\d+)").matcher(t);

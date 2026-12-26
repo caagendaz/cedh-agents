@@ -73,7 +73,8 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 ## Rules of the league
 
 - A win is 5 points. A draw is 1 point for all four players. A loss is 0.
-- A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins by the end of that last turn.
+- A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins before the active player's turn ends.
+- Turn numbers count trips around the table: turn 3 lasts until everyone has had their third turn.
 - Decklists are open. Hands and libraries are hidden.
 - Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
 

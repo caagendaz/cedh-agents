@@ -15,7 +15,7 @@ import java.util.stream.*;
  * opened it still owes the engine an answer. It goes in rounds: everyone who has heard something
  * new is asked once, replies are read out when the round is complete, and it ends when nobody adds
  * anything. All conversations about one interaction (one stack, from first spell to empty) share
- * CAP_MS; outside a stack, each turn has its own CAP_MS.
+ * CAP_MS; outside a stack, each player's turn has its own CAP_MS.
  *
  * <p>When one player answers another, the table itself opens the conversation and asks everyone at
  * once. The player whose priority it is then waits for the end of it.
@@ -78,7 +78,7 @@ final class Talk {
   private static String interaction() {
     try {
       return MtgTable.game.getStack().isEmpty()
-          ? "turn " + MtgTable.game.getPhaseHandler().getTurn()
+          ? "turn " + PlayerTurn.now().id()
           : "stack " + StackWatch.stackNo;
     } catch (RuntimeException e) {
       return "turn 0";
@@ -327,13 +327,10 @@ final class Talk {
       return "a player who is out of the game cannot make a deal";
     if (text.isEmpty()) return "a deal needs its terms in words";
     if (!until.isEmpty() && !until.matches("\\d{1,4}"))
-      return "until= needs the number of a game turn. This is turn " + now;
+      return "until= needs the number of a turn. This is turn " + now;
     o.until = until.isEmpty() ? now + Deal.USUAL : Integer.parseInt(until);
     if (o.until < now || o.until > now + Deal.MOST)
-      return "a deal can last until turn "
-          + (now + Deal.MOST)
-          + " at most, counted in turns of all players. This is turn "
-          + now;
+      return "a deal can last until turn " + (now + Deal.MOST) + " at most. This is turn " + now;
     o.terms = text;
     o.what = "P" + o.by.idx + "'s offer of a deal to " + who(o.need);
     return null;
@@ -433,11 +430,11 @@ final class Talk {
                               ? "  say agree \"TEXT\" | say refuse \"TEXT\" = your answer (TEXT"
                                   + " is optional). If you agree, "
                                   + offer.take.card
-                                  + " and everything you paid for it come back to you and you"
-                                  + " have priority again, as before you cast it. Everyone"
-                                  + " still knows that you have it. You can do this once a turn"
-                                  + " for each card. Talking without an answer leaves the"
-                                  + " request open; say nothing counts as no.\n"
+                                  + " and everything you paid for it come back to you and you have"
+                                  + " priority again, as before you cast it. Everyone still knows"
+                                  + " that you have it. You can do this once in each player's turn"
+                                  + " for each card. Talking without an answer leaves the request"
+                                  + " open; say nothing counts as no.\n"
                               : "")
                       : offer.terms != null
                           ? "Open offer: "
@@ -621,10 +618,13 @@ final class Talk {
   private static String where() {
     try {
       PhaseHandler ph = MtgTable.game.getPhaseHandler();
-      return "turn "
-          + ph.getTurn()
+      if (ph.getPhase() == null) return "pregame";
+      return "P"
+          + MtgTable.seatOf(ph.getPlayerTurn())
+          + "'s turn "
+          + PlayerTurn.now().number()
           + ", "
-          + (ph.getPhase() == null ? "pregame" : ph.getPhase().nameForUi)
+          + ph.getPhase().nameForUi
           + (MtgTable.game.getStack().isEmpty()
               ? ""
               : ", " + MtgTable.game.getStack().peek().getSourceCard().getName() + " on the stack");
