@@ -27,7 +27,15 @@ final class Decision {
   private Input lastIn;
 
   /** The card whose mana ability the player named last, while it may still ask something. */
-  private Card tapped;
+  private volatile Card tapped;
+
+  /**
+   * The color the player named after that card, or 0, and whether its mana got that color without a
+   * question. Forge's own thread uses them too.
+   */
+  private volatile byte wanted;
+
+  private volatile boolean given;
 
   /** While a player may pick new targets for a copy: the targets it has. Otherwise empty. */
   volatile String copyTargets = "";
@@ -268,6 +276,7 @@ final class Decision {
       if (next != null
           && isColor(next)
           && (in instanceof InputPassPriority
+              || given
               || seat.me.getManaPool().getAmountOfColor(MagicColor.fromName(next)) == 0))
         seat.queue.poll();
       tapped = null;
@@ -278,6 +287,32 @@ final class Decision {
         || next != null && next.matches("ok|yes|cancel|no")) return false;
     seat.onEdt(in::selectButtonOK);
     return true;
+  }
+
+  /** The player names a mana source. A color may be the next answer. */
+  private void tap(Card c) {
+    String next = seat.queue.peek();
+    wanted = next != null && isColor(next) ? MagicColor.fromName(next) : 0;
+    given = false;
+    tapped = c;
+  }
+
+  /**
+   * The color that the mana of this source gets, if the player named one after it and Forge would
+   * pick among several by itself, otherwise 0. Forge asks nothing when a source like Command Tower
+   * can pay two colors that a cost still needs, and makes the first of them. Sources that make
+   * several mana of such colors are left to Forge.
+   */
+  byte colorOf(SpellAbility sa) {
+    AbilityManaPart mana = sa.getManaPart();
+    byte c = wanted;
+    if (c == 0
+        || sa.getHostCard() != tapped
+        || mana == null
+        || sa.hasParam("Amount")
+        || !mana.getExpressChoice().contains(MagicColor.toShortString(c))) return 0;
+    given = true;
+    return c;
   }
 
   private static boolean isColor(String t) {
@@ -699,7 +734,7 @@ final class Decision {
               + m.stream().map(LegalActions.Act::tok).collect(Collectors.joining(" or "))
               + ".";
         SpellAbility sa = m.get(0).sa();
-        if (m.get(0).mana()) tapped = sa.getHostCard();
+        if (m.get(0).mana()) tap(sa.getHostCard());
         seat.onEdt(() -> pp.selectAbility(sa));
         return null;
     }
@@ -727,7 +762,7 @@ final class Decision {
       for (int i = 0; i < ma.size(); i++)
         if (t.equals("#" + c.getId() + ".m" + i) || ma.size() == 1 && t.equals("#" + c.getId())) {
           SpellAbility sa = ma.get(i);
-          tapped = c;
+          tap(c);
           seat.onEdt(() -> {
             if (!pm.selectAbility(sa)) seat.err = c.getName() + " cannot pay for this cost.";
           });
