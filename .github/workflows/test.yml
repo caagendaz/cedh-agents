@@ -2,6 +2,7 @@ name: Test
 on:
   pull_request:
     paths: &paths # everything that goes into the test image, and what builds it. Keep in step with COPY in the Dockerfile
+      - forge-patches/**
       - table/**
       - scripts/**
       - tests/**

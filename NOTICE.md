@@ -1,6 +1,6 @@
 # Third-party material
 
-**Forge.** The `Dockerfile` downloads [Forge](https://github.com/Card-Forge/forge), which is licensed under GPL-3.0. No Forge code or data files are in this repository. We compared our Java files with Forge's source at the pinned commit and found no copied passages, only short common idioms.
+**Forge.** The `Dockerfile` downloads [Forge](https://github.com/Card-Forge/forge), which is licensed under GPL-3.0. No Forge code or data files are in this repository, except the few lines that the patches in `forge-patches/` change and quote. Those patches are under GPL-3.0 too. We compared our Java files with Forge's source at the pinned commit and found no copied passages, only short common idioms.
 
 `MtgTable.java` and the two Java probes in `records/` are our own source, under MIT, but they call and extend Forge classes. If you distribute a compiled program that combines them with Forge, such as the Docker image, the GPL-3.0 terms apply to that combined program.
 

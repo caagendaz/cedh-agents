@@ -1,0 +1,21 @@
+Do not search the whole board for the text that Forge's window shows on each creature.
+
+Forge writes that text again for each card whose keywords an effect touches, at every step. For each of them it asks
+every static ability on the board and in the graveyards whether its condition holds, and one Fierce Guardianship in a
+graveyard looks through the whole board to answer. With haste for all from Samut, Hazoret's Champion, making 128 more
+Squirrels took 10 to 15 seconds. The table has no window. tests/wide_speed.py checks this.
+
+diff --git a/forge-game/src/main/java/forge/game/card/Card.java b/forge-game/src/main/java/forge/game/card/Card.java
+index 65791eb..970b397 100644
+--- a/forge-game/src/main/java/forge/game/card/Card.java
++++ b/forge-game/src/main/java/forge/game/card/Card.java
+@@ -3060,7 +3060,8 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
+         }
+
+         // CantBlockBy static abilities
+-        if (game != null && isCreature() && isInPlay()) {
++        // Only Forge's window shows them. Without one, do not look through the whole board for each card.
++        if (!java.awt.GraphicsEnvironment.isHeadless() && game != null && isCreature() && isInPlay()) {
+             for (final Card ca : game.getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES)) {
+                 if (equals(ca)) {
+                     continue;

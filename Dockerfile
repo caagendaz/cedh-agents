@@ -14,8 +14,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3-pip && 
  && pip install --no-cache-dir --break-system-packages mcp==2.4.1
 
 WORKDIR /repo
+# Our changes to Forge. Only the files they touch are compiled again, into build/classes, which every table has before Forge's jar on its class path.
+COPY forge-patches forge-patches
+RUN git -C forge apply /repo/forge-patches/*.patch && mkdir -p build/classes \
+ && (cd forge && git diff --name-only -- '*.java' | xargs javac -nowarn -proc:none -cp "$(ls forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d ../build/classes)
 COPY table table
-RUN mkdir -p build/classes && javac -nowarn -cp "$(ls forge/forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d build/classes table/*.java
+RUN javac -nowarn -cp "$(ls forge/forge-gui-desktop/target/*-jar-with-dependencies.jar)" -d build/classes table/*.java
 COPY scripts scripts
 # Passed to Java by start.sh, so that the port published in compose.yaml reaches the table.
 ENV JOPT=-Dbind=0.0.0.0
