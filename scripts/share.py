@@ -14,11 +14,13 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from shorten import shorten
@@ -38,21 +40,30 @@ LOGS = {  # of each game, with their names on the league's page
 }
 
 
-def run(*command, cwd):
+def run(*command, cwd, **variables):
     program = shutil.which(command[0]) or sys.exit(f"This needs {command[0]}, which is not here.")
     done = subprocess.run(
-        [program, *command[1:]], cwd=cwd, stdout=subprocess.PIPE, encoding="utf-8", check=False
+        [program, *command[1:]],
+        cwd=cwd,
+        env=os.environ | variables,
+        stdout=subprocess.PIPE,
+        encoding="utf-8",
+        check=False,
     )
     if done.returncode:
         sys.exit(f"This failed: {' '.join(command)}")
     return done.stdout
 
 
+def address():
+    """The URL of gamelogs."""
+    return run("git", "config", "--file", ".gitmodules", "submodule.gamelogs.url", cwd=ROOT).strip()
+
+
 def clone(folder, *options):
     """Clones gamelogs without the games. Git downloads those that a command needs."""
-    url = run("git", "config", "--file", ".gitmodules", "submodule.gamelogs.url", cwd=ROOT).strip()
     partial = ["--quiet", "--filter=blob:none", "--sparse", *options]
-    run("git", "clone", *partial, url, str(folder), cwd=ROOT)
+    run("git", "clone", *partial, address(), str(folder), cwd=ROOT)
 
 
 def models(pilots):
@@ -232,20 +243,65 @@ def build(league, games, folder):
     return f"Add {count} of league {ident}" if new else f"Update league {ident}"
 
 
+def require_check(repository, folder):
+    """Stops unless GitHub lets nothing into main before check.py has passed there."""
+    rules = json.loads(run("gh", "api", f"repos/{repository}/rules/branches/main", cwd=folder))
+    required = [
+        check["context"]
+        for rule in rules
+        if rule["type"] == "required_status_checks"
+        for check in rule["parameters"]["required_status_checks"]
+    ]
+    if "check" not in required:
+        sys.exit(
+            f"Nothing was shared. main of {repository} does not require the status check named check, so a pull request "
+            "would merge at once, without it. Somebody has to add that rule on GitHub."
+        )
+
+
+def commit(folder, title):
+    """Makes a commit that has only the GitHub account in it, no name, address or time zone from this machine."""
+    user = json.loads(run("gh", "api", "user", cwd=folder))
+    email = f"{user['id']}+{user['login']}@users.noreply.github.com"
+    who = {"NAME": user["login"], "EMAIL": email, "DATE": f"{int(time.time())} +0000"}
+    who = {f"GIT_{role}_{k}": v for role in ("AUTHOR", "COMMITTER") for k, v in who.items()}
+    tree = run("git", "write-tree", cwd=folder).strip()
+    # Unlike git commit, this runs no hooks and adds no signature, which could name somebody.
+    made = run("git", "commit-tree", tree, "-p", "HEAD", "-m", title, cwd=folder, **who)
+    return made.strip(), email
+
+
+def open_pull_request(repository, branch, head, folder):
+    """The URL of our pull request, or None. After a push, GitHub needs a moment until it has the new head."""
+    ours = ["--repo", repository, "--base", "main", "--head", branch, "--state", "open"]
+    ours += ["--json", "url,isCrossRepository,headRefOid"]
+    for pause in (0, 1, 2, 4, 8):
+        time.sleep(pause)
+        opened = json.loads(run("gh", "pr", "list", *ours, cwd=folder))
+        opened = [each for each in opened if not each["isCrossRepository"]]  # not from a fork
+        if not opened:
+            return None
+        if opened[0]["headRefOid"] == head:
+            return opened[0]["url"]
+    sys.exit(f"{opened[0]['url']} does not have the new commit yet. Run share.py again later.")
+
+
 def upload(folder, branch, title):
     """Opens a pull request that merges by itself, or changes the one that is open."""
-    run("git", "switch", "--quiet", "-c", branch, cwd=folder)
-    run("git", "commit", "--quiet", "-m", title, cwd=folder)
+    repository = "/".join(re.split("[/:]", address().removesuffix(".git"))[-2:])
+    require_check(repository, folder)
+    head, email = commit(folder, title)
     # The branch is there already if an earlier run stopped, or if its pull request has not merged yet.
-    run("git", "push", "--quiet", "--force", "origin", branch, cwd=folder)
-    ours = ["--head", branch, "--state", "open", "--json", "url"]
-    if opened := json.loads(run("gh", "pr", "list", *ours, cwd=folder)):
-        url = opened[0]["url"]
-    else:
+    push = ["push", "--quiet", "--force", "origin", f"{head}:refs/heads/{branch}"]
+    run("git", *push, cwd=folder)
+    url = open_pull_request(repository, branch, head, folder)
+    if not url:
         about = ["--title", title, "--body", "Made by scripts/share.py of cedh-agents."]
-        about += ["--base", "main", "--head", branch]
+        about += ["--repo", repository, "--base", "main", "--head", branch]
         url = run("gh", "pr", "create", *about, cwd=folder).split()[-1]
-    run("gh", "pr", "merge", url, "--auto", "--squash", cwd=folder)
+    # GitHub makes the commit in main itself, with the account's own address if it gets no other.
+    merge = ["--auto", "--squash", "--match-head-commit", head, "--author-email", email]
+    run("gh", "pr", "merge", url, *merge, cwd=folder)
     print(f"{url}\nIt merges by itself when its check passes.")
 
 

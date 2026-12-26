@@ -28,27 +28,57 @@ for folder in sys.argv[1:]:
 sys.exit(found)
 """
 
+RULES = "api repos/github/gamelogs/rules/branches/main"
+REQUIRED = {"required_status_checks": [{"context": "check", "integration_id": 15368}]}
+FORK = {"url": f"{PR}7", "isCrossRepository": True, "headRefOid": "0" * 40}
+GITHUB = {
+    RULES: [{"type": "deletion"}, {"type": "required_status_checks", "parameters": REQUIRED}],
+    "api user": {"login": "some-login", "id": 1234567, "name": "Some Body"},
+    "pr create": PR,
+    "forks": [FORK],
+    "open": False,  # whether our own pull request is
+    "late": 0,  # how often GitHub still gives its old head
+    "fails": None,  # the call that does not work
+    "calls": [],
+}
+NOREPLY = "1234567+some-login@users.noreply.github.com"
+
 GH = f"""\
-import json, pathlib, sys
+import json, pathlib, subprocess, sys
 file = pathlib.Path(__file__).with_name("gh.json")
 state = json.loads(file.read_text())
 call = " ".join(sys.argv[1:3])
 if call == state["fails"]:
     sys.exit("no network")
 if call == "pr list":
-    print(json.dumps([{{"url": url}} for url in state["open"]]))
+    branch = sys.argv[sys.argv.index("--head") + 1]
+    git = ["git", "rev-parse", branch]
+    head = subprocess.check_output(git, cwd=file.parent.parent / "github/gamelogs.git", text=True)
+    ours = {{"url": "{PR}", "isCrossRepository": False, "headRefOid": head.strip()}}
+    if state["late"]:
+        state["late"] -= 1
+        ours["headRefOid"] = "1" * 40
+    print(json.dumps(state["forks"] + [ours] * state["open"]))
+elif call.startswith("api "):
+    print(json.dumps(state[call]))
 else:
     state["calls"].append(sys.argv[1:])
 if call == "pr create":
-    state["open"] = ["{PR}"]
-    print("{PR}")
+    state["open"] = True
+    print(state[call])
 file.write_text(json.dumps(state))
+"""
+
+# Python runs this first in every script, so that no check has to wait.
+CUSTOMIZE = """\
+import time
+time.sleep = lambda seconds: None
 """
 
 GIT = """\
 [user]
-	name = Someone
-	email = someone@example.org
+	name = Some Body
+	email = some.body@example.org
 [protocol "file"]
 	allow = always
 [uploadpack]
@@ -209,11 +239,13 @@ class World:
         write(top / "bin/gh", f'#!/bin/sh\nexec "{sys.executable}" "{top / "bin/gh.py"}" "$@"\n')
         write(top / "bin/gh.cmd", f'@"{sys.executable}" "{top / "bin/gh.py"}" %*\r\n')
         (top / "bin/gh").chmod(0o755)
-        self.gh(fails=None, open=[], calls=[])
+        write(top / "python/sitecustomize.py", CUSTOMIZE)
+        self.gh(**GITHUB)
         # pre-commit sets variables such as GIT_INDEX_FILE, which are for the real repository
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env |= {"GIT_CONFIG_GLOBAL": str(top / "gitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}
         self.env["GIT_TRACE"] = str(top / "trace")
+        self.env |= {"PYTHONPATH": str(top / "python"), "TZ": "XYZ-9"}
         self.env |= dict.fromkeys(("TMPDIR", "TEMP", "TMP"), str(self.temp))
         self.env["PATH"] = str(top / "bin") + os.pathsep + self.env["PATH"]
 
@@ -295,6 +327,9 @@ class World:
     def branches(self):
         return self.git("for-each-ref", "--format=%(refname:short) %(objectname)")
 
+    def head(self):
+        return self.git("rev-parse", f"share-{ID}").strip()
+
     def uploaded(self):
         """The files that the pull request changes."""
         return set(self.git("diff", "--name-only", f"main...share-{ID}").split())
@@ -309,7 +344,7 @@ class World:
         merged = self.git("commit-tree", tree, "-p", "main", "-m", "merged").strip()
         self.git("update-ref", "refs/heads/main", merged)
         self.git("update-ref", "-d", f"refs/heads/share-{ident}")
-        self.gh(open=[])
+        self.gh(open=False)
 
 
 def check_share(x):
@@ -349,6 +384,15 @@ def check_share(x):
     check("a dry run shows the files", code == 0 and shown == PAGE and kept.name in text, text)
     check("and uploads nothing", x.branches() == before and calls == [], calls)
 
+    x.gh(**{RULES: [{"type": "deletion"}, {"type": "pull_request", "parameters": {}}]})
+    code, text, calls = x.share("--unfinished")
+    check("without the rule for main, nothing is shared", code and "does not require" in text, text)
+    x.gh(**GITHUB | {"fails": RULES})
+    code, text, calls = x.share("--unfinished")
+    check("nor if nobody can tell", code and "no network" in text, text)
+    check("before anything is uploaded", x.branches() == before and calls == [], calls)
+    x.gh(**GITHUB)
+
     code, text, calls = x.share("--unfinished")
     check("a league that was given up is shared", code == 0 and PR in text, text)
     want = paths("", *TABLES)
@@ -365,10 +409,19 @@ def check_share(x):
     check("only who played, time and tokens are shared", about == SHARED, about)
     seating, two = x.read("seating.csv").decode(), SEATING[: SEATING.index("2,pilot-03")]
     check("a game that is not finished stays out", seating == two, seating)
-    made = [" ".join(call[:2]) for call in calls]
-    check("one pull request is opened, to merge by itself", made == ["pr create", "pr merge"], made)
-    check("the right one", calls[0][-4:] == ["--base", "main", "--head", f"share-{ID}"], calls)
-    check("in the right way", calls[1][2:] == [PR, "--auto", "--squash"], calls)
+    create, merge = calls
+    title = ["--title", f"Add 2 games of league {ID}"]
+    want = ["pr", "create", *title, "--body", "Made by scripts/share.py of cedh-agents."]
+    want += ["--repo", "github/gamelogs", "--base", "main", "--head", f"share-{ID}"]
+    check("a pull request is opened, although a fork has one of this name", create == want, create)
+    want = ["pr", "merge", PR, "--auto", "--squash", "--match-head-commit", x.head()]
+    want += ["--author-email", NOREPLY]
+    check("which merges by itself, with this commit", merge == want, merge)
+    made = x.git(
+        "log", "-1", "--format=%an <%ae> %ad, %cn <%ce> %cd, %B", "--date=format:%z", x.head()
+    )
+    want = f"some-login <{NOREPLY}> +0000, some-login <{NOREPLY}> +0000, {title[1]}\n\n"
+    check("the commit says nothing about the machine", made == want, made)
     check("the clone is deleted", [*x.temp.iterdir()] == [kept], [*x.temp.iterdir()])
     check("cedh-agents stays as it was", not x.git("status", "--porcelain", cwd=x.agents))
     check("gamelogs too", not any(x.gamelogs.iterdir()))
@@ -417,10 +470,14 @@ def check_share(x):
     x.gh(fails="pr merge")
     code, text, calls = x.share()
     check("the next one opens the pull request, and stops", code and len(calls) == 1, calls)
-    x.gh(fails=None)
+    x.gh(fails=None, late=99)
+    code, text, calls = x.share()
+    check("nothing merges before GitHub has the new commit", code and calls == [], (text, calls))
+    x.gh(late=2)
     code, text, calls = x.share()
     made = [" ".join(call[:2]) for call in calls]
-    check("the third one opens no other", code == 0 and made == ["pr merge"], (text, made))
+    check("the last one opens no other", code == 0 and made == ["pr merge"], (text, made))
+    check("and merges the new commit", x.head() in calls[0], calls)
     want = paths("game-2/", *LOGS, "talk.log")
     want |= paths(
         "", "README.md", "seating.csv", "results.csv", "notebooks/pilots/pilot-01/kinnan.md"
