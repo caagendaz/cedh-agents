@@ -259,12 +259,22 @@ final class Seat {
       } else {
         waitDone();
         if (err != null) queue.clear();
+        // Preference changes, hold, and skipped repeat tokens are not engine progress.
+        // For priority, only an actual ability selection (or pass(), below) lifts the opt-out.
+        if (err == null
+            && !t.startsWith("\1")
+            && !t.endsWith("+")
+            && !t.equals("hold")
+            && (!(in instanceof InputPassPriority) || t.startsWith("#"))) talkResumed = false;
         answers++;
         return;
       }
     }
     publish(in, acts);
   }
+
+  /** Opted out of further optional talk until a successful engine answer. */
+  volatile boolean talkResumed;
 
   /** Shows the prompt to the player and waits until there is an answer in the queue. */
   void publish(Input in, List<LegalActions.Act> acts) throws InterruptedException {
@@ -275,8 +285,13 @@ final class Seat {
     synchronized (mon) {
       news += fresh;
       published = txt;
+      if (talkResumed) {
+        dropTalkHint();
+        dropTakebackHint();
+      }
       newPrompt();
       long since = System.currentTimeMillis();
+      long began = System.nanoTime();
       mon.notifyAll();
       while (queue.isEmpty() && GameEnd.over == null) {
         mon.wait(1000);
@@ -288,6 +303,14 @@ final class Seat {
           queue.add(decision.fallback(in));
         }
       }
+      // Wall time includes optional discussion and is not a slow-play verdict.
+      Transcript.log(
+          "PACE decision seat=P"
+              + idx
+              + " wall_ms="
+              + (System.nanoTime() - began) / 1_000_000
+              + " prompt="
+              + (in == null ? "dialog" : in.getClass().getSimpleName()));
       published = null;
       newPrompt();
       markSequence();
@@ -297,6 +320,7 @@ final class Seat {
   }
 
   void pass(InputPassPriority pp) {
+    talkResumed = false;
     passing.passes();
     onEdt(pp::passPriority);
   }
@@ -304,6 +328,7 @@ final class Seat {
   /** Has the engine ask again from the start if a spell was taken back. */
   private void undo(Input in) throws InterruptedException {
     if (!UNDO.equals(queue.peek())) return;
+    talkResumed = false;
     queue.clear();
     if (in instanceof InputPassPriority pp) {
       onEdt(pp::restartPrompt);
