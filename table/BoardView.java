@@ -123,10 +123,7 @@ final class BoardView {
         .append(ph.getPhase() == null ? "pregame" : ph.getPhase().nameForUi)
         .append("\n");
     for (Player p : MtgTable.game.getRegisteredPlayers()) {
-      s.append("P")
-          .append(MtgTable.seatOf(p))
-          .append(p == seat.me ? " (YOU) " : " ")
-          .append(p.getName());
+      s.append(p == seat.me ? p.getName().replaceFirst(" ", " (YOU) ") : p.getName());
       if (!p.isInGame()) {
         s.append(" - OUT\n");
         continue;
@@ -196,7 +193,11 @@ final class BoardView {
       Map<String, List<Integer>> g = new LinkedHashMap<>();
       for (SpellAbilityStackInstance si : MtgTable.game.getStack())
         g.computeIfAbsent(
-                "[P" + MtgTable.seatOf(si.getActivatingPlayer()) + "] " + CardText.copyText(si),
+                "[P"
+                    + MtgTable.seatOf(si.getActivatingPlayer())
+                    + "] "
+                    + CardText.copyText(si)
+                    + (uncounterable(si) ? " [can't be countered]" : ""),
                 k -> new ArrayList<>())
             .add(si.getId());
       g.forEach((k, v) ->
@@ -237,6 +238,16 @@ final class BoardView {
                 .collect(Collectors.joining(", ")))
         .append("\n");
     return s.toString();
+  }
+
+  /** Whether nothing can counter this spell. It can depend on the mana that paid for it. */
+  private static boolean uncounterable(SpellAbilityStackInstance si) {
+    try {
+      return si.isSpell() && !si.getSpellAbility().isCounterableBy(null);
+    } catch (RuntimeException e) {
+      Transcript.checkFailed("whether " + si.getSourceCard().getName() + " can be countered", e);
+      return false;
+    }
   }
 
   private String names(Player p, ZoneType z) {
@@ -281,6 +292,9 @@ final class BoardView {
       if (c.isPhasedOut()) f.add("phased out");
       if (c.getChosenColors() != null && c.getChosenColors().iterator().hasNext())
         f.add("chosen " + c.getChosenColors());
+      if (c.hasChosenNumber()) f.add("chosen " + c.getChosenNumber());
+      for (String x : new String[] {c.getChosenType(), c.getNamedCard()})
+        if (x != null && !x.isEmpty()) f.add("chosen " + x);
       if (c.getOwner() != c.getController()) f.add("owner P" + MtgTable.seatOf(c.getOwner()));
       if (!f.isEmpty()) s.append("[").append(String.join(",", f)).append("]");
     }

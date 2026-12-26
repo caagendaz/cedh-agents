@@ -1,9 +1,9 @@
 #!/bin/bash
 # finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
-# --pilots names who played each seat, for example the models, and adds the game to league/pilot_results.csv.
+# --pilots names who played for the pilot in each seat, for example the models, and adds the game to league/pilot_results.csv.
 # --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
-USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] 1|2 GAME OUT"
+USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT, with the folder that start.sh printed"
 PILOTS="" PILOTS_FILE=""
 while [[ $1 == --* ]]; do
   [ $# -ge 2 ] || fail "$USAGE"
@@ -44,11 +44,11 @@ END=${WINNER:-draw},$TURN,$(cat "$OUT/seed")
 [ -f "$RESULTS" ] || echo "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed" > "$RESULTS"
 grep -q "^$GAME," "$RESULTS" || echo "$DRAWN,$END" >> "$RESULTS"
 if [ -n "$PILOTS" ]; then
-  [ -f "$PILOT_RESULTS" ] || echo "game,p0_deck,p0_pilot,p1_deck,p1_pilot,p2_deck,p2_pilot,p3_deck,p3_pilot,result,turn,seed" > "$PILOT_RESULTS"
+  [ -f "$PILOT_RESULTS" ] || echo "game,p0_pilot,p0_model,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,result,turn,seed" > "$PILOT_RESULTS"
   if ! grep -q "^$GAME," "$PILOT_RESULTS"; then
-    IFS=, read -r _ D0 D1 D2 D3 _ <<< "$DRAWN"
-    IFS=, read -r P0 P1 P2 P3 <<< "$PILOTS"
-    echo "$GAME,$D0,$P0,$D1,$P1,$D2,$P2,$D3,$P3,$END" >> "$PILOT_RESULTS"
+    IFS=, read -r _ P0 P1 P2 P3 _ <<< "$DRAWN"
+    IFS=, read -r M0 M1 M2 M3 <<< "$PILOTS"
+    echo "$GAME,$P0,$M0,$P1,$M1,$P2,$M2,$P3,$M3,$END" >> "$PILOT_RESULTS"
   fi
 fi
 python3 "$ROOT/scripts/report.py" "$DIR" | cut -c1-200 | tail -25

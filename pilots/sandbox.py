@@ -20,13 +20,15 @@ def compose_exec(repo_root: Path, *options: str) -> list[str]:
 
 
 def notebook_rel_path(mode: str, spec: PilotSpec, seat: SeatAssignment, run_id: str) -> str | None:
-    """Where the notebook is, under league/. None is the deck's usual notebook."""
+    """Where the notebook is, under league/. None is the lasting notebook of the pilot, ID/DECK.
+
+    The copies are not in notebooks/pilots/, which holds the lasting ones, and brief.py takes all in it for pilots."""
     if mode == "shared":
         return None
     if mode == "by-pilot":
-        return f"notebooks/pilots/{spec.notebook_slug}/{seat.deck}.md"
+        return f"notebooks/by-pilot/{spec.notebook_slug}/{seat.pilot}.md"
     if mode == "ephemeral":
-        return f"notebooks/pilots/_ephemeral/{run_id}/{seat.seat.lower()}-{seat.deck}.md"
+        return f"notebooks/ephemeral/{run_id}/{seat.seat.lower()}-{seat.deck}.md"
     raise ValueError(f"notebooks must be one of {', '.join(NOTEBOOK_MODES)}, not {mode!r}.")
 
 
@@ -43,7 +45,7 @@ def build_mcp_command(
     Returns the command and what to add to its environment. The token is only in the latter, because a command line
     can be read by every program on the machine."""
     env = {"MTG_TOKEN": seat.token}
-    mine = ["--deck", seat.deck, "--wait-ms", str(wait_ms), "--port", str(seat.port)]
+    mine = ["--pilot", seat.pilot, "--wait-ms", str(wait_ms), "--port", str(seat.port)]
     if mode == "docker":
         # -e with a name alone: compose takes the value from its own environment
         command = [*compose_exec(repo_root, "-e", "MTG_TOKEN"), "python3", "table/mcp_server.py"]
@@ -101,7 +103,7 @@ def seat_tools(ctx: SeatContext) -> SeatTools:
     seat, notebook = ctx.assignment, ctx.notebook_rel_path
     return SeatTools(
         seat.token,
-        seat.deck,
+        seat.pilot,
         ctx.league_dir,
         host=seat.host,
         port=seat.port,
@@ -111,7 +113,7 @@ def seat_tools(ctx: SeatContext) -> SeatTools:
 
 
 def start_notebook(ctx: SeatContext) -> None:
-    """Copies the deck's notebook to where this pilot keeps its own. If the container did it, root would own the copy."""
+    """Copies the lasting notebook to where this pilot keeps its own. If the container did it, root would own the copy."""
     if ctx.notebook_rel_path:
         seat_tools(ctx).ensure_notebook()
 

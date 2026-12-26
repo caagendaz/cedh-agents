@@ -1,5 +1,7 @@
 """The prompts of a pilot that has the nine tools of table/pilot_tools.py. league/PILOT-PROMPT.txt is for the others."""
 
+from table.pilot_tools import notebook_of
+
 from .types import SeatAssignment
 
 # One line without double quotes or percent signs, because npm's .cmd files on Windows garble those in an argument.
@@ -23,11 +25,11 @@ def build_prompts(assignment: SeatAssignment) -> tuple[str, str]:
     primer = "".join(f" Your deck has a primer: {p.removeprefix('league/')}." for p in x.primers)
     user = f"""\
 You are the lasting pilot of the deck {x.deck_name} (file name: {x.deck}) in a league of four-player cEDH games. \
-This is game {x.game}, and you are in seat {x.seat}. Seats in turn order: {x.seats_summary}.{primer}
+This is game {x.game}, and you are in seat {x.seat}. Seats in turn order: {x.seats_summary}. Your notebook is {notebook_of(x.pilot)}.{primer}
 
 1. Call list_files. Then read BRIEF.md and LEAGUE.md in full, your guide guides/{x.deck}.md, the general guide \
-guides/_how-to-play-cedh.md, your list decks/{x.deck}.txt, your notebook notebooks/{x.deck}.md, and the decklists of \
-your three opponents.
+guides/_how-to-play-cedh.md, your list decks/{x.deck}.txt, your notebook, and the decklists and guides of your three \
+opponents.
 2. Call wait, and play until GAME OVER.
 3. After GAME OVER, read your notebook again and update it with edit_notebook, as LEAGUE.md says.
 4. Then send your final reply of at most 200 words: the result, the turning points from your seat, your worst mistake, \

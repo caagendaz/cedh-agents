@@ -25,28 +25,33 @@ folder = tempfile.TemporaryDirectory()
 TOP = Path(folder.name).resolve()
 LEAGUE = TOP / "league"
 NOTEBOOK = "# RogSi\n\n## Lessons\n- Mulligan more.\n\n## Game log\n"
-MINE = ["BRIEF.md", "LEAGUE.md", "briefs/rog-si-full-brief.md", "decks/kinnan.txt"]
-MINE += ["decks/rog-si.txt", "guides/_how-to-play-cedh.md", "guides/rog-si.md"]
-MINE += ["notebooks/rog-si.md", "primers/rog-si-author.txt"]
-NOT_MINE = ["PILOT-PROMPT.txt", "seating.csv", "results.csv", "briefs/kinnan-full-brief.md"]
-NOT_MINE += ["guides/kinnan.md", "guides/_template.md", "notebooks/kinnan.md"]
+PILOT = "pilot-02/rog-si"
+OWN = f"notebooks/pilots/{PILOT}.md"
+RIVAL = "notebooks/pilots/pilot-09/rog-si.md"  # another pilot of the same deck
+MINE = ["BRIEF.md", "LEAGUE.md", f"briefs/{PILOT}.md", "decks/kinnan.txt"]
+MINE += ["decks/rog-si.txt", "guides/_how-to-play-cedh.md", "guides/kinnan.md", "guides/rog-si.md"]
+MINE += [OWN, "primers/rog-si-author.txt"]
+NOT_MINE = ["PILOT-PROMPT.txt", "seating.csv", "results.csv", "pilots.txt"]
+NOT_MINE += ["briefs/pilot-09/rog-si.md", "briefs/rog-si-cards.md", "guides/_template.md"]
+NOT_MINE += [RIVAL, "notebooks/pilots/pilot-01/kinnan.md", "notebooks/_template.md"]
+NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md"]
 NOT_MINE += ["primers/kinnan-author.txt", "games/game-1/transcript.log"]
 for name in MINE + NOT_MINE:
     file = LEAGUE / name
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(NOTEBOOK if name == "notebooks/rog-si.md" else f"text of {name} é\n", "utf-8")
+    file.write_text(NOTEBOOK if name == OWN else f"text of {name} é\n", "utf-8")
 (TOP / "secret.txt").write_text("secret")
-seat = SeatTools("tok", "rog-si", LEAGUE, port=1)
+seat = SeatTools("tok", PILOT, LEAGUE, port=1)
 
 # --- which files a pilot may read
-check("exactly its own files are allowed", allowed_read_paths(LEAGUE, "rog-si") == MINE)
+check("exactly its own files are allowed", allowed_read_paths(LEAGUE, PILOT) == MINE)
 for name in MINE:
     for path in (name, "league/" + name):
         check(f"reads {path}", seat.read_file(path) == (LEAGUE / name).read_text("utf-8"))
-TRICKS = ["../secret.txt", "league/../secret.txt", "decks/../guides/kinnan.md", "", ".", "decks"]
-TRICKS += ["decks\\..\\guides\\kinnan.md", "primers/rog-si\\..\\..\\guides\\kinnan.md"]
+TRICKS = ["../secret.txt", "league/../secret.txt", f"decks/../{RIVAL}", "", ".", "decks"]
+TRICKS += ["decks\\..\\seating.csv", "primers/rog-si\\..\\..\\seating.csv"]
 TRICKS += [str(TOP / "secret.txt"), str(LEAGUE / "BRIEF.md"), "/etc/passwd", "C:/Windows/win.ini"]
-TRICKS += ["league/league/BRIEF.md", "primers/rog-si/../../guides/kinnan.md", "decks/a\0.txt"]
+TRICKS += ["league/league/BRIEF.md", "primers/rog-si/../../seating.csv", "decks/a\0.txt"]
 TRICKS += ["primers/rog-si\0.txt", "BRIEF.md\n"]
 for path in NOT_MINE + TRICKS:
     check(f"refuses {path!r}", "may not read" in refused(seat.read_file, path), path)
@@ -54,7 +59,7 @@ check("says that a file is missing", "does not exist" in refused(seat.read_file,
 
 try:
     (LEAGUE / "decks/outside.txt").symlink_to(TOP / "secret.txt")
-    (LEAGUE / "decks/inside.txt").symlink_to(LEAGUE / "guides/kinnan.md")
+    (LEAGUE / "decks/inside.txt").symlink_to(LEAGUE / RIVAL)
 except OSError:  # Windows lets only administrators and developers make links
     print("--  links are not checked: this user may not make them")
 else:
@@ -70,7 +75,10 @@ else:
 # The hook of the pilot agent takes the list from pilot_tools.py.
 with tempfile.TemporaryDirectory() as session:
     transcript = Path(session, "agent-a1.jsonl")
-    entry = {"type": "user", "message": {"role": "user", "content": "(file name: rog-si)"}}
+    entry = {
+        "type": "user",
+        "message": {"role": "user", "content": f"Your notebook is league/{OWN}."},
+    }
     transcript.write_text(json.dumps(entry) + "\n", "utf-8")
     for path in MINE + NOT_MINE:
         call = {"transcript_path": str(transcript), "agent_id": "a1", "tool_name": "Read"}
@@ -81,34 +89,37 @@ with tempfile.TemporaryDirectory() as session:
             capture_output=True,
             text=True,
         )
-        same = hook.returncode == (0 if is_allowed_read(path, "rog-si") else 2)
+        same = hook.returncode == (0 if is_allowed_read(path, PILOT) else 2)
         check(f"the hook agrees about {path}", same, hook)
 
 files = seat.list_files()
 listed = [line.strip() for line in files.splitlines() if line.startswith("  ")]
 check("lists every allowed file once", sorted(listed) == MINE, files)
+rivals = files.split("Guides of the other decks", 1)[-1]
+check("and which guide", "guides/kinnan.md" in rivals and "guides/rog-si.md" not in rivals, files)
 check("says which deck is its own", "Your 100 cards:\n  decks/rog-si.txt\n" in files, files)
-(LEAGUE / "notebooks/rog-si.md").unlink()
-check("always lists the notebook", "notebooks/rog-si.md" in seat.list_files())
-for path in ("notebooks/rog-si.md", "league/notebooks/rog-si.md"):
+(LEAGUE / OWN).unlink()
+check("always lists the notebook", OWN in seat.list_files())
+for path in (OWN, "league/" + OWN):
     why = refused(seat.read_file, path)
     check(f"a missing notebook is empty: {path}", not why and seat.read_file(path) == "", why)
 nowhere = TOP / "pilots/none/rog-si.md"
-empty = SeatTools("t", "rog-si", LEAGUE, notebook_path=nowhere)
-check("also one that was moved", empty.read_file("notebooks/rog-si.md") == "")
+empty = SeatTools("t", PILOT, LEAGUE, notebook_path=nowhere)
+check("also one that was moved", empty.read_file(OWN) == "")
 check("reading it does not make it", not nowhere.exists())
 seat.edit_notebook("", NOTEBOOK)
-check("starts a missing notebook", seat.read_file("notebooks/rog-si.md") == NOTEBOOK)
+check("starts a missing notebook", seat.read_file(OWN) == NOTEBOOK)
 
-check("needs a deck that exists", "no deck no-such" in refused(SeatTools, "t", "no-such", LEAGUE))
-for deck in ("../kinnan", "", ".*"):
-    why = refused(SeatTools, "t", deck, LEAGUE)
-    check(f"{deck!r} is not a deck", "not the file name" in why, why)
+why = refused(SeatTools, "t", "pilot-02/no-such", LEAGUE)
+check("needs a deck that exists", "no deck no-such" in why, why)
+for pilot in ("rog-si", "pilot-02", "pilot-02/../kinnan", "pilot-.*/rog-si", "opus/rog-si", ""):
+    why = refused(SeatTools, "t", pilot, LEAGUE)
+    check(f"{pilot!r} is not a pilot", "is not a pilot" in why, why)
 
 # --- the notebook
-own = LEAGUE / "notebooks/rog-si.md"
+own = LEAGUE / OWN
 said = seat.edit_notebook("## Game log\n", "## Game log\n### Game 1: won\n")
-check("an edit is confirmed", said == "Updated notebooks/rog-si.md.", said)
+check("an edit is confirmed", said == f"Updated {OWN}.", said)
 want = (NOTEBOOK + "### Game 1: won\n").encode()
 check("an edit changes only its text, and keeps LF", own.read_bytes() == want, own.read_bytes())
 why = refused(seat.edit_notebook, "Game", "x")
@@ -117,7 +128,7 @@ seat.edit_notebook("Mulligan more.", "aaa")
 why = refused(seat.edit_notebook, "aa", "x")
 check("also if the two overlap", "more than once" in why, why)
 why = refused(seat.edit_notebook, "not there", "x")
-check("missing text is refused", "Read notebooks/rog-si.md again" in why, why)
+check("missing text is refused", f"Read {OWN} again" in why, why)
 why = refused(seat.edit_notebook, "", "x")
 check("empty text is refused", "may be empty only" in why, why)
 check("refused edits change nothing", own.read_bytes() == want.replace(b"Mulligan more.", b"aaa"))
@@ -130,10 +141,10 @@ errors = []
 
 
 def add(i):
-    mine = SeatTools("t", "rog-si", LEAGUE)
+    mine = SeatTools("t", PILOT, LEAGUE)
     for j in range(10):
         with contextlib.suppress(SeatToolError):
-            mine.read_file("notebooks/rog-si.md")
+            mine.read_file(OWN)
         if why := refused(mine.edit_notebook, "## Game log\n", f"## Game log\n- {i}.{j}\n"):
             errors.append(why)
 
@@ -150,7 +161,7 @@ import sys
 sys.path.insert(0, {str(ROOT / "table")!r})
 from pilot_tools import SeatTools
 for j in range(10):
-    SeatTools("t", "rog-si", {str(LEAGUE)!r}).edit_notebook("## Game log\\n", f"## Game log\\n- {{sys.argv[1]}}/{{j}}\\n")
+    SeatTools("t", {PILOT!r}, {str(LEAGUE)!r}).edit_notebook("## Game log\\n", f"## Game log\\n- {{sys.argv[1]}}/{{j}}\\n")
 """
 jobs = [subprocess.Popen([sys.executable, "-c", code, str(i)]) for i in range(4)]
 codes = [x.wait() for x in jobs]
@@ -164,35 +175,35 @@ with pilot_tools._locked(own):
 check("does not wait forever for the lock", "Try again" in why, why)
 
 elsewhere = TOP / "pilots/a/rog-si.md"
-moved = SeatTools("t", "rog-si", LEAGUE, notebook_path=elsewhere)
+moved = SeatTools("t", PILOT, LEAGUE, notebook_path=elsewhere)
 before = own.read_text("utf-8")
-check("a moved notebook starts as a copy", moved.read_file("league/notebooks/rog-si.md") == before)
+check("a moved notebook starts as a copy", moved.read_file("league/" + OWN) == before)
 moved.edit_notebook("- bbb", "- only here")
 check("a moved notebook is edited", "- only here" in elsewhere.read_text("utf-8"))
 check("the first notebook stays as it was", own.read_text("utf-8") == before)
-check("the copy is made only once", "- only here" in moved.read_file("notebooks/rog-si.md"))
-edited = SeatTools("t", "rog-si", LEAGUE, notebook_path=TOP / "pilots/b/x.md")
+check("the copy is made only once", "- only here" in moved.read_file(OWN))
+edited = SeatTools("t", PILOT, LEAGUE, notebook_path=TOP / "pilots/b/x.md")
 edited.edit_notebook("- bbb", "- edited first")
 check("an edit also makes the copy", "- edited first" in edited.notebook_path.read_text("utf-8"))
 check("no other files are left", not list(TOP.rglob("*.tmp")), list(TOP.rglob("*.tmp")))
 
-# --- a brief holds the shared notebook, so a pilot with a notebook of its own may not read it
-BRIEF = "briefs/rog-si-full-brief.md"
-check("with the deck's notebook the brief is listed", BRIEF in seat.list_files())
+# --- a brief holds the lasting notebook, so a pilot with a notebook of its own may not read it
+BRIEF = f"briefs/{PILOT}.md"
+check("with the lasting notebook the brief is listed", BRIEF in seat.list_files())
 check("and read", seat.read_file(BRIEF) == (LEAGUE / BRIEF).read_text("utf-8"))
 check("with a notebook of its own it is not listed", "briefs/" not in moved.list_files())
-check("but the notebook is", "notebooks/rog-si.md" in moved.list_files())
+check("but the notebook is", OWN in moved.list_files())
 for path in (BRIEF, "league/" + BRIEF):
     why = refused(moved.read_file, path)
-    check(f"and {path} is refused", "may not read" in why and "other pilots share" in why, why)
+    check(f"and {path} is refused", "may not read" in why and "lasting notebook" in why, why)
 why = refused(moved.dispatch_tool, "read_file", {"path": BRIEF})
 check("also to a model", "may not read" in why, why)
 
 # --- the table
 server = serve(PretendTable)
 port = server.server_port
-quick = SeatTools("tok", "rog-si", LEAGUE, port=port, wait_ms=1500)
-slow = SeatTools("tok", "rog-si", LEAGUE, port=port)
+quick = SeatTools("tok", PILOT, LEAGUE, port=port, wait_ms=1500)
+slow = SeatTools("tok", PILOT, LEAGUE, port=port)
 
 
 def asked(call, *a, **k):
@@ -215,15 +226,18 @@ deal = {"kind": "deal", "show": ["Opt", "Sol Ring"], "partners": ["p1", "p2"], "
 got = asked(slow.say, "1", "No\nattacks.", **deal)[1]
 want = "show=Opt\nshow=Sol Ring\ndeal=p1,p2\nuntil=3\ntext=No attacks."
 check("say writes a deal as the table reads it", got == want, got)
+got = [asked(slow.say, "1", x)[1] for x in ("", "Nothing.", "say nothing", "Nothing yet")]
+want = ["nothing"] * 3 + ["text=Nothing yet"]
+check("a pilot that says nothing is silent", got == want, got)
 PretendTable.replies[:] = ["!! Not used: old code.\n", "!! Nothing was said: no.\nprompt"]
 check("an unused answer is an error", refused(slow.act, "1", ["ok"]) == "!! Not used: old code.\n")
 check("other complaints of the table are not", slow.say("1", "x").startswith("!! Nothing"))
-got = [SeatTools("t", "rog-si", LEAGUE, wait_ms=x).wait_ms for x in (1, 700, 10**9)]
+got = [SeatTools("t", PILOT, LEAGUE, wait_ms=x).wait_ms for x in (1, 700, 10**9)]
 check("the time to wait has limits", got == [500, 700, 540_000], got)
-got = [SeatTools(x, "rog-si", LEAGUE).port for x in ("t", "t-2")]
+got = [SeatTools(x, PILOT, LEAGUE).port for x in ("t", "t-8108")]
 os.environ["MTG_PORT"] = "8300"
-got += [SeatTools(x, "rog-si", LEAGUE).port for x in ("t", "t-2")]
-check("the token tells the port", got == [8099, 8100, 8300, 8100], got)
+got += [SeatTools(x, PILOT, LEAGUE).port for x in ("t", "t-8108")]
+check("the token tells the port", got == [8099, 8108, 8300, 8108], got)
 
 calls = {
     "wait": {},

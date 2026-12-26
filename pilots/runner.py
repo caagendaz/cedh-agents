@@ -10,6 +10,8 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from table.pilot_tools import notebook_of
+
 from .adapters import get_adapter
 from .common import FROM_ROSTER, in_thread, redact, say
 from .config import (
@@ -220,8 +222,12 @@ def _hidden(value: object, seats: list[SeatAssignment]) -> object:
 def _describe(ctx: SeatContext, adapter: PilotAdapter) -> dict:
     """What a dry run shows of one seat."""
     spec = ctx.spec
-    about = {"seat": ctx.assignment.seat, "deck": ctx.assignment.deck, "pilot": spec.label}
-    about |= {"kind": spec.kind, "notebook": ctx.notebook_rel_path or "the deck's own"}
+    about = {"seat": ctx.assignment.seat, "id": ctx.assignment.pilot.split("/")[0]}
+    about |= {"deck": ctx.assignment.deck, "pilot": spec.label}
+    about |= {
+        "kind": spec.kind,
+        "notebook": ctx.notebook_rel_path or notebook_of(ctx.assignment.pilot),
+    }
     program = (spec.command or [""])[0]  # a problem may name it
     problems = [redact(x, program, mark=FROM_ROSTER) for x in adapter.problems(spec)]
     about |= {"wait_ms": spec.table_wait_ms, "problems": problems}
@@ -278,7 +284,9 @@ def _save_pilots(
         result = asdict(results[ctx.assignment.seat])
         log = result.pop("log_file")
         result["log"] = Path(log).name if log else None
-        seats.append({**result, "settings": spec, "notebook": ctx.notebook_rel_path})
+        seat, notebook = ctx.assignment, ctx.notebook_rel_path or notebook_of(ctx.assignment.pilot)
+        about = {"id": seat.pilot.split("/")[0], "settings": spec, "notebook": notebook}
+        seats.append({**result, **about})
     first = contexts[0]
     about = {"game": first.assignment.game, "table": first.assignment.table, "started": started}
     about |= {"mcp_mode": first.mcp_mode, "notebooks": first.notebook_mode, "seats": seats}

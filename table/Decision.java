@@ -2,11 +2,13 @@ import forge.card.*;
 import forge.card.mana.*;
 import forge.game.*;
 import forge.game.card.*;
+import forge.game.combat.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.zone.*;
 import forge.gamemodes.match.*;
 import forge.gamemodes.match.input.*;
+import forge.player.HumanCostDecision.InputSelectCardToRemoveCounter;
 import forge.trackable.*;
 import java.util.*;
 import java.util.stream.*;
@@ -44,7 +46,7 @@ final class Decision {
   /** The prompt as the player reads it: the question, and the answers it accepts. */
   String render(Input in, List<LegalActions.Act> acts) {
     boolean again = in == lastIn;
-    lastIn = in;
+    if (in != null) lastIn = in; // null while a question is open in the middle of a prompt
     Ask a = seat.gui.cur();
     StringBuilder s = new StringBuilder();
     if (seat.err != null) {
@@ -203,7 +205,7 @@ final class Decision {
         .append("\n  Sources: ");
     List<String> src = new ArrayList<>();
     for (Card c : seat.actions.payCards()) {
-      List<SpellAbility> ma = InputPayMana.getAllManaAbilities(c, seat.me);
+      List<SpellAbility> ma = seat.actions.payAbilities(c);
       for (int i = 0; i < ma.size(); i++)
         src.add(
             (ma.size() == 1 ? "#" + c.getId() : "#" + c.getId() + ".m" + i)
@@ -215,11 +217,15 @@ final class Decision {
     }
     s.append(String.join("; ", src)).append("\n");
     if (lifePay()) s.append("  life = pay 2 life for one of these mana symbols\n");
-    if (seat.gui.okE) {
+    Collection<Card> plan = seat.actions.autoPay();
+    if (seat.gui.okE || plan != null) {
       Set<String> auto = new LinkedHashSet<>();
-      for (Card c : seat.actions.autoPay()) auto.add(c.getName() + "#" + c.getId());
+      if (plan != null) for (Card c : plan) auto.add(c.getName() + "#" + c.getId());
       s.append("  ok = pay automatically")
-          .append(auto.isEmpty() ? "" : " using " + auto)
+          .append(
+              !auto.isEmpty()
+                  ? " using " + auto
+                  : seat.me.getManaPool().totalMana() > 0 ? " with your floating mana" : "")
           .append("\n");
     }
     if (seat.gui.caE)
@@ -306,7 +312,9 @@ final class Decision {
       for (Card c : MtgTable.game.getCombat().getAttackers())
         r.add(new Choice("#" + c.getId(), "choose attacker " + c.getName() + " to block"));
       for (CardView c : sel.actionable())
-        r.add(new Choice(code(c), "block with " + c.getCurrentState().getName()));
+        r.add(
+            new Choice(
+                code(c), "block with " + c.getCurrentState().getName() + blockable(c.getId())));
     }
     if (!(in instanceof InputLondonMulligan
         || in instanceof InputAttack
@@ -319,9 +327,66 @@ final class Decision {
     return r;
   }
 
-  /** Whether the player has picked this already. Naming it again takes it back. */
+  /** The attackers this creature of the player could block now, unless it is all of them. */
+  private String blockable(int id) {
+    Combat c = MtgTable.game.getCombat();
+    List<String> r = new ArrayList<>();
+    for (Card b : seat.me.getCreaturesInPlay())
+      if (b.getId() == id)
+        for (Card a : c.getAttackers())
+          if (c.isBlocking(b, a) || CombatUtil.canBlock(a, b, c)) r.add("#" + a.getId());
+    return r.size() == c.getAttackers().size()
+        ? ""
+        : r.isEmpty() ? " (cannot block)" : " (can block only " + String.join(", ", r) + ")";
+  }
+
+  /** The attacks or blocks this player has declared so far. */
+  private List<String> declared(Input in) {
+    Combat c = MtgTable.game.getCombat();
+    List<String> r = new ArrayList<>();
+    for (Card a : c.getAttackers())
+      if (!(in instanceof InputBlock)) {
+        if (a.getController() == seat.me)
+          r.add(a.getName() + " #" + a.getId() + " attacks " + c.getDefenderByAttacker(a));
+      } else
+        for (Card b : c.getBlockers(a))
+          if (b.getController() == seat.me)
+            r.add(b.getName() + " #" + b.getId() + " blocks " + a.getName() + " #" + a.getId());
+    return r;
+  }
+
+  private void combat(StringBuilder s, Input in, Selection sel) {
+    boolean block = in instanceof InputBlock;
+    if (!sel.chosen().isEmpty()) {
+      TrackableObject o = sel.chosen().iterator().next();
+      s.append("  the creatures you name next ")
+          .append(block ? "block " : "attack ")
+          .append(o instanceof CardView c ? seat.gui.cv(c) : CardText.clean(o))
+          .append(
+              block
+                  ? ". To block another attacker, name that attacker first\n"
+                  : ". To attack someone else, name them first\n");
+    }
+    List<String> done = declared(in);
+    s.append("  declared so far: ")
+        .append(done.isEmpty() ? "nothing" : String.join("; ", done))
+        .append("\n  ok = finish declaring ")
+        .append(
+            block
+                ? "blockers (block nothing if none declared)"
+                : "attackers (attack with nothing if none declared)")
+        .append("\n");
+    if (!block && !done.isEmpty()) s.append("  cancel = take back all attackers\n");
+  }
+
+  /** Whether the player has picked this already. */
   private boolean chosen(String t) {
     return seat.gui.getSelection().chosen().stream().anyMatch(o -> code(o).equals(t));
+  }
+
+  /** Whether naming this takes back a pick. Where counters are removed, it removes one more. */
+  private boolean takesBack(Input in, String t) {
+    return !(in instanceof InputSelectCardToRemoveCounter) && chosen(t);
   }
 
   /** Whether ok keeps the targets of a copy, because the player has not picked any others. */
@@ -334,9 +399,14 @@ final class Decision {
 
   private void selection(StringBuilder s, Input in, boolean again) {
     Selection sel = seat.gui.getSelection();
-    if (in instanceof InputAttack || in instanceof InputBlock) s.append(Deal.reminder(seat));
+    boolean fighting = in instanceof InputAttack || in instanceof InputBlock;
+    if (fighting) s.append(Deal.reminder(seat));
     for (Choice x : choices(in))
       s.append("  ").append(x.code).append(" ").append(x.text).append("\n");
+    if (fighting) {
+      combat(s, in, sel);
+      return;
+    }
     if (keepsTargets(in)) {
       s.append("  ok = keep the target this copy has now: ").append(copyTargets).append("\n");
       return;
@@ -357,34 +427,37 @@ final class Decision {
     if (seat.gui.okE)
       s.append("  ok = ")
           .append(
-              in instanceof InputAttack
-                  ? "finish declaring attackers (attack with nothing if none declared)"
-                  : in instanceof InputBlock
-                      ? "finish declaring blockers"
-                      : seat.gui.okL
-                          + letter(seat.gui.okL)
-                          + (declines(in)
-                              ? " - you have chosen NOTHING, so this declines (inside a"
-                                  + " sequence use none instead)"
-                              : ""))
+              seat.gui.okL
+                  + letter(seat.gui.okL)
+                  + (declines(in)
+                      ? " - you have chosen NOTHING, so this "
+                          + (in instanceof InputSelectTargets ? "picks no target" : "declines")
+                          + " (inside a sequence use none instead)"
+                      : ""))
           .append("\n");
-    if (seat.gui.caE && !(in instanceof InputAttack))
+    if (seat.gui.caE)
       s.append("  cancel = ").append(seat.gui.caL).append(letter(seat.gui.caL)).append("\n");
   }
 
-  /** Cards the engine accepts here without listing them as selectable (convoke, improvise). */
+  /**
+   * Cards the engine accepts here without listing them as selectable: for convoke and improvise,
+   * and to remove counters from among several cards. There ok works only if X is 0, and then a card
+   * would still lose a counter.
+   */
   private List<Card> offered(Input in) {
     List<Card> r = new ArrayList<>();
-    if (in instanceof InputSelectCardsForConvokeOrImprovise)
+    if (in instanceof InputSelectCardsForConvokeOrImprovise
+        || in instanceof InputSelectCardToRemoveCounter && !seat.gui.okE)
       for (Card c : seat.me.getCardsIn(ZoneType.Battlefield))
         if (in.getActivateAction(c) != null) r.add(c);
     return r;
   }
 
   private boolean declines(Input in) {
-    return in instanceof InputSelectManyBase
-        && seat.gui.getSelection().chosen().isEmpty()
-        && (!seat.gui.getSelection().cards().isEmpty() || !offered(in).isEmpty());
+    Selection sel = seat.gui.getSelection();
+    return (in instanceof InputSelectManyBase || in instanceof InputSelectTargets)
+        && sel.chosen().isEmpty()
+        && (!sel.cards().isEmpty() || !sel.targets().isEmpty() || !offered(in).isEmpty());
   }
 
   private boolean lifePay() {
@@ -444,8 +517,30 @@ final class Decision {
     if (in instanceof InputConfirm && offers(seat.gui.okL, t)) t = "ok";
     if (in instanceof InputConfirm && offers(seat.gui.caL, t)) t = "cancel";
     if (keepsTargets(in) && t.matches("ok|yes|auto|none")) t = "cancel";
+    if (in instanceof InputAttack || in instanceof InputBlock) {
+      boolean attack = in instanceof InputAttack, nothing = declared(in).isEmpty();
+      // Forge's button for this would attack with everything.
+      if (attack && nothing && t.matches("cancel|no"))
+        return "You have not declared an attacker, so there is nothing to cancel. To attack with"
+            + " nothing, answer none.";
+      if (nothing && seat.seqLen > 1 && t.matches("ok|yes|auto"))
+        return "You have declared no "
+            + (attack ? "attackers" : "blockers")
+            + ", and an ok inside a sequence may have been meant for another prompt. To "
+            + (attack ? "attack" : "block")
+            + " with nothing, answer none.";
+      if (nothing && t.equals("none")) {
+        seat.onEdt(in::selectButtonOK);
+        return null;
+      }
+    }
+    if (in instanceof InputConfirmMulligan
+        && t.matches("cancel|no")
+        && seat.queue.size() < seat.seqLen - 1)
+      return "This would mulligan the hand you now have. Read it first, then answer this alone.";
     if (t.equals("ok") || t.equals("yes") || t.equals("auto")) {
-      if (!seat.gui.okE) return "'ok' is not available now.";
+      if (!seat.gui.okE && !(in instanceof InputPayMana && seat.actions.autoPay() != null))
+        return "'ok' is not available now.";
       if (seat.seqLen > 1 && declines(in))
         return "This prompt is an optional choice and you have chosen nothing, so ok would"
             + " decline it. Pick a card, or answer none to decline.";
@@ -545,6 +640,8 @@ final class Decision {
       default:
         List<LegalActions.Act> m =
             acts.stream().filter(x -> x.tok().equals(t) || x.tok().startsWith(t + ".")).toList();
+        if (m.size() > 1 && m.stream().anyMatch(x -> x.no() == null))
+          m = m.stream().filter(x -> x.no() == null).toList();
         if (m.size() > 1) {
           List<LegalActions.Act> nm = m.stream().filter(x -> !x.mana()).toList();
           if (nm.size() == 1) m = nm;
@@ -578,7 +675,9 @@ final class Decision {
       return null;
     }
     for (Card c : seat.actions.payCards()) {
-      List<SpellAbility> ma = InputPayMana.getAllManaAbilities(c, seat.me);
+      String no = t.matches("#" + c.getId() + "(\\.m\\d+)?") ? seat.actions.payBlocker(c) : null;
+      if (no != null) return no + " forbids the mana ability of " + c.getName() + ".";
+      List<SpellAbility> ma = seat.actions.payAbilities(c);
       for (int i = 0; i < ma.size(); i++)
         if (t.equals("#" + c.getId() + ".m" + i) || ma.size() == 1 && t.equals("#" + c.getId())) {
           SpellAbility sa = ma.get(i);
@@ -602,8 +701,9 @@ final class Decision {
   private String answerSelection(Input in, String t) {
     try {
       if (!t.matches("p\\d|[s#]\\d+")) return "'" + t + "' is not a valid answer here.";
-      if (choices(in).stream().noneMatch(x -> x.code.equals(t)) && !chosen(t) && !inCombat(in, t))
-        return t + " is not one of the choices.";
+      if (choices(in).stream().noneMatch(x -> x.code.equals(t))
+          && !takesBack(in, t)
+          && !inCombat(in, t)) return t + " is not one of the choices.";
       picked = in;
       if (t.startsWith("p")) {
         Player p = MtgTable.game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1)));
@@ -628,10 +728,18 @@ final class Decision {
       if (c == null) c = MtgTable.game.findById(id);
       if (c == null) return "No card " + t + ".";
       Card f = c;
-      boolean undo = chosen(t);
+      boolean undo = takesBack(in, t);
+      String blocks = in instanceof InputBlock ? blockable(id) : "";
       seat.onEdt(() -> {
         if (!in.selectCard(f, null, null) && !undo)
-          seat.err = f.getName() + " " + t + " was not accepted. The prompt may say why.";
+          seat.err =
+              f.getName()
+                  + " "
+                  + t
+                  + " was not accepted. "
+                  + (blocks.isEmpty()
+                      ? "The prompt may say why."
+                      : "It cannot block the attacker you are on" + blocks + ".");
       });
       return null;
     } catch (RuntimeException e) {

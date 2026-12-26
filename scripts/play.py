@@ -30,9 +30,9 @@ def options() -> argparse.ArgumentParser:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     args.add_argument("game", nargs="?", metavar="GAME", help="not needed with --manifest")
-    args.add_argument("--table", type=int, choices=(1, 2), default=1)
+    args.add_argument("--table", type=int, choices=range(1, 11), default=1)
     args.add_argument("--seed", type=int, help="fixes the shuffles, and the draw with --draw")
-    args.add_argument("--draw", action="store_true", help="draw the decks and seats first")
+    args.add_argument("--draw", action="store_true", help="draw the pilots and seats first")
     who = args.add_argument_group("who plays")
     who.add_argument("--all", metavar="SPEC", help="the pilot of every seat")
     who.add_argument("--seat", metavar="p0=SPEC", type=seat_option, action="append", default=[])

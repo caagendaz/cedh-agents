@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 DECKS = ("blue-farm", "rog-si", "kinnan", "yuriko")
+PILOTS = tuple(f"pilot-0{i}/{deck}" for i, deck in enumerate(DECKS, 1))
 NOTEBOOK = "# {} notebook\n\n## Game log\n"
 TOKENS = [f"token-of-seat-{i}" for i in range(4)]
 OUT = "/var/tmp/folder-with-every-hand"
@@ -138,9 +139,11 @@ def serve(handler):
 def manifest(port=8099, table=1, game="7"):
     """As start.sh --json prints it."""
     seats = [
-        {"seat": f"P{i}", "index": i, "deck": deck, "name": deck.title(), "token": TOKENS[i]}
+        {"seat": f"P{i}", "index": i, "pilot": PILOTS[i], "deck": deck, "name": deck.title()}
         for i, deck in enumerate(DECKS)
     ]
+    for seat, token in zip(seats, TOKENS):
+        seat["token"] = token
     seats[1]["primers"] = ["league/primers/rog-si-author.txt"]
     return {"table": table, "game": game, "port": port, "out": OUT, "seats": seats}
 
@@ -155,10 +158,10 @@ class World:
         self.contexts = []
         for name in ("BRIEF.md", "LEAGUE.md", "guides/_how-to-play-cedh.md"):
             self.write(name, f"text of {name}\n")
-        for deck in DECKS:
+        for pilot, deck in zip(PILOTS, DECKS):
             self.write(f"decks/{deck}.txt", "1 Sol Ring\n")
-            self.write(f"guides/{deck}.md", f"secrets of {deck}\n")
-            self.write(f"notebooks/{deck}.md", NOTEBOOK.format(deck))
+            self.write(f"guides/{deck}.md", f"guide of {deck}\n")
+            self.write(f"notebooks/pilots/{pilot}.md", NOTEBOOK.format(deck))
 
     def write(self, name, text):
         file = self.league / name

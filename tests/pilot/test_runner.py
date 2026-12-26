@@ -12,6 +12,7 @@ from pilot_helpers import (
     KEY,
     NOTEBOOK,
     OUT,
+    PILOTS,
     TOKENS,
     GameTable,
     World,
@@ -34,7 +35,7 @@ world = World()
 
 
 class Brain:
-    """A model that plays by the book, and tries to read an opponent's guide in seat P1."""
+    """A model that plays by the book, and tries to read an opponent's notebook in seat P1."""
 
     def __init__(self, spec):
         self.spec = spec
@@ -47,10 +48,11 @@ class Brain:
         if not tools:
             return self.reply("Summary: I keep my hand.")
         deck = re.search(r"\(file name: ([a-z-]+)\)", messages[0].content)[1]
-        own = f"notebooks/{deck}.md"
+        own = re.search(r"Your notebook is (\S+)\.", messages[0].content)[1]
+        theirs = f"notebooks/pilots/{PILOTS[2]}.md"
         plan = [
             ("list_files", {}),
-            ("read_file", {"path": "guides/kinnan.md" if deck == "rog-si" else "BRIEF.md"}),
+            ("read_file", {"path": theirs if deck == "rog-si" else "BRIEF.md"}),
             ("read_file", {"path": "LEAGUE.md"}),
             ("wait", {}),
             ("note", {"reason": f"I am {TOKENS[DECKS.index(deck)]}"}),  # must not reach the logs
@@ -104,7 +106,7 @@ got = [(x.seat, x.status, x.final_reply) for x in outcome.results]
 want = [(f"P{i}", "ok", f"{deck} is done.") for i, deck in enumerate(DECKS)]
 check("four pilots play to the end, at the same time", got == want and outcome.ok, outcome)
 for i, deck in enumerate(DECKS):
-    mine = world.league / f"notebooks/pilots/openai-model-{i}/{deck}.md"
+    mine = world.league / f"notebooks/by-pilot/openai-model-{i}/{PILOTS[i]}.md"
     text = mine.read_text("utf-8") if mine.is_file() else "missing"
     check(f"{deck} has its own notebook", text == NOTEBOOK.format(deck) + deck + "\n", text)
 after = {x: x.read_bytes() for x in before}
@@ -116,8 +118,8 @@ trace = [
     json.loads(x) for x in (world.top / "game/P1-rog-si.jsonl").read_text("utf-8").splitlines()
 ]
 got = [x for x in trace if x["event"] == "tool" and x["is_error"]]
-good = len(got) == 1 and "may not read guides/kinnan.md" in got[0]["result"]
-check("an opponent's guide is refused, and the pilot plays on", good, got)
+good = len(got) == 1 and f"may not read notebooks/pilots/{PILOTS[2]}.md" in got[0]["result"]
+check("an opponent's notebook is refused, and the pilot plays on", good, got)
 got = [x["reply"] for x in trace if x["event"] == "model"]
 check("the log numbers the model's replies", got == list(range(1, 12)), got)
 used = [x.usage for x in outcome.results]
@@ -126,6 +128,7 @@ check("a long game is summarized", used[3].compactions and not used[0].compactio
 text = outcome.pilots_file.read_text("utf-8")
 about = json.loads(text)
 check("pilots.json has the seats", [x["deck"] for x in about["seats"]] == list(DECKS), text)
+check("and their pilots", [x["id"] for x in about["seats"]] == [x[:8] for x in PILOTS], text)
 check("and who played them", about["seats"][2]["pilot_label"] == "openai:model-2", text)
 got = about["seats"][0]["settings"]
 good = got["max_replies"] == 800 and got["wait_ms"] == 1000 and "max_budget_usd" not in got
@@ -217,7 +220,7 @@ async def stopped():
 check("a run can be stopped", asyncio.run(stopped()) and not scripts)
 about = json.loads((world.top / "stopped/pilots.json").read_text("utf-8"))
 check("which is on record", {x["status"] for x in about["seats"]} == {"cancelled"}, about)
-ephemeral = world.league / "notebooks/pilots/_ephemeral"
+ephemeral = world.league / "notebooks/ephemeral"
 check("and leaves no folders", pilot_folders() == old and not ephemeral.exists())
 
 world.close()

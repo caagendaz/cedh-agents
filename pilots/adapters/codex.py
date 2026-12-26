@@ -17,7 +17,7 @@ class CodexAdapter(CliAdapter):
         settings = {
             "approval_policy": "never",
             "web_search": "disabled",
-            # The read-only sandbox lets a shell read every file, such as the opponents' guides.
+            # The read-only sandbox lets a shell read every file, such as other pilots' notebooks.
             "features.shell_tool": False,
             "mcp_servers.table.command": program,
             "mcp_servers.table.args": args,

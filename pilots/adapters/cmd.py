@@ -39,7 +39,8 @@ class CmdAdapter(CliAdapter):
         template = self.executable(ctx.spec) + ctx.spec.extra_args
         seat, spec = ctx.assignment, ctx.spec
         config = write_mcp_json(ctx, ctx.workdir / "mcp.json", type="stdio")
-        about = {"seat": seat.seat, "index": seat.index, "deck": seat.deck, "name": seat.deck_name}
+        about = {"seat": seat.seat, "index": seat.index, "id": seat.pilot.split("/")[0]}
+        about |= {"deck": seat.deck, "name": seat.deck_name}
         about |= {"game": seat.game, "table": seat.table, "seats": seat.seats_summary}
         about |= {"primers": seat.primers, "pilot": spec.label, "model": spec.model}
         prompts = {

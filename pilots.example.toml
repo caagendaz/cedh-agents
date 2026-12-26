@@ -11,7 +11,7 @@
 
 [defaults]
 mcp_mode = "docker" # or "local": run the tools with this machine's Python, which then needs the package mcp
-notebooks = "by-pilot" # or "shared": one for each deck, or "ephemeral": a copy that is gone after the game
+notebooks = "by-pilot" # or "shared": the lasting one of the pilot, or "ephemeral": a copy that is gone after the game
 timeout_s = 7200 # a game may take 100 minutes, and then the pilots write in their notebooks
 
 # --- Profiles. Their names work wherever a pilot is asked for, also in --all and --seat.

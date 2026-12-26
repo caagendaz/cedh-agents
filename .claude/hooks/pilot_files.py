@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "table"))
-from pilot_tools import is_allowed_read
+from pilot_tools import is_allowed_read, notebook_of
 
 LEAGUE = ROOT / "league"
 
@@ -21,8 +21,8 @@ def refuse(reason):
     sys.exit(2)
 
 
-def deck_of(call):
-    """The deck in the pilot's first prompt, which is the first message of its transcript."""
+def pilot_of(call):
+    """The ID and deck in the pilot's first prompt, which is the first message of its transcript. It must name one notebook."""
     transcript = Path(call["transcript_path"])
     if "agent_id" in call and transcript.stem != f"agent-{call['agent_id']}":
         # Claude Code gives the transcript of the session that started the pilot
@@ -31,22 +31,27 @@ def deck_of(call):
     with transcript.open(encoding="utf-8") as lines:
         first = next(entry for entry in map(json.loads, lines) if entry.get("type") == "user")
     # the wording of league/PILOT-PROMPT.txt
-    found = re.search(r"\(file name: ([a-z-]+)\)", json.dumps(first["message"]["content"]))
-    return found and found[1]
+    prompt = json.dumps(first["message"]["content"])
+    found = set(re.findall(r"league/notebooks/pilots/(pilot-[0-9]+)/([a-z-]+)\.md", prompt))
+    return found.pop() if len(found) == 1 else (None, None)
 
 
-def allowed(tool, path, deck):
-    return is_allowed_read(path, deck) if tool == "Read" else path == f"notebooks/{deck}.md"
+def allowed(tool, path, name, deck):
+    pilot = f"{name}/{deck}"
+    return is_allowed_read(path, pilot) if tool == "Read" else path == notebook_of(pilot)
 
 
 call = json.load(sys.stdin)
-deck = deck_of(call)
+name, deck = pilot_of(call)
 if not deck or not (LEAGUE / f"decks/{deck}.txt").is_file():
-    refuse("Your first prompt does not name your deck as start.sh prints it. Stop and report this.")
+    refuse(
+        "Your first prompt does not name one notebook, yours, as start.sh prints it. Stop and report this."
+    )
 file = Path(call["tool_input"]["file_path"]).resolve()
 path = file.relative_to(LEAGUE).as_posix() if file.is_relative_to(LEAGUE) else None
-if path is None or not allowed(call["tool_name"], path, deck):
+if path is None or not allowed(call["tool_name"], path, name, deck):
     refuse(
         f"Pilots may not do this. You play {deck}: read only the files that LEAGUE.md lists for you, "
-        f"and edit only league/notebooks/{deck}.md. Opponents' decklists are open, their guides are not."
+        f"and edit only your own notebook, league/notebooks/pilots/{name}/{deck}.md. "
+        "Opponents' decklists and guides are open. The notebooks of other pilots are not."
     )

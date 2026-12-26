@@ -1,6 +1,6 @@
 # Scripted checks
 
-These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check takes a port and prints PASS or FAIL.
+These drive a real table with fixed answers. No AI model is used. Run them from the top folder. Each run builds the image from your files and starts a new container, so there is nothing to start or copy first, and a game in the `table` container is not disturbed. Each check except `tables.py` and `start_json.py` takes a port, and all print PASS or FAIL.
 
 ```bash
 docker compose run --rm --build test    # the smoke test and every check below, several at a time
@@ -17,20 +17,24 @@ docker compose run --rm --build test python3 tests/choices.py 8205             #
 docker compose run --rm --build test python3 tests/copies.py 8214              # a copy keeps its target unless you pick another
 docker compose run --rm --build test python3 tests/stall.py 8216              # a slow machine: no answer is used on a prompt that Forge has not shown yet
 docker compose run --rm --build test python3 tests/combat.py 8206              # damage to several blockers, deathtouch, trample
-docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, text with @, an engine crash
+docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, a pass too many, text with @, an engine crash
 docker compose run --rm --build test python3 tests/dialogs.py 8208             # questions show and allow what Forge's own window does
 docker compose run --rm --build test python3 tests/mistakes.py 8212            # answers that were not offered, players who do not answer, a table that fails
 docker compose run --rm --build test python3 tests/passing.py 8209             # who is asked for priority: hold, resolve, yield, ignore, nextturn, upkeep
 docker compose run --rm --build test python3 tests/fight.py 8210               # everyone talks when one player answers another, and talk gives those who passed a second chance
 docker compose run --rm --build test python3 tests/deals.py 8215               # deals are offered, recorded, shown and ended, but never enforced
-docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server
-docker compose run --rm --build test python3 tests/mcp_scoped.py 8219          # the MCP server for one seat: its files, its notebook, and calls that come back early
+docker compose run --rm --build test python3 tests/mcp_tools.py 8211           # a short game through the MCP server, which also serves the 40 pilots of ten tables at once
+docker compose run --rm --build test python3 tests/mcp_scoped.py 8222          # the MCP server for one seat: its files, its notebook, and calls that come back early
 docker compose run --rm --build test python3 tests/paying.py 8213              # paying by hand, hold with spells that ask first, texts of the stack
+docker compose run --rm --build test python3 tests/counters.py 8220            # costs that remove counters from among several creatures
+docker compose run --rm --build test python3 tests/costs.py 8221              # the prompt names the card that forbids a way to pay
+docker compose run --rm --build test python3 tests/prompts.py 8219            # the prompts for attacks, blocks, payment, targets and mulligans, which pilots misread
 docker compose run --rm --build test python3 tests/practice.py 8218           # scripts/practice.py: a deck alone at a table, from an opening hand or a set position
 docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player
 docker compose run --rm --build test python3 tests/start_json.py              # start.sh --json, which play.py reads; it opens table 2 on port 8100
+docker compose run --rm --build test python3 tests/tables.py                   # tables 1 and 10 at once: tokens reach their own table, every pilot has its own notebook, finish.sh closes only one
 ```
 
-`pilot_files.py` checks the hook that limits which files a pilot can open, and that `table/pilot_tools.py`, which the hook imports, still loads on Python 3.9, as macOS has it. `pilot_tools_test.py` checks `table/pilot_tools.py`, which does the same for pilots that do not use Claude Code, with a pretend table. `pilot_framework.py` checks `pilots/` and `scripts/play.py`: rosters, what each coding agent is started with, requests to each API, summaries of long games, a whole game of four pretend models, and what stops a game before its table opens or leaves one open. It runs each `test_*.py` of `pilot/` by itself. `pilot_helpers.py` holds what these files and `pilot_tools_test.py` share. None of them need a container, keys or agents, so pre-commit runs them and `all.sh` does not.
+`pilot_files.py` checks the hook that limits which files a pilot can open, and that `table/pilot_tools.py`, which the hook imports, still loads on Python 3.9, as macOS has it. `draws.py` checks that nobody is drawn for two games at once. `pilot_tools_test.py` checks `table/pilot_tools.py`, which limits the files of pilots that do not use Claude Code, with a pretend table. `pilot_framework.py` checks `pilots/` and `scripts/play.py`: rosters, what each coding agent is started with, requests to each API, summaries of long games, a whole game of four pretend models, and what stops a game before its table opens or leaves one open. It runs each `test_*.py` of `pilot/` by itself. `pilot_helpers.py` holds what these files and `pilot_tools_test.py` share. None of them need a container, keys or agents, so pre-commit runs them and `all.sh` does not.
 
 `mk.py` and `mk2.py` write the starting positions (`*.state`). Their `turn=` is Forge's count, one for each player's turn: 5 is P0's part of turn 2 if P0 went first, and 8 is P0's part of turn 2 if P1 did.

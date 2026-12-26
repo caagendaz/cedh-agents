@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pilot_helpers import (
     OUT,
+    PILOTS,
     ROOT,
     TOKENS,
     World,
@@ -30,29 +31,29 @@ SECRET = {"MTG_TOKEN": TOKEN}
 
 # --- each pilot's folder, notebook and MCP server
 claude = PilotSpec("claude", "opus", wait_ms=50000)
-usual = (world.league / "notebooks/rog-si.md").read_bytes()
+usual = (world.league / f"notebooks/pilots/{PILOTS[1]}.md").read_bytes()
 ctx = world.context(claude)
 compose = ["docker", "compose", "-f", str(ROOT / "compose.yaml"), "--project-directory", str(ROOT)]
 serve_seat = ["exec", "-T", "-e", "MTG_TOKEN", "table", "python3", "table/mcp_server.py"]
-want = [*compose, *serve_seat, "--deck", "rog-si", "--wait-ms", "50000", "--port", "8099"]
+want = [*compose, *serve_seat, "--pilot", "pilot-02/rog-si", "--wait-ms", "50000", "--port", "8099"]
 check("the server in the container", ctx.mcp_command == want, ctx.mcp_command)
 check("its token is in the environment", ctx.mcp_env == SECRET, ctx.mcp_env)
 check("and not in its command line", TOKEN not in " ".join(ctx.mcp_command), ctx.mcp_command)
 check("the folder is new and empty", ctx.workdir.is_dir() and not list(ctx.workdir.iterdir()))
-check("shared: the deck's own notebook", ctx.notebook_rel_path is None)
+check("shared: the pilot's lasting notebook", ctx.notebook_rel_path is None)
 ctx = world.context(claude, notebook_mode="by-pilot")
-own = "notebooks/pilots/claude-opus/rog-si.md"
-check("by-pilot: a notebook of its own", ctx.notebook_rel_path == own, ctx.notebook_rel_path)
+own = "notebooks/by-pilot/claude-opus/pilot-02/rog-si.md"
+check("by-pilot: a copy for this model", ctx.notebook_rel_path == own, ctx.notebook_rel_path)
 want += ["--notebook-path", f"/repo/league/{own}"]
 check("the container's path of it", ctx.mcp_command == want, ctx.mcp_command)
-check("nothing is written yet", not (world.league / "notebooks/pilots").exists())
+check("nothing is written yet", not (world.league / "notebooks/by-pilot").exists())
 start_notebook(ctx)
 check("it starts as a copy", (world.league / own).read_bytes() == usual)
 cleanup(ctx)
 check("it stays after the game", (world.league / own).is_file() and not ctx.workdir.exists())
 ctx = world.context(claude, mcp_mode="local", notebook_mode="ephemeral")
-once = world.league / "notebooks/pilots/_ephemeral/r1/p1-rog-si.md"
-want = [sys.executable, str(ROOT / "table/mcp_server.py"), "--deck", "rog-si"]
+once = world.league / "notebooks/ephemeral/r1/p1-rog-si.md"
+want = [sys.executable, str(ROOT / "table/mcp_server.py"), "--pilot", "pilot-02/rog-si"]
 want += ["--wait-ms", "50000", "--port", "8099", "--league-dir", str(world.league)]
 want += ["--host", "127.0.0.1", "--notebook-path", str(once)]
 check("the server on this machine", ctx.mcp_command == want, ctx.mcp_command)
@@ -67,8 +68,16 @@ check("it is gone after the game", gone, list(world.league.rglob("*")))
 check("the system prompt survives cmd.exe", not set(ctx.system_prompt) & set('"%\r\n'))
 for x in TOOL_SPECS:
     check(f"the system prompt names {x['name']}", x["name"] in ctx.system_prompt)
-for part in ("(file name: rog-si)", "game 7", "seat P1", "P2 Kinnan (kinnan)", "BRIEF.md"):
+for part in (
+    "(file name: rog-si)",
+    "game 7",
+    "seat P1",
+    "P2 Kinnan (kinnan, pilot-03)",
+    "BRIEF.md",
+):
     check(f"the first message has {part}", part in ctx.user_prompt, ctx.user_prompt)
+own = f"Your notebook is notebooks/pilots/{PILOTS[1]}.md."
+check("and the notebook", own in ctx.user_prompt, ctx.user_prompt)
 check("and the primer", "primers/rog-si-author.txt" in ctx.user_prompt, ctx.user_prompt)
 
 

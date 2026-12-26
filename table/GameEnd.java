@@ -113,7 +113,7 @@ final class GameEnd {
               ? null
               : o.getWinningLobbyPlayer().getName();
       int win = -1;
-      for (Seat q : MtgTable.SEATS.values()) if (q.deckName.equals(wn)) win = q.idx;
+      for (Seat q : MtgTable.SEATS.values()) if (q.name().equals(wn)) win = q.idx;
       s.append(o.isDraw() ? "Draw." : "Winner: " + (wn == null ? "?" : wn))
           .append(" Turn ")
           .append(PlayerTurn.now().number())

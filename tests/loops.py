@@ -101,7 +101,7 @@ if case == "swords":
     )
 if case == "spent":
     G, B = m["Talon Gates of Madara"], m["Oboro Breezecaller"]
-    r = t.act(0, f"{C}.m0", f"{G}.m0", f"{B}.0", C, "g", "c", G, "pass", f"{G}.0", "ok", "pass")
+    r = t.act(0, f"{C}.m0", f"{G}.m0", f"{B}.0", C, "g", "c", G, "pass", f"{G}.0", "none", "pass")
     time.sleep(1)
     body = [
         f"{C}.m0",
@@ -118,7 +118,7 @@ if case == "spent":
         "g",
         "g",
         "pass",
-        "ok",
+        "none",
         "pass",
     ]
     r = lp("50", *body)

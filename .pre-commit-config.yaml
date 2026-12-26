@@ -42,7 +42,13 @@ repos:
         name: every deck has a guide in the standard format
         language: python
         entry: python scripts/check_decks.py
-        files: ^(league/(decks|guides|notebooks)/|scripts/check_decks\.py$)
+        files: ^(league/(decks|guides)/|scripts/check_decks\.py$)
+        pass_filenames: false
+      - id: draws
+        name: nobody is drawn for two games at once
+        language: python
+        entry: python tests/draws.py
+        files: ^(scripts/draw\.py|tests/draws\.py|league/decks/.*)$
         pass_filenames: false
       - id: pilot-files
         name: pilots can open only their own files

@@ -13,10 +13,11 @@
 | `anthropic`, `openai`, `openrouter`, `gemini-api` | A model behind that API | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `GEMINI_API_KEY` |
 | `ollama`, `openai-compat` | A local or other server with Chat Completions | For `openai-compat`, a `base_url` |
 
-- **Who plays:** `--all SPEC` for every seat, `--seat p0=SPEC` for one, or `--roster FILE`. Copy [pilots.example.toml](pilots.example.toml) to `pilots.toml` for a roster. It gives a pilot to each seat, or with `--by-deck` to each deck. `--seat` comes before `--all`, and `--all` before the roster.
+- **Who plays:** `--all SPEC` for every seat, `--seat p0=SPEC` for one, or `--roster FILE`. Copy [pilots.example.toml](pilots.example.toml) to `pilots.toml` for a roster. It gives a pilot to each seat, or with `--by-deck` to each deck. `--seat` comes before `--all`, and `--all` before the roster. `play.py` does not read the models in [league/pilots.txt](#who-the-pilots-are), so name the same ones here if each pilot of your league is to keep its model.
 - **Settings:** a pilot takes only those that its kind honors. `play.py` refuses any other setting that you give a pilot, such as `effort` for `gemini` or `temperature` for `claude`, and ignores it where it comes from `[defaults]`. `max_budget_usd` is the exception: only `claude` and `openrouter` can hold a pilot to a budget, so it is refused for every other kind, wherever it comes from.
 - **Look first:** `--dry-run` shows what would start for a game that is drawn, and names missing programs and keys. It does not show the `command`, `extra_args` or `env` of a roster, which may hold secrets. `play.py` checks every pilot that could play before it draws the decks or opens a table.
-- **Notebooks:** `--notebooks shared` is the usual one notebook for each deck. `by-pilot` gives every model its own copy in `league/notebooks/pilots/`, so that no model learns from the games of another. `ephemeral` is a copy that is gone after the game, to compare models under the same conditions.
+- **Notebooks:** `--notebooks shared` is the lasting notebook of each [pilot of the league](#who-the-pilots-are), whatever model plays for it. `by-pilot` gives every model its own copy of that in `league/notebooks/by-pilot/`, so that no model learns from the games of another. `ephemeral` is a copy that is gone after the game, to compare models under the same conditions.
+- **Several games at once:** draw them together with `draw.py`, then run one `play.py GAME --table N` for each, without `--draw`. The tables are 1 to 10.
 - **A table that is open already:** save the output of `start.sh --json` in a file, and give it as `--manifest FILE`. `--no-finish` leaves the table open and does not run `finish.sh`.
 - **If a run fails or you stop it** after it has opened a table, the table stays open. `play.py` saves what `start.sh` printed in a temporary file that only you can read, and prints where it is, the output folder, and the commands to go on or to save the result. The file holds the seats' tokens, so delete it after the game. Ctrl-C while `start.sh` or `finish.sh` runs waits for the script to end. A second Ctrl-C does not wait.
 - **Results:** `finish.sh` adds the names of the pilots to `league/pilot_results.csv` and keeps `pilots.json` with the logs: who played, how long, and the tokens. What each pilot did is in `league/games/pilot-logs/`.
@@ -41,19 +42,29 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
 3. Run the `curl` check from the [README](README.md#run-it). Do not start the pilots until it prints `Unknown token.`
 4. Before the first game on a machine, have one `pilot` subagent list its tools and stop. It must name `wait`, `act`, `say`, `note`, `table` and `card`. Pilots without them read all their files before they find out, which wastes tokens.
-5. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt. They must run in parallel, because every player waits for the others.
+5. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt and the model named above it. They must run in parallel, because every player waits for the others.
 6. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
 7. Run `docker compose exec table scripts/finish.sh TABLE GAME OUT`.
 
 If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`. A closed table cannot be reopened, so any restart of the container ends the games in it. Their logs stay in the output folders.
 
-Pilots edit their own file in `league/notebooks/`. That notebook is all they remember from one game to the next. Commit it after each game if you want a history.
+Each pilot has its own notebook, and it is all that the pilot remembers from one game to the next. Commit the notebooks after each game if you want a history.
+
+## Who the pilots are
+
+`league/pilots.txt` lists the lasting pilots of the league, one on each line: an ID, a deck and the model that plays it, such as `pilot-05/kinnan claude:opus`. The first `draw.py` writes it: one pilot for each deck, or as many as you ask for with `--pilots 16`, who then share the decks evenly. To choose them yourself, write the file before the first draw. For example, `pilot-01/kinnan claude:opus` and `pilot-02/kinnan claude:fable` compare two models on one deck, and four pilots for each of four decks fill four tables with the same decks.
+
+- **An ID keeps its deck and notebook all league,** and its model, unless you [hand its place to another](#handing-a-pilots-place-to-another-model). `draw.py` does not know your models, so add them to the file before the first game. `start.sh` prints the model above each prompt: start that pilot with it every time. Each game is a new subagent, which remembers only what is in the notebook.
+- **Opponents see the ID, but not the model.** So they can remember who broke a deal, even if several pilots play the same deck.
+- **Pilots learn only from their own games.** `pilot-05/kinnan` writes to `league/notebooks/pilots/pilot-05/kinnan.md`, and no other pilot can open that file, not even one with the same deck. What a pilot knows about a deck it has not met comes from its decklist and the guides.
+- **Give a pilot only its prompt.** Anything that you add from another game reaches it too.
+- **To start a new league,** move `pilots.txt`, `seating.csv`, `results.csv`, `pilot_results.csv`, `games/`, `notebooks/pilots/` and `notebooks/by-pilot/` out of `league/`.
 
 ## The pilot agent
 
-[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. A hook, [.claude/hooks/pilot_files.py](.claude/hooks/pilot_files.py), refuses every Read of a file that LEAGUE.md does not list for the pilot's deck, such as an opponent's guide, and every Edit outside its own notebook. It takes the deck from the pilot's first prompt, so use the prompt as `start.sh` prints it. It needs `python3` on your machine and Claude Code 2.1.295 or later. If it fails, the call is refused. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts. It also turns off Claude Code's advisor, because a pilot could otherwise ask a stronger model how to play. That applies to every Claude Code session in this folder.
+[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the six table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. A hook, [.claude/hooks/pilot_files.py](.claude/hooks/pilot_files.py), refuses every Read of a file that LEAGUE.md does not list for the pilot, such as another pilot's notebook, and every Edit outside its own notebook. It takes the pilot's ID and deck from its first prompt, so use the prompt as `start.sh` prints it. It needs `python3` on your machine and Claude Code 2.1.295 or later. If it fails, the call is refused. [.claude/settings.json](.claude/settings.json) allows the table tools and edits in `league/notebooks/`, so that pilots do not stop at permission prompts. It also turns off Claude Code's advisor, because a pilot could otherwise ask a stronger model how to play. That applies to every Claude Code session in this folder.
 
-Each pilot starts its own copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each decision it sends with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
+The pilots of a session share one copy of [table/mcp_server.py](table/mcp_server.py) in the container. The table ends each decision it sends with a code that the answer must quote. A model can send several calls at once, and the code stops it from answering a prompt it has not read.
 
 ## The settings we used
 
@@ -71,18 +82,29 @@ These are quoted from the calls for games 39 to 41. For games 36 to 38 they are 
 
 The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with three changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
 
-## Two games at once
+## Up to ten games at once
 
-Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`. Its tokens end in `-2`. Two tables need about 8 GB of memory for Java alone.
+Tables 2 to 10 work the same way as table 1. Each token ends in the port of its table, so the pilots' tools find the right one. For games 1 to 4 with 16 pilots:
 
-## Handing a deck to another model
+```bash
+docker compose exec table scripts/draw.py --pilots 16 1 2 3 4   # --pilots only for the first draw of a league
+for n in 1 2 3 4; do docker compose exec table scripts/start.sh $n $n; done   # table, then game
+```
 
-`docker compose exec table scripts/brief.py DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and your primer, if you added one. If the old pilot leaves a note in `league/handover/DECK.md`, it is included. Give the new pilot that file together with the normal prompt.
+- **Memory:** a table takes about 0.5 GB in a game of normal length and 1.1 GB in a very long one. Give Docker 8 GB for up to six tables and 12 GB for ten. `start.sh` refuses to open another table when less than 900 MB is left.
+- **Start whole tables.** Begin all four pilots of a table together. Claude Code runs up to 64 subagents at once, or 32 on a machine with 4 GB of memory or less. If it cannot run all of yours, start fewer tables, because players who are present would wait for those who are not.
+- **Finish each table when its own game ends.** `finish.sh` closes only that table, so you do not have to wait for the others.
+- **Draw the games of a round together,** and the next round when all of them are finished. Then nobody plays in two of them, and no table has the same deck twice. A deck can be at several tables, each time with another pilot.
+- **The 80 minutes are real time.** If a usage limit slows the pilots down, more games end as draws.
+
+## Handing a pilot's place to another model
+
+`docker compose exec table scripts/brief.py ID/DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and guides, and your primer, if you added one. If the old pilot leaves a note in `league/handover/ID/DECK.md`, it is included. Change the model in `league/pilots.txt`, and give the new pilot that file together with the normal prompt.
 
 ## Other models
 
 [play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. It needs the prompt, read access to `league/`, and one of these:
 
-- the MCP server for one seat, `docker compose exec -T -e MTG_TOKEN table python3 table/mcp_server.py --deck DECK`, with the seat's token in the environment variable `MTG_TOKEN`. It adds `list_files`, `read_file` and `edit_notebook`, which reach only the files that LEAGUE.md lists for that deck, so the agent needs no other access. If its calls may not block for long, add `--wait-ms 50000`. A program that calls a model's API itself can use the same tools from [table/pilot_tools.py](table/pilot_tools.py).
+- the MCP server for one seat, `docker compose exec -T -e MTG_TOKEN table python3 table/mcp_server.py --pilot ID/DECK`, with the seat's token in the environment variable `MTG_TOKEN`. It adds `list_files`, `read_file` and `edit_notebook`, which reach only the files that LEAGUE.md lists for that pilot, so the agent needs no other access. If its calls may not block for long, add `--wait-ms 50000`. A program that calls a model's API itself can use the same tools from [table/pilot_tools.py](table/pilot_tools.py).
 - the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.
 - the shell command `table/mtg`. The brief explains how to use it.

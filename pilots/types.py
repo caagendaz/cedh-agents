@@ -74,6 +74,7 @@ class SeatAssignment:
 
     seat: str  # P0 to P3
     index: int
+    pilot: str  # who sits there all league, such as pilot-05/kinnan, whatever model plays for it
     deck: str
     deck_name: str
     token: str = field(repr=False)  # empty while the table is not open, as in a dry run
@@ -97,7 +98,7 @@ class SeatContext:
     log_dir: Path
     mcp_mode: str  # docker or local
     notebook_mode: str  # shared, by-pilot or ephemeral
-    notebook_rel_path: str | None  # under league/. None is the deck's usual notebook
+    notebook_rel_path: str | None  # under league/. None is the pilot's lasting notebook
     system_prompt: str
     user_prompt: str
     mcp_command: list[str]  # without the token, because every program on the machine may read it
