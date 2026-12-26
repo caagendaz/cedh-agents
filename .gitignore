@@ -1,6 +1,8 @@
 /forge/
 /build/
 /league/games/
+/league/[0-9]*/
+/league/pilot-logs/
 /league/briefs/
 /league/pilots.txt
 /league/seating.csv

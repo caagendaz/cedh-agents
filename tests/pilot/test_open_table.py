@@ -53,8 +53,11 @@ def script(root, name, *args):
     """In the place of the container. draw.py writes the row, as the real one does."""
     ran.append((name, args))
     if name == "draw.py":
-        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{args[-1]}," + ",".join(PILOTS) + ",\n"
+        named = args[2:] if args[:1] == ("--seed",) else args
+        game = named[0] if named else "8"  # the next one
+        row = f"game,seat1,seat2,seat3,seat4,sits_out\n{game}," + ",".join(PILOTS) + ",\n"
         world.write("seating.csv", row)
+        return f"{game} {' '.join(PILOTS)}\nsits out: nobody\n"
     return json.dumps(manifest(port, game="8")) if name == "start.sh" else "done"
 
 
@@ -82,7 +85,9 @@ for text, k in (
     ("not what start.sh --json prints", {"manifest": {"game": "7"}}),
     ("each with a token", {"manifest": {**manifest(), "seats": []}, "all_spec": "ollama:x"}),
     ("Game 8 is not drawn", {"manifest": None, "game": "8", "all_spec": "ollama:x"}),
-    ("not the name of a game", {"manifest": None, "game": "../8", "all_spec": "ollama:x"}),
+    ("not the number of a game", {"manifest": None, "game": "../8", "all_spec": "ollama:x"}),
+    ("not the number of a game", {"manifest": None, "game": "08", "all_spec": "ollama:x"}),
+    ("draw the next one", {"manifest": None, "all_spec": "ollama:x"}),
     (
         "a dry run cannot",
         {"manifest": None, "game": "8", "draw": True, "dry_run": True, "all_spec": "ollama:x"},
@@ -185,6 +190,15 @@ check("draws, opens the table, plays and saves", got[:2] == want and len(got) ==
 check("a saved table leaves no manifest", "Manifest:" not in errors.getvalue(), errors.getvalue())
 told = build_prompts(seat_assignments(manifest(1))[0], "This game is the final.")[1]
 check("a pilot is told what the game decides", "This game is the final." in told, told)
+
+GameTable.decisions.clear()
+ran.clear()
+with contextlib.redirect_stderr(io.StringIO()):
+    outcome = start(**{**new, "game": None})
+got = [(name, args[:4]) for name, args in ran]
+want = [("draw.py", ("--seed", "5")), ("start.sh", ("--json", "1", "8", "5"))]
+check("plays the next game, whose number draw.py names", got[:2] == want, got)
+check("and says which one that is", outcome.game == "8", outcome.game)
 
 
 # --- a table that was opened and not closed
@@ -313,7 +327,7 @@ def stop_during(stopped, fails=False):
         signal.raise_signal(signal.SIGINT)
         time.sleep(0.5)
         if name == "finish.sh":
-            finished.append((world.league / "games/.pilots-8.json").is_file())
+            finished.append((world.league / "pilot-logs/.pilots-8.json").is_file())
         if fails:
             raise table.GameError("finish.sh failed with exit code 1:\nNo result yet")
         return script(root, name, *args)
@@ -336,7 +350,7 @@ def ctrl_c(fake, *args):
 
 
 def staging():
-    return list((world.league / "games").glob(".pilots-*"))
+    return list((world.league / "pilot-logs").glob(".pilots-*"))
 
 
 def stopped_cleanly(got, end):

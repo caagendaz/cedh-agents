@@ -1,8 +1,0 @@
-# Rotation 1. Same guides and prompts in all four games. Drawn at random so every deck sits in every seat once,
-# and every deck sits directly behind each other deck once.
-# game 4b replays the seating of game 4, which was played without the shared guide.
-game,seat1,seat2,seat3,seat4
-4b,RogSi,Kinnan,BlueFarm,RogThras
-5,BlueFarm,RogSi,RogThras,Kinnan
-6,Kinnan,RogThras,RogSi,BlueFarm
-7,RogThras,BlueFarm,Kinnan,RogSi

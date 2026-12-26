@@ -100,7 +100,8 @@ try:
     subprocess.run(["pkill", "-f", "MtgTable 8100"])
     time.sleep(1)
     league = ROOT / "league"
-    shutil.copy(league / "setups/example.toml", league / "setups/exact.toml")
+    # A number that tables.py does not draw: its results may be in the copy.
+    shutil.copy(league / "setups/example.toml", league / "setups/41.toml")
     exact = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
     for pilot in exact[:3]:
         (league / f"notebooks/pilots/{pilot}.md").parent.mkdir(parents=True, exist_ok=True)
@@ -115,13 +116,17 @@ try:
             [ROOT / "scripts" / command[0], *command[1:]], capture_output=True, text=True, env=env
         )
 
-    done = script("start.sh", "--setup", "2", "exact", "8")
+    done = script("start.sh", "--setup", "2", "41", "8")
     check("--setup takes no other seed", done.returncode and "in the setup" in done.stderr, done)
-    done = script("start.sh", "--setup", "2", "json")
+    with (league / "seating.csv").open("a") as f:
+        f.write(f"40,{','.join(PILOTS)},\n")
+    done = script("start.sh", "--setup", "2", "40")
     check(
-        "--setup needs a setup, also for a drawn game", "no league/setups/json" in done.stderr, done
+        "--setup needs a setup, also for a drawn game", "no league/setups/40" in done.stderr, done
     )
-    done = script("start.sh", "--setup", "2", "exact")
+    done = script("start.sh", "--setup", "2", "json")
+    check("and the number of a game", "the number of a game" in done.stderr, done)
+    done = script("start.sh", "--setup", "2", "41")
     check("a setup opens the table", done.returncode == 0, done)
     models = ["claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
     want = [f"P{i}, {exact[i]}, model: {models[i]}" for i in range(4)]
@@ -147,13 +152,13 @@ try:
         if (out / "result.txt").exists():
             break
         time.sleep(1)
-    done = script("finish.sh", "2", "exact", out)
+    done = script("finish.sh", "2", "41", out)
     pilots = ",".join(f"{pilot},{model}" for pilot, model in zip(exact, models))
     saved = (league / "pilot_results.csv").read_text() if done.returncode == 0 else ""
-    check(
-        "finish.sh takes the models from the setup", f"exact,{pilots},draw," in saved, (done, saved)
-    )
-    done = script("start.sh", "--setup", "2", "exact")
+    check("finish.sh takes the models from the setup", f"41,{pilots},draw," in saved, (done, saved))
+    saved = sorted(x.name for x in league.glob("[0-9]*/game-41/*"))
+    check("and saves the logs in the folder of the league", "result.txt" in saved, saved)
+    done = script("start.sh", "--setup", "2", "41")
     check("a game is played once", "has been played" in done.stderr, done)
 finally:
     subprocess.run(["pkill", "-f", "MtgTable 8100"])

@@ -8,6 +8,7 @@
 seed = 7 # change it for other pods and other hands. Never tell it to a pilot
 rounds = 4 # every entrant plays in each round, or has a bye if the entrants are not a multiple of four
 cut = 4 # how many play on after the rounds: 4 for a final, 16 or 64 for more steps, 0 for none
+# first_game = 31 # the number of its first game, if the league has other games: one after them. Without it, 0
 
 # pilot: whose memory this is. It learns from each game, and keeps what it learned in the league before.
 # deck: a file in league/decks. Two entrants may have the same.

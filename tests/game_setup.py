@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """game_setup.py : checks what scripts/game_setup.py takes from the setup of a game, and what it refuses. Needs no container."""
 
+import re
 import shutil
 import subprocess
 import sys
@@ -60,6 +61,9 @@ with tempfile.TemporaryDirectory() as folder:
         )
     seating = (league / "seating.csv").read_text().splitlines()
     check("one row for the game", seating[1:] == ["12," + ",".join(PILOTS) + ","], seating)
+    logs = [x.name for x in league.glob("[0-9]*")]
+    good = len(logs) == 1 and re.fullmatch(r"\d{8}-\d{4}-[0-9a-f]{4}", logs[0])
+    check("and one folder for the logs of the league, as from a draw", good, logs)
     for memory in ("notebooks/pilots/pilot-05/kinnan.md", "notebooks/pilots/pilot-05/matchups.md"):
         check(f"names the memory {memory}", memory in text, text)
     check("also a handover", "handover/pilot-02/yuriko.md" in text, text)
@@ -96,8 +100,10 @@ with tempfile.TemporaryDirectory() as folder:
     check("refuses a game that has been played", code and "results.csv" in text, text)
     code, _, text = run("14")
     check("says that there is no setup", code and "league/setups/14.toml" in text, text)
-    code, _, text = run("../setups/12")
-    check("a game is a name, not a path", code and "letters" in text, text)
+    for game in ("../setups/12", "exact", "012"):
+        code, _, text = run(game)
+        check(f"a game is a number, not {game}", code and "the number of a game" in text, text)
+    check("no second folder for the logs", [x.name for x in league.glob("[0-9]*")] == logs)
     check("refused setups seat nobody", len((league / "seating.csv").read_text().splitlines()) == 2)
 
 print("PASS" if all(ok) else "FAIL", flush=True)

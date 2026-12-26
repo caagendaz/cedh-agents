@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """game_setup.py GAME : reads league/setups/GAME.toml, which says exactly who plays a game, and seats them in league/seating.csv.
 
+GAME is the number of the game, as for draw.py. As the first draw of a league does, it makes the folder for the logs,
+league/ID, if the league has none.
+
 Prints the seed, then from P0 to P3 the four pilots, their models and the words of their memory, one on each line, for
 start.sh --setup. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. league/setups/example.toml explains
 the file."""
 
 import re
+import secrets
 import sys
+import time
 import tomllib
 from pathlib import Path
 
@@ -92,8 +97,8 @@ def read_setup(game):
 
 
 def main():
-    if len(sys.argv) != 2 or not re.fullmatch(r"[A-Za-z0-9-]+", sys.argv[1]):
-        sys.exit("usage: game_setup.py GAME, a number or a name of letters, digits and -")
+    if len(sys.argv) != 2 or not re.fullmatch(r"0|[1-9][0-9]*", sys.argv[1]):
+        sys.exit("usage: game_setup.py GAME, the number of a game, such as 0 or 12")
     game = sys.argv[1]
     seed, seats = read_setup(game)
     if game in rows("results.csv"):
@@ -125,6 +130,11 @@ def main():
         header = "" if seating.is_file() else "game,seat1,seat2,seat3,seat4,sits_out\n"
         with seating.open("a", encoding="utf-8") as f:
             f.write(f"{header}{row}\n")
+        if not any(LEAGUE.glob("[0-9]*")):
+            # Named as draw.py names it: the time in UTC, and random digits, so that two machines never make the same.
+            (
+                LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}"
+            ).mkdir()
     elif seated.split(",")[1:5] != pilots:
         sys.exit(f"league/seating.csv has other pilots for game {game}: {seated}")
     print("\n".join(said), file=sys.stderr)

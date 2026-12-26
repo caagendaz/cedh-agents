@@ -6,14 +6,19 @@ league/tournaments/example.toml explains the file, and PILOTS.md the rules. Runs
 container, and starts the pilots as play.py does, so an entrant can be any pilot that play.py knows.
 
 Nothing here is decided by a model. The file fixes every pod, seat and shuffle, and league/results.csv gives the
-standings, so the same file and results always show the same tournament."""
+standings, so the same file and results always show the same tournament.
+
+Its games are games of the league: they have numbers, and their rows and logs are where draw.py and finish.sh put those
+of any game, so share.py shares them too."""
 
 import argparse
 import asyncio
 import hashlib
 import random
 import re
+import secrets
 import sys
+import time
 import tomllib
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -39,6 +44,11 @@ STEPS = (
 )
 
 
+OTHER_GAMES = (
+    "If the league has other games, set first_game in the tournament's file to a number after them."
+)
+
+
 class Refused(Exception):
     """The tournament cannot be shown or played. The text says why."""
 
@@ -56,13 +66,17 @@ class Tournament:
     rounds: int
     cut: int  # how many go on to the elimination. 0: the rounds decide
     entrants: list[Entrant]
+    first_game: int = 0  # the number of its first game in the league
+
+    @property
+    def games(self) -> int:
+        """How many games it has: those of the rounds, and then 1, 5, 21 or 85 of the elimination."""
+        return self.rounds * (len(self.entrants) // 4) + self.cut // 3
 
 
 @dataclass
 class Game:
-    name: (
-        str  # in league/results.csv. A game that was aborted is played again as NAME-b, then NAME-c
-    )
+    name: str  # its number in the league. A game that was aborted is played again under another
     seats: list[int]  # entrants in turn order, P0 first
     result: int | None = None  # the seat that won, DRAWN, or None while it is not played
 
@@ -104,10 +118,14 @@ def read_tournament(league: Path, name: str) -> Tournament:
         said = tomllib.loads(file.read_text("utf-8-sig"))
     except tomllib.TOMLDecodeError as e:
         raise Refused(f"{where}: {e}") from e
-    known = {"seed", "rounds", "cut", "entrants"}
+    known = {"seed", "rounds", "cut", "entrants", "first_game"}
     wrong = [f"there is no setting {key!r}" for key in sorted(said.keys() - known)]
     seed, rounds, cut = said.get("seed"), said.get("rounds"), said.get("cut")
-    entrants = said.get("entrants")
+    entrants, first_game = said.get("entrants"), said.get("first_game", 0)
+    if type(first_game) is not int or not 0 <= first_game < 10**6:
+        wrong.append(
+            "first_game must be a whole number: the number of its first game in the league"
+        )
     if type(seed) is not int or not 0 <= seed < 10**18:
         wrong.append("seed must be a whole number of at most 18 digits")
     if type(rounds) is not int or not 1 <= rounds <= 99:
@@ -141,7 +159,7 @@ def read_tournament(league: Path, name: str) -> Tournament:
     if wrong:
         raise Refused(f"{where}: " + "; ".join(wrong))
     who = [Entrant(f"{x['pilot']}/{x['deck']}", x["model"].strip()) for x in entrants]
-    return Tournament(name, seed, rounds, cut, who)
+    return Tournament(name, seed, rounds, cut, who, first_game)
 
 
 # --- the schedule
@@ -153,7 +171,7 @@ def _rng(seed: int, what: str) -> random.Random:
 
 
 def game_seed(seed: int, game: str) -> int:
-    """The seed of one game. A game that is played again has another name, and so other shuffles."""
+    """The seed of one game. A game that is played again has another number, and so other shuffles."""
     return int.from_bytes(hashlib.sha256(f"{seed}/{game}".encode()).digest(), "big") % 10**18
 
 
@@ -271,20 +289,26 @@ def read_results(league: Path) -> dict[str, tuple[list[str], str]]:
     return {x[0]: (x[1:5], x[6]) for x in rows if len(x) > 6}
 
 
-def _played(t: Tournament, base: str, seats: list[int], results: dict) -> Game:
-    """A game of the schedule with its result, under the name of its last try."""
-    tries = [base, *(f"{base}-{letter}" for letter in "bcdefghi")]
+def _played(t: Tournament, index: int, seats: list[int], results: dict) -> Game:
+    """A game of the schedule with its result, under the number of its last try.
+
+    The games are numbered from first_game in the order of the schedule. One that was aborted is played again under
+    the number that is higher by the games of the whole tournament, so no two tries share a number."""
+    tries = [str(t.first_game + again * t.games + index) for again in range(9)]
     name = next((x for x in tries if results.get(x, ([], ""))[1] != "aborted"), None)
     if name is None:
         raise Refused(
-            f"Game {base} was aborted {len(tries)} times. Find out why before it is played again."
+            f"Game {tries[0]} was aborted {len(tries)} times, at last as game {tries[-1]}. "
+            "Find out why before it is played again."
         )
     game = Game(name, seats)
     if name not in results:
         return game
     pilots, result = results[name]
     if pilots != [t.entrants[e].pilot for e in seats]:
-        raise Refused(f"league/results.csv has other pilots for game {name}: {', '.join(pilots)}.")
+        raise Refused(
+            f"league/results.csv has other pilots for game {name}: {', '.join(pilots)}. {OTHER_GAMES}"
+        )
     won = re.fullmatch(r"P([0-3]) \S+", result)
     if not won and result != "draw":
         raise Refused(
@@ -355,10 +379,11 @@ def stages(t: Tournament, results: dict) -> Iterator[Stage]:
         f"the {t.cut} pilots with the most points play on, in elimination games" if t.cut else ""
     )
     after = after or "the pilot with the most points wins it"
+    index = 0  # of the next game in the schedule
     for r, (pods, byes) in enumerate(schedule(t), 1):
         about = f"This game is round {r} of {t.rounds} of a tournament of {n} pilots: after the rounds, {after}."
-        names = (f"{t.name}-r{r}-{i}" for i in range(1, len(pods) + 1))
-        games = [_played(t, name, pod, results) for name, pod in zip(names, pods, strict=True)]
+        games = [_played(t, index + i, pod, results) for i, pod in enumerate(pods)]
+        index += len(pods)
         board = standings(t, rounds) if rounds and all(x.done for x in rounds) else []
         rounds.append(Stage(f"Round {r}", games, byes, f"{about} P0 takes the first turn.", board))
     yield from rounds
@@ -375,10 +400,8 @@ def stages(t: Tournament, results: dict) -> Iterator[Stage]:
             "the rounds, so a draw is a loss for P1, P2 and P3. P0 takes the first turn."
         )
         pods = cut_pods(left)
-        names = (f"{t.name}-top{len(left)}-{i}" for i in range(1, len(pods) + 1))
-        stage = Stage(
-            title, [_played(t, x, pod, results) for x, pod in zip(names, pods, strict=True)]
-        )
+        stage = Stage(title, [_played(t, index + i, pod, results) for i, pod in enumerate(pods)])
+        index += len(pods)
         stage.about, stage.elimination = about, True
         yield stage
         if not stage.done:
@@ -419,7 +442,8 @@ def show(t: Tournament, all_stages: list[Stage]) -> str:
                 end = "draw" if game.result == DRAWN else f"won by P{game.result}"
                 if stage.elimination and game.result == DRAWN:
                     end = "draw, so P0 plays on"
-            rows.append((game.name, *(t.entrants[e].pilot for e in game.seats), end))
+            who = (t.entrants[e].pilot for e in game.seats)
+            rows.append((f"game {game.name}", *who, end))
         out += [f"  {x}" for x in _columns(rows)]
         if stage.byes:
             out.append("  bye: " + ", ".join(t.entrants[e].pilot for e in stage.byes))
@@ -476,19 +500,34 @@ def _place(t: Tournament, board: list[Standing], entrant: int) -> str:
     )
 
 
-def _seat(league: Path, game: Game, pilots: list[str]) -> None:
-    """Adds the game to league/seating.csv, which start.sh reads."""
+def _seat(t: Tournament, league: Path, stage: Stage) -> None:
+    """Adds the games of a stage that are not there yet to league/seating.csv, which start.sh reads.
+
+    As the first draw of a league does, it makes what a league needs and does not have: the folder for the logs,
+    league/ID, where finish.sh saves each game, and league/pilots.txt, with the entrants and their models."""
     file = league / "seating.csv"
     lines = file.read_text("utf-8").splitlines() if file.is_file() else []
-    seated = next((x.split(",")[1:5] for x in lines[1:] if x.split(",")[0] == game.name), None)
-    if seated is None:
-        header = "" if lines else "game,seat1,seat2,seat3,seat4,sits_out\n"
-        with file.open("a", encoding="utf-8", newline="\n") as f:
-            f.write(f"{header}{game.name},{','.join(pilots)},\n")
-    elif seated != pilots:
-        raise Refused(
-            f"league/seating.csv has other pilots for game {game.name}: {', '.join(seated)}."
-        )
+    seated = {x.split(",")[0]: x.split(",")[1:5] for x in lines[1:]}
+    rows = []
+    for game in stage.games:
+        pilots = [t.entrants[e].pilot for e in game.seats]
+        if seated.get(game.name, pilots) != pilots:
+            raise Refused(
+                f"league/seating.csv has other pilots for game {game.name}: "
+                f"{', '.join(seated[game.name])}. {OTHER_GAMES}"
+            )
+        if game.name not in seated:
+            out = "+".join(t.entrants[e].pilot for e in stage.byes)
+            rows.append(f"{game.name},{','.join(pilots)},{out}\n")
+    if not any(league.glob("[0-9]*")):
+        # Named as draw.py names it: the time in UTC, and random digits, so that two machines never make the same.
+        (league / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}").mkdir()
+    if not (league / "pilots.txt").exists():
+        entered = "".join(f"{x.pilot} {x.model}\n" for x in t.entrants)
+        (league / "pilots.txt").write_text(entered, "utf-8", newline="\n")
+    header = "" if lines else "game,seat1,seat2,seat3,seat4,sits_out\n"
+    with file.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(header + "".join(rows))
 
 
 async def play(
@@ -515,8 +554,7 @@ async def play(
         ]
     if problems:
         raise Refused("These pilots cannot start, so no table was opened:\n" + "\n".join(problems))
-    for game in games:
-        _seat(league, game, [t.entrants[e].pilot for e in game.seats])
+    _seat(t, league, stage)
     free = asyncio.Queue()
     for table in tables:
         free.put_nowait(table)

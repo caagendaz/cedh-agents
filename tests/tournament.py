@@ -7,6 +7,7 @@ import asyncio
 import contextlib
 import importlib.util
 import io
+import re
 import shutil
 import tempfile
 from collections import Counter
@@ -57,9 +58,7 @@ check("everybody plays once in a round, or has the bye", all(whole), plan)
 got = organizer.cut_pods(list(range(1, 17)))
 want = [[1, 8, 9, 16], [2, 7, 10, 15], [3, 6, 11, 14], [4, 5, 12, 13]]
 check("the pods of the best 16, each with its best seed first", got == want, got)
-seeds = {organizer.game_seed(7, f"cup-r1-{i}") for i in range(1, 5)} | {
-    organizer.game_seed(8, "cup-r1-1")
-}
+seeds = {organizer.game_seed(7, str(i)) for i in range(4)} | {organizer.game_seed(8, "0")}
 check("every game has shuffles of its own", len(seeds) == 5 and all(0 <= x < 10**18 for x in seeds))
 
 # --- the standings
@@ -177,7 +176,8 @@ def organize(*args):
 
 try:
     code, out, said = organize("example")
-    check("the example is a tournament", code == 0 and "example-r4-2" in out, (code, out, said))
+    good = code == 0 and "game 7 " in out and "game 8" not in out
+    check("the example is a tournament, with numbered games", good, (code, out, said))
     check("in which a deck may be entered twice", out.count("/kinnan") == 8, out)
     check("and nothing was played", "Standings" not in out and not started, out)
     refuses("a missing seed", "seed", "seed = 7\n", "")
@@ -189,6 +189,7 @@ try:
         "an entrant without a model", "entrant 1 has no model", ', model = "openai:model-1"', ""
     )
     refuses("a misspelled setting", "'ronuds'", "rounds = 3", "rounds = 3\nronuds = 3")
+    refuses("a first game that is no number", "first_game", "seed = 7\n", "first_game = -1\n")
     write(3, 3, 0)
     code, _, said = organize("cup")
     check("refuses three entrants", code == 2 and "four" in said, said)
@@ -204,16 +205,16 @@ try:
     code, _, said = organize("../tournaments/cup")
     check("a tournament is a name, not a path", code == 2 and "letters" in said, said)
 
-    # --- playing: 16 entrants, 2 rounds, then the best 16 and a final
+    # --- playing: 16 entrants, 2 rounds, then the best 16 and a final. Its 13 games are 0 to 3, 4 to 7, 8 to 11 and 12
     write(16, 2, 16, name="cup")
     t = organizer.read_tournament(league, "cup")
     first, second = [pods for pods, _ in organizer.schedule(t)]
-    RESULTS.update({"cup-r1-2": "draw", "cup-r1-3": "aborted", "cup-r1-4": "lost"})
+    RESULTS.update({"1": "draw", "2": "aborted", "3": "lost"})
     code, out, said = organize("cup", "--play")
     games = [x[0] for x in started]
     check(
         "the first round starts, all its games",
-        sorted(games) == [f"cup-r1-{i}" for i in range(1, 5)],
+        sorted(games) == ["0", "1", "2", "3"],
         games,
     )
     check("at the same time", at_once[1] == 4, at_once)
@@ -222,14 +223,14 @@ try:
         sorted(x[1]["table"] for x in started) == [1, 2, 3, 4],
         started,
     )
-    how = dict(started)["cup-r1-1"]
+    how = dict(started)["0"]
     got = [how["seat_overrides"][f"p{i}"].label for i in range(4)]
     check(
         "every seat with the model of its entrant",
         got == [t.entrants[e].model for e in first[0]],
         got,
     )
-    check("with the seed of that game", how["seed"] == organizer.game_seed(7, "cup-r1-1"), how)
+    check("with the seed of that game", how["seed"] == organizer.game_seed(7, "0"), how)
     check(
         "the pilots are told what the game decides",
         "round 1 of 2" in how["about"][0] and "16 pilots" in how["about"][0],
@@ -241,16 +242,22 @@ try:
         how,
     )
     seating = (league / "seating.csv").read_text("utf-8").splitlines()
-    want = "cup-r1-1," + ",".join(t.entrants[e].pilot for e in first[0]) + ","
-    check("the game is seated in turn order", want in seating, seating)
+    want = "0," + ",".join(t.entrants[e].pilot for e in first[0]) + ","
+    check("the game is seated in turn order, as a game of the league", want in seating, seating)
+    logs = [x.name for x in league.glob("[0-9]*")]
+    good = len(logs) == 1 and re.fullmatch(r"\d{8}-\d{4}-[0-9a-f]{4}", logs[0])
+    check("a league without a folder for its logs gets one, as from a draw", good, logs)
+    listed = (league / "pilots.txt").read_text("utf-8").splitlines()
+    want = [f"{pilot}/{deck} {model}" for pilot, deck, model in entrants(16)]
+    check("and without pilots.txt, one that lists the entrants and their models", listed == want)
     check(
         "a game that was not played: exit code 1",
-        code == 1 and "cup-r1-4 was not played" in said,
+        code == 1 and "Game 3 was not played" in said,
         (code, said),
     )
     check(
         "and the round is not over",
-        "Standings after 0 of 2 rounds" in out and "cup-r2" not in games,
+        "Standings after 0 of 2 rounds" in out and len(games) == 4,
         out,
     )
     check("the draw and the win are shown", "draw" in out and "won by P1" in out, out)
@@ -259,11 +266,11 @@ try:
     RESULTS.clear()
     code, out, said = organize("cup", "--play")
     games = sorted(x[0] for x in started)
-    check("the next run plays only what is missing", games == ["cup-r1-3-b", "cup-r1-4"], games)
-    again = dict(started)["cup-r1-3-b"]
+    check("the next run plays only what is missing", games == ["15", "3"], games)
+    again = dict(started)["15"]
     check(
-        "an aborted game is played again, with other shuffles",
-        again["seed"] != organizer.game_seed(7, "cup-r1-3"),
+        "an aborted game is played again under a number after the tournament's 13, with other shuffles",
+        again["seed"] != organizer.game_seed(7, "2"),
         again,
     )
     check(
@@ -280,8 +287,8 @@ try:
     at_once[1] = 0
     code, out, said = organize("cup", "--play", "--tables", "3-4")
     games = sorted(x[0] for x in started)
-    check("one run plays one round", games == [f"cup-r2-{i}" for i in range(1, 5)], games)
-    told = dict(started)["cup-r2-1"]["about"]
+    check("one run plays one round", games == ["4", "5", "6", "7"], games)
+    told = dict(started)["4"]["about"]
     rounds = list(organizer.stages(t, organizer.read_results(league)))
     board = organizer.standings(t, rounds[:1])
     place = {x.entrant: (i, x.points) for i, x in enumerate(board, 1)}
@@ -302,24 +309,24 @@ try:
     check("never more games at once than tables", at_once[1] == 2 and len(started) == 4, at_once)
     at_once[1] = 0
     del started[:]
-    RESULTS.update({"cup-top16-2": "draw", "cup-top4-1": "draw"})
+    RESULTS.update({"9": "draw", "12": "draw"})
     code, out, said = organize("cup", "--play", "--to-the-end", "--tables", "1-2")
     games = [x[0] for x in started]
-    want = [f"cup-top16-{i}" for i in range(1, 5)] + ["cup-top4-1"]
+    want = ["8", "9", "10", "11", "12"]
     check(
         "to the end: the best 16, then the final",
-        sorted(games[:4]) == want[:4] and games[4:] == want[4:],
+        sorted(games[:4], key=int) == want[:4] and games[4:] == want[4:],
         games,
     )
     check("two tables: two games at once", at_once[1] == 2, at_once)
     rounds = list(organizer.stages(t, organizer.read_results(league)))
     ranked = [x.entrant for x in organizer.standings(t, rounds[:2])]
     how = dict(started)
-    got = [x.label for x in how["cup-top16-1"]["seat_overrides"].values()]
+    got = [x.label for x in how["8"]["seat_overrides"].values()]
     want = [t.entrants[ranked[i]].model for i in (0, 7, 8, 15)]
     check("the elimination seats the best seed first", got == want, (got, want))
-    check("but not the standings", all("standings" not in x for x in how["cup-top16-1"]["about"]))
-    about = how["cup-top16-1"]["about"][3]
+    check("but not the standings", all("standings" not in x for x in how["8"]["about"]))
+    about = how["8"]["about"][3]
     check(
         "its pilots are told that only the winner plays on",
         "only its winner plays on" in about and "a draw is a loss for P1, P2 and P3" in about,
@@ -327,12 +334,11 @@ try:
     )
     check(
         "and those of the final what it decides",
-        "the final" in how["cup-top4-1"]["about"][0]
-        and "wins the tournament" in how["cup-top4-1"]["about"][0],
-        how["cup-top4-1"],
+        "the final" in how["12"]["about"][0] and "wins the tournament" in how["12"]["about"][0],
+        how["12"],
     )
     # The winners were P1 of pods 1, 3 and 4, and P0 of pod 2 after its draw: seeds 8, 2, 6 and 5.
-    got = [x.label for x in how["cup-top4-1"]["seat_overrides"].values()]
+    got = [x.label for x in how["12"]["seat_overrides"].values()]
     want = [t.entrants[ranked[i]].model for i in (1, 4, 5, 7)]
     check("a draw sends the best seed of the pod on", got == want, (got, want))
     champion = t.entrants[ranked[1]]
@@ -345,9 +351,19 @@ try:
     del started[:]
     code, out, said = organize("cup", "--play", "--to-the-end")
     check("nothing is played after the end", code == 0 and not started and "Winner" in out, started)
+    check("all its logs go to the one folder", [x.name for x in league.glob("[0-9]*")] == logs)
+
+    # --- a league with other games
+    write(8, 1, 0, name="clash")
+    code, out, said = organize("clash", "--play")
+    check(
+        "refuses the numbers of other games of the league",
+        code == 2 and not started and "other pilots for game 0" in said and "first_game" in said,
+        (code, said),
+    )
 
     # --- pilots that cannot start
-    write(8, 2, 0, name="bad")
+    write(8, 2, 0, name="bad", more="first_game = 100\n")
     text = (
         (league / "tournaments/bad.toml")
         .read_text("utf-8")
@@ -362,10 +378,15 @@ try:
         (code, said),
     )
     check("and seats nobody", (league / "seating.csv").read_text("utf-8") == seated)
-    write(8, 1, 0, name="short")
-    RESULTS.update({"short-r1-1": 0, "short-r1-2": 2})
+    write(9, 1, 0, name="short", more="first_game = 200\n")
+    RESULTS.update({"200": 0, "201": 2})
     code, out, said = organize("short", "--play")
     t = organizer.read_tournament(league, "short")
+    (out_of_it,) = organizer.schedule(t)[0][1]
+    seating = (league / "seating.csv").read_text("utf-8").splitlines()
+    rows = [x for x in seating if x.split(",")[0] in ("200", "201")]
+    good = len(rows) == 2 and all(x.endswith("," + t.entrants[out_of_it].pilot) for x in rows)
+    check("first_game numbers its games, and the bye of the round sits out", good, seating[-3:])
     best = organizer.standings(t, list(organizer.stages(t, organizer.read_results(league))))[0]
     check(
         "without a cut, the best after the rounds wins",
@@ -373,13 +394,11 @@ try:
         out,
     )
     file = league / "results.csv"
-    file.write_text(
-        file.read_text("utf-8").replace("short-r1-1,pilot-", "short-r1-1,pilot-9", 1), "utf-8"
-    )
+    file.write_text(file.read_text("utf-8").replace("\n200,pilot-", "\n200,pilot-9", 1), "utf-8")
     code, out, said = organize("short")
     check(
         "refuses results of other pilots",
-        code == 2 and "other pilots for game short-r1-1" in said,
+        code == 2 and "other pilots for game 200" in said,
         (code, said),
     )
 finally:

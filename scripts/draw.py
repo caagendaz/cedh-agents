@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""draw.py [--seed N] [--pilots N] GAME... : draws pilots and seats for games that are played at once, and adds them to league/seating.csv.
+"""draw.py [--seed N] [--pilots N] [--games N | GAME...] : draws pilots and seats for games that are played at once, and adds them to league/seating.csv.
 
+Games are numbered from 0. Without a GAME, this draws the next one, or the next N with --games N.
+The first draw makes the folder for the logs, league/ID. ID is the time in UTC and four random hex digits, such as
+20261225-2238-3f9a, so that the leagues of two machines never have the same one.
 Nobody plays in two of them, and no table has the same deck twice. The pilots with the fewest games come first.
 The pilots of the league are in league/pilots.txt, one ID/DECK on each line, such as
 pilot-05/kinnan, and then the model that plays it. If there is no such file, the first draw
@@ -11,7 +14,9 @@ import argparse
 import os
 import random
 import re
+import secrets
 import sys
+import time
 from collections import Counter
 from contextlib import suppress
 from pathlib import Path
@@ -22,9 +27,12 @@ PILOTS = LEAGUE / "pilots.txt"
 DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
 
 
-def create(path, text):
-    """Writes a file that people edit outside the container, where they are not root."""
-    path.write_text(text)
+def create(path, text=None):
+    """Writes a file, or makes a folder, that people can change outside the container, where they are not root."""
+    if text is None:
+        path.mkdir()
+    else:
+        path.write_text(text)
     owner = LEAGUE.stat()
     with suppress(AttributeError, OSError):  # Windows has no chown
         os.chown(path, owner.st_uid, owner.st_gid)
@@ -77,16 +85,25 @@ def draw(games, pilots, played, rng):
     return tables
 
 
-args = argparse.ArgumentParser(usage="draw.py [--seed N] [--pilots N] GAME...")
+args = argparse.ArgumentParser(usage="draw.py [--seed N] [--pilots N] [--games N | GAME...]")
 args.add_argument("--seed", type=int)
 args.add_argument("--pilots", type=int)
-args.add_argument("game", nargs="+")
+args.add_argument("--games", type=int)
+args.add_argument("game", nargs="*")
 args = args.parse_args()
 rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)
 
 rows = []
 if SEATING.exists():
     rows = [line.split(",") for line in SEATING.read_text().splitlines()[1:]]
+if args.game and args.games is not None:
+    sys.exit("give the numbers of the games or --games, not both")
+if not args.game:
+    following = max((int(row[0]) + 1 for row in rows if row[0].isdigit()), default=0)
+    count = 1 if args.games is None else args.games
+    args.game = [str(following + i) for i in range(count)]
+if not args.game or not all(re.fullmatch(r"0|[1-9][0-9]*", game) for game in args.game):
+    sys.exit("a game is a number, such as 0 or 12, and there must be at least one")
 if again := {row[0] for row in rows} & set(args.game):
     sys.exit(f"already drawn: {', '.join(sorted(again))}")
 if len(set(args.game)) < len(args.game):
@@ -97,6 +114,9 @@ pilots = read_pilots() if PILOTS.exists() else new_pilots(args.pilots or len(DEC
 played = Counter(pilot for row in rows for pilot in row[1:5])
 tables = draw(args.game, pilots, played, rng)
 
+if not any(LEAGUE.glob("[0-9]*")):
+    # Not from rng: the same seed would give two leagues the same digits.
+    create(LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}")
 if not PILOTS.exists():
     create(PILOTS, "\n".join(pilots) + "\n")
 if not SEATING.exists():

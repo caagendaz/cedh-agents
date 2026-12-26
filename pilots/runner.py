@@ -90,7 +90,7 @@ class RunSettings:
 class GameRequest:
     """Which game run_game was asked to play."""
 
-    game: str | None
+    game: str | None  # None with draw is the next one
     table: int
     seed: int | None
     draw: bool
@@ -154,10 +154,12 @@ async def _plan(
     if manifest is not None:
         manifest = read_manifest(manifest)
         game = str(manifest.get("game"))
-    elif game is None:
-        raise GameError("Name a game, or give the manifest of one that start.sh opened.")
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", game):
-        raise GameError(f"{game!r} is not the name of a game: use letters, digits, - and _.")
+    elif game is None and not asked.draw:
+        raise GameError(
+            "Name a game, draw the next one, or give the manifest of one that start.sh opened."
+        )
+    if game is not None and not re.fullmatch(r"0|[1-9][0-9]*", game):
+        raise GameError(f"{game!r} is not the number of a game, such as 0 or 12.")
     if asked.draw and manifest is None:
         if settings.dry_run:
             raise GameError("--draw changes league/seating.csv, so a dry run cannot do it.")
@@ -165,6 +167,7 @@ async def _plan(
         _check_pilots(possible_specs(choice), adapters)
         drawn = await draw_game(settings.repo_root, game, asked.seed)
         say(f"Drawn: {drawn.strip()}")
+        game = drawn.split()[0]
     if manifest is None:
         seats = unopened_seats(settings.league_dir, game, asked.table, settings.host)
     else:
@@ -372,7 +375,7 @@ async def run_game(
     plan = await _plan(asked, choice, settings, adapters)
     outcome = GameResult(game=plan.game, table=plan.table)
     run_id = f"{plan.game}-{time.strftime('%Y%m%d-%H%M%S')}"
-    log_dir = settings.log_dir or settings.league_dir / "games" / "pilot-logs" / run_id
+    log_dir = settings.log_dir or settings.league_dir / "pilot-logs" / run_id
     log_dir = Path(log_dir).resolve()
     if settings.dry_run:
         with _seat_folders(plan, settings, run_id, log_dir) as contexts:

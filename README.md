@@ -17,17 +17,17 @@ You need Docker with Compose and about 8 GB of memory (12 GB for [ten games at o
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
 docker compose run --rm --build test scripts/smoke.sh   # four random bots play for up to a minute; no AI model is used
-docker compose exec table scripts/draw.py 1     # draws four pilots and their seats for game 1
-docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and prints one prompt for each pilot
+docker compose exec table scripts/draw.py       # draws four pilots and their seats for the next game, which is 0 in a new league
+docker compose exec table scripts/start.sh 1 0  # opens table 1 for game 0 and prints one prompt for each pilot
 curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100, and so on up to 8108 for table 10
 ```
 
 Instead of the last three commands, `scripts/play.py` plays a whole game. It draws it, opens the table, makes the same check, starts four pilots at once, saves the result and closes the table. It needs Python 3.11 or later and no packages:
 
 ```bash
-python3 scripts/play.py 1 --draw --all claude:opus                          # four of the same
-python3 scripts/play.py 1 --draw --all claude:opus --seat p2=codex          # one seat is different
-python3 scripts/play.py 1 --roster pilots.example.toml --dry-run            # show who would play a game that is drawn
+python3 scripts/play.py --draw --all claude:opus                            # four of the same
+python3 scripts/play.py --draw --all claude:opus --seat p2=codex            # one seat is different
+python3 scripts/play.py 0 --roster pilots.example.toml --dry-run            # show who would play a game that is drawn
 ```
 
 Pilots can be Claude Code, Codex, Gemini CLI, Antigravity CLI, OpenCode or any other agent with MCP, and models behind the API of OpenAI, Anthropic, Google, OpenRouter, Ollama or a compatible server, in any mix. See [PILOTS.md](PILOTS.md#with-playpy).
@@ -41,8 +41,10 @@ To start them by hand, do not begin until `curl` prints that, because pilots tha
 Then start the four pilots as described in [PILOTS.md](PILOTS.md#by-hand-from-claude-code). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
 
 ```bash
-docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
+docker compose exec table scripts/finish.sh 1 0 /var/tmp/...   # saves the logs, records the result, closes the table
 ```
+
+The logs are then in `league/ID/game-0/`. ID stands for your league, such as `20261225-2238-3f9a`. The first draw makes that folder, and all games of the league go into it. When the league has ended, you can [share it](#share-the-games-of-a-league).
 
 After you change `table/` or `scripts/`, run `docker compose run --rm --build test`. It runs every check in a new container, so it is safe during a game. To play with the change, run `docker compose up -d --build` again, but not during a game: it replaces the table's container. GitHub runs the [pre-commit](https://pre-commit.com) hooks and the same checks on every pull request.
 
@@ -53,10 +55,46 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides and rules, and the notebooks of the pilots |
 | `pilots/` | What `scripts/play.py` runs: an adapter for each coding agent and API, rosters, and each pilot's own folder |
-| `scripts/` | `play.py` for a whole game, `tournament.py` for a whole tournament, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
+| `scripts/` | `play.py` for a whole game, `tournament.py` for a whole tournament, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `share.py` and `get_games.py` for [sharing leagues](#share-the-games-of-a-league), `shorten.py`, which makes the shared logs small, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, the hook that limits which files it can open, the `game-orchestrator` agent, their permissions, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
-| `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+| `records/` | Decks, guides, code and notebooks from our first games. The games are in gamelogs. See [records/README.md](records/README.md) |
+| `gamelogs/` | Leagues that people have shared, from [another repository](https://github.com/feimaomiao/gamelogs). Empty until you [get some](#share-the-games-of-a-league) |
+
+### Share the games of a league
+
+The repository [gamelogs](https://github.com/feimaomiao/gamelogs) has the games that people have shared, with a page for each league. You can read them there, or get those that you want into the folder `gamelogs/`:
+
+```bash
+python3 scripts/get_games.py          # lists the leagues, the newest first
+python3 scripts/get_games.py 3f9a     # gets the league whose ID ends in 3f9a
+python3 scripts/get_games.py 3f9a/3   # gets only game 3 of it, with the tables of the league
+```
+
+`--all` gets everything. Each run also brings `gamelogs/` up to date. This is for people and agents who study games, never for pilots, because the logs show every hand. It needs git 2.37 or later. `gamelogs/` is a git submodule, and a git worktree that has it filled can only be removed with `git worktree remove --force`.
+
+Share your own league once, when it has ended. **gamelogs is public,** so do not share a league that is still being played.
+
+You need git, the [GitHub CLI](https://cli.github.com) and write access to gamelogs. To get access, open an issue in this repository and accept the invitation that GitHub sends you. On GitHub, turn on **Keep my email addresses private** in your [email settings](https://github.com/settings/emails). Without it, GitHub writes your address into gamelogs when it merges, and the script cannot prevent that. Then set up git once on each machine:
+
+```bash
+gh auth login       # signs in to GitHub
+gh auth setup-git   # lets git push with that login
+```
+
+After the last game:
+
+```bash
+python3 scripts/share.py --dry-run   # shortens the logs, checks them and prints where they are, but uploads nothing
+python3 scripts/share.py             # opens a pull request, which merges by itself when its check passes
+```
+
+If a run stops halfway, run it again.
+
+- **What is shared:** the finished games, the results and the notebooks, also those in `by-pilot/`. For a game of `play.py`, also who played each seat, how long, and the tokens. The rest of its `pilots.json` stays with you, because errors and replies can name accounts and local paths. The full logs stay in `league/ID/`. The shared `transcript.log` and `game.log` are short: they leave out the table and the options that each prompt repeats, and the phases in which nothing happened. The whole transcript is next to them, packed. Look for faults of the table in that one.
+- **Unfinished games:** the script stops and names the games that are drawn but not finished. If you gave the league up, `--unfinished` shares the finished ones.
+- **Personal data:** the script uploads nothing if it finds the path of a home folder, an email address, a key or a seat token, or your user name, the name of your machine, or a part of your name or address in git. The commit that it uploads has your GitHub login and GitHub's no-reply address. If one of these names is only a word of the game, allow it with `--public NAME`. For other names that nobody should see, such as those of your other machines, run `git config --global --add gamelogs.private NAME` once for each.
+- **The rule of gamelogs:** its `main` branch must require the status check `check`. Without that rule, GitHub would merge unchecked files, so the script stops. An admin of gamelogs can turn it on again.
 
 ### Add a deck
 
@@ -91,8 +129,8 @@ They format and lint the Python, shell and Java code (Java is only formatted), l
 The same decks, seats and seed give the same first player, opening hands and library order. In a fresh clone, these commands always open the same game:
 
 ```bash
-docker compose exec table scripts/draw.py --seed 7 1   # decks and seats
-docker compose exec table scripts/start.sh 1 1 7       # shuffles
+docker compose exec table scripts/draw.py --seed 7   # decks and seats of game 0
+docker compose exec table scripts/start.sh 1 0 7     # shuffles
 ```
 
 Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy its row in `league/seating.csv` under a new game number, then start that game with the seed from `league/results.csv`.

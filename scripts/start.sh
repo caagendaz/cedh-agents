@@ -22,7 +22,7 @@ FREE=$(awk '/^MemAvailable/ { print int($2 / 1024) }' /proc/meminfo)
 MODELS=() MEMORY=()
 if [ -n "$SETUP" ]; then
   SAID=$(python3 "$ROOT/scripts/game_setup.py" "$GAME") || exit 1
-  chown --reference="$ROOT/league" "$ROOT/league/seating.csv" 2> /dev/null
+  chown --reference="$ROOT/league" "$ROOT/league/seating.csv" "$ROOT"/league/[0-9]* 2> /dev/null
   mapfile -t SAID <<< "$SAID"
   SEED=${SAID[0]} MODELS=("${SAID[@]:5:4}") MEMORY=("${SAID[@]:9:4}")
 fi

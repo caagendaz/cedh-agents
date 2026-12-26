@@ -29,3 +29,17 @@ jobs:
       - name: Secrets in any commit
         if: always()
         run: pipx run "pre-commit==$PRE_COMMIT_VERSION" run --hook-stage manual gitleaks-history
+
+  share:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHECK: https://raw.githubusercontent.com/feimaomiao/gamelogs/main/check.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sharing works with the real check of gamelogs, not only with its stand-in
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/check.py" "$CHECK"
+          python3 tests/share.py "$RUNNER_TEMP/check.py"
