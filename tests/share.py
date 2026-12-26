@@ -93,13 +93,17 @@ It ran on CELLAR-17,
 or on cellar-17.example.
 Some body wrote this.
 Write to some.body@example.org
-The somelogins of cellar-170 are somebody else's.
+The attic-pc has a copy.
+Body set this up.
+The somelogic of cellar-17x is anybody's.
 """
 
 GIT = """\
 [user]
 	name = Some Body
 	email = some.body@example.org
+[gamelogs]
+	private = attic-pc
 [protocol "file"]
 	allow = always
 [uploadpack]
@@ -479,12 +483,14 @@ def check_share(x):
     notebook = x.league / "notebooks/pilots/pilot-01/kinnan.md"
     write(notebook, NAMES)
     code, text, calls = x.share("--unfinished")
-    lines = [n for n in range(1, 8) if f"/pilot-01/kinnan.md:{n}: " in text]
+    lines = [n for n in range(1, 10) if f"/pilot-01/kinnan.md:{n}: " in text]
     check(
-        "the names of the machine and its user are found", code and lines == [2, 3, 4, 5, 6], text
+        "the names of the machine and its user are found",
+        code and lines == [2, 3, 4, 5, 6, 7, 8],
+        text,
     )
     check("before they are uploaded", x.branches() == before and calls == [], calls)
-    told = ("somelogin", "cellar", "some body", "some.body")
+    told = ("somelogin", "cellar", "some body", "some.body", "attic")
     check(
         "and not printed", "private name" in text and not any(w in text.lower() for w in told), text
     )

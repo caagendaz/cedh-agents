@@ -228,10 +228,18 @@ def read_league(league, unfinished):
 
 
 def private_names(public):
-    """The names of this machine and of its user that no shared file may have."""
+    """The names of this machine and of its user that no shared file may have, and those in gamelogs.private of git."""
     host = socket.gethostname()
-    git = [run("git", "config", "--default", "", f"user.{k}", cwd=ROOT) for k in ("name", "email")]
-    names = {name.strip().lower() for name in (getpass.getuser(), host, host.split(".")[0], *git)}
+    names = {getpass.getuser(), host, host.split(".")[0]}
+    for line in run("git", "config", "--list", cwd=ROOT).splitlines():
+        key, _, value = line.partition("=")
+        if key in ("user.name", "user.email", "gamelogs.private"):
+            names.add(value)
+        if key == "user.name":  # an agent may know only the first name
+            names.update(value.split())
+        if key == "user.email":
+            names.add(value.split("@")[0])
+    names = {name.strip().lower() for name in names}
     allowed = GENERIC | {name.lower() for name in public}
     # Shorter ones, such as al or pi, are also parts of a game.
     return sorted(name for name in names - allowed if len(name) >= 4)
@@ -262,8 +270,8 @@ def build(league, games, folder, public):
             f"Nothing was shared. Correct the lines above in {league}, then run share.py again.\n"
             f"The files of a game are in {games[0].parent}. For transcript-full.log.xz, look at the same line of "
             "transcript.log there.\n"
-            "A private name is your login, the name of this machine, or the name or address that git has for you. If "
-            "it is only a word of the game, allow it with --public NAME. For any other false alarm, change check.py "
+            "A private name is your login, the name of this machine, a part of the name or address that git has "
+            "for you, or a name in gamelogs.private of git. If it is only a word of the game, allow it with --public NAME. For any other false alarm, change check.py "
             "in gamelogs."
         )
     count = f"{len(new)} game{'s' * (len(new) != 1)}"
