@@ -3,7 +3,7 @@
 TOKEN=$1 CMD=$2
 shift 2
 PORT=${MTG_PORT:-8099}
-[[ $TOKEN == *-2 ]] && PORT=8100 # a token of the second table
+[[ $TOKEN =~ -([0-9]{4})$ ]] && PORT=${BASH_REMATCH[1]} # start.sh ends each token with the port of its table
 
 # act and say take the answer code of the last prompt and send one answer per line, everything else is plain text
 case $CMD in

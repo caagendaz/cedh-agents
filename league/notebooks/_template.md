@@ -1,4 +1,4 @@
-# Blue Farm notebook
+# {PILOT} notebook
 
 ## Lessons I play by
 

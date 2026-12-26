@@ -2,6 +2,7 @@
 /build/
 /league/games/
 /league/briefs/
+/league/pilots.txt
 /league/seating.csv
 /league/results.csv
 /league/primers/*.txt
