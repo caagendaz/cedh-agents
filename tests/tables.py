@@ -87,11 +87,11 @@ def check_short_logs(out, tokens):
 
 
 # The seeds give table 10 the same hands every time.
-print(run("scripts/draw.py", "--seed", "1", "--pilots", "8", "--games", "2")[1])
-with open(ROOT + "/league/pilots.txt") as f:
-    pilots = f.read().split()
+DECKS = ("blue-farm", "kinnan", "kinnan", "rog-si", "rog-thras", "sisay", "winota", "yuriko")
+pilots = [f"pilot-{n:02}/{deck}" for n, deck in enumerate(DECKS, 1)]
 with open(ROOT + "/league/pilots.txt", "w") as f:
     f.writelines(f"{pilot} claude:model-{i}\n" for i, pilot in enumerate(pilots))
+print(run("scripts/draw.py", "--seed", "1", "--games", "2")[1])
 # Time is called in the first game after 20 seconds, so that it ends by itself.
 games = {1: start(1, "0", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "1", "1")}
 decks = sorted(path.split("/")[-1] for path in notebooks)

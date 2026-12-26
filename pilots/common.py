@@ -4,7 +4,7 @@ import asyncio
 import sys
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from contextlib import suppress
 from typing import Any
 
@@ -21,6 +21,13 @@ def redact(text: str, *secrets: str, mark: str = HIDDEN) -> str:
     for secret in filter(None, secrets):
         text = text.replace(secret, mark)
     return text
+
+
+def columns(rows: list[tuple]) -> Iterator[str]:
+    """The lines of a table whose columns are as wide as their longest entry."""
+    widths = [max(len(str(x)) for x in column) for column in zip(*rows, strict=True)]
+    for row in rows:
+        yield "  ".join(str(x).ljust(w) for x, w in zip(row, widths, strict=True)).rstrip()
 
 
 async def in_thread(call: Callable, *args: Any) -> Any:

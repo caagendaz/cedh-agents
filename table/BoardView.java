@@ -160,13 +160,8 @@ final class BoardView {
       s.append("\n");
       List<Card> bf = new ArrayList<>();
       p.getCardsIn(ZoneType.Battlefield).forEach(bf::add);
-      String
-          l = bf.stream().filter(Card::isLand).map(this::brief).collect(Collectors.joining(", ")),
-          nl =
-              bf.stream()
-                  .filter(c -> !c.isLand())
-                  .map(this::brief)
-                  .collect(Collectors.joining(", "));
+      String l = String.join(", ", briefs(bf.stream().filter(Card::isLand).toList())),
+          nl = String.join(", ", briefs(bf.stream().filter(c -> !c.isLand()).toList()));
       if (!nl.isEmpty()) s.append("   board: ").append(nl).append("\n");
       if (!l.isEmpty()) s.append("   lands: ").append(l).append("\n");
       String gy = names(p, ZoneType.Graveyard), ex = names(p, ZoneType.Exile);
@@ -223,12 +218,16 @@ final class BoardView {
     Combat cb = MtgTable.game.getCombat();
     if (cb != null && !cb.getAttackers().isEmpty()) {
       s.append("COMBAT: ");
+      List<CardText.Line> attacks = new ArrayList<>();
       for (Card a : cb.getAttackers())
-        s.append(brief(a))
-            .append(" -> ")
-            .append(cb.getDefenderByAttacker(a))
-            .append(cb.getBlockers(a).isEmpty() ? "" : " blocked by " + cb.getBlockers(a))
-            .append("; ");
+        attacks.add(
+            new CardText.Line(
+                "#" + a.getId(),
+                brief(a)
+                    + " -> "
+                    + cb.getDefenderByAttacker(a)
+                    + (cb.getBlockers(a).isEmpty() ? "" : " blocked by " + cb.getBlockers(a))));
+      for (String x : CardText.groupedNamingSome(attacks)) s.append(x).append("; ");
       s.append("\n");
     }
     s.append("YOUR HAND: ")
@@ -263,6 +262,12 @@ final class BoardView {
           && !c.isToken()
           && !c.isBasicLand()
           && seenText.add(c.getName())) b.append("  ").append(CardText.text(c)).append("\n");
+  }
+
+  /** These cards as the table lists them, with those that differ only by their number as one. */
+  private List<String> briefs(List<Card> cs) {
+    return CardText.groupedNamingSome(
+        cs.stream().map(c -> new CardText.Line("#" + c.getId(), brief(c))).toList());
   }
 
   private String brief(Card c) {

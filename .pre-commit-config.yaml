@@ -48,7 +48,19 @@ repos:
         name: nobody is drawn for two games at once, and leagues have IDs
         language: python
         entry: python tests/draws.py
-        files: ^(scripts/draw\.py|tests/draws\.py|league/decks/.*)$
+        files: ^(scripts/(draw|league|schedule|standings)\.py|tests/draws\.py|league/decks/.*)$
+        pass_filenames: false
+      - id: game-setup
+        name: a game's setup leaves nothing open
+        language: python
+        entry: python tests/game_setup.py
+        files: ^(scripts/(game_setup|league|schedule|standings)\.py|table/pilot_tools\.py|tests/game_setup\.py|league/(setups|decks)/.*|league/notebooks/_template\.md)$
+        pass_filenames: false
+      - id: tournament
+        name: a tournament's pods, standings and elimination follow its file
+        language: python
+        entry: python tests/tournament.py
+        files: ^(scripts/(tournament|league|schedule|standings)\.py|tests/(tournament|pilot_helpers)\.py|pilots/|league/(tournaments|decks)/.*)$
         pass_filenames: false
       - id: shorten
         name: the short logs of a game keep what matters
@@ -67,6 +79,18 @@ repos:
         language: python
         entry: python tests/pilot_files.py
         files: ^(\.claude/|league/PILOT-PROMPT\.txt$|table/pilot_tools\.py$|tests/pilot_files\.py$)
+        pass_filenames: false
+      - id: pilot-stop
+        name: a pilot does not leave a running game
+        language: python
+        entry: python tests/pilot_stop.py
+        files: ^(\.claude/|league/PILOT-PROMPT\.txt$|table/pilot_tools\.py$|tests/pilot_stop\.py$)
+        pass_filenames: false
+      - id: orchestrator-agents
+        name: the game-orchestrator starts only pilots
+        language: python
+        entry: python tests/orchestrator_agents.py
+        files: ^(\.claude/|tests/orchestrator_agents\.py$)
         pass_filenames: false
       - id: pilot-tools
         name: other pilots can open only the same files

@@ -1,4 +1,5 @@
 import forge.*;
+import forge.card.*;
 import forge.game.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
@@ -7,8 +8,8 @@ import java.util.*;
 import java.util.function.*;
 
 /**
- * The engine's own controller, plus a snapshot before each spell so that it can be taken back, and
- * the targets a copy already has.
+ * The engine's own controller, plus a snapshot before each spell so that it can be taken back, the
+ * targets a copy already has, and the color a player names for a mana source.
  */
 final class TakebackController extends PlayerControllerHuman {
   static Takeback.Before
@@ -51,6 +52,21 @@ final class TakebackController extends PlayerControllerHuman {
         }
       }
     return super.chooseNewTargetsFor(sa, filter, optional);
+  }
+
+  /**
+   * Where Forge would pick the color of a source's mana by itself, the color that the player named
+   * after the source goes first.
+   */
+  @Override
+  public byte chooseColor(String message, SpellAbility sa, ColorSet colors) {
+    if (sa != null && colors.countColors() == 1)
+      for (Seat s : MtgTable.SEATS.values())
+        if (s.me == getPlayer()) {
+          byte c = s.decision.colorOf(sa);
+          if (c != 0) return c;
+        }
+    return super.chooseColor(message, sa, colors);
   }
 
   @Override

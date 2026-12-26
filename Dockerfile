@@ -28,5 +28,6 @@ ENV JAVA_TOOL_OPTIONS=-XX:TieredStopAtLevel=1
 COPY league/decks league/decks
 COPY league/notebooks/_template.md league/notebooks/
 COPY league/PILOT-PROMPT.txt league/
+COPY league/setups/example.toml league/setups/
 COPY tests tests
 CMD ["tests/all.sh"]

@@ -153,8 +153,12 @@ final class GameEnd {
               + s.answers
               + ", timeouts "
               + s.timeouts
+              + (s.conceding ? ", conceded" : "")
               + "\n");
-    Files.writeString(Transcript.out.resolve("result.txt"), st);
+    // finish.sh and the checks read result.txt as soon as it is there, so it appears whole.
+    Path part = Transcript.out.resolve("result.txt.part");
+    Files.writeString(part, st);
+    Files.move(part, Transcript.out.resolve("result.txt"), StandardCopyOption.ATOMIC_MOVE);
     Transcript.log("GAME OVER " + st);
     System.out.println(st);
   }

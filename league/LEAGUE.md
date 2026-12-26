@@ -1,12 +1,12 @@
 # The league: you are the lasting pilot of one deck
 
-Read this with the game brief. You play one deck all through a league. Before each game, four pilots with different decks are drawn at random, and new decks can join. Another pilot may play the same deck as you at other tables. That is a rival, and you share nothing with it. Every pilot has an ID, such as `pilot-05`, which stays the same all league. Your first prompt gives the IDs at your table. You remember nothing between games by yourself. Your notebook is your memory, and it is how you get better.
+Read this with the game brief. You play one deck all through a league. Before each game, four pilots with different decks are drawn at random, and new decks can join. Another pilot may play the same deck as you at other tables, and in a tournament also at yours. That is a rival, and you share nothing with it. In a tournament, your first prompt says what the game decides. Every pilot has an ID, such as `pilot-05`, which stays the same all league. Your first prompt gives the IDs at your table. You remember nothing between games by yourself. Your notebook is your memory, and it is how you get better.
 
 ## Your files (nothing else may be opened)
-All under `league/` in this repository. DECK is your deck's file name.
+All under `league/` in this repository. DECK is your deck's file name. If your first prompt says that you play without guides and primers, leave out every file in `guides/` and `primers/`. You cannot open them.
 1. `decks/DECK.txt`: your 100 cards.
 2. `guides/_how-to-play-cedh.md`: general guide. `guides/DECK.md`: how to win with your deck, mulligans, and how to play against each archetype.
-3. Your notebook, the file that your first prompt names: your own lessons from the games you played. Read it closely. Where it disagrees with the guide, prefer the guide on card facts and your notebook on what happened, and think about why.
+3. Your notebook, the file that your first prompt names: your own lessons from the games you played. Read it closely. Where it disagrees with the guide, prefer the guide on card facts and your notebook on what happened, and think about why. If your first prompt names more files with what you have learned, read those as closely.
 4. For each opponent in this game, `decks/THEIRS.txt` and `guides/THEIRS.md`: their 100 cards and their plan. Both are open in this league. Use them to know what the win looks like, which card is the one to stop, and what answers they can hold. They do not tell you what is in anyone's hand.
 5. The full primer behind your guide, only if your first prompt names one. Long, and written for a slightly different list, so read the parts on mulligans and win lines and look up the rest when you need it.
 

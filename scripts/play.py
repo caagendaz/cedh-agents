@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from pilots.common import columns
 from pilots.config import RosterConfig
 from pilots.runner import GameResult, run_game
 from pilots.table import GameError
@@ -57,12 +58,6 @@ def options() -> argparse.ArgumentParser:
     return args
 
 
-def show_table(rows: list[tuple]) -> None:
-    widths = [max(len(str(x)) for x in column) for column in zip(*rows, strict=True)]
-    for row in rows:
-        print("  ".join(str(x).ljust(w) for x, w in zip(row, widths, strict=True)).rstrip())
-
-
 def show_results(outcome: GameResult) -> None:
     rows = [("SEAT", "DECK", "PILOT", "STATUS", "TIME", "TOKENS IN/CACHED/OUT", "COST")]
     for x in outcome.results:
@@ -71,7 +66,7 @@ def show_results(outcome: GameResult) -> None:
         minutes = f"{x.duration_s // 60:.0f}m{x.duration_s % 60:02.0f}s"
         cost = "-" if used.cost_usd is None else f"${used.cost_usd:.2f}"
         rows.append((x.seat, x.deck, x.pilot_label, x.status, minutes, tokens, cost))
-    show_table(rows)
+    print("\n".join(columns(rows)))
     print(f"\nLogs: {outcome.log_dir}")
 
 

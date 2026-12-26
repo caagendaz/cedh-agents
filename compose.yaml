@@ -12,6 +12,8 @@ services:
       context: .
       target: table
     init: true
+    environment:
+      - TABLE_HEAP # each table's Java heap, when it is set on the host. start.sh has the default
     ports:
       - "127.0.0.1:8099-8108:8099-8108" # tables 1 to 10
     volumes:

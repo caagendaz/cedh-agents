@@ -1,6 +1,7 @@
 #!/bin/bash
 # finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/ID, adds the result to league/results.csv and closes the table.
 # --pilots names who played for the pilot in each seat, for example the models, and adds the game to league/pilot_results.csv.
+# After start.sh --setup it is not needed: the setup has the models.
 # --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
 USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT, with the folder that start.sh printed"
@@ -19,6 +20,7 @@ while [[ $1 == --* ]]; do
 done
 TABLE=$1 GAME=$2 OUT=$3
 [ -d "$OUT" ] || fail "$USAGE"
+[ -n "$PILOTS" ] || [ ! -f "$OUT/models" ] || PILOTS=$(cat "$OUT/models")
 [ -z "$PILOTS_FILE" ] || [ -f "$PILOTS_FILE" ] || fail "There is no file $PILOTS_FILE."
 PROCESS="MtgTable $((8098 + TABLE)) $OUT"
 if [ ! -f "$OUT/result.txt" ]; then
@@ -44,6 +46,8 @@ grep -q '^Aborted' "$DIR/result.txt" && WINNER=aborted
 TURN=$(head -1 "$DIR/result.txt" | sed -nE 's/.*Turn ([0-9]+).*/\1/p')
 DRAWN=$(grep "^$GAME," "$ROOT/league/seating.csv" | tr -d '\r')
 END=${WINNER:-draw},$TURN,$(cat "$OUT/seed")
+# Two games may finish at the same moment. Without the lock, both could write the header of a new file, and a row be lost.
+{ exec 9>> /var/tmp/cedh-results.lock && flock 9; } || fail "Cannot lock /var/tmp/cedh-results.lock"
 [ -f "$RESULTS" ] || echo "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed" > "$RESULTS"
 grep -q "^$GAME," "$RESULTS" || echo "$DRAWN,$END" >> "$RESULTS"
 if [ -n "$PILOTS" ]; then
@@ -54,6 +58,7 @@ if [ -n "$PILOTS" ]; then
     echo "$GAME,$P0,$M0,$P1,$M1,$P2,$M2,$P3,$M3,$END" >> "$PILOT_RESULTS"
   fi
 fi
+exec 9>&-
 python3 "$ROOT/scripts/report.py" "$DIR" | cut -c1-200 | tail -25
 
 pkill -f "$PROCESS"

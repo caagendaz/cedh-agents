@@ -7,16 +7,48 @@ port, case, cls = int(sys.argv[1]), sys.argv[2], (sys.argv + [CP])[3]
 state = {
     "swords": "snap",
     "spent": "breeze",
+    "mute": "breeze",
     "thrasios": "snap",
     "bad": "snap",
     "rhystic": "rhystic",
-}[case]
-t = T(port, state + ".state", cls, quiet=True)
-seen, ignores = [], []
+    "long": "snap",
+    "slow": "snap",
+}[case] + ".state"
+
+
+def edit_state(change):
+    """Uses a copy of the case's state file with this change."""
+    global state
+    text = open(os.path.join(ROOT, "tests", state)).read()
+    state = f"/tmp/cedh-tests/loops{port}.state"
+    open(state, "w").write(change(text))
+
+
+if case == "slow":  # P1 also has a Wurm's Tooth, which asks them at each green creature spell
+    edit_state(lambda x: x.replace("p1battlefield=", "p1battlefield=Wurm's Tooth;"))
+if case == "mute":  # P1 has no land, so nothing to cast when it stops the loop
+    edit_state(
+        lambda x: re.sub(
+            "(?m)^p1hand=.*$",
+            "p1hand=Swords to Plowshares",
+            re.sub("(?m)^p1battlefield=.*$", "p1battlefield=", x),
+        )
+    )
+# The seats that stop the loop at its third repetition and then do nothing.
+stops = {"spent": (1, 2), "mute": (1,)}.get(case, ())
+# "long": the engine plays a loop for one second in one go, as if the board had made it slow
+# "slow": P1 takes longer than that to answer, which is not the engine's time
+opts = {"long": ["-DloopMs=1000"], "slow": ["-DloopMs=3000"]}.get(case, ())
+t = T(port, state, cls, opts=opts, quiet=True)
+seen, ignores, slow = [], [], []
 
 
 def p1(r):
     d = r.split("--- DECISION")[-1]
+    agreed = any("proposes a shortcut" in x[2] for x in t.log)
+    if case == "slow" and agreed and "Wurm's Tooth" in d and "You have priority" not in d:
+        slow.append(d)
+        time.sleep(4)
     if case == "swords" and "proposes a shortcut" in d:
         return ["stop:4"]
     if case == "swords" and "STACK" in r and not any("stop:4" in x[3] for x in t.log):
@@ -43,7 +75,8 @@ def stop(r):
 
 
 for i in (1, 2, 3):
-    t.opp(i, p1 if i == 1 and case == "swords" else stop if case == "spent" and i < 3 else passive)
+    p = p1 if i == 1 and case in ("swords", "slow") else passive
+    t.opp(i, stop if i in stops else p)
 r = t.wait(0)
 for _ in range(6):
     if "You have priority" in r and "TURN 2" in r:
@@ -99,7 +132,7 @@ if case == "swords":
         "stopping the loop does not undo P1's ignore",
         ignores and any(i == 1 and re.search("You ignore: .*Snap", d) for i, _, d, _ in t.log),
     )
-if case == "spent":
+if stops:
     G, B = m["Talon Gates of Madara"], m["Oboro Breezecaller"]
     r = t.act(0, f"{C}.m0", f"{G}.m0", f"{B}.0", C, "g", "c", G, "pass", f"{G}.0", "none", "pass")
     time.sleep(1)
@@ -122,13 +155,24 @@ if case == "spent":
         "pass",
     ]
     r = lp("50", *body)
-    check("both stoppers named", "ended after 4 complete repetitions: P1 and P2 stopped" in r)
+    ended = time.time()
+    who = " and ".join(f"P{i}" for i in stops)
+    check("the stoppers named", f"ended after 4 complete repetitions: {who} stopped" in r)
     v = votes()
     check("three votes", v == 3)
+    if case == "mute":
+        voted = next(k for k, x in enumerate(t.log) if x[0] == 1 and "stop:3" in x[3])
+        check(
+            "P1 is asked in the repetition it stopped, with nothing to cast",
+            any(
+                x[0] == 1 and x[1] < ended and "You have priority" in x[2]
+                for x in t.log[voted + 1 :]
+            ),
+        )
     r = lp("50", *body)
     check("second time runs through", "ended after 50 complete" in r)
     time.sleep(1)
-    check("only P3 asked again", votes() == v + 1)
+    check("only those who did not stop are asked again", votes() == v + 3 - len(stops))
 if case == "thrasios":
     r = lp("1000", "until", "g:150", *snap)
     check("goal g:150", "floating 150G" in r)
@@ -153,6 +197,27 @@ if case == "thrasios":
     print(re.findall("LOOP.*", r))
     check("paused for side questions and went on", n > 0)
     check("found the named card", "Fierce Guardianship#" in r)
+if case == "long":
+    r = lp("1000", *snap)
+    n = int(
+        (
+            re.search(
+                r"LOOP by P0 ended after (\d+) complete repetitions: the table plays a loop for at most 1 seconds",
+                r,
+            )
+            or [0, 0]
+        )[1]
+    )
+    check("the table gives a slow loop back to its owner", 2 < n < 1000)
+    check("who is asked what to do next", "--- DECISION" in r and "You have priority" in r)
+    g = int((re.search(r"floating (\d+)G", r) or [0, 0])[1])
+    check("with what the repetitions made", g >= n)
+    r = lp("1000", "until", f"g:{g + 2}", *snap)
+    check("and can start it again", f"the goal g:{g + 2} is reached" in r)
+if case == "slow":
+    r = lp("5", *snap[:2], "pass", *snap[2:])  # one pass more, for the Tooth's trigger
+    check("P1 was asked while the engine played the loop", slow)
+    check("the time P1 takes does not end the loop", "ended after 5 complete repetitions" in r)
 if case == "bad":
     r = lp("5", "until", "nonsense:4", "pass")
     check("bad goal refused", "Unknown goal" in r)

@@ -3,6 +3,7 @@
 
 import ast
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ failed = 0
 
 
 def check(want, tool, file, prompt=ROG_SI, agent="a1"):
-    """The exit code of the hook: 0 lets the call through, 2 refuses it."""
+    """Checks the exit code of the hook: 0 lets the call through, 2 refuses it."""
     global failed
     with tempfile.TemporaryDirectory() as folder:
         # as Claude Code lays them out: the session, and a folder with its subagents
@@ -110,6 +111,20 @@ for tool in ("Read", "Edit"):
     check(2, tool, "gamelogs/leagues/20261225-2238-3f9a/notebooks/pilots/pilot-01/kinnan.md")
     check(2, tool, "records/league/guides/kinnan.md")
     check(2, tool, "../elsewhere.txt")
+MORE = ROG_SI + " More of what you have learned is in league/notebooks/pilots/pilot-02/matchups.md."
+check(0, "Read", "league/notebooks/pilots/pilot-02/matchups.md", prompt=MORE)
+check(2, "Edit", "league/notebooks/pilots/pilot-02/matchups.md", prompt=MORE)
+check(0, "Edit", "league/notebooks/pilots/pilot-02/rog-si.md", prompt=MORE)
+check(2, "Read", "league/notebooks/pilots/pilot-09/matchups.md", prompt=MORE)
+start = (ROOT / "scripts/start.sh").read_text(encoding="utf-8")
+BARE = ROG_SI + re.search(r' You play without guides[^"]*', start)[0]
+for name in ("guides/rog-si.md", "guides/kinnan.md", "guides/_how-to-play-cedh.md"):
+    check(2, "Read", "league/" + name, prompt=BARE)
+for name in ("primers/rog-si-author.txt", "briefs/pilot-02/rog-si.md"):
+    check(2, "Read", "league/" + name, prompt=BARE)
+for name in ("LEAGUE.md", "decks/kinnan.txt", "notebooks/pilots/pilot-02/rog-si.md"):
+    check(0, "Read", "league/" + name, prompt=BARE)
+check(2, "Read", "league/setups/12.toml")  # it has the seed, which gives away every hand
 for name in ("guides/rog-si.md", "guides/kinnan.md", "decks/rog-si.txt", "LEAGUE.md"):
     check(2, "Edit", "league/" + name)
 check(2, "Read", "league/LEAGUE.md", prompt="Play a game.")

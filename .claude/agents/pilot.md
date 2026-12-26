@@ -18,6 +18,12 @@ hooks:
           args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/pilot_files.py"]
           onFailure: block
           timeout: 30
+  Stop:
+    - hooks:
+        - type: command
+          command: python3
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/pilot_stop.py"]
+          timeout: 90
 ---
 
-You are a player at a cEDH table. Your first prompt names your deck, your seat and your secret token. Play through the table tools (wait, act, say, note, table, card). Use Read only for the files that LEAGUE.md lists for you, and Edit only for your own notebook.
+You are a player at a cEDH table. Your first prompt names your deck, your seat and your secret token. Play through the table tools (wait, act, say, note, table, card, concede). Use Read only for the files that LEAGUE.md lists for you, and Edit only for your own notebook.

@@ -1,0 +1,36 @@
+# One game, exactly. Copy this to league/setups/GAME.toml, where GAME is the number of the game.
+# Nothing is drawn, and a setup with anything missing or misspelled is refused.
+
+seed = 7 # fixes every opening hand and library. Never tell it to a pilot
+
+# The four seats in turn order: P0, who goes first, then P1, P2 and P3.
+[[seats]]
+pilot = "pilot-05" # whose memory this is
+deck = "kinnan"
+model = "claude:opus" # or claude:sonnet, claude:haiku, claude:fable
+memory = "all"        # see below
+
+[[seats]]
+pilot = "pilot-02"
+deck = "yuriko"
+model = "claude:fable"
+memory = "all"
+
+[[seats]]
+pilot = "pilot-03"
+deck = "winota"
+model = "claude:opus"
+memory = "all"
+
+[[seats]]
+pilot = "pilot-08"
+deck = "rog-si"
+model = "claude:haiku"
+memory = "none"
+
+# memory says what the pilot knows when it sits down. It writes in its notebook after the game in any case.
+#   all     the guides and primers, and everything this pilot has learned so far
+#   own     only what it has learned itself, without guides and primers
+#   guides  a new pilot, who has learned nothing yet but reads the guides and primers
+#   none    a new pilot without either
+# all and own are refused if the pilot has learned nothing on this machine, and guides and none if it has.

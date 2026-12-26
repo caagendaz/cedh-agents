@@ -180,8 +180,8 @@ check("agy: the server", good, server)
 check("agy: its patience, in seconds", server["timeoutSeconds"] == 600, server)
 names = [x["name"] for x in TOOL_SPECS]
 check(
-    "agy: all nine tools are loaded at once",
-    server["tools"] == {x: {"eager": True} for x in names} and len(names) == 9,
+    "agy: all the tools are loaded at once",
+    server["tools"] == {x: {"eager": True} for x in names},
     server["tools"],
 )
 settings = read(ctx, "agy-settings.json")
@@ -193,7 +193,12 @@ want = {
     "permissions": {"allow": ["mcp(table/*)"], "deny": [*denied, "download_url(*)"]},
 }
 check("agy: every action is denied but the table's", settings == want, settings)
+agent = (ctx.workdir / ".agents/agents/pilot.md").read_text("utf-8")
+listed = agent.split("tools:\n")[1].split("mainAgent")[0].split()
+check("agy: its agent lists no tool but the plan it keeps", listed == ["-", "update_steps"], agent)
+check("agy: and is no subagent", "\nsubagent: false\n" in agent, agent)
 for part in (
+    ("--agent", "pilot"),
     ("--input-format", "stream-json"),
     ("--output-format", "stream-json"),
     ("--disable-slash-commands",),
