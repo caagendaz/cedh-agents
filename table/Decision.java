@@ -180,6 +180,16 @@ final class Decision {
       s.append("  These mana abilities also put a counter, which stays when the mana is gone: ")
           .append(counters)
           .append("\n");
+    String gone =
+        seat.actions.sacrifices(acts).stream()
+            .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
+            .collect(Collectors.joining("; "));
+    if (!gone.isEmpty())
+      s.append(
+              "  These mana abilities can sacrifice or exile a permanent that the top of the stack"
+                  + " would hit, take, copy, count or make you sacrifice, before it resolves: ")
+          .append(gone)
+          .append("\n");
     if (Talk.left() > 0)
       s.append(
           "  say \"TEXT\" = speak to the whole table first; you get this decision back after"
@@ -200,9 +210,16 @@ final class Decision {
                 + "  When you cast or activate, you also pass priority. To keep it, end that answer"
                 + " with hold.\n");
     if (MtgTable.game.getStack().isEmpty()
-        && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me
-        && !seat.passing.ignored().isEmpty())
-      s.append("  You ignore: ").append(seat.passing.ignored()).append("\n");
+        && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me) {
+      if (!seat.passing.ignored().isEmpty())
+        s.append("  You ignore: ").append(seat.passing.ignored()).append("\n");
+      if (seat.passing.watching)
+        s.append("  You watch every spell and ability of your opponents (watch:off stops that)\n");
+      else if (seat.actions.canWatch(acts))
+        s.append(
+            "  watch:on = from now on, also ask about every spell and ability of opponents while"
+                + " you have a mana ability that gives something up, even with no other answer\n");
+    }
   }
 
   private void payment(StringBuilder s) {
@@ -643,6 +660,10 @@ final class Decision {
       case "upkeep:on":
       case "upkeep:off":
         seat.passing.upkeeps = t.equals("upkeep:on");
+        return stay();
+      case "watch:on":
+      case "watch:off":
+        seat.passing.watching = t.equals("watch:on");
         return stay();
       case "hold":
         return stay();

@@ -64,7 +64,7 @@ final class Loop {
     body = Decision.times(t.subList(i, t.size()));
     if (body.isEmpty()) return "Give the answers of one repetition after the count.";
     for (String b : body)
-      if (b.matches("x\\d+|loop|yield|ignore|unignore|nextturn|hold|upkeep:.*"))
+      if (b.matches("x\\d+|loop|yield|ignore|unignore|nextturn|hold|(upkeep|watch):.*"))
         return "'" + b + "' cannot be used inside a loop.";
     java.util.regex.Matcher m =
         java.util.regex.Pattern.compile("#(\\d+)").matcher(String.join(" ", body));

@@ -158,7 +158,7 @@ if case == "bad":
     check("bad goal refused", "Unknown goal" in r)
     r = lp("2", "pass")
     check("count too small", "more than 2" in r)
-    for word in ("yield", "ignore", "unignore", "nextturn", "hold", "upkeep:on"):
+    for word in ("yield", "ignore", "unignore", "nextturn", "hold", "upkeep:on", "watch:on"):
         r = lp("10", word, "pass")
         check(word + " refused in a loop", "cannot be used inside a loop" in r)
     r = t.act(0, "loop")
