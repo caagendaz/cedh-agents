@@ -23,7 +23,7 @@ run() {
 # The longest ones first, so that none of them is left to run alone at the end.
 run mistakes python3 mistakes.py $((++P))
 run tables python3 tables.py # on the ports of real games
-for c in thrasios spent rhystic swords bad long slow; do run "loops $c" python3 loops.py $((++P)) $c; done
+for c in thrasios spent mute rhystic swords bad long slow; do run "loops $c" python3 loops.py $((++P)) $c; done
 for c in time over limit final dead slow agree refuse; do run "talk $c" python3 talk.py $c $((++P)); done
 run start_json python3 start_json.py # opens table 2, so it takes no port
 for s in 1 2 3; do run "smoke $s" ../scripts/smoke.sh $s $((++P)); done

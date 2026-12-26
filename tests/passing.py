@@ -295,6 +295,104 @@ check(
 )
 t.close()
 
+
+def play(seats, rules, turns, wait):
+    """Plays a new table to the end. Each seat has a battlefield, a hand and the card its library is made of."""
+    global t, seen
+    lines = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
+    for i, (board, hand, card) in enumerate(seats):
+        lines += [f"p{i}life=60", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
+        lines += [f"p{i}library=" + ";".join([card] * 40)]
+    open(state, "w").write("\n".join(lines) + "\n")
+    t = T(port, state, cls, opts=[f"-DmaxTurns={turns}"])
+    seen = {i: [] for i in range(4)}
+    threads = [threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate(rules)]
+    for x in threads:
+        x.start()
+    for x in threads:
+        x.join(wait)
+
+
+def answered(i, tokens):
+    """The first prompt of this seat whose answer fits, and the prompt after it, or None for both."""
+    k = next((k for k, p in enumerate(seen[i]) if p.answer and tokens(p.answer)), None)
+    return (seen[i][k], seen[i][k + 1]) if k is not None and k + 1 < len(seen[i]) else (None, None)
+
+
+# What is left of an answer is used at the next priority, and does not wait for a later turn.
+# P1: in P0's end step, P1 makes mana with Wall of Roots and passes in the same answer, once with
+# yield, then with pass, then with nextturn. After the mana nothing is left for P1 there, so the
+# table would pass for P1, but the rest of the answer belongs to that priority and not to P1's turn.
+# P0: two creatures in one answer. In turn 2 the second one waits until the first one's enters
+# trigger has resolved. In turn 3 a resolve stands between them and must end with the first
+# creature: P0 has drawn an instant by then, so it is asked about the second one's trigger.
+leftovers = iter(["yield", "pass", "nextturn"])
+
+
+def mana_then(p):
+    m = re.search(r"also put a counter.*?: (#\S+) Wall of Roots", p.last)
+    if p.empty and m and p.turn.endswith("P0") and (x := next(leftovers, None)):
+        return [m[1], x]
+    land = re.search(r"^  (#\d+\.0)  Play land Forest", p.last, re.MULTILINE)
+    if p.empty and land and p.turn.endswith("P1"):
+        return [land[1]]
+
+
+def two_creatures(p):
+    def code(name):
+        m = re.search(rf"^  (#\d+\.0)  Cast {name}", p.last, re.MULTILINE)
+        return m and m[1]
+
+    if p.empty and p.turn == "2 P0" and code("Elvish Visionary") and code("Grizzly Bears"):
+        return [code("Elvish Visionary"), "ok", code("Grizzly Bears"), "ok"]
+    if p.empty and p.turn == "3 P0" and code("Runeclaw Bear") and code("Elvish Visionary"):
+        return [code("Runeclaw Bear"), "ok", "resolve", code("Elvish Visionary"), "ok"]
+
+
+play(
+    [
+        (
+            ";".join(["Forest"] * 5),
+            "Elvish Visionary;Grizzly Bears;Runeclaw Bear;Elvish Visionary",
+            "Giant Growth",
+        ),
+        ("Wall of Roots;Forest", "Forest;Forest;Forest", "Evermind"),
+        ("Forest", "", "Evermind"),
+        ("Forest", "", "Evermind"),
+    ],
+    [two_creatures, mana_then, lambda p: None, lambda p: None],
+    turns=4,
+    wait=120,
+)
+for x in ("yield", "nextturn"):
+    a, z = answered(1, lambda tokens, x=x: tokens[1:] == [x])
+    check(
+        f"{x} after a mana ability is used at once, so P1 is asked in its own main phase",
+        z and z.turn == a.turn.replace("P0", "P1") and "Main" in z.phase,
+        show(1),
+    )
+a, z = answered(1, lambda tokens: tokens[1:] == ["pass"])
+check(
+    "pass after a mana ability is refused at once, and P1 is told",
+    z and z.turn == a.turn and "End" in z.phase and "pass was not used" in z.r,
+    show(1),
+)
+a, z = answered(0, lambda tokens: len(tokens) == 4)
+check(
+    "the second of two creatures in one answer waits for the first one's enters trigger",
+    z and "cast Grizzly Bears" in z.r and "not an available action" not in z.r,
+    show(0),
+)
+a, z = answered(0, lambda tokens: "resolve" in tokens)
+check(
+    "a resolve between two creatures ends with the first, so P0 is asked about its own trigger",
+    z and z.top.startswith("When Elvish Visionary enters"),
+    show(0),
+)
+log = open(t.out + "/transcript.log").read()
+check("no faults after leftovers", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
+t.close()
+
 # The others have empty hands and mana abilities that sacrifice or exile. P0 plays one spell after another.
 BOARDS = [
     ";".join(["Plateau", "Volcanic Island", "Bayou"] * 20),

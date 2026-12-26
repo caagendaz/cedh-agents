@@ -206,6 +206,7 @@ final class Seat {
           undo(in);
           return;
         }
+        if (!looping) dropStale(); // first, so that answers that no longer count get nobody asked
         acts =
             looping
                 ? List.of()
@@ -246,12 +247,7 @@ final class Seat {
         acts = passing.priorityActions();
         if (acts == null) acts = actions.acts();
       }
-    } else if (seqMark != StackWatch.othersPut(idx)
-        && queue.stream().anyMatch(x -> !x.equals("hold"))) {
-      err =
-          "An opponent acted, so the rest of your sequence was dropped: " + String.join(" ", queue);
-      queue.clear();
-    }
+    } else dropStale();
     if (!queue.isEmpty()) {
       String t = queue.poll();
       String e = decision.runAnswer(in, acts, t);
@@ -279,6 +275,15 @@ final class Seat {
       }
     }
     publish(in, acts);
+  }
+
+  /** Drops what is left of the player's sequence if an opponent has acted since they sent it. */
+  private void dropStale() {
+    if (seqMark != StackWatch.othersPut(idx) && queue.stream().anyMatch(x -> !x.equals("hold"))) {
+      err =
+          "An opponent acted, so the rest of your sequence was dropped: " + String.join(" ", queue);
+      queue.clear();
+    }
   }
 
   /** Shows the prompt to the player and waits until there is an answer in the queue. */

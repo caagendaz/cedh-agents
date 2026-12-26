@@ -407,7 +407,7 @@ final class Loop {
         for (var e : votes.entrySet())
           if (e.getValue() == done) {
             stoppers.add(e.getKey());
-            e.getKey().passing.mode = PassPolicy.NONE;
+            e.getKey().passing.askNext(); // also with nothing to cast, so that they can speak
           }
       if (run) {
         owner.queue.addAll(body);

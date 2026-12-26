@@ -49,7 +49,7 @@ final class PassPolicy {
   private int fightAsked = -1;
 
   /** Whether the next priority must be shown whatever it offers. */
-  private boolean mustAsk;
+  private volatile boolean mustAsk;
 
   /** The top of the stack when this player last passed, or -1 if the stack was empty. */
   private int passedOn = -1;
@@ -191,6 +191,13 @@ final class PassPolicy {
     if (mode.kind == Kind.NEXT_TURN) return null;
     if (mode.kind == Kind.YIELD && empty) return null;
     if (mode.kind != Kind.NONE && !askedAgain && !stirred()) return null;
+    // Answers left over from the player's last reply are used at this priority, so that they do
+    // not reach a later turn unseen. They wait only while the player passes by resolve, yield or
+    // nextturn, and while something of the player's own is on the stack.
+    if (!seat.queue.isEmpty() && !ownOnStack()) {
+      mode = NONE;
+      return seat.actions.acts();
+    }
     if (!empty && ignored.contains(key(MtgTable.game.getStack().peek())) && !Loop.stopping(seat))
       return null;
     if (empty) {
@@ -254,6 +261,18 @@ final class PassPolicy {
     if (own == null || own.getId() <= ownSeen) return false;
     ownSeen = own.getId();
     return own == MtgTable.game.getStack().peek();
+  }
+
+  /**
+   * Whether a spell, ability or trigger of this player is still on the stack. A trigger counts, so
+   * that the second of two creatures in one answer waits for the first one's enters trigger. The
+   * player is still asked there if they could cast something, and the second creature is then
+   * refused.
+   */
+  private boolean ownOnStack() {
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.getActivatingPlayer() == seat.me) return true;
+    return false;
   }
 
   /** True for an opponent's item, but for a trigger only the first time in a player's turn. */

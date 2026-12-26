@@ -9,7 +9,7 @@ docker compose run --rm --build test    # the smoke test and every check below, 
 `all.sh` runs one check for each processor, at most 8 at a time. To run fewer, add `tests/all.sh 2` to the command. It prints the output of a check only if it fails. GitHub runs it when a pull request changes the code, a decklist or the image, but not for guides and other text. To run a single check:
 
 ```bash
-docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, thrasios, bad, rhystic, long, slow
+docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, mute, thrasios, bad, rhystic, long, slow
 docker compose run --rm --build test python3 tests/takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent, nextturn
 docker compose run --rm --build test python3 tests/talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over
 docker compose run --rm --build test python3 tests/blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
