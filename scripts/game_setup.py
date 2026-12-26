@@ -4,18 +4,24 @@
 GAME is the number of the game, as for draw.py. As the first draw of a league does, it makes the folder for the logs,
 league/ID, if the league has none.
 
-Prints the seed, then from P0 to P3 the four pilots, their models and the words of their memory, one on each line, for
-start.sh --setup. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. league/setups/example.toml explains
+For start.sh --setup, prints seed=SEED, then for each seat from P0 to P3 a line
+pilot=ID/DECK model=MODEL guides=yes, or guides=no. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. league/setups/example.toml explains
 the file."""
 
 import re
-import secrets
 import sys
-import time
 import tomllib
 from pathlib import Path
 
-LEAGUE = Path(__file__).resolve().parent.parent / "league"
+from standings import Refused
+
+from league import SeatedOtherwise, pilot_faults, reserved, reserver, seat_games, seed_faults
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "table"))
+from pilot_tools import is_allowed_read, learned_files
+
+LEAGUE = ROOT / "league"
 SEAT_KEYS = {"pilot", "deck", "model", "memory"}
 # word: whether the pilot has learned something before, and whether it reads the guides and primers
 MEMORY = {
@@ -26,29 +32,20 @@ MEMORY = {
 }
 
 
-def rows(name):
-    file = LEAGUE / name
-    lines = file.read_text("utf-8").splitlines() if file.is_file() else []
-    return {line.split(",")[0]: line for line in lines[1:]}
+def played(game):
+    file = LEAGUE / "results.csv"
+    lines = file.read_text("utf-8").splitlines()[1:] if file.is_file() else []
+    return any(line.split(",")[0] == game for line in lines)
 
 
 def memory_of(pilot):
-    """Every file with something that this pilot, ID/DECK, has learned. The guides are for everyone."""
-    ident = pilot.split("/")[0]
-    template = (LEAGUE / "notebooks/_template.md").read_text("utf-8")
-    files = sorted((LEAGUE / "notebooks/pilots" / ident).glob("*.md"))
-    files.append(LEAGUE / f"handover/{pilot}.md")
-    found = []
-    for file in files:
-        if not file.is_file():
-            continue
-        if not re.fullmatch(r"[A-Za-z0-9_-]+\.md", file.name):
+    """What this pilot, ID/DECK, has learned. The guides are for everyone."""
+    found = learned_files(LEAGUE, pilot)
+    for file in found:
+        if not is_allowed_read(file, pilot):
             sys.exit(
-                f"{file}: use only letters, digits, - and _ in the name, or its pilot cannot open it"
+                f"{LEAGUE / file}: use only letters, digits, - and _ in the name, or its pilot cannot open it"
             )
-        name = f"{ident}/{file.stem}"
-        if file.read_text("utf-8").strip() not in ("", template.replace("{PILOT}", name).strip()):
-            found.append(file.relative_to(LEAGUE).as_posix())
     return found
 
 
@@ -63,30 +60,24 @@ def read_setup(game):
         sys.exit(f"{where}: {e}")
     wrong = [f"there is no setting {key!r}" for key in setup.keys() - {"seed", "seats"}]
     seed, seats = setup.get("seed"), setup.get("seats")
-    if type(seed) is not int or not 0 <= seed < 10**18:
-        wrong.append("seed must be a whole number of at most 18 digits")
+    wrong += seed_faults(seed)
     if (
         not isinstance(seats, list)
         or len(seats) != 4
         or not all(isinstance(x, dict) for x in seats)
     ):
         sys.exit(f"{where}: " + "; ".join([*wrong, "it needs four [[seats]], from P0 to P3"]))
-    for i, seat in enumerate(seats):
-        wrong += [f"P{i} has no {key}" for key in sorted(SEAT_KEYS - seat.keys())]
-        wrong += [f"P{i}: there is no setting {key!r}" for key in sorted(seat.keys() - SEAT_KEYS)]
+    for i, entry in enumerate(seats):
+        wrong += [f"P{i} has no {key}" for key in sorted(SEAT_KEYS - entry.keys())]
+        wrong += [f"P{i}: there is no setting {key!r}" for key in sorted(entry.keys() - SEAT_KEYS)]
+        wrong += pilot_faults(LEAGUE, f"P{i}", entry)
         checks = {
-            "pilot": (r"pilot-[0-9]+", "pilot-NUMBER"),
-            "deck": (r"[a-z-]+", "the name of a deck in league/decks"),
             "model": (r"claude:(opus|sonnet|haiku|fable)", "claude:opus, sonnet, haiku or fable"),
             "memory": ("|".join(MEMORY), "all, own, guides or none"),
         }
         for key, (pattern, meaning) in checks.items():
-            value = seat.get(key, "")
-            fits = re.fullmatch(pattern, str(value))
-            if fits and key == "deck":
-                fits = (LEAGUE / f"decks/{value}.txt").is_file()
-            if key in seat and not fits:
-                wrong.append(f"P{i}: {key} is {value!r}, not {meaning}")
+            if key in entry and not re.fullmatch(pattern, str(entry[key])):
+                wrong.append(f"P{i}: {key} is {entry[key]!r}, not {meaning}")
     pilots = [str(x["pilot"]) for x in seats if "pilot" in x]
     wrong += [
         f"pilot {x} has two seats" for x in sorted({x for x in pilots if pilots.count(x) > 1})
@@ -101,15 +92,23 @@ def main():
         sys.exit("usage: game_setup.py GAME, the number of a game, such as 0 or 12")
     game = sys.argv[1]
     seed, seats = read_setup(game)
-    if game in rows("results.csv"):
+    if played(game):
         sys.exit(
             f"Game {game} has been played: it is in league/results.csv. Give this one another number."
         )
+    try:
+        tournament = reserver(reserved(LEAGUE), int(game))
+    except Refused as e:
+        sys.exit(str(e))
+    if tournament:
+        sys.exit(
+            f"Game {game} is reserved for tournament {tournament}, which has no winner yet. Give this one another number."
+        )
     pilots = [f"{x['pilot']}/{x['deck']}" for x in seats]
-    said = []
-    for i, (seat, pilot) in enumerate(zip(seats, pilots, strict=True)):
+    said, fields = [], [f"seed={seed}"]
+    for i, (entry, pilot) in enumerate(zip(seats, pilots, strict=True)):
         memory = memory_of(pilot)
-        learned, guides = MEMORY[seat["memory"]]
+        learned, guides = MEMORY[entry["memory"]]
         if learned and not memory:
             sys.exit(
                 f"P{i}: {pilot} has learned nothing in this league folder. For a new pilot, set memory to guides or none."
@@ -120,27 +119,16 @@ def main():
                 "pilot number."
             )
         said.append(
-            f"P{i} {pilot}, {seat['model']}, memory: {', '.join(memory) or 'nothing learned'}, "
+            f"P{i} {pilot}, {entry['model']}, memory: {', '.join(memory) or 'nothing learned'}, "
             f"{'with' if guides else 'without'} guides"
         )
-    row = ",".join([game, *pilots, ""])
-    seated = rows("seating.csv").get(game)
-    if seated is None:
-        seating = LEAGUE / "seating.csv"
-        header = "" if seating.is_file() else "game,seat1,seat2,seat3,seat4,sits_out\n"
-        with seating.open("a", encoding="utf-8") as f:
-            f.write(f"{header}{row}\n")
-        if not any(LEAGUE.glob("[0-9]*")):
-            # Named as draw.py names it: the time in UTC, and random digits, so that two machines never make the same.
-            (
-                LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}"
-            ).mkdir()
-    elif seated.split(",")[1:5] != pilots:
-        sys.exit(f"league/seating.csv has other pilots for game {game}: {seated}")
+        fields.append(f"pilot={pilot} model={entry['model']} guides={'yes' if guides else 'no'}")
+    try:
+        seat_games(LEAGUE, [(game, pilots, "")])
+    except SeatedOtherwise as e:
+        sys.exit(str(e))
     print("\n".join(said), file=sys.stderr)
-    print(
-        "\n".join([str(seed), *pilots, *(x["model"] for x in seats), *(x["memory"] for x in seats)])
-    )
+    print("\n".join(fields))
 
 
 main()

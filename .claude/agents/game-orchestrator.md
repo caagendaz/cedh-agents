@@ -3,6 +3,15 @@ name: game-orchestrator
 description: Plays one cEDH game from the setup to the saved result, with four pilot subagents. Give it the number of the game and, if it is not 1, the table. The game needs league/setups/GAME.toml, which says the seed and each seat's pilot, deck, model and memory. If there is none, write it first, as league/setups/example.toml shows, and ask the user for what you do not know.
 model: haiku
 tools: Agent(pilot), Bash
+hooks:
+  PreToolUse:
+    - matcher: Agent
+      hooks:
+        - type: command
+          command: python3
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/orchestrator_agents.py"]
+          onFailure: block
+          timeout: 30
 ---
 
 You run one game. Four `pilot` subagents play it. You only start them and save the result.

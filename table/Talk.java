@@ -45,6 +45,10 @@ final class Talk {
     Set<Seat> need = new LinkedHashSet<>();
     Map<Seat, Boolean> votes = new LinkedHashMap<>();
     String what;
+
+    boolean draw() {
+      return take == null && terms == null;
+    }
   }
 
   private static final Map<String, Integer> offers = new HashMap<>();
@@ -607,14 +611,17 @@ final class Talk {
               .map(Map.Entry::getKey)
               .toList();
       for (Seat s : late) {
-        Transcript.log(
-            "P" + s.idx + " did not answer the table in time; counted as saying nothing");
         // A knocked-out player only gains from a draw, and one that no longer answers must not
         // block it.
-        boolean draw =
-            t.offer != null && t.offer.take == null && t.offer.terms == null && t.owes(s);
-        if (current == t)
-          reply(s, List.of(s.me.isInGame() && !(s.conceding && draw) ? "nothing" : "agree"));
+        boolean agrees = !s.me.isInGame() || s.conceding && t.owes(s) && t.offer.draw();
+        String answer = agrees ? "agree" : "nothing";
+        Transcript.log(
+            "P"
+                + s.idx
+                + (s.conceding
+                    ? " has conceded; the table answers \"" + answer + "\" for them"
+                    : " did not answer the table in time; counted as saying nothing"));
+        if (current == t) reply(s, List.of(answer));
       }
     }
   }

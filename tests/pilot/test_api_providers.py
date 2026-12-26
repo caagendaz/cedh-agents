@@ -73,7 +73,7 @@ check("openai: the settings", got == ["m", "high", 0.5, 99], body)
 want = {k: TOOL_SPECS[1][k] for k in ("name", "description")}
 want["parameters"] = TOOL_SPECS[1]["input_schema"]
 got = body["tools"]
-good = got[1] == {"type": "function", "function": want} and len(got) == 10
+good = got[1] == {"type": "function", "function": want} and len(got) == len(TOOL_SPECS)
 check("openai: the tools", good, got)
 want = [{"role": "system", "content": "Play well."}, {"role": "user", "content": "Go."}]
 check("openai: the messages", body["messages"] == want, body["messages"])
@@ -148,7 +148,9 @@ check("gemini-api: the address has no key", path == "/models/m:generateContent",
 check("gemini-api: the key", headers["x-goog-api-key"] == KEY, headers)
 tools = {x["name"]: x for x in body["tools"][0]["functionDeclarations"]}
 text = json.dumps(body["tools"])
-good = len(tools) == 10 and "additionalProperties" not in text and '"default"' not in text
+good = (
+    len(tools) == len(TOOL_SPECS) and "additionalProperties" not in text and '"default"' not in text
+)
 check("gemini-api: the tools", good, text)
 got = "parameters" not in tools["wait"] and tools["say"]["parameters"]["required"] == ["code"]
 check("gemini-api: no empty parameters", got, tools)

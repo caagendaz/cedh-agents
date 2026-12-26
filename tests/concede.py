@@ -107,6 +107,38 @@ check("the choice is made and the player leaves", out(t, 1), log(t))
 check("without a fault", not re.search("HARNESS|TIMED OUT|CHECK FAILED", log(t)), log(t))
 t.close()
 
+# In the middle of a choice while a vote is open: the game is paused, so the choice waits
+t = table("Barter in Blood")
+release = threading.Event()
+
+
+def hold(r):
+    if "--- TABLE TALK ---" in r:
+        release.wait()
+    return passive(r)
+
+
+t.opp(2, hold)
+t.opp(3, hold)
+t.opp(0, lambda r: hold(r) if "--- TABLE TALK ---" in r else cast(r))
+r = until(t, 1, t.wait(1), "acrifice")
+threading.Thread(target=t.call, args=(1, "say", "draw", "Draw?"), daemon=True).start()
+for _ in range(50):
+    if "PROPOSES A DRAW" in log(t):
+        break
+    time.sleep(0.2)
+t.call(1, "concede", "")
+asked = log(t).count("P2 ASKED (")
+time.sleep(3)
+check("a vote is open", "PROPOSES A DRAW" in log(t) and "NO DEAL" not in log(t), log(t))
+check("nothing is chosen for them while it is", log(t).count("P2 ASKED (") == asked, log(t))
+t.quiet = True  # whoever is asked again has nothing to add
+for i, vote in ((2, "refuse"), (3, "agree"), (0, "agree")):  # say waits for the others' votes
+    threading.Thread(target=t.call, args=(i, "say", vote), daemon=True).start()
+release.set()  # the others pass and choose again
+check("and the choice is made once it is over", out(t, 1), log(t))
+t.close()
+
 # While the others vote on a draw: one who has left does not block it
 t = table()
 r = until(t, 0, t.wait(0), "You have priority")

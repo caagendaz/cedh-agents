@@ -46,6 +46,8 @@ grep -q '^Aborted' "$DIR/result.txt" && WINNER=aborted
 TURN=$(head -1 "$DIR/result.txt" | sed -nE 's/.*Turn ([0-9]+).*/\1/p')
 DRAWN=$(grep "^$GAME," "$ROOT/league/seating.csv" | tr -d '\r')
 END=${WINNER:-draw},$TURN,$(cat "$OUT/seed")
+# Two games may finish at the same moment. Without the lock, both could write the header of a new file, and a row be lost.
+{ exec 9>> /var/tmp/cedh-results.lock && flock 9; } || fail "Cannot lock /var/tmp/cedh-results.lock"
 [ -f "$RESULTS" ] || echo "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed" > "$RESULTS"
 grep -q "^$GAME," "$RESULTS" || echo "$DRAWN,$END" >> "$RESULTS"
 if [ -n "$PILOTS" ]; then
@@ -56,6 +58,7 @@ if [ -n "$PILOTS" ]; then
     echo "$GAME,$P0,$M0,$P1,$M1,$P2,$M2,$P3,$M3,$END" >> "$PILOT_RESULTS"
   fi
 fi
+exec 9>&-
 python3 "$ROOT/scripts/report.py" "$DIR" | cut -c1-200 | tail -25
 
 pkill -f "$PROCESS"

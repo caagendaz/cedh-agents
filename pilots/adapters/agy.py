@@ -18,6 +18,19 @@ from .base import (
 )
 
 DENIED = ("command", "read_file", "write_file", "read_url", "execute_url", "download_url")
+# agy has no permission for its web search or its subagents, so its deny rules cannot refuse them. An agent of the
+# workspace has only the built-in tools that it lists, and the MCP servers of the workspace. update_steps is a plan
+# that the model keeps for itself: an empty list would give it every tool.
+AGENT = """---
+name: pilot
+description: Plays one seat of a card game with the tools of the table.
+tools:
+  - update_steps
+mainAgent: true
+subagent: false
+---
+You play one seat of a card game. Your tools are those of the table.
+"""
 
 
 class AgyAdapter(CliAdapter):
@@ -45,7 +58,10 @@ class AgyAdapter(CliAdapter):
             "permissions": {"allow": ["mcp(table/*)"], "deny": [f"{x}(*)" for x in DENIED]},
         }
         config = write_json(ctx.workdir / "agy-settings.json", settings)
-        command = [*self.executable(spec), "--input-format", "stream-json"]
+        agent = ctx.workdir / ".agents" / "agents" / "pilot.md"
+        agent.parent.mkdir(parents=True, exist_ok=True)
+        agent.write_text(AGENT, encoding="utf-8", newline="\n")
+        command = [*self.executable(spec), "--agent", "pilot", "--input-format", "stream-json"]
         command += ["--output-format", "stream-json", "--disable-slash-commands", "--no-server"]
         command += ["--print-timeout", f"{spec.timeout_s}s", "--settings", str(config)]
         if spec.model:

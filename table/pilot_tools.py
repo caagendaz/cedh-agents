@@ -1,4 +1,4 @@
-"""What one pilot may do: the six table commands, reading its own files, and editing its notebook.
+"""What one pilot may do: the table commands, reading its own files, and editing its notebook.
 
 mcp_server.py serves this over MCP. A program that calls a model's API itself can use SeatTools directly: give the model
 TOOL_SPECS and pass each of its calls to dispatch_tool. Needs only the standard library, so it runs in the container and
@@ -154,6 +154,25 @@ def is_allowed_read(rel_posix: str, pilot: str) -> bool:
     return rel_posix in mine or bool(re.fullmatch(others, rel_posix))
 
 
+def learned_files(league_dir: Path, pilot: str) -> list[str]:
+    """The files under league/ with something that this pilot, ID/DECK, has learned: its notebooks and its handover.
+
+    Not the empty ones, nor a notebook that is still the template. is_allowed_read says whether the pilot can open each."""
+    league_dir = Path(league_dir)
+    ident = pilot.split("/")[0]
+    template = league_dir / "notebooks/_template.md"
+    blank = _read(template) if template.is_file() else ""
+    files = sorted((league_dir / "notebooks/pilots" / ident).glob("*.md"))
+    found = []
+    for file in [*files, league_dir / f"handover/{pilot}.md"]:
+        if not file.is_file():
+            continue
+        text = _patiently(file.read_bytes).decode("utf-8", "replace").replace("\r\n", "\n")
+        if text.strip() not in ("", blank.replace("{PILOT}", f"{ident}/{file.stem}").strip()):
+            found.append(file.relative_to(league_dir).as_posix())
+    return found
+
+
 def _locate(league_dir: Path, rel_posix: str, pilot: str) -> Path | None:
     """The real file behind an allowed path. None if the path is not allowed, or is a link to a file that is not."""
     if not is_allowed_read(rel_posix, pilot):
@@ -173,9 +192,7 @@ def allowed_read_paths(league_dir: Path, pilot: str) -> list[str]:
     league_dir = Path(league_dir)
     found = {p.relative_to(league_dir).as_posix() for x in ("*", "*/*") for p in league_dir.glob(x)}
     # which are deeper
-    found |= {notebook_of(pilot), f"briefs/{pilot}.md", f"handover/{pilot}.md"}
-    learned = league_dir.glob(f"notebooks/pilots/{pilot.split('/')[0]}/*.md")
-    found |= {p.relative_to(league_dir).as_posix() for p in learned}
+    found |= {notebook_of(pilot), f"briefs/{pilot}.md", *learned_files(league_dir, pilot)}
     located = ((rel, _locate(league_dir, rel, pilot)) for rel in found)
     return sorted(rel for rel, file in located if file and file.is_file())
 
@@ -267,7 +284,7 @@ def _checked(spec: dict, arguments: dict) -> dict:
 
 
 class TableClient:
-    """The seven table commands of the player who holds this token."""
+    """The table commands of the player who holds this token."""
 
     specs = TABLE_SPECS
 

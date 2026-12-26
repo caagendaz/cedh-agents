@@ -20,6 +20,12 @@ from pilot_helpers import ROOT, check, clean_environment, finish
 spec = importlib.util.spec_from_file_location("organizer", ROOT / "scripts/tournament.py")
 organizer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(organizer)
+# The script has put scripts/ on the path, where its other parts are.
+from schedule import Entrant, Tournament, cut_pods, schedule
+from standings import DRAWN, FLOOR, Game, Stage, standings
+
+from league import reserved
+
 clean_environment()
 DECKS = ["kinnan", "yuriko", "winota", "rog-si"]
 
@@ -29,33 +35,33 @@ def entrants(count):
 
 
 def tournament(count, rounds, cut=0, seed=7):
-    who = [organizer.Entrant(f"{pilot}/{deck}", model) for pilot, deck, model in entrants(count)]
-    return organizer.Tournament("cup", seed, rounds, cut, who)
+    who = [Entrant(f"{pilot}/{deck}", model) for pilot, deck, model in entrants(count)]
+    return Tournament("cup", seed, rounds, cut, who)
 
 
 # --- the pods and the seats
 
 t = tournament(16, 5)
-plan = organizer.schedule(t)
+plan = schedule(t)
 met = Counter(pair for pods, _ in plan for pod in pods for pair in combinations(sorted(pod), 2))
 check("16 entrants in 5 rounds all meet once", set(met.values()) == {1} and len(met) == 120, met)
 sat = Counter((e, seat) for pods, _ in plan for pod in pods for seat, e in enumerate(pod))
 check("and take each place in the turn order once or twice", set(sat.values()) <= {1, 2}, sat)
 check("as often first as anybody else", {sat[e, 0] for e in range(16)} <= {1, 2}, sat)
-check("the same file gives the same schedule", organizer.schedule(tournament(16, 5)) == plan)
-check("another seed gives another", organizer.schedule(tournament(16, 5, seed=8)) != plan)
-plan = organizer.schedule(tournament(16, 4))
+check("the same file gives the same schedule", schedule(tournament(16, 5)) == plan)
+check("another seed gives another", schedule(tournament(16, 5, seed=8)) != plan)
+plan = schedule(tournament(16, 4))
 sat = Counter((e, seat) for pods, _ in plan for pod in pods for seat, e in enumerate(pod))
 check(
     "in 4 rounds everybody takes each place once", set(sat.values()) == {1} and len(sat) == 64, sat
 )
-plan = organizer.schedule(tournament(10, 4))
+plan = schedule(tournament(10, 4))
 byes = Counter(e for _, out in plan for e in out)
 check("ten entrants: two have a bye each round", all(len(out) == 2 for _, out in plan), plan)
 check("and nobody has two byes before all had one", set(byes.values()) == {1}, byes)
 whole = [sorted([e for pod in pods for e in pod] + out) == list(range(10)) for pods, out in plan]
 check("everybody plays once in a round, or has the bye", all(whole), plan)
-got = organizer.cut_pods(list(range(1, 17)))
+got = cut_pods(list(range(1, 17)))
 want = [[1, 8, 9, 16], [2, 7, 10, 15], [3, 6, 11, 14], [4, 5, 12, 13]]
 check("the pods of the best 16, each with its best seed first", got == want, got)
 seeds = {organizer.game_seed(7, str(i)) for i in range(4)} | {organizer.game_seed(8, "0")}
@@ -65,26 +71,24 @@ check("every game has shuffles of its own", len(seeds) == 5 and all(0 <= x < 10*
 
 
 def stage(*games, byes=()):
-    """Games as (seats, result), where the result is the seat that won, or organizer.DRAWN."""
-    made = [organizer.Game(f"g{i}", list(seats), result) for i, (seats, result) in enumerate(games)]
-    return organizer.Stage("Round", made, list(byes))
+    """Games as (seats, result), where the result is the seat that won, or DRAWN."""
+    made = [Game(f"g{i}", list(seats), result) for i, (seats, result) in enumerate(games)]
+    return Stage("Round", made, list(byes))
 
 
 def order(t, *rounds):
-    return [(x.entrant, x.points) for x in organizer.standings(t, list(rounds))]
+    return [(x.entrant, x.points) for x in standings(t, list(rounds))]
 
 
 t = tournament(9, 2)
-first = stage(((0, 1, 2, 3), 0), ((4, 5, 6, 7), organizer.DRAWN), byes=[8])
+first = stage(((0, 1, 2, 3), 0), ((4, 5, 6, 7), DRAWN), byes=[8])
 got = dict(order(t, first))
 want = {0: 5, 8: 5, 4: 1, 5: 1, 6: 1, 7: 1, 1: 0, 2: 0, 3: 0}
 check("5 points for a win or a bye, 1 for a draw, 0 for a loss", got == want, got)
-rows = {x.entrant: x for x in organizer.standings(t, [first])}
-check(
-    "the three opponents of a bye count as 0.2 each", rows[8].opponents == organizer.FLOOR, rows[8]
-)
+rows = {x.entrant: x for x in standings(t, [first])}
+check("the three opponents of a bye count as 0.2 each", rows[8].opponents == FLOOR, rows[8])
 # 1 lost to 0, who won its only game, and to 2 and 3, who won none and count as 0.2 all the same.
-want = (1 + 2 * organizer.FLOOR) / 3
+want = (1 + 2 * FLOOR) / 3
 check("an opponent counts as 0.2 at least", rows[1].opponents == want, rows[1])
 unfinished = stage(((4, 0, 1, 8), None), byes=[3])
 check(
@@ -98,7 +102,7 @@ played = [
     stage(((0, 4, 5, 6), 0), ((1, 2, 3, 7), 3)),
     stage(((0, 4, 7, 5), 1), ((1, 2, 3, 6), 1)),
 ]
-rows = {x.entrant: x for x in organizer.standings(t, played)}
+rows = {x.entrant: x for x in standings(t, played)}
 got = [rows[e].head_to_head for e in (1, 7, 2, 0)]
 check("the points from the games against those with the same points", got == [10, 10, 5, 0], got)
 check("nobody has the same points: no such number", rows[4].head_to_head is None, rows[4])
@@ -108,7 +112,7 @@ got = [e for e, points in order(t, *played) if points == 5]
 check("those games count first, and then the opponents' win rate", got == [7, 1, 2, 0], got)
 check("after the points", order(t, *played)[0] == (4, 10), order(t, *played))
 t = tournament(8, 1)
-level = stage(((0, 1, 2, 3), organizer.DRAWN), ((4, 5, 6, 7), organizer.DRAWN))
+level = stage(((0, 1, 2, 3), DRAWN), ((4, 5, 6, 7), DRAWN))
 got = [e for e, _ in order(t, level)]
 same = [e for e, _ in order(tournament(8, 1), level)]
 check("all level: a lot that the seed draws", got != list(range(8)) and got == same, got)
@@ -142,7 +146,7 @@ def refuses(what, why, old, new):
     check(f"refuses {what}", code == 2 and why in said, (code, said))
 
 
-RESULTS = {}  # game: the seat that wins, "draw", "aborted", or "lost" for a table that fails. Otherwise P1 wins
+RESULTS = {}  # game: the seat that wins, "draw", "aborted", "lost" for a table that fails, or "broken" for an error that nobody expects. Otherwise P1 wins
 started = []
 at_once = [0, 0]  # now, and the most
 
@@ -157,6 +161,8 @@ async def pretend_game(game, **how):
     result = RESULTS.get(game, 1)
     if result == "lost":
         raise organizer.GameError("table 1 is busy")
+    if result == "broken":
+        raise RuntimeError("out of luck")
     seating = (league / "seating.csv").read_text("utf-8").splitlines()
     row = next(x for x in seating if x.split(",")[0] == game)
     end = f"P{result} Name" if isinstance(result, int) else result
@@ -208,7 +214,7 @@ try:
     # --- playing: 16 entrants, 2 rounds, then the best 16 and a final. Its 13 games are 0 to 3, 4 to 7, 8 to 11 and 12
     write(16, 2, 16, name="cup")
     t = organizer.read_tournament(league, "cup")
-    first, second = [pods for pods, _ in organizer.schedule(t)]
+    first, second = [pods for pods, _ in schedule(t)]
     RESULTS.update({"1": "draw", "2": "aborted", "3": "lost"})
     code, out, said = organize("cup", "--play")
     games = [x[0] for x in started]
@@ -250,6 +256,12 @@ try:
     listed = (league / "pilots.txt").read_text("utf-8").splitlines()
     want = [f"{pilot}/{deck} {model}" for pilot, deck, model in entrants(16)]
     check("and without pilots.txt, one that lists the entrants and their models", listed == want)
+    want = {"cup": range(9 * 13)}
+    check(
+        "a tournament that has begun reserves every number that its games may get, and no other one does",
+        reserved(league) == want,
+        reserved(league),
+    )
     check(
         "a game that was not played: exit code 1",
         code == 1 and "Game 3 was not played" in said,
@@ -289,8 +301,8 @@ try:
     games = sorted(x[0] for x in started)
     check("one run plays one round", games == ["4", "5", "6", "7"], games)
     told = dict(started)["4"]["about"]
-    rounds = list(organizer.stages(t, organizer.read_results(league)))
-    board = organizer.standings(t, rounds[:1])
+    rounds = organizer.course(t, organizer.read_results(league)).rounds
+    board = standings(t, rounds[:1])
     place = {x.entrant: (i, x.points) for i, x in enumerate(board, 1)}
     mine = [
         f"You are {t.entrants[e].pilot[:8]}, in place {place[e][0]} of 16 with {place[e][1]} points."
@@ -319,8 +331,8 @@ try:
         games,
     )
     check("two tables: two games at once", at_once[1] == 2, at_once)
-    rounds = list(organizer.stages(t, organizer.read_results(league)))
-    ranked = [x.entrant for x in organizer.standings(t, rounds[:2])]
+    so_far = organizer.course(t, organizer.read_results(league))
+    ranked = [x.entrant for x in standings(t, so_far.rounds)]
     how = dict(started)
     got = [x.label for x in how["8"]["seat_overrides"].values()]
     want = [t.entrants[ranked[i]].model for i in (0, 7, 8, 15)]
@@ -347,10 +359,15 @@ try:
         f"Winner: {champion.pilot}, played by {champion.model}" in out,
         out,
     )
-    check("which ends the tournament", code == 0 and organizer.winner(t, rounds) == ranked[1], code)
+    check("which ends the tournament", code == 0 and so_far.winner == ranked[1], code)
     del started[:]
     code, out, said = organize("cup", "--play", "--to-the-end")
     check("nothing is played after the end", code == 0 and not started and "Winner" in out, started)
+    check(
+        "and a tournament that is over reserves no numbers",
+        reserved(league) == {},
+        reserved(league),
+    )
     check("all its logs go to the one folder", [x.name for x in league.glob("[0-9]*")] == logs)
 
     # --- a league with other games
@@ -358,9 +375,21 @@ try:
     code, out, said = organize("clash", "--play")
     check(
         "refuses the numbers of other games of the league",
-        code == 2 and not started and "other pilots for game 0" in said and "first_game" in said,
+        code == 2
+        and not started
+        and "other pilots for game 0" in said
+        and "set first_game" in said,
         (code, said),
     )
+
+    write(8, 1, 0, name="broken", more="first_game = 50\n")
+    del started[:]
+    RESULTS.update({"50": "broken"})
+    code, out, said = organize("broken", "--play")
+    good = code == 1 and "Game 50 was not played. RuntimeError: out of luck" in said
+    check("an error that nobody expects is one game not played", good, (code, said))
+    check("and the other games of the round go on", "won by P1" in out, out)
+    del started[:]
 
     # --- pilots that cannot start
     write(8, 2, 0, name="bad", more="first_game = 100\n")
@@ -382,12 +411,12 @@ try:
     RESULTS.update({"200": 0, "201": 2})
     code, out, said = organize("short", "--play")
     t = organizer.read_tournament(league, "short")
-    (out_of_it,) = organizer.schedule(t)[0][1]
+    (out_of_it,) = schedule(t)[0][1]
     seating = (league / "seating.csv").read_text("utf-8").splitlines()
     rows = [x for x in seating if x.split(",")[0] in ("200", "201")]
     good = len(rows) == 2 and all(x.endswith("," + t.entrants[out_of_it].pilot) for x in rows)
     check("first_game numbers its games, and the bye of the round sits out", good, seating[-3:])
-    best = organizer.standings(t, list(organizer.stages(t, organizer.read_results(league))))[0]
+    best = standings(t, organizer.course(t, organizer.read_results(league)).rounds)[0]
     check(
         "without a cut, the best after the rounds wins",
         f"Winner: {t.entrants[best.entrant].pilot}" in out and best.points == 5,
@@ -401,6 +430,13 @@ try:
         code == 2 and "other pilots for game 200" in said,
         (code, said),
     )
+    good = "That game of the league took" in said and "keep their numbers" in said
+    check(
+        "and once it has results of its own, first_game stays",
+        good and "set first_game" not in said,
+        said,
+    )
+    check("and keeps its numbers reserved", "short" in reserved(league), reserved(league))
 finally:
     shutil.rmtree(folder)
 finish()

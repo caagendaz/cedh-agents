@@ -36,6 +36,8 @@ Pilots can be Claude Code, Codex, Gemini CLI, Antigravity CLI, OpenCode or any o
 
 In Claude Code, the [`game-orchestrator` agent](PILOTS.md#with-the-game-orchestrator-agent) plays a whole game from a setup file, with subagents and without a draw.
 
+Each table's Java has 768 MB of heap. For a very large board, give the tables more with `TABLE_HEAP=3g docker compose up -d table`, not during a game, because it replaces the container.
+
 To start them by hand, do not begin until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
 
 Then start the four pilots as described in [PILOTS.md](PILOTS.md#by-hand-from-claude-code). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
