@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""game_setup.py : checks what scripts/game_setup.py takes from the setup of a game, and what it refuses. Needs no container."""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GOOD = (ROOT / "league/setups/example.toml").read_text("utf-8")
+PILOTS = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
+ok = []
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    if not c:
+        print("BAD", n, str(x)[-1200:], flush=True)
+
+
+with tempfile.TemporaryDirectory() as folder:
+    league = Path(folder, "league")
+    Path(folder, "scripts").mkdir()
+    shutil.copy(ROOT / "scripts/game_setup.py", Path(folder, "scripts"))
+    shutil.copytree(ROOT / "league/decks", league / "decks")
+    (league / "setups").mkdir()
+    blank = (ROOT / "league/notebooks/_template.md").read_text("utf-8")
+
+    def write(name, text):
+        (league / name).parent.mkdir(parents=True, exist_ok=True)
+        (league / name).write_text(text, "utf-8")
+
+    def run(game="12"):
+        command = [sys.executable, "scripts/game_setup.py", game]
+        r = subprocess.run(command, cwd=folder, capture_output=True, text=True)
+        return r.returncode, r.stdout, r.stderr
+
+    def refuses(what, why, old="", new=""):
+        assert old in GOOD
+        write("setups/13.toml", GOOD.replace(old, new, 1) if old else GOOD + new)
+        code, out, text = run("13")
+        check(f"refuses {what}", code and not out and why in text, (code, out, text))
+
+    write("notebooks/_template.md", blank)
+    for pilot in PILOTS[:3]:
+        write(f"notebooks/pilots/{pilot}.md", blank + f"\n- a lesson of {pilot}\n")
+    write("notebooks/pilots/pilot-05/matchups.md", "RogSi: keep a counterspell.\n")
+    write("handover/pilot-02/yuriko.md", "Watch Winota.\n")
+
+    write("setups/12.toml", GOOD)
+    for time in ("once", "again, after a table that failed"):
+        code, out, text = run()
+        want = ["7", *PILOTS, "claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
+        want += ["all", "all", "all", "none"]
+        check(
+            f"the seed, the seats in their order and the models, {time}",
+            out.split() == want,
+            out + text,
+        )
+    seating = (league / "seating.csv").read_text().splitlines()
+    check("one row for the game", seating[1:] == ["12," + ",".join(PILOTS) + ","], seating)
+    for memory in ("notebooks/pilots/pilot-05/kinnan.md", "notebooks/pilots/pilot-05/matchups.md"):
+        check(f"names the memory {memory}", memory in text, text)
+    check("also a handover", "handover/pilot-02/yuriko.md" in text, text)
+
+    refuses("a missing seed", "seed", "seed = 7", "")
+    refuses("a seed that is no number", "seed", "seed = 7", 'seed = "7"')
+    refuses("a deck that does not exist", "'kinan'", 'deck = "kinnan"', 'deck = "kinan"')
+    refuses("a pilot twice", "pilot-05", 'pilot = "pilot-02"', 'pilot = "pilot-05"')
+    refuses("a missing model", "model", 'model = "claude:opus" #', "#")
+    refuses("a model that is not Claude's", "'codex'", 'model = "claude:fable"', 'model = "codex"')
+    refuses("a misspelled key", "memroy", 'memory = "all"', 'memroy = "all"')
+    refuses("three seats", "four", GOOD[GOOD.rindex("[[seats]]") :], "")
+    refuses("a memory that does not exist", "'some'", 'memory = "none"', 'memory = "some"')
+    for word in ("all", "own"):
+        old, new = 'memory = "none"', f'memory = "{word}"'
+        refuses(f"memory {word} that is not here", "pilot-08/rog-si", old, new)
+    for word in ("guides", "none"):
+        old, new = 'memory = "all"', f'memory = "{word}"'
+        refuses(f"to forget memory with {word}", "pilot-05/kinnan", old, new)
+    write("setups/12.toml", GOOD.replace('"all"', '"own"', 1).replace('"none"', '"guides"'))
+    code, out, text = run()
+    check("takes own and guides", out.split()[-4:] == ["own", "all", "all", "guides"], out + text)
+    told = [x.rsplit(", ", 1)[1] for x in text.splitlines()]
+    want = ["without guides", "with guides", "with guides", "with guides"]
+    check("says who has guides", told == want, text)
+    write("setups/12.toml", GOOD.replace("pilot-08", "pilot-09"))
+    code, _, text = run()
+    check("refuses other pilots for a game that is seated", code and "seating.csv" in text, text)
+    write("setups/12.toml", GOOD)
+    write("notebooks/pilots/pilot-08/rog-si.md", blank.replace("{PILOT}", "pilot-08/rog-si"))
+    check("an empty notebook is no memory", run()[0] == 0, run())
+    write("results.csv", "game,seat1\n12,x\n")
+    code, _, text = run()
+    check("refuses a game that has been played", code and "results.csv" in text, text)
+    code, _, text = run("14")
+    check("says that there is no setup", code and "league/setups/14.toml" in text, text)
+    code, _, text = run("../setups/12")
+    check("a game is a name, not a path", code and "letters" in text, text)
+    check("refused setups seat nobody", len((league / "seating.csv").read_text().splitlines()) == 2)
+
+print("PASS" if all(ok) else "FAIL", flush=True)
+sys.exit(not all(ok))

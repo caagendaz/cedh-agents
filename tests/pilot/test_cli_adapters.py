@@ -180,8 +180,8 @@ check("agy: the server", good, server)
 check("agy: its patience, in seconds", server["timeoutSeconds"] == 600, server)
 names = [x["name"] for x in TOOL_SPECS]
 check(
-    "agy: all nine tools are loaded at once",
-    server["tools"] == {x: {"eager": True} for x in names} and len(names) == 9,
+    "agy: all ten tools are loaded at once",
+    server["tools"] == {x: {"eager": True} for x in names} and len(names) == 10,
     server["tools"],
 )
 settings = read(ctx, "agy-settings.json")

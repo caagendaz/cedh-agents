@@ -603,7 +603,7 @@ final class Talk {
       }
       List<Seat> late =
           t.due.entrySet().stream()
-              .filter(e -> e.getValue() <= now)
+              .filter(e -> e.getValue() <= now || e.getKey().conceding)
               .map(Map.Entry::getKey)
               .toList();
       for (Seat s : late) {
@@ -611,7 +611,10 @@ final class Talk {
             "P" + s.idx + " did not answer the table in time; counted as saying nothing");
         // A knocked-out player only gains from a draw, and one that no longer answers must not
         // block it.
-        if (current == t) reply(s, List.of(s.me.isInGame() ? "nothing" : "agree"));
+        boolean draw =
+            t.offer != null && t.offer.take == null && t.offer.terms == null && t.owes(s);
+        if (current == t)
+          reply(s, List.of(s.me.isInGame() && !(s.conceding && draw) ? "nothing" : "agree"));
       }
     }
   }

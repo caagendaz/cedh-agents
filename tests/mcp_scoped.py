@@ -100,9 +100,9 @@ async def main():
 
         tools = (await c.list_tools()).tools
         names = sorted(x.name for x in tools)
-        want = ["act", "card", "edit_notebook", "list_files", "note"]
+        want = ["act", "card", "concede", "edit_notebook", "list_files", "note"]
         want += ["read_file", "say", "table", "wait"]
-        check("nine tools", names == want, names)
+        check("ten tools", names == want, names)
         asks = [x.name for x in tools if "token" in x.input_schema["properties"]]
         check("no tool asks for a token", not asks, asks)
 
@@ -151,7 +151,7 @@ async def main():
 async def by_hand():
     async with Client(BY_HAND) as c:
         names = [x.name for x in (await c.list_tools()).tools]
-        check("--token also serves one seat", "read_file" in names and len(names) == 9, names)
+        check("--token also serves one seat", "read_file" in names and len(names) == 10, names)
 
 
 async def limited():

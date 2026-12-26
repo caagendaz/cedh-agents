@@ -32,6 +32,10 @@ python3 scripts/play.py 1 --roster pilots.example.toml --dry-run            # sh
 
 Pilots can be Claude Code, Codex, Gemini CLI, Antigravity CLI, OpenCode or any other agent with MCP, and models behind the API of OpenAI, Anthropic, Google, OpenRouter, Ollama or a compatible server, in any mix. See [PILOTS.md](PILOTS.md#with-playpy).
 
+`scripts/tournament.py` plays a tournament of such pilots: rounds with fixed pods, standings and an elimination. See [PILOTS.md](PILOTS.md#a-tournament).
+
+In Claude Code, the [`game-orchestrator` agent](PILOTS.md#with-the-game-orchestrator-agent) plays a whole game from a setup file, with subagents and without a draw.
+
 To start them by hand, do not begin until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
 
 Then start the four pilots as described in [PILOTS.md](PILOTS.md#by-hand-from-claude-code). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
@@ -49,8 +53,8 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides and rules, and the notebooks of the pilots |
 | `pilots/` | What `scripts/play.py` runs: an adapter for each coding agent and API, rosters, and each pilot's own folder |
-| `scripts/` | `play.py` for a whole game, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
-| `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
+| `scripts/` | `play.py` for a whole game, `tournament.py` for a whole tournament, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
+| `.claude/` | The `pilot` agent, the hook that limits which files it can open, the `game-orchestrator` agent, their permissions, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
 

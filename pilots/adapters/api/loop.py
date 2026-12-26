@@ -1,4 +1,4 @@
-"""Plays one seat with a model's API: the model calls the seat's nine tools until the game is over."""
+"""Plays one seat with a model's API: the model calls the seat's ten tools until the game is over."""
 
 import asyncio
 import json

@@ -1,14 +1,17 @@
-"""start_json.py : start.sh --json, which scripts/play.py reads, opens table 2 and says who sits where.
+"""start_json.py : start.sh --json, which scripts/play.py reads, and start.sh --setup open table 2 and say who sits where.
+P0 takes the first turn there, whatever the seed.
 
 start.sh opens the table itself here, not T from drv.py. It also stops and shows the log if the table does not open.
 It runs in a copy of the repository, because tables.py draws games in league/ at the same time."""
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -71,6 +74,87 @@ try:
     check("the table knows the tokens", all("Unknown" not in asked(x) for x in tokens))
     check("and no other", asked("bad").strip() == "Unknown token.")
     check("the table has removed its copy", not Path(said["out"], "seats").exists())
+
+    # What a tournament relies on: P0 takes the first turn whatever the seed, and a deck may be there twice.
+    twice = ["pilot-95/kinnan", "pilot-96/kinnan", "pilot-97/yuriko", "pilot-98/rog-si"]
+    with (ROOT / "league/seating.csv").open("a") as f:
+        f.write(f"first,{','.join(twice)},\n")
+    first = []
+    for seed in ("7", "8", "9"):
+        subprocess.run(["pkill", "-f", "MtgTable 8100"])
+        time.sleep(1)
+        command = [ROOT / "scripts/start.sh", "--json", "2", "first", seed]
+        env = {"FORGE_DIR": str(REPO / "forge"), **os.environ}
+        done = subprocess.run(command, capture_output=True, text=True, env=env)
+        log = (
+            Path(json.loads(done.stdout)["out"], "transcript.log") if done.returncode == 0 else None
+        )
+        found = re.search(
+            r"(P[0-3]) \w+(, you are| is) going first", log.read_text() if log else ""
+        )
+        first.append(found[1] if found else done.stderr[-300:])
+    check("P0 takes the first turn with every seed", first == ["P0"] * 3, first)
+    names = [x["name"] for x in json.loads(done.stdout)["seats"]] if done.returncode == 0 else []
+    check("a deck can sit at a table twice", names[:2] == ["Kinnan", "Kinnan"], names)
+
+    subprocess.run(["pkill", "-f", "MtgTable 8100"])
+    time.sleep(1)
+    league = ROOT / "league"
+    shutil.copy(league / "setups/example.toml", league / "setups/exact.toml")
+    exact = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
+    for pilot in exact[:3]:
+        (league / f"notebooks/pilots/{pilot}.md").parent.mkdir(parents=True, exist_ok=True)
+        (league / f"notebooks/pilots/{pilot}.md").write_text("a lesson")
+    more = "league/notebooks/pilots/pilot-05/matchups.md"
+    (ROOT / more).write_text("another lesson")
+    # Time is called at once, so that the game ends by itself.
+    env = {"FORGE_DIR": str(REPO / "forge"), **os.environ, "JOPT": "-DtimeLimitMs=1 -DovertimeMs=1"}
+
+    def script(*command):
+        return subprocess.run(
+            [ROOT / "scripts" / command[0], *command[1:]], capture_output=True, text=True, env=env
+        )
+
+    done = script("start.sh", "--setup", "2", "exact", "8")
+    check("--setup takes no other seed", done.returncode and "in the setup" in done.stderr, done)
+    done = script("start.sh", "--setup", "2", "json")
+    check(
+        "--setup needs a setup, also for a drawn game", "no league/setups/json" in done.stderr, done
+    )
+    done = script("start.sh", "--setup", "2", "exact")
+    check("a setup opens the table", done.returncode == 0, done)
+    models = ["claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
+    want = [f"P{i}, {exact[i]}, model: {models[i]}" for i in range(4)]
+    got = [x[17:-6] for x in done.stdout.splitlines() if x.startswith("----- prompt for ")]
+    check("with its seats in order and their models", got == want, got)
+    prompts = done.stdout.split("----- prompt for ")[1:]
+    check(
+        "a pilot is told of all its memory, and only that pilot",
+        [more in x for x in prompts] == [True] + 3 * [False],
+        prompts,
+    )
+    check(
+        "a pilot with memory none plays without guides, and only that pilot",
+        ["You play without guides" in x for x in prompts] == 3 * [False] + [True],
+        prompts,
+    )
+    out = Path(done.stdout.split()[1])
+    check(
+        "and the seed of the setup",
+        (out / "seed").read_text() == "7\n" and "seed" not in done.stdout,
+    )
+    for _ in range(60):
+        if (out / "result.txt").exists():
+            break
+        time.sleep(1)
+    done = script("finish.sh", "2", "exact", out)
+    pilots = ",".join(f"{pilot},{model}" for pilot, model in zip(exact, models))
+    saved = (league / "pilot_results.csv").read_text() if done.returncode == 0 else ""
+    check(
+        "finish.sh takes the models from the setup", f"exact,{pilots},draw," in saved, (done, saved)
+    )
+    done = script("start.sh", "--setup", "2", "exact")
+    check("a game is played once", "has been played" in done.stderr, done)
 finally:
     subprocess.run(["pkill", "-f", "MtgTable 8100"])
     shutil.rmtree(ROOT)

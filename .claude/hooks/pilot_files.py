@@ -11,9 +11,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "table"))
+from pilot_prompt import first_prompt
 from pilot_tools import is_allowed_read, notebook_of
 
 LEAGUE = ROOT / "league"
+NO_GUIDES = "You play without guides"  # the wording of start.sh
 
 
 def refuse(reason):
@@ -21,19 +23,13 @@ def refuse(reason):
     sys.exit(2)
 
 
-def pilot_of(call):
-    """The ID and deck in the pilot's first prompt, which is the first message of its transcript. It must name one notebook."""
-    transcript = Path(call["transcript_path"])
-    if "agent_id" in call and transcript.stem != f"agent-{call['agent_id']}":
-        # Claude Code gives the transcript of the session that started the pilot
-        folder = transcript.with_suffix("") / "subagents"
-        transcript = folder / f"agent-{call['agent_id']}.jsonl"
-    with transcript.open(encoding="utf-8") as lines:
-        first = next(entry for entry in map(json.loads, lines) if entry.get("type") == "user")
+def pilot_of(prompt):
+    """The ID and deck in the pilot's first prompt. It must name one notebook, and no files of another pilot."""
     # the wording of league/PILOT-PROMPT.txt
-    prompt = json.dumps(first["message"]["content"])
-    found = set(re.findall(r"league/notebooks/pilots/(pilot-[0-9]+)/([a-z-]+)\.md", prompt))
-    return found.pop() if len(found) == 1 else (None, None)
+    folder = r"league/notebooks/pilots/(pilot-[0-9]+)/"
+    found = set(re.findall(rf"Your notebook is {folder}([a-z-]+)\.md", prompt))
+    pilots = set(re.findall(folder, prompt))
+    return found.pop() if len(found) == len(pilots) == 1 else (None, None)
 
 
 def allowed(tool, path, name, deck):
@@ -42,13 +38,18 @@ def allowed(tool, path, name, deck):
 
 
 call = json.load(sys.stdin)
-name, deck = pilot_of(call)
+prompt = first_prompt(call)
+name, deck = pilot_of(prompt)
 if not deck or not (LEAGUE / f"decks/{deck}.txt").is_file():
     refuse(
         "Your first prompt does not name one notebook, yours, as start.sh prints it. Stop and report this."
     )
 file = Path(call["tool_input"]["file_path"]).resolve()
 path = file.relative_to(LEAGUE).as_posix() if file.is_relative_to(LEAGUE) else None
+if NO_GUIDES in prompt and path and path.split("/")[0] in ("guides", "primers", "briefs"):
+    refuse(
+        "You play this game without guides and primers. Skip them, and go on with the other files."
+    )
 if path is None or not allowed(call["tool_name"], path, name, deck):
     refuse(
         f"Pilots may not do this. You play {deck}: read only the files that LEAGUE.md lists for you, "

@@ -30,11 +30,13 @@ OWN = f"notebooks/pilots/{PILOT}.md"
 RIVAL = "notebooks/pilots/pilot-09/rog-si.md"  # another pilot of the same deck
 MINE = ["BRIEF.md", "LEAGUE.md", f"briefs/{PILOT}.md", "decks/kinnan.txt"]
 MINE += ["decks/rog-si.txt", "guides/_how-to-play-cedh.md", "guides/kinnan.md", "guides/rog-si.md"]
+MINE += [f"handover/{PILOT}.md", "notebooks/pilots/pilot-02/matchups.md"]  # what else it learned
 MINE += [OWN, "primers/rog-si-author.txt"]
 NOT_MINE = ["PILOT-PROMPT.txt", "seating.csv", "results.csv", "pilots.txt"]
 NOT_MINE += ["briefs/pilot-09/rog-si.md", "briefs/rog-si-cards.md", "guides/_template.md"]
 NOT_MINE += [RIVAL, "notebooks/pilots/pilot-01/kinnan.md", "notebooks/_template.md"]
-NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md"]
+NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md", "setups/12.toml"]
+NOT_MINE += ["notebooks/pilots/pilot-09/matchups.md", "handover/pilot-09/rog-si.md"]
 NOT_MINE += ["primers/kinnan-author.txt", "games/game-1/transcript.log"]
 for name in MINE + NOT_MINE:
     file = LEAGUE / name
@@ -246,6 +248,7 @@ calls = {
     "note": {"reason": "x"},
     "table": {},
     "card": {"name": "Opt"},
+    "concede": {"reason": "x"},
 }
 for name, arguments in calls.items():
     check(f"dispatch {name}", slow.dispatch_tool(name, arguments) == f"{name} done")
@@ -276,8 +279,9 @@ why = refused(slow.wait)
 check("a closed table is an error", "does not answer" in why and "tok" not in why, why)
 
 # --- the schemas
-names = ["wait", "act", "say", "note", "table", "card", "list_files", "read_file", "edit_notebook"]
-check("nine tools", [x["name"] for x in TOOL_SPECS] == names)
+names = ["wait", "act", "say", "note", "table", "card", "concede"]
+names += ["list_files", "read_file", "edit_notebook"]
+check("ten tools", [x["name"] for x in TOOL_SPECS] == names)
 check("the schemas are JSON", json.loads(json.dumps(TOOL_SPECS)) == TOOL_SPECS)
 for spec in TOOL_SPECS:
     schema = spec["input_schema"]

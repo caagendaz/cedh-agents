@@ -1,6 +1,6 @@
 # You are one of four players in a cEDH (competitive Commander) game
 
-Four separate AI players, each with a different tournament deck. Play to win, at the highest level you can. Scoring is the usual tournament scoring: a win is 5 points, a loss is 0, and a draw of any kind gives 1 point to all four players, including those already knocked out. So a draw is far worse than a win and better than a loss. Rules are enforced by the Forge engine.
+Four separate AI players, each with a tournament deck. Play to win, at the highest level you can. Scoring is the usual tournament scoring: a win is 5 points, a loss is 0, and a draw of any kind gives 1 point to all four players, including those already knocked out. So a draw is far worse than a win and better than a loss. Rules are enforced by the Forge engine.
 
 **Time limit:** a game may last 80 minutes of real time. The clock is not shown. When time is called (the procedure is from the TopDeck.gg tournament rules), every player is told: the active player finishes their turn (or the next player does, if time was called in the end step) and nobody gets another, extra turns such as Final Fortune's included. If nobody has won when that player's turn ends, or 20 minutes after the call, the game is a draw. Never play slowly to reach the limit.
 
@@ -14,6 +14,7 @@ Every tool takes your secret token.
 - `table` - returns the whole table again (only while it is your decision).
 - `note` - records why you made a choice. Private: no other player ever sees it.
 - `card` - rules text of any card. Use it whenever you are not certain what a card does.
+- `concede` - gives up the game for you, for good. See Finishing below.
 
 Every prompt ends with an answer code. Your `act` or `say` must give the code of your latest prompt, so read each prompt before you answer it. A code stops working when it is used or when the prompt changes, for example because somebody spoke. `wait` always gives you the latest prompt and its code.
 
@@ -95,4 +96,8 @@ Before you do anything else, read LEAGUE.md and the files it lists for you. What
 - Be quick on trivial decisions and careful on the ones that decide the game.
 
 ## Finishing
-Keep going until a reply says GAME OVER, even if you have been eliminated or are far behind. A knocked-out player is still asked to vote on draws. Never stop early, and never send your final reply in order to "wait": just run `wait` again. When it is over, reply with at most 200 words: the result, the key turning points from your seat, any mistake you made, and anything in the interface or engine that looked wrong or misled you.
+Keep going until a reply says GAME OVER, even if you have been eliminated or are far behind. A knocked-out player is still asked to vote on draws. Never stop early, and never send your final reply in order to "wait": just run `wait` again.
+
+If you truly cannot go on, for example because the tools keep failing, use `concede` with the reason. You are then out as if you had been knocked out, and the others play on without waiting for you. It is never a move: being far behind, or wanting to help or hurt another player, is no reason for it. Then finish as below.
+
+When it is over, reply with at most 200 words: the result, the key turning points from your seat, any mistake you made, and anything in the interface or engine that looked wrong or misled you.

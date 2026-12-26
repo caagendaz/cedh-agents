@@ -1,6 +1,7 @@
 #!/bin/bash
 # finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
 # --pilots names who played for the pilot in each seat, for example the models, and adds the game to league/pilot_results.csv.
+# After start.sh --setup it is not needed: the setup has the models.
 # --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
 USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT, with the folder that start.sh printed"
@@ -19,6 +20,7 @@ while [[ $1 == --* ]]; do
 done
 TABLE=$1 GAME=$2 OUT=$3
 [ -d "$OUT" ] || fail "$USAGE"
+[ -n "$PILOTS" ] || [ ! -f "$OUT/models" ] || PILOTS=$(cat "$OUT/models")
 [ -z "$PILOTS_FILE" ] || [ -f "$PILOTS_FILE" ] || fail "There is no file $PILOTS_FILE."
 PROCESS="MtgTable $((8098 + TABLE)) $OUT"
 if [ ! -f "$OUT/result.txt" ]; then

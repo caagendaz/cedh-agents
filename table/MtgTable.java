@@ -217,8 +217,8 @@ public class MtgTable {
   }
 
   /**
-   * Answers /TOKEN/wait, note, table or card, and /TOKEN/act/CODE or say/CODE. See {@link #waitMs}
-   * for the option of wait, act and say.
+   * Answers /TOKEN/wait, note, table, card or concede, and /TOKEN/act/CODE or say/CODE. See {@link
+   * #waitMs} for the option of wait, act and say.
    */
   static void http(HttpExchange x) throws IOException {
     String resp;
@@ -244,9 +244,10 @@ public class MtgTable {
                 yield "Noted (private).\n";
               }
               case "table" ->
-                  GameEnd.over != null
+                  GameEnd.over != null || s.conceding
                       ? s.await(0)
                       : s.deciding() ? s.view.board() : "Not your decision; run wait.\n";
+              case "concede" -> s.concede(body);
               case "card" -> {
                 PaperCard c = FModel.getMagicDb().getCommonCards().getCard(body.trim());
                 yield c == null
@@ -263,7 +264,7 @@ public class MtgTable {
               default ->
                   "Unknown command \""
                       + cmd
-                      + "\". Use wait, act, say, note, table or card after your token.\n";
+                      + "\". Use wait, act, say, note, table, card or concede after your token.\n";
             };
     } catch (Throwable t) {
       t.printStackTrace();

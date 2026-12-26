@@ -1,0 +1,24 @@
+# One tournament. Copy this to league/tournaments/NAME.toml, where NAME is its name, and change it.
+#
+#   python3 scripts/tournament.py NAME           shows its pods, its results and its standings
+#   python3 scripts/tournament.py NAME --play    plays its next round, all games at once
+#
+# Nothing is drawn while it runs: this file fixes every pod, seat and shuffle. PILOTS.md has the rules.
+
+seed = 7 # change it for other pods and other hands. Never tell it to a pilot
+rounds = 4 # every entrant plays in each round, or has a bye if the entrants are not a multiple of four
+cut = 4 # how many play on after the rounds: 4 for a final, 16 or 64 for more steps, 0 for none
+
+# pilot: whose memory this is. It learns from each game, and keeps what it learned in the league before.
+# deck: a file in league/decks. Two entrants may have the same.
+# model: who plays for it, as play.py names its pilots: KIND, KIND:MODEL or a profile of your roster.
+entrants = [
+  { pilot = "pilot-01", deck = "kinnan", model = "claude:opus" },
+  { pilot = "pilot-02", deck = "yuriko", model = "claude:sonnet" },
+  { pilot = "pilot-03", deck = "winota", model = "codex" },
+  { pilot = "pilot-04", deck = "rog-si", model = "gemini" },
+  { pilot = "pilot-05", deck = "blue-farm", model = "claude:fable" },
+  { pilot = "pilot-06", deck = "sisay", model = "claude:haiku" },
+  { pilot = "pilot-07", deck = "rog-thras", model = "openrouter:deepseek/deepseek-v3.2" },
+  { pilot = "pilot-08", deck = "kinnan", model = "gemini-api:gemini-3-pro-preview" },
+]
