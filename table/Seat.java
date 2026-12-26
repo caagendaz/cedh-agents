@@ -263,9 +263,9 @@ final class Seat {
         // For priority, only an actual ability selection (or pass(), below) lifts the opt-out.
         if (err == null
             && !t.startsWith("\1")
-            && !t.endsWith("+")
             && !t.equals("hold")
-            && (!(in instanceof InputPassPriority) || t.startsWith("#"))) talkResumed = false;
+            && (!(in instanceof InputPassPriority) || t.startsWith("#") && !t.endsWith("+")))
+          talkResumed = false;
         answers++;
         return;
       }
@@ -522,6 +522,7 @@ final class Seat {
       if (bad != null) return bad;
       q = l.first();
       Loop.current = l;
+      talkResumed = false;
     } else q = Decision.expand(toks);
     if (q.isEmpty()) return "give at least one answer.";
     Transcript.log("P" + idx + " ANSWERED " + String.join(" ", toks));

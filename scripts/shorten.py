@@ -148,7 +148,7 @@ def short_transcript(text):
             question = "" if plain else f": {cut(prompt.question, LONGEST_QUESTION)}"
             out.append(f"{who}{question} -> {' '.join(explain(tokens, prompt.options, names))}")
             out += entry.lines[1:]
-        else:
+        elif entry.kind != "PACE":  # how long each prompt was open, which the full log keeps
             out += entry.lines
     if answers and not (hands and questions):  # every player sees both before their first answer
         sys.exit(

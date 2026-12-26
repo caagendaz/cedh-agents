@@ -24,7 +24,7 @@ run() {
 run mistakes python3 mistakes.py $((++P))
 run tables python3 tables.py # on the ports of real games
 for c in thrasios spent rhystic swords bad; do run "loops $c" python3 loops.py $((++P)) $c; done
-for c in time over limit final dead slow agree refuse resume vote-resume; do run "talk $c" python3 talk.py $c $((++P)); done
+for c in time over limit final dead slow agree refuse resume resume-loop vote-resume; do run "talk $c" python3 talk.py $c $((++P)); done
 run start_json python3 start_json.py # opens table 2, so it takes no port
 for s in 1 2 3; do run "smoke $s" ../scripts/smoke.sh $s $((++P)); done
 for c in stall client passing blocked fight deals choices copies costs counters combat dialogs mcp_tools mcp_scoped paying prompts practice turns; do run $c python3 $c.py $((++P)); done

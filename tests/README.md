@@ -11,7 +11,7 @@ docker compose run --rm --build test    # the smoke test and every check below, 
 ```bash
 docker compose run --rm --build test python3 tests/loops.py 8201 swords        # also: spent, thrasios, bad, rhystic
 docker compose run --rm --build test python3 tests/takeback.py free 8202       # also: pitch, brass, cmdr, bolt, respond, land, stale, key, again, refuse, silent, nextturn
-docker compose run --rm --build test python3 tests/talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over
+docker compose run --rm --build test python3 tests/talk.py agree 8203          # also: refuse, time, slow, dead, limit, final, over, resume, resume-loop, vote-resume
 docker compose run --rm --build test python3 tests/blocked.py 8204             # forbidden spells, a free mulligan, incomplete and late commands
 docker compose run --rm --build test python3 tests/choices.py 8205             # "ok" and "no" never pick a card you did not name
 docker compose run --rm --build test python3 tests/copies.py 8214              # a copy keeps its target unless you pick another

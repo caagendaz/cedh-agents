@@ -385,11 +385,6 @@ final class Talk {
       close("nobody has more to say");
       return;
     }
-    // The owner must have a chance to resume even if only other seats have fresh speech.
-    if (initialRepliesComplete()
-        && offer == null
-        && !gone.contains(opener)
-        && !due.containsKey(opener)) due.put(opener, System.currentTimeMillis() + REPLY_MS);
     ask("");
   }
 

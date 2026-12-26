@@ -27,6 +27,7 @@ TRANSCRIPT = f"""\
 
 [  29.2] P0 REASON: Two lands and a Vault. Keep.
 [  29.5] P0 ANSWERED ok
+[  29.6] PACE decision seat=P0 wall_ms=27100 prompt=InputConfirmMulligan
 [  30.0] P0 ASKED (BlueFarm)
     --- DECISION 2 ---
     You have priority.
