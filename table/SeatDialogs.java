@@ -90,6 +90,30 @@ final class SeatDialogs extends AbstractGuiGame {
             : "");
   }
 
+  /** A card as a line of a list. Its number is not its code here if cv() leaves it out. */
+  CardText.Line line(CardView c) {
+    String t = cv(c), code = "#" + c.getId();
+    return new CardText.Line(t.contains(code) ? code : "?", t);
+  }
+
+  private String grouped(List<CardView> l) {
+    return String.join(", ", CardText.groupedNamingSome(l.stream().map(this::line).toList()));
+  }
+
+  /**
+   * Blockers in the order damage is dealt to them. Identical ones are one entry only if no other
+   * stands between them, which the entry would move.
+   */
+  private String inOrder(List<CardView> b) {
+    List<String> kinds = b.stream().map(c -> cv(c).replace("#" + c.getId(), "#")).toList();
+    for (int i = 1; i < kinds.size(); i++)
+      if (!kinds.get(i).equals(kinds.get(i - 1))
+          && kinds.subList(0, i).contains(kinds.get(i))
+          && Collections.frequency(kinds, kinds.get(i)) > CardText.MANY)
+        return b.stream().map(this::cv).collect(Collectors.joining(", "));
+    return grouped(b);
+  }
+
   private <T> List<T> pick(
       String msg,
       int min,
@@ -172,11 +196,7 @@ final class SeatDialogs extends AbstractGuiGame {
     return (n.startsWith("face-down card") || prompt.contains(c.getCurrentState().getName())
             ? ""
             : "  This is about " + n + ".\n")
-        + (l.isEmpty()
-            ? ""
-            : "  Cards affected: "
-                + l.stream().map(this::cv).collect(Collectors.joining(", "))
-                + "\n");
+        + (l.isEmpty() ? "" : "  Cards affected: " + grouped(l) + "\n");
   }
 
   /** Whether the prompt asks if the player will pay life for this card's ability, or give it up. */
@@ -239,7 +259,7 @@ final class SeatDialogs extends AbstractGuiGame {
                     + " deals "
                     + dmg
                     + " combat damage among "
-                    + b.stream().map(this::cv).collect(Collectors.joining(", "))
+                    + inOrder(b)
                     + (through ? " and " + str(def) : "")
                     + ".",
                 "lethal damage to each in this order, the rest to "

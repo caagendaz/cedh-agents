@@ -10,13 +10,26 @@ state = {
     "thrasios": "snap",
     "bad": "snap",
     "rhystic": "rhystic",
-}[case]
-t = T(port, state + ".state", cls, quiet=True)
-seen, ignores = [], []
+    "long": "snap",
+    "slow": "snap",
+}[case] + ".state"
+if case == "slow":  # P1 also has a Wurm's Tooth, which asks them at each green creature spell
+    text = open(os.path.join(ROOT, "tests", state)).read()
+    state = f"/tmp/cedh-tests/loops{port}.state"
+    open(state, "w").write(text.replace("p1battlefield=", "p1battlefield=Wurm's Tooth;"))
+# "long": the engine plays a loop for one second in one go, as if the board had made it slow
+# "slow": P1 takes longer than that to answer, which is not the engine's time
+opts = {"long": ["-DloopMs=1000"], "slow": ["-DloopMs=3000"]}.get(case, ())
+t = T(port, state, cls, opts=opts, quiet=True)
+seen, ignores, slow = [], [], []
 
 
 def p1(r):
     d = r.split("--- DECISION")[-1]
+    agreed = any("proposes a shortcut" in x[2] for x in t.log)
+    if case == "slow" and agreed and "Wurm's Tooth" in d and "You have priority" not in d:
+        slow.append(d)
+        time.sleep(4)
     if case == "swords" and "proposes a shortcut" in d:
         return ["stop:4"]
     if case == "swords" and "STACK" in r and not any("stop:4" in x[3] for x in t.log):
@@ -43,7 +56,8 @@ def stop(r):
 
 
 for i in (1, 2, 3):
-    t.opp(i, p1 if i == 1 and case == "swords" else stop if case == "spent" and i < 3 else passive)
+    p = p1 if i == 1 and case in ("swords", "slow") else passive
+    t.opp(i, stop if case == "spent" and i < 3 else p)
 r = t.wait(0)
 for _ in range(6):
     if "You have priority" in r and "TURN 2" in r:
@@ -153,6 +167,27 @@ if case == "thrasios":
     print(re.findall("LOOP.*", r))
     check("paused for side questions and went on", n > 0)
     check("found the named card", "Fierce Guardianship#" in r)
+if case == "long":
+    r = lp("1000", *snap)
+    n = int(
+        (
+            re.search(
+                r"LOOP by P0 ended after (\d+) complete repetitions: the table plays a loop for at most 1 seconds",
+                r,
+            )
+            or [0, 0]
+        )[1]
+    )
+    check("the table gives a slow loop back to its owner", 2 < n < 1000)
+    check("who is asked what to do next", "--- DECISION" in r and "You have priority" in r)
+    g = int((re.search(r"floating (\d+)G", r) or [0, 0])[1])
+    check("with what the repetitions made", g >= n)
+    r = lp("1000", "until", f"g:{g + 2}", *snap)
+    check("and can start it again", f"the goal g:{g + 2} is reached" in r)
+if case == "slow":
+    r = lp("5", *snap[:2], "pass", *snap[2:])  # one pass more, for the Tooth's trigger
+    check("P1 was asked while the engine played the loop", slow)
+    check("the time P1 takes does not end the loop", "ended after 5 complete repetitions" in r)
 if case == "bad":
     r = lp("5", "until", "nonsense:4", "pass")
     check("bad goal refused", "Unknown goal" in r)

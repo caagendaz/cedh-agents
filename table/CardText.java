@@ -106,12 +106,96 @@ final class CardText {
     return "Turn " + p.number() + (p.extra() > 0 ? ", extra turn " + p.extra() + " " : " ") + w[2];
   }
 
+  /** How many cards that differ only by their number a list names one by one. */
+  static final int MANY = 6;
+
+  private static final java.util.regex.Pattern CARD_NUMBER =
+      java.util.regex.Pattern.compile(" ?\\(\\d+\\)");
+
+  /** The code of a card whose number the player may not know. */
+  static final String HIDDEN = "?";
+
+  /** A line of a list, and the code of its card, which the line may hold more than once. */
+  record Line(String code, String text) {}
+
+  /**
+   * The lines of a list, where those that differ only by their code are one once there are more
+   * than MANY, which names a few of the other codes. A thousand tokens must fit in a prompt: an
+   * agent does not show its model a longer one.
+   */
+  static List<String> groupedNamingSome(List<Line> l) {
+    return grouped(l, MANY);
+  }
+
+  /** The same, with every code, for what the player picks from. */
+  static List<String> groupedNamingAll(List<Line> l) {
+    return grouped(l, Integer.MAX_VALUE);
+  }
+
+  private static List<String> grouped(List<Line> l, int named) {
+    List<String> kinds = new ArrayList<>(), r = new ArrayList<>();
+    Map<String, List<String>> same = new HashMap<>();
+    Map<String, Integer> first = new HashMap<>();
+    for (Line x : l) {
+      String kind = x.text().replaceAll(java.util.regex.Pattern.quote(x.code()) + "(?!\\d)", "#");
+      first.putIfAbsent(kind, kinds.size());
+      kinds.add(kind);
+      same.computeIfAbsent(kind, k -> new ArrayList<>()).add(x.code());
+    }
+    for (int i = 0; i < l.size(); i++) {
+      List<String> g = same.get(kinds.get(i));
+      if (g.size() <= MANY) r.add(l.get(i).text());
+      else if (first.get(kinds.get(i)) == i) {
+        List<String> others =
+            g.subList(1, g.size()).stream().filter(c -> !c.equals(HIDDEN)).toList();
+        r.add(
+            l.get(i).text()
+                + "  (x"
+                + g.size()
+                + " identical"
+                + (others.isEmpty()
+                    ? ""
+                    : "; others: "
+                        + String.join(",", others.subList(0, Math.min(others.size(), named - 1)))
+                        + (others.size() > named - 1 ? ",..." : ""))
+                + ")");
+      }
+    }
+    return r;
+  }
+
+  /** A log line without the numbers of its cards, which Forge writes as "Squirrel Token (676)". */
+  private static String alike(String t) {
+    return CARD_NUMBER.matcher(t).replaceAll("");
+  }
+
+  /**
+   * How often each line occurs, in the order of their first places. More than MANY different lines
+   * that differ only by the number of a card are one, without it.
+   */
+  private static Map<String, Integer> tally(List<String> l) {
+    Map<String, Set<String>> kinds = new HashMap<>();
+    for (String t : l) kinds.computeIfAbsent(alike(t), k -> new HashSet<>()).add(t);
+    Map<String, Integer> r = new LinkedHashMap<>();
+    for (String t : l) r.merge(kinds.get(alike(t)).size() > MANY ? alike(t) : t, 1, Integer::sum);
+    return r;
+  }
+
+  /**
+   * One log line, whose parts Forge wrote as lines of one entry, such as who did not block each of
+   * a thousand attackers. They are tallied as lines are.
+   */
+  private static String counted(String t) {
+    return tally(List.of(t.split(" / "))).entrySet().stream()
+        .map(e -> e.getKey() + (e.getValue() > 1 ? " (x" + e.getValue() + ")" : ""))
+        .collect(Collectors.joining(" / "));
+  }
+
   /**
    * Public log lines in order; a line that repeats is shown once, where it first happened, with a
-   * count.
+   * count. So are more than MANY different lines that differ only by the number of a card.
    */
   static String squash(List<GameLogEntry> l) {
-    Map<String, Integer> m = new LinkedHashMap<>();
     List<String> ms = new ArrayList<>();
     Map<String, Integer> at = new HashMap<>();
     for (GameLogEntry g : l)
@@ -132,15 +216,15 @@ final class CardText {
           }
           at.put(q.group(1), ms.size());
         }
-        ms.add(t);
+        ms.add(counted(t));
       }
-    for (String t : ms) m.merge(t, 1, Integer::sum);
     StringBuilder e = new StringBuilder();
-    m.forEach((k, v) ->
-        e.append("  ")
-            .append(k)
-            .append(v > 1 && !k.contains(" picked {") ? "  (x" + v + " in this stretch)" : "")
-            .append("\n"));
+    tally(ms)
+        .forEach((k, v) ->
+            e.append("  ")
+                .append(k)
+                .append(v > 1 && !k.contains(" picked {") ? "  (x" + v + " in this stretch)" : "")
+                .append("\n"));
     return e.toString();
   }
 

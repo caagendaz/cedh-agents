@@ -198,9 +198,11 @@ final class Seat {
         boolean looping = lp != null && lp.owner == this && !queue.isEmpty();
         Talk fight = looping ? null : Talk.fight(this);
         if (fight != null) {
+          Runnable resume = Loop.stopClock();
           synchronized (mon) {
             while (Talk.current == fight && GameEnd.over == null) mon.wait(1000);
           }
+          resume.run();
           undo(in);
           return;
         }
@@ -290,10 +292,14 @@ final class Seat {
       published = txt;
       newPrompt();
       long since = System.currentTimeMillis();
+      Runnable resume = Loop.stopClock();
       mon.notifyAll();
       while (queue.isEmpty() && GameEnd.over == null) {
-        mon.wait(conceding ? 50 : 1000);
-        if (conceding && queue.isEmpty()) queue.add(decision.fallback(in));
+        if (conceding && Talk.current == null) { // during talk the game stands still for them too
+          queue.add(decision.fallback(in));
+          break;
+        }
+        mon.wait(1000);
         if (Talk.current != null) since = System.currentTimeMillis();
         if (System.currentTimeMillis() - since > MtgTable.seatTimeoutMs) {
           timeouts++;
@@ -302,6 +308,7 @@ final class Seat {
           queue.add(decision.fallback(in));
         }
       }
+      resume.run();
       published = null;
       newPrompt();
       markSequence();

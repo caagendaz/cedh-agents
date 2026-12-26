@@ -11,6 +11,7 @@ import forge.gamemodes.match.input.*;
 import forge.player.HumanCostDecision.InputSelectCardToRemoveCounter;
 import forge.trackable.*;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.*;
 
 /**
@@ -125,20 +126,16 @@ final class Decision {
           .append(t.caster.idx)
           .append(" for that: say takeback \"TEXT\"\n");
     }
-    for (LegalActions.Act x : acts)
-      if (!x.mana() && x.can())
-        s.append("  ").append(x.tok()).append("  ").append(CardText.label(x.sa())).append("\n");
+    for (String x :
+        CardText.groupedNamingAll(
+            acts.stream()
+                .filter(x -> !x.mana() && x.can())
+                .map(x -> new CardText.Line(x.tok(), x.tok() + "  " + CardText.label(x.sa())))
+                .toList())) s.append("  ").append(x).append("\n");
     String no =
-        acts.stream()
-            .filter(x -> !x.mana() && !x.can() && x.no() == null)
-            .map(x ->
-                x.tok()
-                    + " "
-                    + x.sa().getHostCard().getName()
-                    + " {"
-                    + CardText.costOf(x.sa())
-                    + "}")
-            .collect(Collectors.joining("; "));
+        listed(
+            acts.stream().filter(x -> !x.mana() && !x.can() && x.no() == null),
+            x -> x.sa().getHostCard().getName() + " {" + CardText.costOf(x.sa()) + "}");
     if (!no.isEmpty())
       s.append(
               "  Legal timing, but the engine estimates you cannot pay or target it now (you"
@@ -146,25 +143,17 @@ final class Decision {
           .append(no)
           .append("\n");
     String ban =
-        acts.stream()
-            .filter(x -> x.no() != null)
-            .map(x -> x.tok() + " " + x.sa().getHostCard().getName() + " (" + x.no() + ")")
-            .collect(Collectors.joining("; "));
+        listed(
+            acts.stream().filter(x -> x.no() != null),
+            x -> x.sa().getHostCard().getName() + " (" + x.no() + ")");
     if (!ban.isEmpty())
       s.append("  You cannot cast or activate these now, because of the card in brackets: ")
           .append(ban)
           .append("\n");
     String m =
-        acts.stream()
-            .filter(x -> x.mana() && x.no() == null)
-            .map(x ->
-                x.tok()
-                    + " "
-                    + x.sa().getHostCard().getName()
-                    + " ("
-                    + CardText.shortMana(x.sa())
-                    + ")")
-            .collect(Collectors.joining("; "));
+        listed(
+            acts.stream().filter(x -> x.mana() && x.no() == null),
+            x -> x.sa().getHostCard().getName() + " (" + CardText.shortMana(x.sa()) + ")");
     if (!m.isEmpty())
       s.append(
               "  Mana abilities (usually not needed; costs are paid after you choose a spell):"
@@ -172,18 +161,15 @@ final class Decision {
           .append(m)
           .append("\n");
     String counters =
-        acts.stream()
-            .filter(LegalActions.Act::manaWithCounter)
-            .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
-            .collect(Collectors.joining("; "));
+        listed(
+            acts.stream().filter(LegalActions.Act::manaWithCounter),
+            x -> x.sa().getHostCard().getName());
     if (!counters.isEmpty())
       s.append("  These mana abilities also put a counter, which stays when the mana is gone: ")
           .append(counters)
           .append("\n");
     String gone =
-        seat.actions.sacrifices(acts).stream()
-            .map(x -> x.tok() + " " + x.sa().getHostCard().getName())
-            .collect(Collectors.joining("; "));
+        listed(seat.actions.sacrifices(acts).stream(), x -> x.sa().getHostCard().getName());
     if (!gone.isEmpty())
       s.append(
               "  These mana abilities can sacrifice or exile a permanent that the top of the stack"
@@ -222,6 +208,15 @@ final class Decision {
     }
   }
 
+  /** Actions in one line, each as its code and what the text says of it. */
+  private static String listed(
+      Stream<LegalActions.Act> acts, Function<LegalActions.Act, String> text) {
+    return String.join(
+        "; ",
+        CardText.groupedNamingAll(
+            acts.map(x -> new CardText.Line(x.tok(), x.tok() + " " + text.apply(x))).toList()));
+  }
+
   private void payment(StringBuilder s) {
     s.append("  Floating: ")
         .append(
@@ -229,24 +224,25 @@ final class Decision {
                 ? BoardView.pool(seat.me) + " (spend with w u b r g c)"
                 : "none")
         .append("\n  Sources: ");
-    List<String> src = new ArrayList<>();
+    List<CardText.Line> src = new ArrayList<>();
     for (Card c : seat.actions.payCards()) {
       List<SpellAbility> ma = seat.actions.payAbilities(c);
-      for (int i = 0; i < ma.size(); i++)
+      for (int i = 0; i < ma.size(); i++) {
+        String code = ma.size() == 1 ? "#" + c.getId() : "#" + c.getId() + ".m" + i;
         src.add(
-            (ma.size() == 1 ? "#" + c.getId() : "#" + c.getId() + ".m" + i)
-                + " "
-                + c.getName()
-                + " ("
-                + CardText.shortMana(ma.get(i))
-                + ")");
+            new CardText.Line(
+                code, code + " " + c.getName() + " (" + CardText.shortMana(ma.get(i)) + ")"));
+      }
     }
-    s.append(String.join("; ", src)).append("\n");
+    s.append(String.join("; ", CardText.groupedNamingAll(src))).append("\n");
     if (lifePay()) s.append("  life = pay 2 life for one of these mana symbols\n");
     Collection<Card> plan = seat.actions.autoPay();
     if (seat.gui.okE || plan != null) {
-      Set<String> auto = new LinkedHashSet<>();
-      if (plan != null) for (Card c : plan) auto.add(c.getName() + "#" + c.getId());
+      Set<CardText.Line> used = new LinkedHashSet<>();
+      if (plan != null)
+        for (Card c : plan)
+          used.add(new CardText.Line("#" + c.getId(), c.getName() + "#" + c.getId()));
+      List<String> auto = CardText.groupedNamingSome(List.copyOf(used));
       s.append("  ok = pay automatically")
           .append(
               !auto.isEmpty()
@@ -302,13 +298,17 @@ final class Decision {
         .orElse("");
   }
 
-  /** Something the player can pick, and what the prompt says about it. */
-  private record Choice(String code, String text) {}
-
   private static String code(TrackableObject o) {
     return o instanceof PlayerView p
         ? "p" + MtgTable.seatOf(p)
         : (o instanceof StackItemView ? "s" : "#") + o.getId();
+  }
+
+  /** Something the player can pick, and what the prompt says about it. */
+  private record Choice(String code, String text) {
+    CardText.Line line() {
+      return new CardText.Line(code, code + " " + text);
+    }
   }
 
   /** What the prompt lists. */
@@ -361,24 +361,34 @@ final class Decision {
       if (b.getId() == id)
         for (Card a : c.getAttackers())
           if (c.isBlocking(b, a) || CombatUtil.canBlock(a, b, c)) r.add("#" + a.getId());
-    return r.size() == c.getAttackers().size()
-        ? ""
-        : r.isEmpty() ? " (cannot block)" : " (can block only " + String.join(", ", r) + ")";
+    if (r.size() == c.getAttackers().size()) return "";
+    if (r.isEmpty()) return " (cannot block)";
+    boolean many = r.size() > CardText.MANY;
+    return " (can block only "
+        + String.join(", ", many ? r.subList(0, CardText.MANY) : r)
+        + (many ? ", ... " + r.size() + " attackers" : "")
+        + ")";
   }
 
   /** The attacks or blocks this player has declared so far. */
   private List<String> declared(Input in) {
     Combat c = MtgTable.game.getCombat();
-    List<String> r = new ArrayList<>();
+    List<CardText.Line> r = new ArrayList<>();
     for (Card a : c.getAttackers())
       if (!(in instanceof InputBlock)) {
         if (a.getController() == seat.me)
-          r.add(a.getName() + " #" + a.getId() + " attacks " + c.getDefenderByAttacker(a));
+          r.add(
+              new CardText.Line(
+                  "#" + a.getId(),
+                  a.getName() + " #" + a.getId() + " attacks " + c.getDefenderByAttacker(a)));
       } else
         for (Card b : c.getBlockers(a))
           if (b.getController() == seat.me)
-            r.add(b.getName() + " #" + b.getId() + " blocks " + a.getName() + " #" + a.getId());
-    return r;
+            r.add(
+                new CardText.Line(
+                    "#" + b.getId(),
+                    b.getName() + " #" + b.getId() + " blocks " + a.getName() + " #" + a.getId()));
+    return CardText.groupedNamingSome(r);
   }
 
   private void combat(StringBuilder s, Input in, Selection sel) {
@@ -427,8 +437,8 @@ final class Decision {
     Selection sel = seat.gui.getSelection();
     boolean fighting = in instanceof InputAttack || in instanceof InputBlock;
     if (fighting) s.append(Deal.reminder(seat));
-    for (Choice x : choices(in))
-      s.append("  ").append(x.code).append(" ").append(x.text).append("\n");
+    for (String x : CardText.groupedNamingAll(choices(in).stream().map(Choice::line).toList()))
+      s.append("  ").append(x).append("\n");
     if (fighting) {
       combat(s, in, sel);
       return;
@@ -446,9 +456,15 @@ final class Decision {
                   : "")
           .append(": ")
           .append(
-              sel.chosen().stream()
-                  .map(o -> o instanceof CardView c ? seat.gui.cv(c) : CardText.clean(o))
-                  .collect(Collectors.joining(", ")))
+              String.join(
+                  ", ",
+                  CardText.groupedNamingAll(
+                      sel.chosen().stream()
+                          .map(o ->
+                              o instanceof CardView c
+                                  ? seat.gui.line(c)
+                                  : new CardText.Line(code(o), CardText.clean(o)))
+                          .toList())))
           .append("\n");
     if (seat.gui.okE)
       s.append("  ok = ")
@@ -731,7 +747,7 @@ final class Decision {
   private String answerSelection(Input in, String t) {
     try {
       if (!t.matches("p\\d|[s#]\\d+")) return "'" + t + "' is not a valid answer here.";
-      if (choices(in).stream().noneMatch(x -> x.code.equals(t))
+      if (choices(in).stream().noneMatch(x -> x.code().equals(t))
           && !takesBack(in, t)
           && !inCombat(in, t)) return t + " is not one of the choices.";
       picked = in;
