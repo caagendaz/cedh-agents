@@ -1,10 +1,16 @@
 #!/bin/bash
-# start.sh TABLE GAME [SEED] : opens one of tables 1 to 10 for the pilots drawn for GAME, and gives new pilots an empty notebook. Prints the output folder and one launch prompt for each pilot.
+# start.sh [--json] TABLE GAME [SEED] : opens one of tables 1 to 10 for the pilots drawn for GAME, and gives new pilots an empty notebook. Prints the output folder and one launch prompt for each pilot.
 # SEED fixes the shuffles. Without it, the script picks one at random.
+# --json prints one JSON object instead, for a program that starts the pilots. If the table does not open, the reason is then on stderr.
 . "$(dirname "$0")/env.sh"
+JSON=
+if [ "$1" = --json ]; then
+  JSON=1
+  shift
+fi
 need_setup
 TABLE=$1 GAME=$2 SEED=${3:-$(od -An -N6 -tu8 /dev/urandom | tr -d ' ')}
-[[ $TABLE =~ ^([1-9]|10)$ && -n $GAME && $SEED =~ ^[0-9]{1,18}$ ]] || fail "usage: start.sh TABLE GAME [SEED], with TABLE from 1 to 10"
+[[ $TABLE =~ ^([1-9]|10)$ && -n $GAME && $SEED =~ ^[0-9]{1,18}$ ]] || fail "usage: start.sh [--json] TABLE GAME [SEED], with TABLE from 1 to 10"
 PORT=$((8098 + TABLE))
 pgrep -f "MtgTable $PORT" > /dev/null && fail "table $TABLE is busy"
 # When memory runs out, Linux kills a table, and its game is lost.
@@ -40,14 +46,15 @@ OUT=/var/tmp/$(openssl rand -hex 12)
 mkdir -p "$OUT"
 echo "$SEED" > "$OUT/seed"
 printf '%s\n' "${PILOTS[@]}" > "$OUT/pilots"
-TOKENS=() SEATS=
+TOKENS=() DRAWN=() SEATS=
 for i in 0 1 2 3; do
   NAME=$(pilot_name "${DECKS[$i]}")
   TOKEN=$(openssl rand -hex 8)-$PORT # table/mtg and table/mcp_server.py read the port from it
   TOKENS+=("$TOKEN")
   SEATS+="${SEATS:+, }P$i $NAME (${DECKS[$i]}, ${PILOTS[$i]%/*})"
-  echo "${DECKS[$i]}:$NAME:$TOKEN" >> "$OUT/seats"
+  DRAWN+=("${PILOTS[$i]}:$NAME:$TOKEN")
 done
+printf '%s\n' "${DRAWN[@]#*/}" > "$OUT/seats" # DECK:NAME:TOKEN. The table removes it once it has read it
 
 cd "$FORGE_DIR/forge-gui" || exit 1
 # The heap stays small and gives memory back, so that ten tables fit in 12 GB.
@@ -64,15 +71,50 @@ done
 [ -s "$LOG" ] || fail "The table did not open:
 $(tail -20 "$OUT/stdout.txt")"
 
+primers() { # DECK
+  local f
+  for f in "$ROOT/league/primers/$1"*.txt; do
+    [ -f "$f" ] && echo "league/primers/$(basename "$f")"
+  done
+}
+
+prompt() { # SEAT
+  local deck=${DECKS[$1]} primer='' f
+  while read -r f; do primer+=" Your deck has a primer: $f."; done < <(primers "$deck")
+  # sed takes the token from a pipe and not from its command line, which others can read.
+  sed -f <(printf '%s\n' "s|{DECK}|$(pilot_name "$deck")|g; s|{FILE}|$deck|g; s|{PILOT}|${PILOTS[$1]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$1|g; s|{TOKEN}|${TOKENS[$1]}|g; s|{SEATS}|$SEATS|g; s|{PRIMER}|$primer|g") \
+    "$ROOT/league/PILOT-PROMPT.txt"
+}
+
+if [ -n "$JSON" ]; then
+  PRIMERS=()
+  for i in 0 1 2 3; do PRIMERS+=("$(primers "${DECKS[$i]}")"); done
+  # The seats and the prompts hold the tokens, so they go through a pipe and not a command line.
+  # The seed stays in OUT, because this output may end up in a log.
+  {
+    printf '%s\0' "${DRAWN[@]}"
+    for i in 0 1 2 3; do printf '%s\0' "$(prompt "$i")"; done
+  } | python3 -c '
+import json, sys
+
+table, game, port, out, *primers = sys.argv[1:]
+given = sys.stdin.read().split("\0")
+drawn, prompts = given[:4], given[4:8]
+seats = []
+for i, line in enumerate(drawn):
+    pilot, name, token = line.split(":")
+    seat = {"seat": f"P{i}", "index": i, "pilot": pilot, "deck": pilot.split("/")[1]}
+    seat |= {"name": name, "token": token}
+    seats.append({**seat, "primers": primers[i].splitlines(), "prompt": prompts[i]})
+print(json.dumps({"table": int(table), "game": game, "port": int(port), "out": out, "seats": seats}))
+' "$TABLE" "$GAME" "$PORT" "$OUT" "${PRIMERS[@]}"
+  exit
+fi
+
 echo "OUT $OUT"
 for i in 0 1 2 3; do
-  DECK=${DECKS[$i]} PRIMER=
-  for f in "$ROOT/league/primers/$DECK"*.txt; do
-    [ -f "$f" ] && PRIMER+=" Your deck has a primer: league/primers/$(basename "$f")."
-  done
   MODEL=$(awk -v pilot="${PILOTS[$i]}" '$1 == pilot { print $2 }' <(tr -d '\r\357\273\277' < "$ROOT/league/pilots.txt"))
   echo
   echo "----- prompt for P$i, ${PILOTS[$i]}, model: ${MODEL:-none given in league/pilots.txt} -----"
-  sed "s|{DECK}|$(pilot_name "$DECK")|g; s|{FILE}|$DECK|g; s|{PILOT}|${PILOTS[$i]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$i|g; s|{TOKEN}|${TOKENS[$i]}|g; s|{SEATS}|$SEATS|g; s|{PRIMER}|$PRIMER|g" \
-    "$ROOT/league/PILOT-PROMPT.txt"
+  prompt "$i"
 done

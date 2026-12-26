@@ -21,7 +21,7 @@ COPY scripts scripts
 ENV JOPT=-Dbind=0.0.0.0
 CMD ["sleep", "infinity"]
 
-# The scripted checks, with the decks they play. Last, so that a plain `docker build .` makes an image that can run them.
+# The scripted checks, with the decks they play and the pilots' prompt. Last, so that a plain `docker build .` makes an image that can run them.
 FROM table AS test
 # Each check starts Forge anew and runs for seconds, too short for Java's slower, stronger compiler to pay off. Games keep it.
 ENV JAVA_TOOL_OPTIONS=-XX:TieredStopAtLevel=1

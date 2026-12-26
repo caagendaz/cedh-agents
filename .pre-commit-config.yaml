@@ -54,7 +54,19 @@ repos:
         name: pilots can open only their own files
         language: python
         entry: python tests/pilot_files.py
-        files: ^(\.claude/|league/PILOT-PROMPT\.txt$|tests/pilot_files\.py$)
+        files: ^(\.claude/|league/PILOT-PROMPT\.txt$|table/pilot_tools\.py$|tests/pilot_files\.py$)
+        pass_filenames: false
+      - id: pilot-tools
+        name: other pilots can open only the same files
+        language: python
+        entry: python tests/pilot_tools_test.py
+        files: ^(\.claude/hooks/|table/pilot_tools\.py$|tests/pilot_(tools_test|helpers)\.py$)
+        pass_filenames: false
+      - id: pilot-framework
+        name: play.py starts every kind of pilot
+        language: python
+        entry: python tests/pilot_framework.py
+        files: ^(pilots/|scripts/play\.py$|pilots\.example\.toml$|table/pilot_tools\.py$|tests/pilot(_framework\.py$|_helpers\.py$|/))
         pass_filenames: false
       - id: google-java-format
         name: google-java-format
@@ -68,6 +80,11 @@ repos:
         entry: '\bgetTurn\(\)'
         files: ^table/.*\.java$
         exclude: ^table/PlayerTurn\.java$
+      - id: model-reply
+        name: a model's reply is not called a turn
+        language: pygrep
+        entry: 'max_turns|TurnResponse|TURNS_AFTER_GAME'
+        files: ^(pilots/|scripts/play\.py$)
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1

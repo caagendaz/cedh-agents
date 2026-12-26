@@ -9,7 +9,11 @@ import re
 import sys
 from pathlib import Path
 
-LEAGUE = Path(__file__).resolve().parents[2] / "league"
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "table"))
+from pilot_tools import is_allowed_read, notebook_of
+
+LEAGUE = ROOT / "league"
 
 
 def refuse(reason):
@@ -33,14 +37,8 @@ def pilot_of(call):
 
 
 def allowed(tool, path, name, deck):
-    notebook = f"notebooks/pilots/{name}/{deck}.md"
-    if tool != "Read":
-        return path == notebook
-    mine = ["BRIEF.md", "LEAGUE.md", "guides/_how-to-play-cedh.md", notebook]
-    mine.append(f"briefs/{name}/{deck}.md")
-    return path in mine or bool(
-        re.fullmatch(rf"decks/[a-z-]+\.txt|guides/[a-z-]+\.md|primers/{deck}[^/]*\.txt", path)
-    )
+    pilot = f"{name}/{deck}"
+    return is_allowed_read(path, pilot) if tool == "Read" else path == notebook_of(pilot)
 
 
 call = json.load(sys.stdin)

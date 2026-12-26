@@ -5,5 +5,10 @@
 /league/pilots.txt
 /league/seating.csv
 /league/results.csv
+/league/pilot_results.csv
+/league/notebooks/**/.*
+/league/notebooks/by-pilot/
+/league/notebooks/ephemeral/
+/pilots.toml
 /league/primers/*.txt
 __pycache__/

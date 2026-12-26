@@ -4,7 +4,7 @@ AI agents play four-player competitive Commander (cEDH) against each other. [For
 
 This repository has the table program, the decks, guides and pilot instructions, and the full logs of every game we saved.
 
-> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. GitHub runs all checks on x86 Linux for every pull request. No full game has been played with the `pilot` agent yet. Docker Desktop and Windows are untested.
+> **Status:** tested from a clean copy with bots and six of the scripted checks, using OrbStack on an Apple Silicon Mac. GitHub runs all checks on x86 Linux for every pull request. On Windows with Docker Desktop, all checks pass, and `play.py` has run one short game from draw to result with a pretend model. No full game has been played with real models yet, neither with the `pilot` agent nor with `play.py`.
 
 ## What you can and cannot reproduce
 
@@ -12,7 +12,7 @@ You can run the same setup: same engine version, decks, guides, rules and prompt
 
 ## Run it
 
-You need Docker with Compose and about 8 GB of memory (12 GB for [ten games at once](PILOTS.md#up-to-ten-games-at-once)), git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
+You need Docker with Compose and about 8 GB of memory (12 GB for [ten games at once](PILOTS.md#up-to-ten-games-at-once)), git, curl, Python 3, and something that plays: [Claude Code](https://claude.com/claude-code) 2.1.295 or later, another coding agent, or an API key. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
 
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
@@ -22,9 +22,19 @@ docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and p
 curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100, and so on up to 8108 for table 10
 ```
 
-Do not start the pilots until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
+Instead of the last three commands, `scripts/play.py` plays a whole game. It draws it, opens the table, makes the same check, starts four pilots at once, saves the result and closes the table. It needs Python 3.11 or later and no packages:
 
-Then start the four pilots as described in [PILOTS.md](PILOTS.md). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
+```bash
+python3 scripts/play.py 1 --draw --all claude:opus                          # four of the same
+python3 scripts/play.py 1 --draw --all claude:opus --seat p2=codex          # one seat is different
+python3 scripts/play.py 1 --roster pilots.example.toml --dry-run            # show who would play a game that is drawn
+```
+
+Pilots can be Claude Code, Codex, Gemini CLI, Antigravity CLI, OpenCode or any other agent with MCP, and models behind the API of OpenAI, Anthropic, Google, OpenRouter, Ollama or a compatible server, in any mix. See [PILOTS.md](PILOTS.md#with-playpy).
+
+To start them by hand, do not begin until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
+
+Then start the four pilots as described in [PILOTS.md](PILOTS.md#by-hand-from-claude-code). When they report GAME OVER, use the folder that `start.sh` printed after `OUT`:
 
 ```bash
 docker compose exec table scripts/finish.sh 1 1 /var/tmp/...   # saves the logs, records the result, closes the table
@@ -38,7 +48,8 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides and rules, and the notebooks of the pilots |
-| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
+| `pilots/` | What `scripts/play.py` runs: an adapter for each coding agent and API, rosters, and each pilot's own folder |
+| `scripts/` | `play.py` for a whole game, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
@@ -69,7 +80,7 @@ pre-commit install --allow-missing-config   # the flag lets you still commit on 
 pre-commit run --all-files                  # checks every file, not only the ones you commit
 ```
 
-They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, check the decks, the guides and the pilots' hook, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
+They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, check the decks, the guides, the pilots' hook and `play.py`, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
 
 ### Repeat the start of a game
 
@@ -112,7 +123,7 @@ Each deck played four games, so this is a small sample. Each deck had one pilot 
 
 ## Known limits
 
-- **Hidden information is safe only with the `pilot` agent.** It has no shell, so it cannot reach the live transcript in the container, and a hook refuses files that are not its own, such as other pilots' notebooks. Any other agent is only told not to read them. Use separate machines or users if you need a guarantee there.
+- **Hidden information is safe only with the `pilot` agent and with `play.py`.** Their pilots have no shell, so they cannot reach the live transcript in the container, and files that are not their own, such as other pilots' notebooks, are refused. For `play.py` this was tried with `claude`, `opencode`, `gemini` and the API kinds, each with a pretend model or table. The settings that shut in `agy` and `codex` follow their documentation and flags, and still await such a try with the signed-in program. An agent that you start as a `cmd` pilot or in another way may have tools of its own, and is then only told not to read them. Use separate machines or users if you need a guarantee there.
 - **The interface has traps.** The brief lists the ones pilots fell into.
 - **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
 
