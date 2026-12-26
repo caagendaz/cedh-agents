@@ -26,11 +26,9 @@ if [ ! -f "$OUT/result.txt" ]; then
   fail "This table was closed before the game ended, so there is no result. Its logs are in $OUT. To play the game again, run start.sh."
 fi
 # draw.py makes the folder of the league, league/ID, such as league/20261225-2238-3f9a.
-LEAGUES=$(find "$ROOT/league" -maxdepth 1 -type d -regextype posix-extended -regex '.*/[0-9]{8}-[0-9]{4}-[0-9a-f]{4}')
-[ -n "$LEAGUES" ] || fail "league/ has no folder for the logs of this league. Make one, then run this again: mkdir league/$(date -u +%Y%m%d-%H%M)-$(openssl rand -hex 2)"
-[ -d "$LEAGUES" ] || fail "league/ has the logs of more than one league. Move all but the current one away, then run this again:
-$LEAGUES"
-DIR=$LEAGUES/game-$GAME
+LEAGUES=("$ROOT"/league/[0-9]*/)
+[ ${#LEAGUES[@]} = 1 ] && [ -d "${LEAGUES[0]}" ] || fail "league/ must have exactly one folder for logs, league/ID. If it has more, move those of other leagues away. If it has none, rename the league/games/ of a league from before IDs, or make a folder. A free name is league/$(date -u +%Y%m%d-%H%M)-$(openssl rand -hex 2). Then run this again."
+DIR=${LEAGUES[0]}game-$GAME
 [ -f "$DIR/result.txt" ] && ! cmp -s "$OUT/result.txt" "$DIR/result.txt" &&
   fail "${DIR#"$ROOT/"} already holds another game. Check the game number, or move that folder and its rows in league/results.csv and league/pilot_results.csv away first."
 

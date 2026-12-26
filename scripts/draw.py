@@ -114,8 +114,9 @@ pilots = read_pilots() if PILOTS.exists() else new_pilots(args.pilots or len(DEC
 played = Counter(pilot for row in rows for pilot in row[1:5])
 tables = draw(args.game, pilots, played, rng)
 
-ids = [p for p in LEAGUE.iterdir() if re.fullmatch(r"[0-9]{8}-[0-9]{4}-[0-9a-f]{4}", p.name)]
-if not ids:  # not from rng: the same seed would give two leagues the same digits
+if not any(
+    LEAGUE.glob("[0-9]*")
+):  # not from rng: the same seed would give two leagues the same digits
     create(LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}")
 if not PILOTS.exists():
     create(PILOTS, "\n".join(pilots) + "\n")
