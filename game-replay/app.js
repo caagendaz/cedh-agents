@@ -180,5 +180,3 @@
  }
  main().catch(err=>{$('loading-msg').textContent=err.message+' Open the embedded standalone replay or serve the project directory over local HTTP.';console.error(err)});
 })();
-
-
