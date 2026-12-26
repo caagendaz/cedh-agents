@@ -1,0 +1,151 @@
+"""practice.py PORT : scripts/practice.py opens a game alone and a set position, and its opponents never stop the player."""
+
+import os
+import re
+import signal
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ["MTG_PORT"] = sys.argv[1]
+ok = []
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    print("ok " if c else "BAD", n, "" if c else str(x)[-2500:], flush=True)
+
+
+def practice(*args, deck="yuriko"):
+    r = subprocess.run([ROOT + "/scripts/practice.py", deck, *args], capture_output=True, text=True)
+    return r.stdout + r.stderr
+
+
+def act(r, *answers):
+    code = re.search(r"^Answer code: (\d+)$", r, re.MULTILINE)[1]
+    return subprocess.run(
+        [ROOT + "/table/mtg", "me", "act", code, *answers], capture_output=True, text=True
+    ).stdout
+
+
+def hand(r):
+    return re.findall(r"([^,#]+)#\d+", re.search(r"^YOUR HAND: (.*)", r, re.MULTILINE)[1])
+
+
+def cast(r, name):
+    return re.search(r"^  (#\d+\.\d+)  Cast " + name, r, re.MULTILINE)[1]
+
+
+hands = practice("--seed", "1", "--hands", "3")
+check("three hands of seven", [x.count(";") for x in hands.splitlines()[1:]] == [6] * 3, hands)
+
+first = practice("--seed", "1")
+check("asks to keep the opening hand", "keep your hand" in first and len(hand(first)) == 7, first)
+r = act(first, "cancel")
+check("a mulligan gives another hand", "keep your hand" in r and hand(r) != hand(first), r)
+r = act(r, "ok")
+for _ in range(20):
+    if "TURN 4" in r:
+        break
+    discard = re.search(r"^  (#\d+) ", r.split("--- DECISION")[-1], re.MULTILINE)
+    r = act(r, "nextturn" if "You have priority" in r else discard[1])
+check("reaches turn 4 against opponents who do nothing", "TURN 4" in r, r)
+
+again = practice("--seed", "1")
+check("the same seed gives the same hand", hand(again) == hand(first), again)
+
+r = practice("--hand", "Black Lotus")
+check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
+
+for line in (
+    "p0hand=Black Lotus",
+    "P0Hand=Black Lotus",
+    "humanprecast=Black Lotus",
+    "p0lifehand=Black Lotus",
+):
+    r = practice("--set", line)
+    check("and cannot come in through --set " + line, "not a line --set takes" in r, r)
+
+r = practice(
+    *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
+    *("--play", "Underground Sea; Island; Swamp|Tapped; Snow-Covered Swamp"),
+    *("--set", "p1life=5", "--set", "p1battlefield=Grizzly Bears"),
+)
+check("the position is on the table", "Swamp#" in r and "Grizzly Bears#" in r, r)
+check("cards enter tapped if asked", re.search(r"(?<!-Covered )Swamp#\d+\[T\]", r), r)
+check("the commander is in the command zone", "command zone: Yuriko" in r, r)
+check("extra lines set the opponents", re.search(r"Opponent1 \| life 5 ", r), r)
+r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
+r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
+check("the line wins", "Me has won" in r, r)
+
+START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
+#405.0 ok pass
+"""
+END = '#406.0 ok "=Black Lotus" pass pass\n'
+os.makedirs(ROOT + "/league/lines", exist_ok=True)
+with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
+    print("# Lines for the check\n# in two lines\n", file=lines)
+    print("# Whole\n" + START + END, file=lines)
+    print("# Half refused\n" + START.replace("ok pass", "ok nonsense") + END, file=lines)
+    print("# Early\n" + START + "shows STACK\n", file=lines)
+    print("# Unfinished\n" + START, file=lines)
+    print("# Wrong\n" + START + END.replace("#406.0", "#999.0"), file=lines)
+r = practice("--replay")
+check("a saved line that wins passes", "PASS Whole" in r, r)
+check("a line can stop at what it shows", "PASS Early" in r, r)
+check("a line that does not win fails", "FAIL Unfinished" in r and "did not end" in r, r)
+check("so does one that is refused after others were used", "FAIL Half refused" in r, r)
+check("a refused answer fails", "FAIL Wrong" in r and "stopped at: #999.0" in r, r)
+
+LOOP = """--seed 1 --play "Kinnan, Bonder Prodigy; Pili-Pala; Cryptolith Rite"
+#503.m0 g
+loop 1000 until u:50 #503.m0 g g u #503.m0 g
+shows 50U
+"""
+with open(ROOT + "/league/lines/kinnan.txt", "w") as lines:
+    print("# Mana\n" + LOOP, file=lines)
+    print("# Broken\n" + LOOP.replace("g\nshows 50U", "g nonsense\nshows Kinnan"), file=lines)
+    print(
+        "# Idle\n"
+        + LOOP.replace("u:50 #503.m0 g g u #503.m0 g\nshows 50U", "u:50 pass\nshows Kinnan"),
+        file=lines,
+    )
+r = practice("--replay", deck="kinnan")
+check("a loop is played again", "PASS Mana" in r, r)
+check("a loop that stops early fails", "FAIL Broken" in r and "FAIL Idle" in r, r)
+
+with open(ROOT + "/league/decks/questions.txt", "w") as deck:
+    print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)
+    cards = [
+        "Gifts Ungiven",
+        "Smothering Tithe",
+        "Mox Diamond",
+        "Watery Grave",
+        "Birds of Paradise",
+    ]
+    cards += ["Sol Ring", "Mana Vault", "Lotus Petal", "Llanowar Elves"]
+    print("1 " + "\n1 ".join(cards), file=deck)
+r = practice(
+    *("--hand", "Gifts Ungiven", "--set", "p1battlefield=Island;Island"),
+    *("--play", "Smothering Tithe; Mox Diamond; Watery Grave; Birds of Paradise; Island; Island"),
+    deck="questions",
+)
+check("no card asks for anything on the way in", "Cast Gifts Ungiven" in r, r)
+r = act(r, cast(r, "Gifts Ungiven"), "p1", "ok", *("=" + card for card in cards[-4:]))
+check("an opponent who must pick two cards picks two", len(hand(r)) == 2, r)
+r = act(r, "nextturn")
+check("an opponent with lands does not pay", r.count("Treasure Token#") >= 3, r)
+r = practice(
+    *("--hand", "Lotus Petal; Sol Ring", "--play", "Island"),
+    *("--set", "p1battlefield=Dreamtide Whale|Counters:TIME=2"),
+    deck="questions",
+)
+r = act(r, cast(r, "Lotus Petal"))
+r = act(r, cast(r, "Sol Ring"), "ok")
+r = subprocess.run([ROOT + "/table/mtg", "me", "table"], capture_output=True, text=True).stdout
+check("an opponent who may proliferate declines", re.search(r"Dreamtide Whale#\d+.*2 Time", r), r)
+
+os.killpg(int(open(f"/tmp/practice-{sys.argv[1]}/pid").read()), signal.SIGKILL)
+print("PASS" if all(ok) else "FAIL", flush=True)
+sys.exit(not all(ok))
