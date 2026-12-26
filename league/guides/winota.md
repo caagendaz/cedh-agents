@@ -9,7 +9,7 @@ You have no free counterspell and almost no card draw, so your opening hand is m
 - Keep two or more mana sources AND a lock piece that you can cast by turn 2 and that matters against the fastest deck here. The best hands add one or two cheap non-Humans and Winota by turn 3 or 4.
 - Mana and attackers with no lock piece is a mulligan, unless it casts Winota on turn 2 with two non-Humans in play.
 - Three lock pieces and one land is a mulligan.
-- Silence, Orim's Chant, Angel's Grace, Pyroblast or Red Elemental Blast with an untapped source counts as an early answer against RogSi and Blue Farm.
+- Silence, Orim's Chant, Angel's Grace, Pyroblast or Red Elemental Blast with an untapped source counts as an early answer against turbo and fast midrange decks.
 
 ## Playing the turns
 - On turns 1 and 2, play mana, a lock piece, and cheap non-Humans such as Rograkh, Ornithopter, Phyrexian Walker, Signal Pest, Ragavan or Hope of Ghirapur.
@@ -51,11 +51,10 @@ You have no free counterspell and almost no card draw, so your opening hand is m
 - Boromir is almost always worth more in play than sacrificed.
 - Jeska's Will needs Winota in play for both halves. So does a free Deflecting Swat.
 
-## Matchups
+## Against each archetype
 **Your place at the table.** With two locks in play, everybody wants you gone. Say, truthfully, which opponent each lock holds back and who wins if it leaves.
-- **RogSi.** It is the fastest deck. Use one-spell effects, Hushbringer, Blood Moon, Boromir, Silence and Angel's Grace. Attack it after Necropotence, when its life is low.
-- **Blue Farm.** Use Drannith, Moon, Rest in Peace and one-spell effects. It has no basic lands. It has several bounce spells, so play a second lock.
-- **Rog/Thras.** Use Totem or Linvala, plus Moon for Cradle. Boseiju can destroy Totem. Swords on Oboro Breezecaller in response to its first untap. Hushbringer blanks Spellseeker, Speaker and Eternal Witness.
-- **Kinnan.** Use Totem or Linvala, Drannith before Kinnan is cast, or Revoker. It has many blockers, so attack with flyers.
-- **Sisay.** Use Totem, Linvala, or Drannith before Sisay is cast. Mindcensor limits her search to four cards. Hushbringer stops Toph, Flash Thompson and Tataru Taru. She has Swords, Path, Solitude and Boseiju for your locks, and she can find Karn, which turns off your artifact mana.
-- **Yuriko.** Keep untapped creatures that can block its one-drops, flyers included. Drannith does not stop ninjutsu, and Totem barely hurts it. Its Grafdigger's Cage stops Winota from putting Humans into play, so keep Witch Enchanter for it. Boromir counters its free removal.
+- **Turbo.** This is what beats you, so your first lock is for this deck. Use one-spell effects, Hushbringer, Blood Moon, Boromir, Silence and Angel's Grace. Attack it after Necropotence, when its life is low.
+- **Midrange.** Use Drannith, Rest in Peace and one-spell effects. Moon is strong if it has few basic lands. It usually has several bounce spells, so play a second lock.
+- **Creature combo.** Use Totem, Linvala or Revoker, or Drannith before the commander is cast. Moon stops Gaea's Cradle. Use Swords on Oboro Breezecaller in response to its first untap. Hushbringer blanks creatures that search or untap when they enter. Mindcensor limits a search to four cards. It can have many blockers, so attack with flyers. Boseiju can destroy Totem, and a white deck also has Swords, Path or Solitude for your creatures. Karn turns off your artifact mana.
+- **Tempo.** Keep untapped creatures that can block its small attackers, flyers included. Drannith does not stop ninjutsu, and Totem does little against a deck that wins by attacking. Boromir counters its free removal.
+- **Stax.** Its locks can stop you too. Grafdigger's Cage stops Winota from putting Humans into play, so keep Witch Enchanter for it. Cast Winota before a Drannith Magistrate arrives. Cursed Totem does not stop her trigger. If its lock holds back the deck you fear most, leave it in play and attack somebody else.

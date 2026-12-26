@@ -28,4 +28,6 @@ docker compose run --rm --build test python3 tests/paying.py 8213              #
 docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player
 ```
 
+`pilot_files.py` checks the hook that limits which files a pilot can open. It needs no container, so pre-commit runs it and `all.sh` does not.
+
 `mk.py` and `mk2.py` write the starting positions (`*.state`). Their `turn=` is Forge's count, one for each player's turn: 5 is P0's part of turn 2 if P0 went first, and 8 is P0's part of turn 2 if P1 did.

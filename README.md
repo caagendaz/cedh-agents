@@ -12,7 +12,7 @@ You can run the same setup: same engine version, decks, guides, rules and prompt
 
 ## Run it
 
-You need Docker with Compose and about 8 GB of memory, git, curl, and [Claude Code](https://claude.com/claude-code) for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
+You need Docker with Compose and about 8 GB of memory, git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
 
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
@@ -38,10 +38,24 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
-| `scripts/` | Smoke test, seat draw, start, finish, and `brief.py` for handing a deck to a new pilot |
-| `.claude/` | The `pilot` agent and its permissions |
+| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a deck to a new pilot, and `new_deck.py` for [adding a deck](#add-a-deck) |
+| `.claude/` | The `pilot` agent, its permissions, and the hook that limits which files it can open |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
+
+### Add a deck
+
+1. Export the deck as text, for example from Moxfield, and save it as `export.txt`.
+2. Import it. The name is lowercase letters, with `-` between words. Add `--commander "CARD"` for each commander if the export does not mark them.
+   ```bash
+   docker compose exec -T table scripts/new_deck.py blue-farm --title "Blue Farm" --source "Tremnek, https://..." < export.txt
+   ```
+   This checks the cards against Forge and writes the decklist, an empty guide, an empty notebook, and `league/briefs/blue-farm-cards.md` with the text of every card.
+3. If the deck has a primer, save it as `league/primers/blue-farm-AUTHOR.txt` and add it to [PRIMERS.md](PRIMERS.md). Git ignores the text.
+4. Ask Claude Code: "Write `league/guides/blue-farm.md` from its cards file and primer. Follow the TODO notes in it, and use `yuriko.md` as an example." Check every claim about a card against the cards file.
+5. Run `python3 scripts/check_decks.py`. It fails until every guide has the sections of [the template](league/guides/_template.md), 1,000 to 1,500 words and no TODO. pre-commit runs it too.
+
+Guides give advice against archetypes, which [the general guide](league/guides/_how-to-play-cedh.md) describes, and not against single decks. So a new deck needs no change to the other guides. To change the format, change the template and then every guide.
 
 ### Before you commit
 
@@ -53,7 +67,7 @@ pre-commit install --allow-missing-config   # the flag lets you still commit on 
 pre-commit run --all-files                  # checks every file, not only the ones you commit
 ```
 
-They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
+They format and lint the Python, shell and Java code (Java is only formatted), lint the GitHub workflows, check the decks, the guides and the pilots' hook, and look for secrets with [Gitleaks](https://github.com/gitleaks/gitleaks). When a hook changes a file, the commit stops: look at the change, `git add` it and commit again. The hooks and their versions are in `.pre-commit-config.yaml`, except the version of google-java-format, which is in `.github/google_java_format.py`.
 
 ### Repeat the start of a game
 
@@ -75,7 +89,7 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 - A win is 5 points. A draw is 1 point for all four players. A loss is 0.
 - A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins before the active player's turn ends.
 - Turn numbers count trips around the table: turn 3 lasts until everyone has had their third turn.
-- Decklists are open. Hands and libraries are hidden.
+- Decklists are open. Hands and libraries are hidden, and pilots do not read the guides of their opponents' decks.
 - Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
 
 The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](league/LEAGUE.md).
@@ -91,11 +105,11 @@ The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](le
 | RogSi | Opus | 0 | 1 | 0.25 |
 | Winota | Fable | 0 | 1 | 0.25 |
 
-Each deck played four games, so this is a small sample. Each deck had one pilot model, so the table cannot separate a strong deck from a strong model.
+In these games, pilots could also read their opponents' guides. Each deck played four games, so this is a small sample. Each deck had one pilot model, so the table cannot separate a strong deck from a strong model.
 
 ## Known limits
 
-- **Hidden information rests on trust.** Pilots are told not to read logs or other files, but they run on the same machine as the table. Use separate machines or users if you need a guarantee. The `pilot` agent has no shell, so it cannot reach the live transcript in the container. It can still open other files here, such as other decks' notebooks.
+- **Hidden information is safe only with the `pilot` agent.** It has no shell, so it cannot reach the live transcript in the container, and a hook refuses files that are not its own, such as other decks' guides and notebooks. Any other agent is only told not to read them. Use separate machines or users if you need a guarantee there.
 - **The interface has traps.** The brief lists the ones pilots fell into.
 - **The guides are advice, not ground truth.** Claude wrote them from primers and earlier games.
 
