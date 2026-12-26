@@ -76,7 +76,17 @@ TABLE_SPECS = [
         kind={
             "default": "talk",
             "description": "talk = only speak. draw = propose a draw. takeback = ask for the last spell to be taken back. deal = offer a deal, with text as its terms. agree or refuse = answer a proposal. nothing = no reply. leave = stay out of the rest. resume = end optional discussion when the table offers this to the player who owes the decision; no text or other arguments.",
-            "enum": ["talk", "draw", "takeback", "deal", "agree", "refuse", "nothing", "leave", "resume"],
+            "enum": [
+                "talk",
+                "draw",
+                "takeback",
+                "deal",
+                "agree",
+                "refuse",
+                "nothing",
+                "leave",
+                "resume",
+            ],
             "type": "string",
         },
         show={"default": []} | _strings("Names of cards in your hand to show to everyone."),
