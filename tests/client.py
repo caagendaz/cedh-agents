@@ -12,7 +12,7 @@ L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=
 for i in range(4):
     L += [f"p{i}life=40", f"p{i}battlefield=Island;Island;Island", f"p{i}hand="]
     L += [f"p{i}library=" + ";".join(["Island"] * 20)]
-L[6] = "p0hand=Sol Ring;Opt"
+L[6] = "p0hand=Sol Ring;Opt;Ornithopter;Memnite"
 st = f"/tmp/cedh-tests/client{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
 t = T(port, st, cls, opts=["-DmaxTurns=2"])
@@ -74,6 +74,28 @@ for x in both:
 for x in both:
     x.join()
 check("of two acts with one code only one is used", sum(NO in x for x in out) == 1, out)
+
+
+# In games 7 and 11 a pilot sent one pass too many after a spell. It ended the main phase, and the win was gone.
+def cast(name):
+    return re.search(r"(#\d+\.\d+)  Cast " + name, t.wait(0))[1]
+
+
+def in_main(r):
+    return "Main phase, precombat" in r.split("TURN ")[-1] and "(moves to the next step)" in r
+
+
+r = t.act(0, cast("Ornithopter"), "pass", "pass")
+check("an extra pass in one answer is refused", "pass was not used" in r, r)
+check("and does not end the main phase", in_main(r), r)
+a = cast("Memnite")
+code = t.codes[0]
+r = t.act(0, a)
+check("a spell leaves its caster in the main phase", in_main(r), r)
+r = t.call(0, "act", "pass", code=code)
+check("a pass sent before reading that is refused", NO in r, r)
+r = t.wait(0)
+check("and does not end the main phase either", in_main(r), r)
 t.close()
 
 t = T(port, st, cls, opts=["-DmaxTurns=2", "-DseatTimeoutMs=3000"])

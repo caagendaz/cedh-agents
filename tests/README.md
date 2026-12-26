@@ -17,7 +17,7 @@ docker compose run --rm --build test python3 tests/choices.py 8205             #
 docker compose run --rm --build test python3 tests/copies.py 8214              # a copy keeps its target unless you pick another
 docker compose run --rm --build test python3 tests/stall.py 8216              # a slow machine: no answer is used on a prompt that Forge has not shown yet
 docker compose run --rm --build test python3 tests/combat.py 8206              # damage to several blockers, deathtouch, trample
-docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, text with @, an engine crash
+docker compose run --rm --build test python3 tests/client.py 8207              # answer codes, a pass too many, text with @, an engine crash
 docker compose run --rm --build test python3 tests/dialogs.py 8208             # questions show and allow what Forge's own window does
 docker compose run --rm --build test python3 tests/mistakes.py 8212            # answers that were not offered, players who do not answer, a table that fails
 docker compose run --rm --build test python3 tests/passing.py 8209             # who is asked for priority: hold, resolve, yield, ignore, nextturn, upkeep
