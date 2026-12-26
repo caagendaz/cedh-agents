@@ -1,0 +1,6 @@
+*.json
+*-replay.html
+*-public.html
+*-private.html
+__pycache__/
+preview-public/
