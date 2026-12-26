@@ -26,7 +26,7 @@ FROM table AS test
 # Each check starts Forge anew and runs for seconds, too short for Java's slower, stronger compiler to pay off. Games keep it.
 ENV JAVA_TOOL_OPTIONS=-XX:TieredStopAtLevel=1
 COPY league/decks league/decks
-COPY league/notebooks league/notebooks
+COPY league/notebooks/_template.md league/notebooks/
 COPY league/PILOT-PROMPT.txt league/
 COPY tests tests
 CMD ["tests/all.sh"]

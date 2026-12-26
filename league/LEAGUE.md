@@ -14,7 +14,6 @@ All deck guides have the same sections. They give advice against archetypes, not
 Do NOT open another pilot's notebook (even if it plays your deck), any game log, or any other file. Everyone has the same kinds of files.
 
 ## After GAME OVER: write in your notebook
-Only you read and change it. What you know about a deck comes from its decklist, the guides and the games you played yourself.
 - **Game log**: add one entry at the top of that section, headed `### Game N: won / lost / draw (seat S, turn T)`. Then four short bullets: **Hand** (what you kept or sent back, and whether that was right), **Turning point**, **Mistake** (your worst decision, named honestly, or "none I can see"), **Next time**.
 - **Lessons I play by**: at most 12 bullets. Add, sharpen, merge or remove lessons so that the list is what you would most want to know before your next game. End each with the games behind it, such as `(games 26, 28)`. A lesson must be something you can act on at the table. One game proves little: word it as a tendency unless the rules make it certain.
 - **Reading the other decks**: at most 3 bullets a deck, on what that deck did and what stopped it or would have. If its pilot made a deal, say whether they kept it and what was at stake, and give the pilot's ID, because the deck may have another pilot next time. GAME OVER lists the deals of the game. Whoever kept their word once may still break it when that wins the game.

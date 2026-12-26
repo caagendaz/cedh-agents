@@ -6,7 +6,7 @@ on:
       - scripts/**
       - tests/**
       - league/decks/**
-      - league/notebooks/*.md
+      - league/notebooks/_template.md
       - league/PILOT-PROMPT.txt
       - Dockerfile
       - compose.yaml

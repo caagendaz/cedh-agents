@@ -18,7 +18,7 @@ def refuse(reason):
 
 
 def pilot_of(call):
-    """The ID and deck in the pilot's first prompt, which is the first message of its transcript."""
+    """The ID and deck in the pilot's first prompt, which is the first message of its transcript. It must name one notebook."""
     transcript = Path(call["transcript_path"])
     if "agent_id" in call and transcript.stem != f"agent-{call['agent_id']}":
         # Claude Code gives the transcript of the session that started the pilot
@@ -28,10 +28,8 @@ def pilot_of(call):
         first = next(entry for entry in map(json.loads, lines) if entry.get("type") == "user")
     # the wording of league/PILOT-PROMPT.txt
     prompt = json.dumps(first["message"]["content"])
-    found = re.search(
-        r"Your notebook is league/notebooks/pilots/([a-z0-9-]+)/([a-z-]+)\.md\.", prompt
-    )
-    return found.groups() if found else (None, None)
+    found = set(re.findall(r"league/notebooks/pilots/(pilot-[0-9]+)/([a-z-]+)\.md", prompt))
+    return found.pop() if len(found) == 1 else (None, None)
 
 
 def allowed(tool, path, name, deck):
@@ -49,7 +47,7 @@ call = json.load(sys.stdin)
 name, deck = pilot_of(call)
 if not deck or not (LEAGUE / f"decks/{deck}.txt").is_file():
     refuse(
-        "Your first prompt does not name your notebook as start.sh prints it. Stop and report this."
+        "Your first prompt does not name one notebook, yours, as start.sh prints it. Stop and report this."
     )
 file = Path(call["tool_input"]["file_path"]).resolve()
 path = file.relative_to(LEAGUE).as_posix() if file.is_relative_to(LEAGUE) else None

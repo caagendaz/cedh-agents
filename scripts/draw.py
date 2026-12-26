@@ -8,16 +8,26 @@ writes it, with N pilots who share the decks evenly, or one for each deck. The s
 the same draw."""
 
 import argparse
+import os
 import random
 import re
 import sys
 from collections import Counter
+from contextlib import suppress
 from pathlib import Path
 
 LEAGUE = Path(__file__).resolve().parent.parent / "league"
 SEATING = LEAGUE / "seating.csv"
 PILOTS = LEAGUE / "pilots.txt"
 DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
+
+
+def create(path, text):
+    """Writes a file that people edit outside the container, where they are not root."""
+    path.write_text(text)
+    owner = LEAGUE.stat()
+    with suppress(AttributeError, OSError):  # Windows has no chown
+        os.chown(path, owner.st_uid, owner.st_gid)
 
 
 def deck_of(pilot):
@@ -32,7 +42,7 @@ def new_pilots(count, rng):
 
 
 def read_pilots():
-    lines = [line.strip() for line in PILOTS.read_text(encoding="utf-8").splitlines()]
+    lines = [line.strip() for line in PILOTS.read_text(encoding="utf-8-sig").splitlines()]
     pilots = [line.split()[0] for line in lines if line and not line.startswith("#")]
     for pilot in pilots:
         if not re.fullmatch(r"pilot-[0-9]+/[a-z-]+", pilot) or deck_of(pilot) not in DECKS:
@@ -54,7 +64,8 @@ def draw(games, pilots, played, rng):
     if len(chosen) < 4 * len(games):
         sys.exit(
             f"{len(games)} games at once need {4 * len(games)} pilots, with no deck twice at a table. "
-            f"league/pilots.txt has enough for {len(chosen)} seats. Draw games that are not played at once separately."
+            f"The {len(pilots)} pilots of this league can fill {len(chosen)} seats. A new league can have more, with --pilots. "
+            "Draw games that are not played at once separately."
         )
     # Dealt out deck by deck, the pilots of one deck go to different tables.
     order = {deck: rng.random() for deck in copies}
@@ -87,9 +98,9 @@ played = Counter(pilot for row in rows for pilot in row[1:5])
 tables = draw(args.game, pilots, played, rng)
 
 if not PILOTS.exists():
-    PILOTS.write_text("\n".join(pilots) + "\n")
+    create(PILOTS, "\n".join(pilots) + "\n")
 if not SEATING.exists():
-    SEATING.write_text("game,seat1,seat2,seat3,seat4,sits_out\n")
+    create(SEATING, "game,seat1,seat2,seat3,seat4,sits_out\n")
 busy = {pilot for seats in tables for pilot in seats}
 out = "+".join(pilot for pilot in pilots if pilot not in busy)
 with SEATING.open("a") as f:

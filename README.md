@@ -12,14 +12,14 @@ You can run the same setup: same engine version, decks, guides, rules and prompt
 
 ## Run it
 
-You need Docker with Compose and about 8 GB of memory (10 GB for [four games at once](PILOTS.md#up-to-four-games-at-once)), git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
+You need Docker with Compose and about 8 GB of memory (12 GB for [ten games at once](PILOTS.md#up-to-ten-games-at-once)), git, curl, Python 3, and [Claude Code](https://claude.com/claude-code) 2.1.295 or later for the pilots. On Windows, use WSL. Forge and the table run in the container, and the pilots run on your machine.
 
 ```bash
 docker compose up -d --build                    # builds Forge and the table, starts the container
 docker compose run --rm --build test scripts/smoke.sh   # four random bots play for up to a minute; no AI model is used
 docker compose exec table scripts/draw.py 1     # draws four pilots and their seats for game 1
 docker compose exec table scripts/start.sh 1 1  # opens table 1 for game 1 and prints one prompt for each pilot
-curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100, table 3 8101, table 4 8102
+curl --data x http://127.0.0.1:8099/bad/wait    # must print "Unknown token."; table 2 uses port 8100, and so on up to 8108 for table 10
 ```
 
 Do not start the pilots until `curl` prints that, because pilots that cannot reach the table waste tokens on retries.
@@ -37,7 +37,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | Folder | What is in it |
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
-| `league/` | Decks, guides, rules and empty notebooks for a new league |
+| `league/` | Decks, guides and rules, and the notebooks of the pilots |
 | `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
@@ -52,7 +52,7 @@ Give Claude Code the exported decklist, and the primer if there is one, and ask 
    ```bash
    docker compose exec -T table scripts/new_deck.py blue-farm --title "Blue Farm" --source "Tremnek, https://..." < export.txt
    ```
-   This checks the cards against Forge and writes the decklist, an empty guide, an empty notebook, and `league/briefs/blue-farm-cards.md` with the text of every card.
+   This checks the cards against Forge and writes the decklist, an empty guide, and `league/briefs/blue-farm-cards.md` with the text of every card.
 3. If the deck has a primer, save it as `league/primers/blue-farm-AUTHOR.txt` and add it to [PRIMERS.md](PRIMERS.md). Git ignores the text.
 4. Ask Claude Code: "Write `league/guides/blue-farm.md` from its cards file and primer. Follow the TODO notes in it, and use `yuriko.md` as an example." Check every claim about a card against the cards file. To try a line, open the deck alone at a table with `scripts/practice.py`, as [the skill](.claude/skills/deck-to-guide/SKILL.md) shows.
 5. Run `python3 scripts/check_decks.py`. It fails until every guide has the sections of [the template](league/guides/_template.md), 1,000 to 1,500 words and no TODO. pre-commit runs it too.
@@ -84,7 +84,7 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 
 - All players share one stream of random numbers, so one extra shuffle changes every later shuffle at the table.
 - Do not tell the pilots the seed. It gives away every hand.
-- The draw also depends on `league/pilots.txt`. To compare pilots, start each game with the same notebooks.
+- The draw also depends on `league/pilots.txt`. To compare models on the same start, also give their pilots the same notebooks.
 
 ## Rules of the league
 
@@ -92,7 +92,7 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 - A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins before the active player's turn ends.
 - Turn numbers count trips around the table: turn 3 lasts until everyone has had their third turn.
 - Each pilot keeps its own notebook, and learns only from the games it played. A deck can have [several pilots](PILOTS.md#who-the-pilots-are).
-- Decklists are open. Hands and libraries are hidden. Pilots may read the guides of their opponents' decks, but not another pilot's notebook.
+- Decklists are open. Hands and libraries are hidden. Pilots may read the guides of their opponents' decks.
 - Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
 
 The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](league/LEAGUE.md).

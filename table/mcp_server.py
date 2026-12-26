@@ -1,4 +1,4 @@
-"""The table as an MCP server: six tools over stdio that do what the mtg command does. Each pilot starts its own copy in the container."""
+"""The table as an MCP server: six tools over stdio that do what the mtg command does. The pilots of one Claude Code session share one copy in the container."""
 
 import os
 import re
@@ -6,6 +6,7 @@ import urllib.parse
 import urllib.request
 from typing import Annotated, Literal
 
+import anyio
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
@@ -17,9 +18,9 @@ Code = Annotated[str, Field(description="The answer code at the end of your late
 
 def post(token: str, command: str, *lines: str, code: str = "") -> str:
     body = "\n".join(" ".join(x.split("\n")) for x in lines).encode()
-    # start.sh ends each token with the number of its table
-    table = re.search(r"-([1-4])$", token)
-    port = 8098 + int(table[1]) if table else os.environ.get("MTG_PORT", "8099")
+    # start.sh ends each token with the port of its table
+    own = re.search(r"-(\d{4})$", token)
+    port = own[1] if own else os.environ.get("MTG_PORT", "8099")
     path = "/".join(urllib.parse.quote(x, safe="") for x in (token, command, code))
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/{path}", body, timeout=590) as r:
@@ -111,5 +112,11 @@ def card(token: Token, name: str) -> str:
     return post(token, "card", name)
 
 
+async def main():
+    # A waiting pilot keeps a thread busy. The default of 40 is too few for ten tables: the player to act could not answer.
+    anyio.to_thread.current_default_thread_limiter().total_tokens = 200
+    await mcp.run_stdio_async()
+
+
 if __name__ == "__main__":
-    mcp.run()
+    anyio.run(main)

@@ -1,4 +1,4 @@
-"""draws.py : checks who draw.py puts at which table. Opens no table."""
+"""draws.py : checks who draw.py puts at which table. Needs no container."""
 
 import shutil
 import subprocess
@@ -57,7 +57,8 @@ with tempfile.TemporaryDirectory() as TEMP:
             check("everyone plays once in a round", len(set(seats)) == 16, seats)
         for game, pilots in x.games().items():
             check(f"game {game} has four decks", len({deck(p) for p in pilots}) == 4, pilots)
-        copies = Counter(map(deck, seats)).values()
+        pilots = (x.root / "league/pilots.txt").read_text().split()
+        copies = Counter(map(deck, pilots)).values()
         check("the decks are shared evenly", set(copies) == {2, 3}, copies)
 
     x = league(
@@ -76,7 +77,8 @@ with tempfile.TemporaryDirectory() as TEMP:
     for game in range(7):
         x.draw(game)
     played = Counter(p for pilots in x.games().values() for p in pilots)
-    check("without --pilots there is one for each deck", len({*map(deck, played)}) == 7, played)
+    one_each = len(played) == 7 == len({*map(deck, played)})
+    check("without --pilots there is one for each deck", one_each, played)
     check("games are shared evenly", set(played.values()) == {4}, played)
     code, text = x.draw(7, 8)
     check("seven pilots cannot play two games at once", code and "need 8 pilots" in text, text)

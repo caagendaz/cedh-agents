@@ -1,4 +1,4 @@
-"""tables.py : opens tables 1 and 4 with start.sh, as for real games. Tokens reach their own table, and finish.sh closes only one. No agents are used."""
+"""tables.py : opens tables 1 and 10 with start.sh, as for real games. Tokens reach their own table, and finish.sh closes only one. No agents are used."""
 
 import os
 import re
@@ -45,14 +45,14 @@ with open(ROOT + "/league/pilots.txt") as f:
 with open(ROOT + "/league/pilots.txt", "w") as f:
     f.writelines(f"{pilot} claude:model-{i}\n" for i, pilot in enumerate(pilots))
 # Time is called in the first game after 20 seconds, so that it ends by itself.
-games = {1: start(1, "first", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 4: start(4, "second")}
+games = {1: start(1, "first", JOPT="-DtimeLimitMs=20000 -DovertimeMs=1"), 10: start(10, "second")}
 decks = sorted(path.split("/")[-1] for path in notebooks)
 check(
     "eight pilots, two of them with the same deck", len(decks) == 8 and len(set(decks)) == 7, decks
 )
 check("each has its own empty notebook", len(set(notebooks)) == 8, notebooks)
 for path in notebooks:
-    check(path, "## Game log\n" in read(f"{ROOT}/{path}")[-13:])
+    check(path, read(f"{ROOT}/{path}").endswith("## Game log\n"))
 with open(f"{ROOT}/{notebooks[0]}", "a") as f:
     f.write("a lesson")
 for i, pilot in enumerate(pilots):
@@ -62,19 +62,22 @@ for i, pilot in enumerate(pilots):
     check("all four at its table see its ID", text.count(f"({deck}, {ident})") == 4, text)
 said = [line for p in prompts for line in p.splitlines() if line.startswith("You are the lasting")]
 check("no prompt tells a model", len(said) == 8 and "claude:" not in "".join(said), said)
-code, text = run("scripts/start.sh", "4", "second")
+code, text = run("scripts/start.sh", "10", "second")
 check("a table that is open is busy", code and "busy" in text, text)
+
+code, text = run("scripts/start.sh", "2", "third", MIN_FREE_MB="99999999")
+check("no table opens when memory is short", code and "too little for another table" in text, text)
 
 for table, (out, tokens) in games.items():
     for i, token in enumerate(tokens):
         post(token, "note", f"mcp {table} {i}")
         run("table/mtg", token, "note", f"mtg {table} {i}")
-    heard = re.findall(r"P(\d) REASON: (\w+) (\d) (\d)", read(out + "/transcript.log"))
+    heard = re.findall(r"P(\d) REASON: (\w+) (\d+) (\d)", read(out + "/transcript.log"))
     want = {(str(i), way, str(table), str(i)) for i in range(4) for way in ("mcp", "mtg")}
     check(f"table {table} hears its own four players and no others", set(heard) == want, heard)
 
-out, tokens = games[4]
-code, text = run("scripts/finish.sh", "4", "second", out)
+out, tokens = games[10]
+code, text = run("scripts/finish.sh", "10", "second", out)
 check("a running game cannot be finished", code and "still running" in text, text)
 out, tokens = games[1]
 for _ in range(60):
@@ -88,12 +91,18 @@ check(
     text,
 )
 check("its table is closed", run("pgrep", "-f", "MtgTable 8099")[0] == 1)
-check("the other table is still open", "Noted" in post(games[4][1][0], "note", "still here"))
-mine, *others = notebooks[:8]
+check("the other table is still open", "Noted" in post(games[10][1][0], "note", "still here"))
+with open(ROOT + "/league/seating.csv") as f:
+    second = next(line for line in f if line.startswith("second,"))
+with open(ROOT + "/league/seating.csv", "a") as f:
+    f.write(second.replace("second", "third"))
+code, text = run("scripts/start.sh", "1", "third")
+check("nobody plays at two tables", code and "still plays at another table" in text, text)
+mine, *others = notebooks
 start(1, "first")
 check("a pilot finds its own lessons in its next game", read(f"{ROOT}/{mine}").endswith("a lesson"))
 check("nobody else finds them", not any("a lesson" in read(f"{ROOT}/{path}") for path in others))
 run("pkill", "-f", "MtgTable 8099")
-run("pkill", "-f", "MtgTable 8102")
+run("pkill", "-f", "MtgTable 8108")
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(0 if all(ok) else 1)

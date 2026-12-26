@@ -13,7 +13,7 @@ services:
       target: table
     init: true
     ports:
-      - "127.0.0.1:8099-8102:8099-8102" # tables 1 to 4
+      - "127.0.0.1:8099-8108:8099-8108" # tables 1 to 10
     volumes:
       - ./league:/repo/league
       - games:/var/tmp # the logs of each game, until finish.sh copies them to league/games

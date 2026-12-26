@@ -69,6 +69,9 @@ for name in ("guides/rog-si.md", "guides/kinnan.md", "decks/rog-si.txt", "LEAGUE
     check(2, "Edit", "league/" + name)
 check(2, "Read", "league/LEAGUE.md", prompt="Play a game.")
 check(2, "Read", "league/LEAGUE.md", prompt=PROMPT.replace("{PILOT}", "pilot-02/no-such-deck"))
+TWO = ROG_SI + " Compare league/notebooks/pilots/pilot-01/kinnan.md."
+for name in ("pilot-01/kinnan", "pilot-02/rog-si"):
+    check(2, "Read", f"league/notebooks/pilots/{name}.md", prompt=TWO)
 check(1, "Read", "league/LEAGUE.md", agent="unknown")  # a crash. onFailure refuses the call
 
 print("FAIL" if failed else "PASS")

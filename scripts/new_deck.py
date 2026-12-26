@@ -3,7 +3,7 @@
 new_deck.py NAME --cards-only : only writes the text of every card of a deck that is already there.
 
 EXPORT is a decklist as text, as Moxfield, Archidekt and Arena export it. Give --commander if it does not mark the
-commanders. Writes the decklist, an empty guide in the standard format, an empty notebook, and the text of every card."""
+commanders. Writes the decklist, an empty guide in the standard format, and the text of every card."""
 
 import argparse
 import os
@@ -97,7 +97,6 @@ if not CARDS.is_dir():
 files = [
     LEAGUE / f"decks/{args.name}.txt",
     LEAGUE / f"guides/{args.name}.md",
-    LEAGUE / f"notebooks/{args.name}.md",
 ]
 if args.cards_only:
     if not files[0].exists():
@@ -156,15 +155,12 @@ for section in ("commander", "main"):
 short = " / ".join(re.split(r",| the ", name)[0] for name in names["commander"])
 guide = (LEAGUE / "guides/_template.md").read_text(encoding="utf-8")
 guide = guide.replace("DECK (COMMANDERS)", f"{title} ({short})", 1)
-notebook = (
-    f"# {title} notebook\n\n## Lessons I play by\n\n## Reading the other decks\n\n## Game log\n"
-)
 sheet = LEAGUE / f"briefs/{args.name}-cards.md"
 sheet.parent.mkdir(exist_ok=True)
 texts = [card_text(*cards[key(name)]) for section in names for name in names[section]]
 written = {sheet: "\n\n".join(texts) + "\n"}
 if not args.cards_only:
-    written |= zip(files, ["\n".join(decklist) + "\n", guide, notebook])
+    written |= zip(files, ["\n".join(decklist) + "\n", guide])
 for path, text in written.items():
     path.write_text(text, encoding="utf-8", newline="\n")
     print("wrote", path.relative_to(ROOT).as_posix())
