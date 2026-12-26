@@ -34,6 +34,8 @@ PORT = os.environ.get("MTG_PORT", "8099")
 OUT = Path(f"/tmp/practice-{PORT}")
 PID = OUT / "pid"
 ZONES = ("hand", "play", "graveyard", "exile", "top")
+# Forge reads any key that ends in "hand" as a hand, and so on, so this lists the keys that cannot add cards to the deck
+SET = r"(turn|activeplayer|activephase|p0(life|counters|landsplayed|manapool)|p[123][a-z]+)=.*"
 OPPONENTS = ("p1", "p2", "p3")  # their tokens. The deck's own is "me"
 
 
@@ -54,7 +56,7 @@ def passive(prompt):
         return "nextturn"
     if "proposes a shortcut" in question:
         return "agree"
-    if "  cancel =" in question and "  cancel = Mulligan" not in question:
+    if re.search(r"^  cancel = (No|Cancel|do not pay)\b", question, re.MULTILINE):
         return "cancel"
     if "  ok =" in question:
         return "ok"
@@ -131,8 +133,10 @@ def position(args, commanders, main):
         lines += [f"{p}life=40", f"{p}hand=" + ";".join(["Wastes"] * 7)]
         lines.append(f"{p}library=" + ";".join(["Wastes"] * 85))
     for line in args.set:
-        if re.match(r"\s*(p0|human)(?!life|counters|landsplayed|manapool)", line, re.IGNORECASE):
-            sys.exit(f"{line}: use the options for the deck's own zones, which check the cards.")
+        if not re.fullmatch(SET, line):
+            sys.exit(
+                f"{line}: not a line --set takes. The deck's own cards have options, which check them."
+            )
     return lines + args.set
 
 
@@ -157,7 +161,9 @@ def play_line(args, answers):
         prompt = mtg("me", "act", code(prompt)[1], *shlex.split(answer))
         while "STILL WAITING" in prompt:
             prompt = mtg("me", "wait")
-        if re.search("^!!|^NOTE: LOOP .* was not available", prompt, re.MULTILINE):
+        ends = re.findall(r"^NOTE: LOOP by P0 ended after (.*)", prompt, re.MULTILINE)
+        finished = all(re.search("is reached|all repetitions are done", end) for end in ends)
+        if not finished or re.search("^!!", prompt, re.MULTILINE):
             return prompt, answer
     return prompt, None
 
@@ -169,11 +175,11 @@ def replay(deck, wanted):
         sys.exit(f"{path} does not exist. See --help for its format.")
     results = []
     for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
-        if "\n" not in block:  # a comment, or an empty file
+        if re.fullmatch(r"(#( .*)?\n?)*", block):  # a comment, or an empty file
             continue
+        if block.count("\n") < 2:
+            sys.exit(f"{block}: needs a name, options and answers, each on its own line")
         name, options, *answers = block.splitlines()
-        if not answers:
-            sys.exit(f"{name}: has no answers")
         if wanted.lower() not in name.lower():
             continue
         args = parser.parse_args([deck, *shlex.split(options)])

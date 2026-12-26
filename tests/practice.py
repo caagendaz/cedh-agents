@@ -57,9 +57,14 @@ check("the same seed gives the same hand", hand(again) == hand(first), again)
 r = practice("--hand", "Black Lotus")
 check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
 
-for line in ("p0hand=Black Lotus", "P0Hand=Black Lotus", "humanprecast=Black Lotus"):
+for line in (
+    "p0hand=Black Lotus",
+    "P0Hand=Black Lotus",
+    "humanprecast=Black Lotus",
+    "p0lifehand=Black Lotus",
+):
     r = practice("--set", line)
-    check("and cannot come in through --set " + line, "use the options" in r, r)
+    check("and cannot come in through --set " + line, "not a line --set takes" in r, r)
 
 r = practice(
     *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
@@ -80,7 +85,7 @@ START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Under
 END = '#406.0 ok "=Black Lotus" pass pass\n'
 os.makedirs(ROOT + "/league/lines", exist_ok=True)
 with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
-    print("# Lines for the check\n", file=lines)
+    print("# Lines for the check\n# in two lines\n", file=lines)
     print("# Whole\n" + START + END, file=lines)
     print("# Half refused\n" + START.replace("ok pass", "ok nonsense") + END, file=lines)
     print("# Early\n" + START + "shows STACK\n", file=lines)
@@ -101,9 +106,14 @@ shows 50U
 with open(ROOT + "/league/lines/kinnan.txt", "w") as lines:
     print("# Mana\n" + LOOP, file=lines)
     print("# Broken\n" + LOOP.replace("g\nshows 50U", "g nonsense\nshows Kinnan"), file=lines)
+    print(
+        "# Idle\n"
+        + LOOP.replace("u:50 #503.m0 g g u #503.m0 g\nshows 50U", "u:50 pass\nshows Kinnan"),
+        file=lines,
+    )
 r = practice("--replay", deck="kinnan")
 check("a loop is played again", "PASS Mana" in r, r)
-check("a loop that stops early fails", "FAIL Broken" in r, r)
+check("a loop that stops early fails", "FAIL Broken" in r and "FAIL Idle" in r, r)
 
 with open(ROOT + "/league/decks/questions.txt", "w") as deck:
     print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)
@@ -126,6 +136,15 @@ r = act(r, cast(r, "Gifts Ungiven"), "p1", "ok", *("=" + card for card in cards[
 check("an opponent who must pick two cards picks two", len(hand(r)) == 2, r)
 r = act(r, "nextturn")
 check("an opponent with lands does not pay", r.count("Treasure Token#") >= 3, r)
+r = practice(
+    *("--hand", "Lotus Petal; Sol Ring", "--play", "Island"),
+    *("--set", "p1battlefield=Dreamtide Whale|Counters:TIME=2"),
+    deck="questions",
+)
+r = act(r, cast(r, "Lotus Petal"))
+r = act(r, cast(r, "Sol Ring"), "ok")
+r = subprocess.run([ROOT + "/table/mtg", "me", "table"], capture_output=True, text=True).stdout
+check("an opponent who may proliferate declines", re.search(r"Dreamtide Whale#\d+.*2 Time", r), r)
 
 os.killpg(int(open(f"/tmp/practice-{sys.argv[1]}/pid").read()), signal.SIGKILL)
 print("PASS" if all(ok) else "FAIL", flush=True)
