@@ -5,6 +5,7 @@ import forge.game.player.*;
 import forge.game.spellability.*;
 import forge.game.staticability.*;
 import forge.game.zone.*;
+import forge.gamemodes.match.input.*;
 import java.util.*;
 
 /** What one player could cast or activate now, and what it would take to pay for it. */
@@ -98,27 +99,39 @@ final class LegalActions {
   }
 
   /**
-   * The cards that automatic payment would tap for what is left of the cost. Forge's own list is
-   * made once, before the first payment.
+   * The cards that automatic payment would tap for what is left of the cost, or null if it cannot
+   * pay. Forge's own list is made once, before the first payment, so it misses mana that was added
+   * since.
    */
   Collection<Card> autoPay() {
     SpellAbility sa = seat.me.getPaidForSA();
     ManaCostBeingPaid left = sa == null ? null : sa.getManaCostBeingPaid();
-    if (left == null) return List.of();
-    List<Card> r = new ArrayList<>();
+    if (left == null) return null;
+    List<Collection<Card>> r = new ArrayList<>();
     try {
       seat.me.runWithController(
-          () -> {
-            Collection<Card> plan =
-                ComputerUtilMana.getManaSourcesToPayCost(
-                    new ManaCostBeingPaid(left), sa, seat.me, false);
-            if (plan != null) r.addAll(plan);
-          },
+          () ->
+              r.add(
+                  ComputerUtilMana.getManaSourcesToPayCost(
+                      new ManaCostBeingPaid(left), sa, seat.me, false)),
           new PlayerControllerAi(MtgTable.game, seat.me, seat.me.getOriginalLobbyPlayer()));
     } catch (RuntimeException e) {
       Transcript.checkFailed("automatic payment for " + sa.getHostCard().getName(), e);
     }
-    return r;
+    return r.isEmpty() ? null : r.get(0);
+  }
+
+  /** The mana abilities of a card that can pay now. Forge also lists those that a card forbids. */
+  List<SpellAbility> payAbilities(Card c) {
+    return InputPayMana.getAllManaAbilities(c, seat.me).stream()
+        .filter(sa -> blocker(sa) == null)
+        .toList();
+  }
+
+  /** The card that forbids every mana ability of this one, or null. */
+  String payBlocker(Card c) {
+    List<SpellAbility> all = InputPayMana.getAllManaAbilities(c, seat.me);
+    return all.isEmpty() || !payAbilities(c).isEmpty() ? null : blocker(all.get(0));
   }
 
   /**

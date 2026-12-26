@@ -34,7 +34,7 @@ for x in threads:
 log = open(t.out + "/transcript.log").read()
 
 check("the ok after a spell pays for it", "is not available now" not in log, log)
-check("the spell wins the game", "Winner: RogThras" in end.get(0, ""), end)
+check("the spell wins the game", "Winner: P0 RogThras" in end.get(0, ""), end)
 check("no faults", not re.search("HARNESS|TIMED|ngine error|CHECK FAILED", log), log)
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()

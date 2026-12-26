@@ -69,6 +69,11 @@ final class Seat {
     deckName = d;
   }
 
+  /** The player's name in every text, with the seat, because many decks are named like a card. */
+  String name() {
+    return "P" + idx + " " + deckName;
+  }
+
   void onEdt(Runnable r) {
     CompletableFuture<Void> f = new CompletableFuture<>();
     edt = f;

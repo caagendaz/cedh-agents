@@ -227,7 +227,7 @@ else:
             r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
         check(
             "a win in the last player's turn still wins",
-            "Winner: RogThras" in r and "P0 RogThras: win" in r and r.count(": loss") == 3,
+            "Winner: P0 RogThras" in r and "P0 RogThras: win" in r and r.count(": loss") == 3,
             r,
         )
     print(r[:700])
