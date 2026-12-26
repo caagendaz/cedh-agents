@@ -50,6 +50,12 @@ repos:
         entry: python tests/draws.py
         files: ^(scripts/draw\.py|tests/draws\.py|league/decks/.*)$
         pass_filenames: false
+      - id: shorten
+        name: the short logs of a game keep what matters
+        language: python
+        entry: python tests/shorten.py
+        files: ^(scripts/(shorten|report)\.py|tests/shorten\.py)$
+        pass_filenames: false
       - id: pilot-files
         name: pilots can open only their own files
         language: python
