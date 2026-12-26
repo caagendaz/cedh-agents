@@ -1,12 +1,14 @@
 # Records of our own games
 
-These files are kept as they were used, so their scripts and briefs still contain paths from our machine. To run the benchmark, use the folders at the top of the repository instead.
+**The games are in [gamelogs](https://github.com/feimaomiao/gamelogs/tree/main/records),** in folders of the same names: logs, results, seating, and what lay next to them. Here are the decks, guides, code, notebooks and reports from that time.
+
+These files are kept as they were used, so their scripts and briefs still contain paths from our machine, and some name logs that are now in gamelogs. To run the benchmark, use the folders at the top of the repository instead.
 
 `transcript.log` has everything, including hidden hands, each question a player was asked, the answers, and the private notes marked `REASON`. `game.log` is Forge's public log. `talk.log` is the table talk.
 
 The table used to count every player's turn, so turn numbers in these logs and results are about four times too high. Turn 15 in a log is turn 4 in the rest of this repository.
 
-| Folder | Games | What it was |
+| Folder, here or in gamelogs | Games | What it was |
 |---|---|---|
 | `first-game/` | 1 | First test, with average decklists |
 | `edhtop16-decks/`, `game-2/` | 2 | Tournament decklists and first guides |
