@@ -10,6 +10,9 @@ import java.util.stream.*;
 
 /** One player at the table. */
 final class Seat {
+  /** How long a client's call may block, in milliseconds, unless the client asks for less. */
+  static final long WAIT_MS = 540_000L;
+
   final int idx;
   final String deckName;
   PlayerControllerHuman pc;
@@ -451,7 +454,7 @@ final class Seat {
     return r;
   }
 
-  String act(String c, List<String> toks) throws InterruptedException {
+  String act(String c, List<String> toks, long waitMs) throws InterruptedException {
     synchronized (Talk.LOCK) { // no conversation can open in between
       synchronized (mon) {
         if (GameEnd.over != null) return "GAME OVER\n" + GameEnd.over + "\n";
@@ -462,7 +465,7 @@ final class Seat {
       }
     }
     Thread.sleep(20);
-    return await(540_000);
+    return await(waitMs);
   }
 
   /** Puts the answers in the queue. Returns what is wrong with them, or null. */

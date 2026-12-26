@@ -6,6 +6,7 @@ on:
       - scripts/**
       - tests/**
       - league/decks/**
+      - league/PILOT-PROMPT.txt
       - Dockerfile
       - compose.yaml
       - .github/workflows/test.yml

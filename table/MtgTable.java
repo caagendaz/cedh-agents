@@ -198,13 +198,35 @@ public class MtgTable {
     return Arrays.stream(body.split("\n")).map(String::trim).filter(t -> !t.isEmpty()).toList();
   }
 
-  /** Answers /TOKEN/wait, note, table or card, and /TOKEN/act/CODE or say/CODE. */
+  /**
+   * How long wait, act and say may block, from "?wait_ms=" in the address, for clients whose own
+   * limit on a call is short.
+   */
+  static long waitMs(HttpExchange x) {
+    String query = x.getRequestURI().getRawQuery();
+    for (String part : query == null ? new String[0] : query.split("&")) {
+      if (!part.startsWith("wait_ms=")) continue;
+      try {
+        long ms = Long.parseLong(part.substring("wait_ms=".length()));
+        return Math.max(500, Math.min(ms, Seat.WAIT_MS));
+      } catch (NumberFormatException e) {
+        break;
+      }
+    }
+    return Seat.WAIT_MS;
+  }
+
+  /**
+   * Answers /TOKEN/wait, note, table or card, and /TOKEN/act/CODE or say/CODE. See {@link #waitMs}
+   * for the option of wait, act and say.
+   */
   static void http(HttpExchange x) throws IOException {
     String resp;
     String[] p = x.getRequestURI().getPath().split("/", -1);
     String cmd = p.length > 2 ? p[2] : "";
     String code = p.length > 3 ? p[3] : "";
     Seat s = SEATS.get(p[1]);
+    long wait = waitMs(x);
     try {
       String body = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
       if (s == null) resp = "Unknown token.\n";
@@ -214,9 +236,9 @@ public class MtgTable {
       } else
         resp =
             switch (cmd) {
-              case "wait" -> s.await(540_000);
-              case "act" -> s.act(code, lines(body));
-              case "say" -> Talk.say(s, code, lines(body));
+              case "wait" -> s.await(wait);
+              case "act" -> s.act(code, lines(body), wait);
+              case "say" -> Talk.say(s, code, lines(body), wait);
               case "note" -> {
                 Transcript.log("P" + s.idx + " REASON: " + CardText.clean(body));
                 yield "Noted (private).\n";

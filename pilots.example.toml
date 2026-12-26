@@ -1,0 +1,90 @@
+# Who plays. Copy this to pilots.toml, which git ignores, and change it:
+#
+#   python3 scripts/play.py 1 --draw --roster pilots.toml              each seat has its pilot, from [seats]
+#   python3 scripts/play.py 1 --draw --roster pilots.toml --by-deck    each deck has its pilot, from [decks]
+#   python3 scripts/play.py 1 --roster pilots.toml --dry-run           shows what would start, for a drawn game
+#
+# Never write an API key here. Name the environment variable that holds it.
+# A pilot takes only the settings that its kind honors, and play.py names any other. A setting in [defaults]
+# counts for the pilots it fits, except max_budget_usd: only claude and openrouter can hold a pilot to it.
+# The models are examples. Your provider's list says which ones there are now.
+
+[defaults]
+mcp_mode = "docker" # or "local": run the tools with this machine's Python, which then needs the package mcp
+notebooks = "by-pilot" # or "shared": one for each deck, or "ephemeral": a copy that is gone after the game
+timeout_s = 7200 # a game may take 100 minutes, and then the pilots write in their notebooks
+
+# --- Profiles. Their names work wherever a pilot is asked for, also in --all and --seat.
+
+# Coding agents, with their own login. They get the table's tools and nothing else.
+[pilots.opus]
+kind = "claude"
+model = "opus"
+effort = "high"
+name = "Opus high" # in league/pilot_results.csv. Without it: claude:opus
+
+[pilots.codex]
+kind = "codex" # no model: what Codex uses by itself
+effort = "high"
+
+[pilots.gemini]
+kind = "gemini"
+
+[pilots.agy]
+kind = "agy" # Google Antigravity CLI. Run `agy` once and sign in first
+
+[pilots.opencode-sonnet]
+kind = "opencode"
+model = "anthropic/claude-sonnet-5-6" # PROVIDER/MODEL, as `opencode models` lists them
+
+# Any other agent that can use an MCP server. The names in braces become the paths of the pilot's files.
+[pilots.other-agent]
+kind = "cmd"
+name = "Other agent"
+command = ["my-agent", "--mcp-config", "{mcp_config}", "--prompt-file", "{combined_prompt_file}"]
+
+# Models behind an API, without an agent in between. They need a key in the usual variable of the provider.
+[pilots.sonnet-api]
+kind = "anthropic" # ANTHROPIC_API_KEY
+model = "claude-sonnet-5-6"
+effort = "medium"
+max_context_tokens = 200000 # older parts of the game are summarized before it gets longer
+compact_threshold = 0.72 # at this share of it
+
+[pilots.gemini-api]
+kind = "gemini-api" # GEMINI_API_KEY
+model = "gemini-3-pro-preview"
+
+[pilots.deepseek]
+kind = "openrouter" # OPENROUTER_API_KEY
+model = "deepseek/deepseek-v3.2"
+compactor_model = "google/gemini-3-flash-preview" # a cheaper model for the summaries
+max_budget_usd = 10.0 # OpenRouter reports the price, so this works there
+
+[pilots.local]
+kind = "ollama"
+model = "qwen3:32b"
+max_context_tokens = 32000 # start Ollama with OLLAMA_CONTEXT_LENGTH at least this high, or it cuts the prompt
+
+[pilots.lab]
+kind = "openai-compat" # vLLM, LM Studio, or any other server that speaks Chat Completions
+model = "my-model"
+base_url = "http://127.0.0.1:8000/v1"
+# api_key_env = "LAB_API_KEY"
+
+# --- Who plays each seat: a profile, KIND:MODEL, or a table with the same settings as a profile.
+[seats]
+p0 = "opus"
+p1 = "codex"
+p2 = "gemini-api"
+p3 = { kind = "openrouter", model = "moonshotai/kimi-k2.5", temperature = 0.7 }
+
+# --- Who plays each deck, wherever it sits. Used with --by-deck, or if there is no [seats].
+[decks]
+blue-farm = "opus"
+kinnan = "codex"
+rog-si = "sonnet-api"
+rog-thras = "opencode-sonnet"
+sisay = "claude:sonnet"
+winota = "gemini"
+yuriko = "deepseek"

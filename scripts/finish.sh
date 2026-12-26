@@ -1,8 +1,25 @@
 #!/bin/bash
-# finish.sh TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
+# finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/games, adds the result to league/results.csv and closes the table.
+# --pilots names who played each seat, for example the models, and adds the game to league/pilot_results.csv.
+# --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
+USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] 1|2 GAME OUT"
+PILOTS="" PILOTS_FILE=""
+while [[ $1 == --* ]]; do
+  [ $# -ge 2 ] || fail "$USAGE"
+  case $1 in
+    --pilots)
+      PILOTS=$2
+      [[ $PILOTS =~ ^[^,\"[:cntrl:]]+(,[^,\"[:cntrl:]]+){3}$ ]] || fail "--pilots needs four names with commas between them, and no quotes: P0,P1,P2,P3"
+      ;;
+    --pilots-file) PILOTS_FILE=$2 ;;
+    *) fail "$USAGE" ;;
+  esac
+  shift 2
+done
 TABLE=$1 GAME=$2 OUT=$3
-[ -d "$OUT" ] || fail "usage: finish.sh 1|2 GAME OUT"
+[ -d "$OUT" ] || fail "$USAGE"
+[ -z "$PILOTS_FILE" ] || [ -f "$PILOTS_FILE" ] || fail "There is no file $PILOTS_FILE."
 PROCESS="MtgTable $((8098 + TABLE)) $OUT"
 if [ ! -f "$OUT/result.txt" ]; then
   pgrep -f "$PROCESS" > /dev/null && fail "No result yet: the game is still running."
@@ -10,21 +27,29 @@ if [ ! -f "$OUT/result.txt" ]; then
 fi
 DIR=$ROOT/league/games/game-$GAME
 [ -f "$DIR/result.txt" ] && ! cmp -s "$OUT/result.txt" "$DIR/result.txt" &&
-  fail "league/games/game-$GAME already holds another game. Check the game number, or move that folder and its row in league/results.csv away first."
+  fail "league/games/game-$GAME already holds another game. Check the game number, or move that folder and its rows in league/results.csv and league/pilot_results.csv away first."
 
 mkdir -p "$DIR"
 cp "$OUT"/{transcript.log,game.log,result.txt,talk.log} "$DIR/" 2> /dev/null # a game without table talk has no talk.log
+[ -z "$PILOTS_FILE" ] || cp "$PILOTS_FILE" "$DIR/pilots.json"
 cat "$DIR/result.txt"
 echo "faults: $(faults "$DIR/transcript.log")"
 
-RESULTS=$ROOT/league/results.csv
+RESULTS=$ROOT/league/results.csv PILOT_RESULTS=$ROOT/league/pilot_results.csv
+WINNER=$(sed -nE 's/^OUTCOME (P[0-3] [A-Za-z]+): win.*/\1/p' "$DIR/result.txt")
+grep -q '^Aborted' "$DIR/result.txt" && WINNER=aborted
+TURN=$(head -1 "$DIR/result.txt" | sed -nE 's/.*Turn ([0-9]+).*/\1/p')
+DRAWN=$(grep "^$GAME," "$ROOT/league/seating.csv" | tr -d '\r')
+END=${WINNER:-draw},$TURN,$(cat "$OUT/seed")
 [ -f "$RESULTS" ] || echo "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed" > "$RESULTS"
-if ! grep -q "^$GAME," "$RESULTS"; then
-  WINNER=$(sed -nE 's/^OUTCOME (P[0-3] [A-Za-z]+): win.*/\1/p' "$DIR/result.txt")
-  grep -q '^Aborted' "$DIR/result.txt" && WINNER=aborted
-  TURN=$(head -1 "$DIR/result.txt" | sed -nE 's/.*Turn ([0-9]+).*/\1/p')
-  DRAWN=$(grep "^$GAME," "$ROOT/league/seating.csv" | tr -d '\r')
-  echo "$DRAWN,${WINNER:-draw},$TURN,$(cat "$OUT/seed")" >> "$RESULTS"
+grep -q "^$GAME," "$RESULTS" || echo "$DRAWN,$END" >> "$RESULTS"
+if [ -n "$PILOTS" ]; then
+  [ -f "$PILOT_RESULTS" ] || echo "game,p0_deck,p0_pilot,p1_deck,p1_pilot,p2_deck,p2_pilot,p3_deck,p3_pilot,result,turn,seed" > "$PILOT_RESULTS"
+  if ! grep -q "^$GAME," "$PILOT_RESULTS"; then
+    IFS=, read -r _ D0 D1 D2 D3 _ <<< "$DRAWN"
+    IFS=, read -r P0 P1 P2 P3 <<< "$PILOTS"
+    echo "$GAME,$D0,$P0,$D1,$P1,$D2,$P2,$D3,$P3,$END" >> "$PILOT_RESULTS"
+  fi
 fi
 python3 "$ROOT/scripts/report.py" "$DIR" | cut -c1-200 | tail -25
 

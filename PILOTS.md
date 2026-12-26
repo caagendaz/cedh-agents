@@ -1,6 +1,41 @@
 # How to start the pilots
 
-There is no program that starts the pilots. In our league, one Claude Code session started them by hand, and you can do the same.
+`scripts/play.py` starts them for you, with any mix of models. In our league, one Claude Code session started them by hand, and you can [do the same](#by-hand-from-claude-code).
+
+## With play.py
+
+`python3 scripts/play.py GAME --draw --all SPEC` plays one game from the draw to the saved result. It runs on your machine, needs Python 3.11 or later, and also runs on Windows itself, without WSL. A SPEC is a kind of pilot, `KIND:MODEL`, or the name of a profile in a roster:
+
+| Kind | What plays | It needs |
+|---|---|---|
+| `claude`, `codex`, `gemini`, `agy`, `opencode` | That coding agent, with the table's tools and none of its own. `agy` is Google Antigravity CLI | The program, logged in |
+| `cmd` | Any other agent that can use an MCP server, started with the `command` in the roster | You check that it has no other tools. A `model` or `effort` needs `{model}` or `{effort}` in the `command` or `extra_args` |
+| `anthropic`, `openai`, `openrouter`, `gemini-api` | A model behind that API | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `GEMINI_API_KEY` |
+| `ollama`, `openai-compat` | A local or other server with Chat Completions | For `openai-compat`, a `base_url` |
+
+- **Who plays:** `--all SPEC` for every seat, `--seat p0=SPEC` for one, or `--roster FILE`. Copy [pilots.example.toml](pilots.example.toml) to `pilots.toml` for a roster. It gives a pilot to each seat, or with `--by-deck` to each deck. `--seat` comes before `--all`, and `--all` before the roster.
+- **Settings:** a pilot takes only those that its kind honors. `play.py` refuses any other setting that you give a pilot, such as `effort` for `gemini` or `temperature` for `claude`, and ignores it where it comes from `[defaults]`. `max_budget_usd` is the exception: only `claude` and `openrouter` can hold a pilot to a budget, so it is refused for every other kind, wherever it comes from.
+- **Look first:** `--dry-run` shows what would start for a game that is drawn, and names missing programs and keys. It does not show the `command`, `extra_args` or `env` of a roster, which may hold secrets. `play.py` checks every pilot that could play before it draws the decks or opens a table.
+- **Notebooks:** `--notebooks shared` is the usual one notebook for each deck. `by-pilot` gives every model its own copy in `league/notebooks/pilots/`, so that no model learns from the games of another. `ephemeral` is a copy that is gone after the game, to compare models under the same conditions.
+- **A table that is open already:** save the output of `start.sh --json` in a file, and give it as `--manifest FILE`. `--no-finish` leaves the table open and does not run `finish.sh`.
+- **If a run fails or you stop it** after it has opened a table, the table stays open. `play.py` saves what `start.sh` printed in a temporary file that only you can read, and prints where it is, the output folder, and the commands to go on or to save the result. The file holds the seats' tokens, so delete it after the game. Ctrl-C while `start.sh` or `finish.sh` runs waits for the script to end. A second Ctrl-C does not wait.
+- **Results:** `finish.sh` adds the names of the pilots to `league/pilot_results.csv` and keeps `pilots.json` with the logs: who played, how long, and the tokens. What each pilot did is in `league/games/pilot-logs/`.
+- **`--mcp-mode local`** runs the agents' MCP server with this machine's Python instead of in the container. That Python needs the package `mcp`. Models behind an API need no MCP server.
+
+Claude Code 2.1.358, OpenCode 1.19.6 and Gemini CLI 0.74.1 were tried with a pretend table and a pretend model, and were offered only the nine tools. Gemini CLI refused calls of `read_file` and `run_shell_command` as not found. The API kinds are checked the same way. `agy` and `codex` are set up from their documentation and flags, and still await such a try: once the program is installed and signed in, look at a `--dry-run` and watch the logs of its first game.
+
+Each coding agent is shut in differently. Seat tokens reach the MCP server in the environment variable `MTG_TOKEN`, never on a command line.
+
+- `gemini` gets an allowlist, `tools.core`, that names only the table's tools, so it has no built-in ones.
+- `agy` is allowed the table's tools and denied commands, files and the web. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. In its first live game, look at the list of tools in the `init` event of a seat's `.stdout.log` in `league/games/pilot-logs/`: no built-in tool, such as `search_transcript`, may have slipped past the deny rules.
+
+Models behind an API have no agent that keeps the conversation short, so `play.py` does it: at 72% of `max_context_tokens`, the model summarizes the older part of its game. Set this limit for models with less than 128,000 tokens. Ollama cuts longer prompts without a word unless you start it with a higher `OLLAMA_CONTEXT_LENGTH`.
+
+Some of OpenAI's newest models take tools only through its Responses API, which the `openai` kind does not speak. Play those with `codex`.
+
+If a pilot stops before GAME OVER, the others wait for it until time is called, and there is no result until then. `docker compose restart table` closes the table without one.
+
+## By hand, from Claude Code
 
 1. Open Claude Code in the top folder of this repository, and accept when it asks whether you trust the folder. Trust in a parent folder does not count. Without it, Claude Code leaves out the pilots' table tools and the hook that guards the files, and says so only in its debug log. A session that never shows the question, such as `claude -p` or another app, needs the same: run `claude` in this folder once and accept.
 2. Run `docker compose exec table scripts/draw.py GAME` and `docker compose exec table scripts/start.sh TABLE GAME`. The second one prints the output folder and four prompts, one for each seat. Each prompt holds a secret token for that seat.
@@ -46,7 +81,8 @@ Table 2 works the same way: `docker compose exec table scripts/start.sh 2 GAME`.
 
 ## Other models
 
-Any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust. It needs the prompt, read access to `league/`, and one of these:
+[play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. It needs the prompt, read access to `league/`, and one of these:
 
+- the MCP server for one seat, `docker compose exec -T -e MTG_TOKEN table python3 table/mcp_server.py --deck DECK`, with the seat's token in the environment variable `MTG_TOKEN`. It adds `list_files`, `read_file` and `edit_notebook`, which reach only the files that LEAGUE.md lists for that deck, so the agent needs no other access. If its calls may not block for long, add `--wait-ms 50000`. A program that calls a model's API itself can use the same tools from [table/pilot_tools.py](table/pilot_tools.py).
 - the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.
 - the shell command `table/mtg`. The brief explains how to use it.

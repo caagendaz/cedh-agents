@@ -108,14 +108,15 @@ final class Talk {
         .collect(Collectors.joining(", "));
   }
 
-  static String say(Seat s, String code, List<String> toks) throws InterruptedException {
+  static String say(Seat s, String code, List<String> toks, long waitMs)
+      throws InterruptedException {
     String bad;
     synchronized (LOCK) {
       bad = GameEnd.over != null ? null : s.refuse(code);
       if (bad != null) return bad;
       bad = GameEnd.over != null ? null : reply(s, toks);
     }
-    return (bad == null ? "" : "!! " + bad + "\n") + s.await(540_000);
+    return (bad == null ? "" : "!! " + bad + "\n") + s.await(waitMs);
   }
 
   /** Handles one say command. Returns what is wrong with it, or null. */
