@@ -65,7 +65,7 @@ def cards(s):
         if re.search(r"\[(?:[^\]]*,)?\s*T(?:,|\])", detail):
             obj["tapped"] = True
         if "face-down" in detail.lower() or "face down" in detail.lower():
-            obj["name"] = "Face-down card"
+            obj = {"name": "Face-down card", "id": f"hidden-{i}"}
         result.append(obj)
     return result
 
@@ -75,6 +75,26 @@ def player(seat):
 
 def placeholders(seat, count):
     return [{"name":"Unknown card","id":f"unknown-{seat}-{i}"} for i in range(max(0,count or 0))]
+
+def stack_item(line):
+    """Only read the controller, object ID and text actually printed by Forge."""
+    m = re.match(r"^(s\d+)\s+\[P([0-3])\]\s+(.+)$", line)
+    if not m:
+        return {"id": None, "seat": None, "text": clean(line)}
+    return {"id": m[1], "seat": int(m[2]), "text": clean(m[3])}
+
+
+def identify_stack_card(item, known_names):
+    """Exact source-name prefix only; don't mistake a targeted card for the source."""
+    text = item["text"]
+    for name in sorted(known_names, key=len, reverse=True):
+        if not name or not text.startswith(name):
+            continue
+        tail = text[len(name):]
+        if not tail or tail.startswith(" - ") or re.match(r"^ \((?:copy|\d+)\)(?:$| - )", tail):
+            return name
+    return None
+
 
 def snapshot(lines, old, observer):
     """Apply an observer-local snapshot, returning state and exact hand."""
@@ -88,6 +108,7 @@ def snapshot(lines, old, observer):
     if not full and old:
         state = copy.deepcopy(old)
     state["stack"] = []  # nonempty stacks always printed, even in a delta.
+    state["stackItems"] = []
     curr, stack_mode, exact = None, False, False
     for raw in lines[section+1:]:
         l = raw.strip()
@@ -119,6 +140,7 @@ def snapshot(lines, old, observer):
             stack_mode, curr = True, None
         elif stack_mode and re.match(r"^s\d+\s",l):
             state["stack"].append(clean(re.sub(r"^s\d+\s+", "", l)))
+            state["stackItems"].append(stack_item(l))
         elif l.startswith("YOUR HAND:"):
             state["hand"]=cards(l.split(":",1)[1].strip())
             exact = True
@@ -199,7 +221,7 @@ def engine_index(folder):
     index={}
     if not (folder/"game.log").exists():
         return index
-    allowed={"STACK_ADD":"card","STACK_RESOLVE":"card","MULLIGAN":"state",
+    allowed={"STACK_ADD":"stack-add","STACK_RESOLVE":"stack-resolve","MULLIGAN":"state",
              "ZONE_CHANGE":"card","COMBAT":"card","DAMAGE":"life","LIFE":"life"}
     for i,l in enumerate(read(folder/"game.log").splitlines()):
         kind,sep,msg=l.partition(": ")
@@ -244,7 +266,7 @@ def engine_notes(lines,index,observer,cursors,seen,names):
     return events
 
 
-def build(folder,public=False):
+def build(folder,public=True):
     gid=re.sub(r"^game-","",folder.name)
     seats=roster(folder)
     if not seats:
@@ -343,7 +365,7 @@ def build(folder,public=False):
                     for c in p[z]:
                         if c["name"] not in ("Unknown card","Face-down card"):
                             public_names.add(c["name"])
-            f={k:state[k] for k in ("turn","active","phase","players","stack")}
+            f={k:state[k] for k in ("turn","active","phase","players","stack","stackItems")}
             f.update(t=t,observer=observer,sampled=True,stateTime=t)
             f["events"]=engine_notes(lines,public_engine,observer,engine_cursors,engine_seen,deck_names)
             f["events"]+=diff(frames[-1] if frames else None,f)
@@ -395,15 +417,25 @@ def build(folder,public=False):
     # battlefield/command/graveyard/exile or observed stack; never a private
     # hand-only card from CARD TEXT. Public mode deliberately does not expose
     # private table view of library top or "visible to you" hand cards.
+    # Resolve optional artwork/inspection to names the line identifies
+    # unambiguously. Trigger descriptions stay text-only, even if they mention
+    # a different card. The text remains independently inspectable.
+    known_names = set(references) | public_names
+    for f in frames:
+        for item in f.get("stackItems", []):
+            name = identify_stack_card(item, known_names)
+            if name:
+                item["name"] = name
+                public_names.add(name)
     if public:
-        stack_text=" ".join(v for f in frames for v in f["stack"])
-        references={k:v for k,v in references.items() if k in public_names or k in stack_text}
+        references={k:v for k,v in references.items() if k in public_names}
     return dict(gameId=gid,seed=resolve_seed(folder,gid),seats=seats,duration=duration,
                 frames=frames,speeches=speeches,cards=references,outcome=clean(outcome),
                 privacy="public" if public else "private-postgame",
                 caveats=[
                     "Replayed table frames are timestamped decision-point observations, not an animation of every engine action.",
                     "Between samples, state is held at the most recent observation. Public engine events matched verbatim to transcript summaries are shown when first observed; their underlying exact timestamp is unavailable.",
+                    "Stack order is top-first from a recorded observer snapshot. Cast/trigger/resolve activity is shown separately at first observation, including objects absent from snapshots; it does not imply the object remains on the stack.",
                     "Battlefield, land, zone, hand-size and library changes are differences between samples, not proof of an individual action or its precise timing.",
                     "Hand identities are only present in private replay; nonobserver hands may be last-observed when public state is consistent, not guaranteed current. Unknown placeholders indicate no reliable observation.",
                     "Final elimination states are updated from explicit result lines; life values may be last observed.",
@@ -414,9 +446,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("game_dir",type=Path)
     p.add_argument("--output",type=Path,default=Path("replay-data.json"))
-    p.add_argument("--public",action="store_true",help="Exclude private hands, reasons, and hand-only reference entries.")
+    privacy = p.add_mutually_exclusive_group()
+    privacy.add_argument("--public", action="store_true", help="Default: exclude private hands, reasons and hand-only references.")
+    privacy.add_argument("--private", action="store_true", help="Private local analysis only: include recorded hand identities and decision notes.")
     a=p.parse_args()
-    result=build(a.game_dir,a.public)
+    result=build(a.game_dir,not a.private)
     if not result["frames"]:
         raise SystemExit("No table snapshots found; nothing written")
     a.output.parent.mkdir(parents=True,exist_ok=True)
