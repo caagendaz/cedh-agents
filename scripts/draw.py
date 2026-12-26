@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """draw.py [--seed N] [--pilots N] [--games N | GAME...] : draws pilots and seats for games that are played at once, and adds them to league/seating.csv.
 
-Games are numbered from 0. Without a GAME, this draws the next one, or the next N with --games N.
+Games are numbered from 0. Without a GAME, this draws the next one, or the next N with --games N. It passes over the
+numbers that a tournament may still use, and refuses them as a GAME.
 The first draw makes the folder for the logs, league/ID. ID is the time in UTC and four random hex digits, such as
 20261225-2238-3f9a, so that the leagues of two machines never have the same one.
 Nobody plays in two of them, and no table has the same deck twice. The pilots with the fewest games come first.
@@ -11,31 +12,19 @@ writes it, with N pilots who share the decks evenly, or one for each deck. The s
 the same draw."""
 
 import argparse
-import os
 import random
 import re
-import secrets
 import sys
-import time
 from collections import Counter
-from contextlib import suppress
 from pathlib import Path
 
+from standings import Refused
+
+from league import create, reserved, reserver, seat_games, seating
+
 LEAGUE = Path(__file__).resolve().parent.parent / "league"
-SEATING = LEAGUE / "seating.csv"
 PILOTS = LEAGUE / "pilots.txt"
 DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
-
-
-def create(path, text=None):
-    """Writes a file, or makes a folder, that people can change outside the container, where they are not root."""
-    if text is None:
-        path.mkdir()
-    else:
-        path.write_text(text)
-    owner = LEAGUE.stat()
-    with suppress(AttributeError, OSError):  # Windows has no chown
-        os.chown(path, owner.st_uid, owner.st_gid)
 
 
 def deck_of(pilot):
@@ -93,38 +82,41 @@ args.add_argument("game", nargs="*")
 args = args.parse_args()
 rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)
 
-rows = []
-if SEATING.exists():
-    rows = [line.split(",") for line in SEATING.read_text().splitlines()[1:]]
+rows = seating(LEAGUE)
+try:
+    held = reserved(LEAGUE)
+except Refused as e:
+    sys.exit(str(e))
 if args.game and args.games is not None:
     sys.exit("give the numbers of the games or --games, not both")
 if not args.game:
     following = max((int(row[0]) + 1 for row in rows if row[0].isdigit()), default=0)
     count = 1 if args.games is None else args.games
-    args.game = [str(following + i) for i in range(count)]
+    args.game = []
+    while len(args.game) < count:
+        if not reserver(held, following):
+            args.game.append(str(following))
+        following += 1
 if not args.game or not all(re.fullmatch(r"0|[1-9][0-9]*", game) for game in args.game):
     sys.exit("a game is a number, such as 0 or 12, and there must be at least one")
 if again := {row[0] for row in rows} & set(args.game):
     sys.exit(f"already drawn: {', '.join(sorted(again))}")
 if len(set(args.game)) < len(args.game):
     sys.exit("a game is named twice")
+for game in args.game:
+    if name := reserver(held, int(game)):
+        sys.exit(f"game {game} is reserved for tournament {name}, which has no winner yet")
 if PILOTS.exists() and args.pilots:
     sys.exit("league/pilots.txt already lists the pilots of this league. Change it there.")
 pilots = read_pilots() if PILOTS.exists() else new_pilots(args.pilots or len(DECKS), rng)
 played = Counter(pilot for row in rows for pilot in row[1:5])
 tables = draw(args.game, pilots, played, rng)
 
-if not any(LEAGUE.glob("[0-9]*")):
-    # Not from rng: the same seed would give two leagues the same digits.
-    create(LEAGUE / f"{time.strftime('%Y%m%d-%H%M', time.gmtime())}-{secrets.token_hex(2)}")
 if not PILOTS.exists():
-    create(PILOTS, "\n".join(pilots) + "\n")
-if not SEATING.exists():
-    create(SEATING, "game,seat1,seat2,seat3,seat4,sits_out\n")
+    create(LEAGUE, PILOTS, "\n".join(pilots) + "\n")
 busy = {pilot for seats in tables for pilot in seats}
 out = "+".join(pilot for pilot in pilots if pilot not in busy)
-with SEATING.open("a") as f:
-    for game, seats in zip(args.game, tables):
-        f.write(",".join([game, *seats, out]) + "\n")
-        print(game, *seats)
+seat_games(LEAGUE, [(game, seats, out) for game, seats in zip(args.game, tables)])
+for game, seats in zip(args.game, tables):
+    print(game, *seats)
 print("sits out:", out or "nobody")

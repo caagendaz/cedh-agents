@@ -9,6 +9,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from schedule import Entrant, Tournament, schedule
+
 GOOD = (ROOT / "league/setups/example.toml").read_text("utf-8")
 PILOTS = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
 ok = []
@@ -22,8 +25,10 @@ def check(n, c, x=""):
 
 with tempfile.TemporaryDirectory() as folder:
     league = Path(folder, "league")
-    Path(folder, "scripts").mkdir()
-    shutil.copy(ROOT / "scripts/game_setup.py", Path(folder, "scripts"))
+    scripts = [f"scripts/{x}.py" for x in ("game_setup", "league", "schedule", "standings")]
+    for file in (*scripts, "table/pilot_tools.py"):
+        Path(folder, file).parent.mkdir(exist_ok=True)
+        shutil.copy(ROOT / file, Path(folder, file))
     shutil.copytree(ROOT / "league/decks", league / "decks")
     (league / "setups").mkdir()
     blank = (ROOT / "league/notebooks/_template.md").read_text("utf-8")
@@ -52,11 +57,15 @@ with tempfile.TemporaryDirectory() as folder:
     write("setups/12.toml", GOOD)
     for time in ("once", "again, after a table that failed"):
         code, out, text = run()
-        want = ["7", *PILOTS, "claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
-        want += ["all", "all", "all", "none"]
+        models = ["claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
+        want = ["seed=7"]
+        want += [
+            f"pilot={p} model={m} guides={g}"
+            for p, m, g in zip(PILOTS, models, ["yes", "yes", "yes", "no"], strict=True)
+        ]
         check(
             f"the seed, the seats in their order and the models, {time}",
-            out.split() == want,
+            out.splitlines() == want,
             out + text,
         )
     seating = (league / "seating.csv").read_text().splitlines()
@@ -85,7 +94,8 @@ with tempfile.TemporaryDirectory() as folder:
         refuses(f"to forget memory with {word}", "pilot-05/kinnan", old, new)
     write("setups/12.toml", GOOD.replace('"all"', '"own"', 1).replace('"none"', '"guides"'))
     code, out, text = run()
-    check("takes own and guides", out.split()[-4:] == ["own", "all", "all", "guides"], out + text)
+    guides = [x.rsplit("=", 1)[1] for x in out.splitlines()[1:]]
+    check("takes own and guides", guides == ["no", "yes", "yes", "yes"], out + text)
     told = [x.rsplit(", ", 1)[1] for x in text.splitlines()]
     want = ["without guides", "with guides", "with guides", "with guides"]
     check("says who has guides", told == want, text)
@@ -95,6 +105,31 @@ with tempfile.TemporaryDirectory() as folder:
     write("setups/12.toml", GOOD)
     write("notebooks/pilots/pilot-08/rog-si.md", blank.replace("{PILOT}", "pilot-08/rog-si"))
     check("an empty notebook is no memory", run()[0] == 0, run())
+    write("notebooks/pilots/pilot-08/my notes.md", "a lesson")
+    code, _, text = run()
+    check("refuses a file that its pilot cannot open", code and "my notes.md" in text, text)
+    (league / "notebooks/pilots/pilot-08/my notes.md").unlink()
+    entrants = "".join(
+        f'{{ pilot = "pilot-9{i}", deck = "kinnan", model = "codex" }},' for i in range(4)
+    )
+    write(
+        "tournaments/cup.toml",
+        f"seed = 1\nrounds = 1\ncut = 0\nfirst_game = 20\nentrants = [{entrants}]\n",
+    )
+    pod = schedule(
+        Tournament("cup", 1, 1, 0, [Entrant(f"pilot-9{i}/kinnan", "codex") for i in range(4)], 20)
+    )[0]
+    with (league / "seating.csv").open("a") as f:
+        f.write("20," + ",".join(f"pilot-9{e}/kinnan" for e in pod[0][0]) + ",\n")
+    write("setups/21.toml", GOOD)
+    code, out, text = run("21")
+    check(
+        "refuses a number that a tournament has reserved",
+        code and not out and "tournament cup" in text,
+        (code, text),
+    )
+    seating = (league / "seating.csv").read_text().splitlines()
+    (league / "seating.csv").write_text("\n".join(seating[:-1]) + "\n")
     write("results.csv", "game,seat1\n12,x\n")
     code, _, text = run()
     check("refuses a game that has been played", code and "results.csv" in text, text)

@@ -58,7 +58,7 @@ async def seat(i):
         if i == 0:
             names = sorted(x.name for x in (await c.list_tools()).tools)
             want = ["act", "card", "concede", "note", "say", "table", "wait"]
-            check("seven tools", names == want, names)
+            check("the table tools", names == want, names)
             r, _ = await call("card", name="Thassa's Oracle")
             check("card with an apostrophe", "Merfolk" in r and not code(r), r)
             r, _ = await call("wait", token="wrong")

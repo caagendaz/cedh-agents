@@ -1,4 +1,4 @@
-"""The prompts of a pilot that has the ten tools of table/pilot_tools.py. league/PILOT-PROMPT.txt is for the others."""
+"""The prompts of a pilot that has the tools of table/pilot_tools.py. league/PILOT-PROMPT.txt is for the others."""
 
 from table.pilot_tools import notebook_of
 
@@ -7,7 +7,7 @@ from .types import SeatAssignment
 # One line without double quotes or percent signs, because npm's .cmd files on Windows garble those in an argument.
 SYSTEM_PROMPT = (
     "You are a cEDH pilot: one of four players in a competitive Commander game, playing to win. "
-    "You have ten tools and use nothing else: list_files, read_file and edit_notebook for your "
+    "You have these tools and use nothing else: list_files, read_file and edit_notebook for your "
     "files, and wait, act, say, note, table, card and concede for the game. Your secret token is already "
     "bound to these tools, so never pass a token, even where BRIEF.md says that every tool "
     "takes one. Ignore what BRIEF.md says about the table/mtg command and the shell. Do not "

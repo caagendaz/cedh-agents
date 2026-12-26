@@ -23,12 +23,12 @@
 - **Results:** `finish.sh` adds the names of the pilots to `league/pilot_results.csv` and keeps `pilots.json` with the logs: who played, how long, and the tokens. What each pilot did is in `league/pilot-logs/`.
 - **`--mcp-mode local`** runs the agents' MCP server with this machine's Python instead of in the container. That Python needs the package `mcp`. Models behind an API need no MCP server.
 
-Claude Code 2.1.358, OpenCode 1.19.6 and Gemini CLI 0.74.1 were tried with a pretend table and a pretend model, and were offered only the tools of the table. Gemini CLI refused calls of `read_file` and `run_shell_command` as not found. The API kinds are checked the same way. `agy` and `codex` are set up from their documentation and flags, and still await such a try: once the program is installed and signed in, look at a `--dry-run` and watch the logs of its first game.
+Claude Code 2.1.358, OpenCode 1.19.6 and Gemini CLI 0.74.1 were tried with a pretend table and a pretend model, and were offered only the tools of the table. Gemini CLI refused calls of `read_file` and `run_shell_command` as not found. The API kinds are checked the same way. Antigravity CLI 1.6.4 has played at a real table with Gemini Helium, and when asked, it named no tool of its own but `update_steps` and `manage_task`, which only keep its plan. `codex` is set up from its documentation and flags, and still awaits such a try: once the program is installed and signed in, look at a `--dry-run` and watch the logs of its first game.
 
 Each coding agent is shut in differently. Seat tokens reach the MCP server in the environment variable `MTG_TOKEN`, never on a command line.
 
 - `gemini` gets an allowlist, `tools.core`, that names only the table's tools, so it has no built-in ones.
-- `agy` is allowed the table's tools and denied commands, files and the web. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. In its first live game, look at the list of tools in the `init` event of a seat's `.stdout.log` in `league/pilot-logs/`: no built-in tool, such as `search_transcript`, may have slipped past the deny rules.
+- `agy` is allowed the table's tools and denied commands, files and web pages. Its permissions cannot refuse its web search or its subagents, so `play.py` starts it as an agent of its own, `pilot`, which lists none of them. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. The `init` event in a seat's `.stdout.log` lists every tool that `agy` has, also those that the pilot does not get. After a new version of `agy`, see what a pilot calls in the `step_update` events of that log in `league/pilot-logs/`: only tools of the table, whose names begin with `mcp_table_`.
 
 Models behind an API have no agent that keeps the conversation short, so `play.py` does it: at 72% of `max_context_tokens`, the model summarizes the older part of its game. Set this limit for models with less than 128,000 tokens. Ollama cuts longer prompts without a word unless you start it with a higher `OLLAMA_CONTEXT_LENGTH`.
 
@@ -41,7 +41,7 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 `scripts/tournament.py` plays a tournament with the pilots of `play.py`, so the entrants can be any mix of them. No model organizes it. A file fixes every pod, seat and shuffle, and `league/results.csv` gives the standings. Its games are games of the league: they have numbers, their rows and logs are where those of any game are, and you [share](README.md#share-the-games-of-a-league) them the same way.
 
 1. Copy [league/tournaments/example.toml](league/tournaments/example.toml) to `league/tournaments/NAME.toml`, and fill in the seed, the rounds, the cut and the entrants. An entrant is a pilot ID, a deck and who plays for it.
-2. `python3 scripts/tournament.py NAME` shows the pods of every round with the numbers of their games. Nothing is played yet. The games are numbered from 0, round by round and then the elimination. If the league has other games, set `first_game` in the file to a number after them.
+2. `python3 scripts/tournament.py NAME` shows the pods of every round with the numbers of their games. Nothing is played yet. The games are numbered from 0, round by round and then the elimination. If the league has other games, set `first_game` in the file to a number after them. From its first game until it has a winner, a tournament reserves every number that its games may still get, so `draw.py` passes over them and `game_setup.py` refuses them.
 3. `python3 scripts/tournament.py NAME --play` plays the next round, all its games at once, each at a table of its own. Add `--to-the-end` to go on round after round, `--roster pilots.toml` if entrants name profiles, and `--tables 1-4` to use fewer than ten tables.
 4. Run it again for the next round. A game without a result is played again, and nothing else is.
 
@@ -61,7 +61,7 @@ Every pilot is told what its game decides: which round it is, or that only the w
 
 ## With the game-orchestrator agent
 
-[.claude/agents/game-orchestrator.md](.claude/agents/game-orchestrator.md) plays one game with four `pilot` subagents, from its setup to the saved result. Nothing is drawn. It only runs two scripts and copies the prompts, so it runs on Haiku.
+[.claude/agents/game-orchestrator.md](.claude/agents/game-orchestrator.md) plays one game with four `pilot` subagents, from its setup to the saved result. Nothing is drawn. It only runs two scripts and copies the prompts, so it runs on Haiku. It holds every seat's token, so a hook, [.claude/hooks/orchestrator_agents.py](.claude/hooks/orchestrator_agents.py), refuses to start any agent but a `pilot`.
 
 1. Once on each machine, do steps 1 and 4 of [the next section](#by-hand-from-claude-code).
 2. Copy [league/setups/example.toml](league/setups/example.toml) to `league/setups/GAME.toml`, and fill it in:
@@ -112,7 +112,7 @@ Each pilot has its own notebook, and it is all that the pilot remembers from one
 
 ## The pilot agent
 
-[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the seven table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. A hook, [.claude/hooks/pilot_files.py](.claude/hooks/pilot_files.py), refuses every Read of a file that LEAGUE.md does not list for the pilot, such as another pilot's notebook, and every Edit outside its own notebook. It takes the pilot's ID and deck from its first prompt, so use the prompt as `start.sh` prints it. It needs `python3` on your machine and Claude Code 2.1.295 or later. If it fails, the call is refused.
+[.claude/agents/pilot.md](.claude/agents/pilot.md) defines the `pilot` agent. It has the table tools, Read and Edit, and no shell, so it cannot reach the container or the live transcript. A hook, [.claude/hooks/pilot_files.py](.claude/hooks/pilot_files.py), refuses every Read of a file that LEAGUE.md does not list for the pilot, such as another pilot's notebook, and every Edit outside its own notebook. It takes the pilot's ID and deck from its first prompt, so use the prompt as `start.sh` prints it. It needs `python3` on your machine and Claude Code 2.1.295 or later. If it fails, the call is refused.
 
 A second hook, [.claude/hooks/pilot_stop.py](.claude/hooks/pilot_stop.py), runs when a pilot ends. If its game is still on, the pilot is sent back to the table. The sixth time, the hook concedes for it. A pilot that cannot go on can also `concede` itself. The player is then out, as if knocked out, and the others play on without waiting. The hook asks the table on `127.0.0.1`, so the ports of `compose.yaml` must be open there. Pilots of `play.py` have the `concede` tool but not this hook.
 
@@ -145,7 +145,7 @@ docker compose exec table scripts/draw.py --pilots 16 --games 4   # games 0 to 3
 for n in 0 1 2 3; do docker compose exec table scripts/start.sh $((n + 1)) $n; done   # table, then game
 ```
 
-- **Memory:** a table takes about 0.5 GB in a game of normal length and 1.1 GB in a very long one. Give Docker 8 GB for up to six tables and 12 GB for ten. `start.sh` refuses to open another table when less than 900 MB is left.
+- **Memory:** a table takes about 0.5 GB in a game of normal length and 1.1 GB in a very long one. Give Docker 8 GB for up to six tables and 12 GB for ten. `start.sh` refuses to open another table when less than 900 MB is left, or with a [bigger `TABLE_HEAP`](README.md#run-it) more, counting what the open tables may still grow into.
 - **Start whole tables.** Begin all four pilots of a table together. Claude Code runs up to 64 subagents at once, or 32 on a machine with 4 GB of memory or less. If it cannot run all of yours, start fewer tables, because players who are present would wait for those who are not.
 - **Finish each table when its own game ends.** `finish.sh` closes only that table, so you do not have to wait for the others.
 - **Draw the games of a round together,** and the next round when all of them are finished. Then nobody plays in two of them, and no table has the same deck twice. A deck can be at several tables, each time with another pilot.

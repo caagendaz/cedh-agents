@@ -12,5 +12,9 @@ def first_prompt(call):
         folder = transcript.with_suffix("") / "subagents"
         transcript = folder / f"agent-{call['agent_id']}.jsonl"
     with transcript.open(encoding="utf-8") as lines:
-        first = next(entry for entry in map(json.loads, lines) if entry.get("type") == "user")
+        first = next(
+            (entry for entry in map(json.loads, lines) if entry.get("type") == "user"), None
+        )
+    if first is None:
+        raise ValueError(f"{transcript} has no message of a user")
     return json.dumps(first["message"]["content"])

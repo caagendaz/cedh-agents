@@ -14,7 +14,14 @@ from pilot_helpers import ROOT, PretendTable, check, finish, refusal, serve
 
 sys.path.insert(0, str(ROOT / "table"))
 import pilot_tools
-from pilot_tools import TOOL_SPECS, SeatToolError, SeatTools, allowed_read_paths, is_allowed_read
+from pilot_tools import (
+    TOOL_SPECS,
+    SeatToolError,
+    SeatTools,
+    allowed_read_paths,
+    is_allowed_read,
+    learned_files,
+)
 
 for name in ("MTG_PORT", "http_proxy", "HTTP_PROXY"):
     os.environ.pop(name, None)
@@ -52,6 +59,23 @@ seat = SeatTools("tok", PILOT, LEAGUE, port=1)
 
 # --- which files a pilot may read
 check("exactly its own files are allowed", allowed_read_paths(LEAGUE, PILOT) == MINE)
+
+# --- what it has learned: not a file without a lesson, but also a file that it could not open, so that one can say so
+MORE = LEAGUE / "notebooks/pilots/pilot-02"
+template = (LEAGUE / "notebooks/_template.md").read_text("utf-8")
+(LEAGUE / "notebooks/_template.md").write_text("# {PILOT}\n", "utf-8")
+(MORE / "empty.md").write_text(" \n", "utf-8")
+(MORE / "new.md").write_text("# pilot-02/new\r\n", "utf-8", newline="")
+(MORE / "my notes.md").write_text("a lesson", "utf-8")
+want = [f"notebooks/pilots/pilot-02/{x}.md" for x in ("matchups", "my notes")]
+want += [OWN, f"handover/{PILOT}.md"]
+got = learned_files(LEAGUE, PILOT)
+check("what it has learned", sorted(got) == sorted(want), got)
+got = allowed_read_paths(LEAGUE, PILOT)
+check("lists no blank file and none that it cannot open", got == MINE, got)
+for name in ("empty", "new", "my notes"):
+    (MORE / f"{name}.md").unlink()
+(LEAGUE / "notebooks/_template.md").write_text(template, "utf-8")
 for name in MINE:
     for path in (name, "league/" + name):
         check(f"reads {path}", seat.read_file(path) == (LEAGUE / name).read_text("utf-8"))
@@ -287,7 +311,7 @@ check("a closed table is an error", "does not answer" in why and "tok" not in wh
 # --- the schemas
 names = ["wait", "act", "say", "note", "table", "card", "concede"]
 names += ["list_files", "read_file", "edit_notebook"]
-check("ten tools", [x["name"] for x in TOOL_SPECS] == names)
+check("the tools", [x["name"] for x in TOOL_SPECS] == names)
 check("the schemas are JSON", json.loads(json.dumps(TOOL_SPECS)) == TOOL_SPECS)
 for spec in TOOL_SPECS:
     schema = spec["input_schema"]

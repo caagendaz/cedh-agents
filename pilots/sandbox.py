@@ -100,7 +100,7 @@ def create_seat_context(
 
 
 def seat_tools(ctx: SeatContext) -> SeatTools:
-    """The ten tools of this seat, without an MCP server."""
+    """The tools of this seat, without an MCP server."""
     seat, notebook = ctx.assignment, ctx.notebook_rel_path
     return SeatTools(
         seat.token,

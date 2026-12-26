@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = Path(tempfile.mkdtemp(prefix="cedh-start-json-"))
-for folder in ("league", "scripts"):
+for folder in ("league", "scripts", "table"):
     shutil.copytree(REPO / folder, ROOT / folder)
 (ROOT / "build").symlink_to(REPO / "build")
 DECKS = ["blue-farm", "rog-si", "kinnan", "yuriko"]
@@ -31,9 +31,9 @@ def check(n, c, x=""):
     print("ok " if c else "BAD", n, "" if c else str(x)[-1500:], flush=True)
 
 
-def start(game):
+def start(game, **more):
     command = [ROOT / "scripts/start.sh", "--json", "2", game, "7"]
-    env = {"FORGE_DIR": str(REPO / "forge"), **os.environ}
+    env = {"FORGE_DIR": str(REPO / "forge"), **os.environ, **more}
     return subprocess.run(command, capture_output=True, text=True, env=env)
 
 
@@ -48,8 +48,14 @@ try:
     done = start("none")
     good = done.returncode == 1 and not done.stdout and "not drawn" in done.stderr
     check("why it cannot start is on stderr", good, done)
-    done = start("json")
+    done = start("json", TABLE_HEAP="lots")
+    check("TABLE_HEAP must be a size", done.returncode and "such as 768m" in done.stderr, done)
+    done = start("json", TABLE_HEAP="999999g")
+    check("a bigger heap needs more free memory", "too little for another" in done.stderr, done)
+    done = start("json", TABLE_HEAP="1g")
     check("the table opens", done.returncode == 0, done.stderr)
+    java = subprocess.run(["pgrep", "-af", "^java .*MtgTable 8100"], capture_output=True, text=True)
+    check("with the heap of TABLE_HEAP", " -Xmx1g " in java.stdout, java.stdout)
     if done.returncode:
         sys.exit(done.stderr)
     said = json.loads(done.stdout)
@@ -108,6 +114,7 @@ try:
         (league / f"notebooks/pilots/{pilot}.md").write_text("a lesson")
     more = "league/notebooks/pilots/pilot-05/matchups.md"
     (ROOT / more).write_text("another lesson")
+    (league / "notebooks/pilots/pilot-05/blank.md").write_text("")
     # Time is called at once, so that the game ends by itself.
     env = {"FORGE_DIR": str(REPO / "forge"), **os.environ, "JOPT": "-DtimeLimitMs=1 -DovertimeMs=1"}
 
@@ -138,6 +145,7 @@ try:
         [more in x for x in prompts] == [True] + 3 * [False],
         prompts,
     )
+    check("and not of a blank file", "blank.md" not in done.stdout, done.stdout)
     check(
         "a pilot with memory none plays without guides, and only that pilot",
         ["You play without guides" in x for x in prompts] == 3 * [False] + [True],

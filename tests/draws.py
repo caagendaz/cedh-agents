@@ -11,6 +11,9 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from schedule import Entrant, Tournament, schedule
+
 ok = []
 
 
@@ -26,7 +29,8 @@ class League:
     def __init__(self, folder, pilots=None):
         self.root = Path(folder)
         (self.root / "scripts").mkdir()
-        shutil.copy(ROOT / "scripts/draw.py", self.root / "scripts")
+        for script in ("draw.py", "league.py", "schedule.py", "standings.py"):
+            shutil.copy(ROOT / "scripts" / script, self.root / "scripts")
         shutil.copytree(ROOT / "league/decks", self.root / "league/decks")
         if pilots:
             (self.root / "league/pilots.txt").write_text("\n".join(pilots) + "\n")
@@ -121,6 +125,33 @@ with tempfile.TemporaryDirectory() as TEMP:
     for bad in (["first"], ["01"], ["-1"], ["--games", 0], ["--games", 2, 7]):
         code, text = x.draw(*bad)
         check(f"{bad} is refused", code and len(x.games()) == 5, text)
+
+    x = league()
+    (x.root / "league/tournaments").mkdir()
+    entrants = "".join(
+        f'{{ pilot = "pilot-9{i}", deck = "kinnan", model = "codex" }},' for i in range(4)
+    )
+    text = f"seed = 1\nrounds = 2\ncut = 0\nfirst_game = 2\nentrants = [{entrants}]\n"
+    (x.root / "league/tournaments/cup.toml").write_text(text)
+    x.draw("--pilots", 16, "--games", 2)
+    x.draw()
+    check(
+        "a tournament that has not begun reserves nothing",
+        [*x.games()] == ["0", "1", "2"],
+        x.games(),
+    )
+    # Its first game is now seated with its own pilots, so it may use 2 games at 9 tries each, from 2 to 19.
+    seating = x.root / "league/seating.csv"
+    rows = seating.read_text().splitlines()[:-1]
+    pod = schedule(
+        Tournament("cup", 1, 2, 0, [Entrant(f"pilot-9{i}/kinnan", "codex") for i in range(4)], 2)
+    )[0]
+    rows.append("2," + ",".join(f"pilot-9{e}/kinnan" for e in pod[0][0]) + ",")
+    seating.write_text("\n".join(rows) + "\n")
+    code, text = x.draw("--games", 2)
+    check("a draw passes over the numbers of a tournament", [*x.games()][3:] == ["20", "21"], text)
+    code, text = x.draw(19)
+    check("and refuses one of them", code and "reserved for tournament cup" in text, text)
 
     x, y = league(), league()
     draws = [z.draw("--seed", 3, *number)[0] or z.games() for z, number in ((x, []), (y, [0]))]
