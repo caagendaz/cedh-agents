@@ -200,6 +200,12 @@ def replay(deck, wanted):
     return all(results)
 
 
+def table_runs():
+    return bool(
+        subprocess.run(["pgrep", "-f", f"MtgTable {PORT}"], capture_output=True, check=False).stdout
+    )
+
+
 def open_table(name, seed, state):
     if PID.exists():
         try:
@@ -207,7 +213,11 @@ def open_table(name, seed, state):
         except ProcessLookupError:
             pass
         PID.unlink()
-    if subprocess.run(["pgrep", "-f", f"MtgTable {PORT}"], capture_output=True, check=False).stdout:
+        for _ in range(300):  # a killed table takes a moment to go away
+            if not table_runs():
+                break
+            time.sleep(0.1)
+    if table_runs():
         sys.exit("A game is open in this container. Practice in a container of its own.")
     subprocess.run(["rm", "-rf", OUT], check=True)
     OUT.mkdir()
