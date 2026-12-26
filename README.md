@@ -38,12 +38,14 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
 | `league/` | Decks, guides, rules and empty notebooks for a new league |
-| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a deck to a new pilot, and `new_deck.py` for [adding a deck](#add-a-deck) |
-| `.claude/` | The `pilot` agent, its permissions, and the hook that limits which files it can open |
+| `scripts/` | Smoke test, seat draw, start, finish, `brief.py` for handing a deck to a new pilot, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
+| `.claude/` | The `pilot` agent, its permissions, the hook that limits which files it can open, and the `deck-to-guide` skill |
 | `tests/` | Scripted checks of the table and the MCP server, and `bot.py`, a player that makes random moves |
 | `records/` | Everything from our own games. See [records/README.md](records/README.md) |
 
 ### Add a deck
+
+Give Claude Code the exported decklist, and the primer if there is one, and ask for a guide: `/deck-to-guide export.txt primer.txt`. The [skill](.claude/skills/deck-to-guide/SKILL.md) imports the deck, tries out its mulligans, turns and winning lines in Forge, and writes the guide. To do it by hand:
 
 1. Export the deck as text, for example from Moxfield, and save it as `export.txt`.
 2. Import it. The name is lowercase letters, with `-` between words. Add `--commander "CARD"` for each commander if the export does not mark them.
@@ -52,7 +54,7 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
    ```
    This checks the cards against Forge and writes the decklist, an empty guide, an empty notebook, and `league/briefs/blue-farm-cards.md` with the text of every card.
 3. If the deck has a primer, save it as `league/primers/blue-farm-AUTHOR.txt` and add it to [PRIMERS.md](PRIMERS.md). Git ignores the text.
-4. Ask Claude Code: "Write `league/guides/blue-farm.md` from its cards file and primer. Follow the TODO notes in it, and use `yuriko.md` as an example." Check every claim about a card against the cards file.
+4. Ask Claude Code: "Write `league/guides/blue-farm.md` from its cards file and primer. Follow the TODO notes in it, and use `yuriko.md` as an example." Check every claim about a card against the cards file. To try a line, open the deck alone at a table with `scripts/practice.py`, as [the skill](.claude/skills/deck-to-guide/SKILL.md) shows.
 5. Run `python3 scripts/check_decks.py`. It fails until every guide has the sections of [the template](league/guides/_template.md), 1,000 to 1,500 words and no TODO. pre-commit runs it too.
 
 Guides give advice against archetypes, which [the general guide](league/guides/_how-to-play-cedh.md) describes, and not against single decks. So a new deck needs no change to the other guides. To change the format, change the template and then every guide.

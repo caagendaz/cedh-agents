@@ -1,0 +1,77 @@
+"""practice.py PORT : scripts/practice.py opens a game alone and a set position, and its opponents never stop the player."""
+
+import os
+import re
+import signal
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ["MTG_PORT"] = sys.argv[1]
+ok = []
+
+
+def check(n, c, x=""):
+    ok.append(bool(c))
+    print("ok " if c else "BAD", n, "" if c else str(x)[-2500:], flush=True)
+
+
+def practice(*args):
+    r = subprocess.run(
+        [ROOT + "/scripts/practice.py", "yuriko", *args], capture_output=True, text=True
+    )
+    return r.stdout + r.stderr
+
+
+def act(r, *answers):
+    code = re.search(r"^Answer code: (\d+)$", r, re.MULTILINE)[1]
+    return subprocess.run(
+        [ROOT + "/table/mtg", "me", "act", code, *answers], capture_output=True, text=True
+    ).stdout
+
+
+def hand(r):
+    return re.findall(r"([^,#]+)#\d+", re.search(r"^YOUR HAND: (.*)", r, re.MULTILINE)[1])
+
+
+def cast(r, name):
+    return re.search(r"^  (#\d+\.\d+)  Cast " + name, r, re.MULTILINE)[1]
+
+
+hands = practice("--seed", "1", "--hands", "3")
+check("three hands of seven", [x.count(";") for x in hands.splitlines()[1:]] == [6] * 3, hands)
+
+first = practice("--seed", "1")
+check("asks to keep the opening hand", "keep your hand" in first and len(hand(first)) == 7, first)
+r = act(first, "cancel")
+check("a mulligan gives another hand", "keep your hand" in r and hand(r) != hand(first), r)
+r = act(r, "ok")
+for _ in range(20):
+    if "TURN 4" in r:
+        break
+    discard = re.search(r"^  (#\d+) ", r.split("--- DECISION")[-1], re.MULTILINE)
+    r = act(r, "nextturn" if "You have priority" in r else discard[1])
+check("reaches turn 4 against opponents who do nothing", "TURN 4" in r, r)
+
+again = practice("--seed", "1")
+check("the same seed gives the same hand", hand(again) == hand(first), again)
+
+r = practice("--hand", "Black Lotus")
+check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
+
+r = practice(
+    *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
+    *("--play", "Underground Sea; Island; Swamp|Tapped; Snow-Covered Swamp"),
+    *("--set", "p1life=5", "--set", "p1battlefield=Grizzly Bears"),
+)
+check("the position is on the table", "Swamp#" in r and "Grizzly Bears#" in r, r)
+check("cards enter tapped if asked", re.search(r"(?<!-Covered )Swamp#\d+\[T\]", r), r)
+check("the commander is in the command zone", "command zone: Yuriko" in r, r)
+check("extra lines set the opponents", re.search(r"Opponent1 \| life 5 ", r), r)
+r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
+r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
+check("the line wins", "Me has won" in r, r)
+
+os.killpg(int(open(f"/tmp/practice-{sys.argv[1]}/pid").read()), signal.SIGKILL)
+print("PASS" if all(ok) else "FAIL", flush=True)
+sys.exit(not all(ok))
