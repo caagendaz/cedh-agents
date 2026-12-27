@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """run.py [--tables N] [--first-table T] [GAME...] : plays the games of the guide study that have no result yet.
 
-Do pilots play differently when they get the guides as well as the primer of their deck? Games 1 to 6 are one setup and
-7 to 12 another: in each, the decks, the seats and the seed stay the same, and only the two seats with guides change.
-Game 0 is for practice and does not count. All pilots are Haiku at medium effort, and new in each game.
+Do pilots play differently when they get both the guides and the primer of their deck? The other two seats of a game get
+only the primer in games 1 to 12, and only the guides in games 13 to 24. Games 1 to 6 are one setup and 7 to 12 another:
+in each, the decks, the seats and the seed stay the same, and only the two seats with both change. Games 13 to 24 repeat
+games 1 to 12 in the same order. Game 0 is for practice and does not count. All pilots are Haiku at medium effort, and new in each game.
 
 It needs the primers in league/primers/DECK/, and a league that has no other games. Nobody tells the pilots the seed."""
 
@@ -23,19 +24,22 @@ SETUPS = {  # the first game of each: its seed, and its decks from P0 to P3
     7: (22, ("rog-thras", "yuriko", "blue-farm", "kinnan")),
 }
 PRACTICE = (5, ("kinnan", "rog-thras", "yuriko", "rog-si"))
-SPLITS = ((0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (1, 2))  # the seats with guides
+SPLITS = ((0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (1, 2))  # the seats with both
 
 
-def game_of(number: int) -> tuple[int, tuple[str, ...], tuple[int, int]]:
-    if number == 0:
-        return *PRACTICE, SPLITS[0]
-    first = 1 if number < 7 else 7
-    return *SETUPS[first], SPLITS[number - first]
+def game_of(number: int) -> tuple[int, tuple[str, ...], dict[str, str]]:
+    """The seed, the decks, and what each seat reads."""
+    base = number - 12 if number > 12 else number
+    first = 1 if base < 7 else 7
+    seed, decks = SETUPS[first] if number else PRACTICE
+    both = SPLITS[base - first if number else 0]
+    other = "guides" if number > 12 else "primer"
+    return seed, decks, {f"p{i}": "both" if i in both else other for i in range(4)}
 
 
 async def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("games", nargs="*", type=int, choices=range(13), metavar="GAME")
+    args.add_argument("games", nargs="*", type=int, choices=range(25), metavar="GAME")
     args.add_argument("--tables", type=int, choices=range(1, 11), default=6)
     args.add_argument(
         "--first-table",
@@ -50,7 +54,7 @@ async def main() -> int:
     if tables[-1] > 10:
         args.error("the container has tables 1 to 10")
     league = ROOT / "league"
-    games = [x for x in asked.games or range(1, 13) if str(x) not in read_results(league)]
+    games = [x for x in asked.games or range(1, 25) if str(x) not in read_results(league)]
     seated = []
     for x in games:
         decks = game_of(x)[1]
@@ -61,7 +65,7 @@ async def main() -> int:
         free.put_nowait(table)
 
     async def play(number: int) -> bool:
-        seed, _, guides = game_of(number)
+        seed, _, reads = game_of(number)
         table = await free.get()
         try:
             done = await run_game(
@@ -71,7 +75,7 @@ async def main() -> int:
                 all_spec=PilotSpec(
                     kind="claude", model="haiku", name="Haiku medium", effort="medium"
                 ),
-                reads={f"p{i}": "both" if i in guides else "primer" for i in range(4)},
+                reads=reads,
                 mcp_mode=asked.mcp_mode,
                 league_dir=league,
             )
