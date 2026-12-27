@@ -163,8 +163,63 @@ final class PassPolicy {
     return PlayerTurn.now() + "|" + key(si);
   }
 
+  /** The main phase in which this player was asked last, or null. */
+  private Phase askedIn;
+
+  private record Phase(PlayerTurn turn, PhaseType phase) {}
+
   /** Null if this priority should be passed without asking; otherwise the actions on offer. */
   List<LegalActions.Act> priorityActions() {
+    List<LegalActions.Act> a = decide();
+    if (a != null && inOwnMain()) askedIn = here();
+    return a;
+  }
+
+  private static Phase here() {
+    return new Phase(PlayerTurn.now(), MtgTable.game.getPhaseHandler().getPhase());
+  }
+
+  /** Whether this player has priority in their own main phase with nothing on the stack. */
+  private boolean inOwnMain() {
+    PhaseHandler ph = MtgTable.game.getPhaseHandler();
+    return ph.getPlayerTurn() == seat.me
+        && ph.getPhase().isMain()
+        && MtgTable.game.getStack().isEmpty();
+  }
+
+  /**
+   * Tells a player who has acted in this main phase that it ends without another question. Without
+   * this, they take the jump to the attack for a fault or for a step that their answer skipped.
+   */
+  private void tellPhaseEnds(List<LegalActions.Act> acts) {
+    if (!inOwnMain() || !here().equals(askedIn)) return;
+    askedIn = null;
+    String no =
+        acts.stream()
+            .filter(x -> !x.mana() && x.no() != null)
+            .map(LegalActions.Act::no)
+            .distinct()
+            .collect(Collectors.joining(", "));
+    seat.view.tell(
+        "Your main phase went on without asking you again, because nothing was left that you could"
+            + " cast or activate"
+            + (no.isEmpty() ? "" : " (forbidden by " + no + ")")
+            + ".");
+  }
+
+  /**
+   * Whether the next answer of the player's sequence is an action that has to wait until their own
+   * spell has resolved, such as a second creature.
+   */
+  private boolean nextWaits() {
+    String t = seat.queue.peek();
+    return t != null
+        && t.startsWith("#")
+        && seat.actions.acts().stream()
+            .noneMatch(x -> x.no() == null && (x.tok().equals(t) || x.tok().startsWith(t + ".")));
+  }
+
+  private List<LegalActions.Act> decide() {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     PlayerTurn turn = PlayerTurn.now();
     boolean mine = ph.getPlayerTurn() == seat.me, empty = MtgTable.game.getStack().isEmpty();
@@ -178,7 +233,7 @@ final class PassPolicy {
     }
     // Tournament rule 4.2: who adds to the stack also passes priority, unless they say they hold
     // it.
-    if (justPlayed && Loop.current == null && seat.queue.isEmpty()) return null;
+    if (justPlayed && Loop.current == null && (seat.queue.isEmpty() || nextWaits())) return null;
     if (mode.kind == Kind.YIELD
         && mine
         && empty
@@ -242,7 +297,10 @@ final class PassPolicy {
         && Takeback.whyNot(seat) == null
         && Talk.left() > 0
         && tk.prompted.add(seat.idx)) any = true;
-    if (!any) return null;
+    if (!any) {
+      tellPhaseEnds(a);
+      return null;
+    }
     mode = NONE;
     return a;
   }

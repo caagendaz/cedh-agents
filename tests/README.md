@@ -32,6 +32,7 @@ docker compose run --rm --build test python3 tests/counters.py 8220            #
 docker compose run --rm --build test python3 tests/costs.py 8221              # the prompt names the card that forbids a way to pay
 docker compose run --rm --build test python3 tests/prompts.py 8219            # the prompts for attacks, blocks, payment, targets and mulligans, which pilots misread
 docker compose run --rm --build test python3 tests/practice.py 8218           # scripts/practice.py: a deck alone at a table, from an opening hand or a set position
+docker compose run --rm --build test python3 tests/sequence.py 8227           # several answers at once: a second creature waits for the first, ok takes no target you did not name, and a skipped main phase is announced
 docker compose run --rm --build test python3 tests/turns.py 8217              # a turn is one trip around the table, also with extra turns and without the first player
 docker compose run --rm --build test python3 tests/start_json.py              # start.sh --json, which play.py reads, and start.sh --setup; it opens table 2 on port 8100
 docker compose run --rm --build test python3 tests/tables.py                   # tables 1 and 10 at once: tokens reach their own table, every pilot has its own notebook, finish.sh closes only one and saves its logs, and shorten.py can read what the table writes
