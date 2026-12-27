@@ -269,7 +269,7 @@ want = [("/tok/note/", "Why not."), ("/tok/act/1", "ok"), ("/tok/note/", "A bluf
 want += [("/tok/say/1", "text=hi"), ("/tok/act/1", "ok")]
 check("act and say take a note, which comes first", PretendTable.asked == want, PretendTable.asked)
 said = next(x["description"] for x in TOOL_SPECS if x["name"] == "act")
-ways = ("pass", "resolve", "ignore", "unignore", "yield", "nextturn", "hold")
+ways = ("pass", "resolve", "ignore", "unignore", "yield", "endstep", "nextturn", "hold")
 check("act explains what prompts only name", all(x in said for x in ways), said)
 PretendTable.replies[:] = ["!! Not used: old code.\n", "!! Nothing was said: no.\nprompt"]
 check("an unused answer is an error", refused(slow.act, "1", ["ok"]) == "!! Not used: old code.\n")

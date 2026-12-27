@@ -192,8 +192,10 @@ final class Decision {
     // told once: in the brief, and in the act tool of pilot_tools.py.
     s.append(
         MtgTable.game.getStack().isEmpty()
-            ? "  pass (moves to the next step) | yield | nextturn\n"
-            : "  pass | resolve | ignore | yield | nextturn\n");
+            ? "  pass (moves to the next step) | yield | endstep | nextturn\n"
+            : "  pass | resolve | ignore | yield | endstep | nextturn\n");
+    if (seat.passing.remindsOfEndStep())
+      s.append("  You have passed on these twice. endstep = ask me again before my next turn\n");
     if (MtgTable.game.getStack().isEmpty()
         && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me) {
       if (!seat.passing.ignored().isEmpty())
@@ -693,6 +695,9 @@ final class Decision {
       case "ignore":
         if (top != null) seat.passing.ignore(top);
         break;
+      case "endstep":
+        seat.passing.untilEndStep();
+        break;
       case "nextturn":
         seat.passing.untilNextTurn();
         break;
@@ -729,6 +734,7 @@ final class Decision {
         seat.onEdt(() -> pp.selectAbility(sa));
         return null;
     }
+    seat.passing.declines();
     seat.pass(pp);
     return null;
   }

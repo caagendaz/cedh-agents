@@ -66,7 +66,9 @@ def choose(prompt):
         actions = re.findall(r"^  (#\d+\.\d+) ", d, re.MULTILINE)
         if actions and random.random() < 0.75:
             return random.choice(actions)
-        return random.choice(["pass", "pass", "pass", "resolve", "yield", "ignore", "nextturn"])
+        return random.choice(
+            ["pass", "pass", "pass", "resolve", "yield", "ignore", "endstep", "nextturn"]
+        )
     if "keep your hand" in d:
         return "ok"
     can_ok, can_cancel = "  ok =" in d, "  cancel =" in d

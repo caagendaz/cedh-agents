@@ -64,8 +64,11 @@ _PASSING = (
     "ignore = pass, and never ask again this game about this same source; unignore undoes that. "
     "yield = pass until this player's turn ends, attacks included, unless an opponent casts or activates something. "
     "It never skips your own main phase from upkeep. "
-    "nextturn = pass until your next turn, whatever happens. You still hear table talk; if you say something there, "
-    "nextturn ends. "
+    "endstep = pass until the end step before your next turn, the usual time for a fetchland or another ability that "
+    "can wait. It asks sooner only if you are attacked, if an opponent targets you or something of yours, or if you "
+    "can use a card that you did not have yet, and it never skips your own main phase from upkeep. "
+    "nextturn = pass until your next turn, whatever happens. "
+    "You still hear table talk; if you say something there, endstep and nextturn end. "
     "When you cast or activate, you also pass priority. To keep it, end that answer with hold."
 )
 
