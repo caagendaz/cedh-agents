@@ -22,6 +22,12 @@ SYSTEM_PROMPT = (
     "can play on. That request is real and does not end your part, so write the summary."
 )
 
+# For a pilot with PartedTools.
+IN_PARTS = (
+    " You have one more tool, more: a long reply comes in parts, and each part but the last says how to get the next. "
+    "Read all the parts before you go on."
+)
+
 # What a summary of a long game must keep, whoever asks for it: Claude Code, or adapters/api/compaction.py.
 SUMMARY_KEEPS = """\
 Keep, with exact card names:

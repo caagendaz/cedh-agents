@@ -24,6 +24,8 @@ class OpenCodeAdapter(CliAdapter):
             "$schema": "https://opencode.ai/config.json",
             "mcp": {"table": {**server, "timeout": tool_timeout_ms(ctx)}},
             "permission": {"*": "deny", "table_*": "allow"},
+            # Otherwise it cuts the middle out of replies over 50 KiB. A prompt with 400 creatures had 103,000 bytes.
+            "tool_output": {"max_lines": 20_000, "max_bytes": 500_000},
         }
         write_json(ctx.workdir / "opencode.json", config)
         command = [*self.executable(spec), "run", "--dir", str(ctx.workdir), "--pure", "--auto"]

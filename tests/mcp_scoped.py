@@ -15,7 +15,7 @@ from drv import *
 from mcp import Client, StdioServerParameters
 
 sys.path.insert(0, ROOT + "/table")
-from pilot_tools import TOOL_SPECS, TableClient
+from pilot_tools import MORE_SPEC, TOOL_SPECS, TableClient
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
@@ -53,6 +53,10 @@ BY_HAND = StdioServerParameters(
     command="python3",
     args=[*SERVER.args, "--token", "a0"],
     env={"PATH": os.environ["PATH"]},
+)
+# As for a program that cuts long replies.
+IN_PARTS = StdioServerParameters(
+    command="python3", args=[*SERVER.args, "--max-reply-bytes", "1000"], env=SERVER.env
 )
 
 
@@ -160,9 +164,30 @@ async def by_hand():
         )
 
 
+async def in_parts():
+    async with Client(IN_PARTS) as c:
+        names = [x.name for x in (await c.list_tools()).tools]
+        check(
+            "--max-reply-bytes adds one tool",
+            names == [x["name"] for x in (*TOOL_SPECS, MORE_SPEC)],
+            names,
+        )
+        r = await c.call_tool("read_file", {"path": "decks/yuriko.txt"})
+        got = [r.content[0].text]
+        while note := re.search(r'\[Part .* part "([\d-]+)"\.\]$', got[-1]):
+            got[-1] = got[-1][: note.start()]
+            r = await c.call_tool("more", {"part": note[1]})
+            got.append(r.content[0].text)
+        whole = (league / "decks/yuriko.txt").read_text()
+        check(
+            "a long file comes in parts, and is whole", len(got) > 1 and "".join(got) == whole, got
+        )
+
+
 async def limited():
     with anyio.fail_after(120):
         await by_hand()
+        await in_parts()
         await main()
 
 

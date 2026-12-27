@@ -4,6 +4,7 @@
 import contextlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,12 +16,15 @@ from pilot_helpers import ROOT, PretendTable, check, finish, refusal, serve
 sys.path.insert(0, str(ROOT / "table"))
 import pilot_tools
 from pilot_tools import (
+    MORE_SPEC,
     TOOL_SPECS,
+    PartedTools,
     SeatToolError,
     SeatTools,
     allowed_read_paths,
     is_allowed_read,
     learned_files,
+    split_text,
 )
 
 for name in ("MTG_PORT", "http_proxy", "HTTP_PROXY"):
@@ -313,6 +317,49 @@ for name, arguments, part in (
     why = refused(slow.dispatch_tool, name, arguments)
     check(f"dispatch refuses {name} {arguments}", part in why, why)
 check("a refused call never reaches the table", not PretendTable.asked, PretendTable.asked)
+
+# --- replies in parts, for a program that would cut them
+LIMIT = 1000
+parted = PartedTools(slow, LIMIT)
+check("a pilot with parts has one more tool", parted.specs == [*TOOL_SPECS, MORE_SPEC])
+check("a short reply stays whole", parted.dispatch_tool("wait", {}) == "wait done")
+
+
+def read_on(first):
+    """The parts of a reply as its pilot gets them, and their text without the notes."""
+    got, text = [first], ""
+    while note := re.search(
+        r'\n?\[Part \d+ of \d+\..*call more with part "([\d-]+)"\.\]$', got[-1]
+    ):
+        text += got[-1][: note.start()] + "\n" * got[-1][: note.end()].count("\n[Part")
+        got.append(parted.dispatch_tool("more", {"part": note[1]}))
+    return got, text + got[-1]
+
+
+lines = "".join(f"{i} é Lim-Dûl's Vault\n" for i in range(300))
+for name, long in (("lines", lines), ("no final line break", lines + "Answer code: 1234")):
+    PretendTable.replies[:] = [long]
+    parts, text = read_on(parted.dispatch_tool("wait", {}))
+    check(f"{name}: the parts are the whole reply", text == long, text[-200:])
+    sizes = [len(x.encode()) for x in parts]
+    check(f"{name}: no part is over the limit", max(sizes) <= LIMIT and len(sizes) > 5, sizes)
+check("the answer code comes last, so nobody answers a prompt in part", "Answer code" in parts[-1])
+check("and only there", not any("Answer code" in x for x in parts[:-1]))
+PretendTable.replies[:] = [lines, lines.upper()]
+first = [parted.dispatch_tool("wait", {}) for _ in range(2)]
+texts = [read_on(x)[1] for x in first]
+check("two long replies at once stay apart", texts == [lines, lines.upper()], first)
+for text in ("é" * 999, "x" + "é€😀" * 300, "\n" * 2000, "", "a\n" * 500):
+    pieces = split_text(text, 100)
+    good = "".join(pieces) == text and all(0 < len(x.encode()) <= 100 for x in pieces if text)
+    check(f"split_text loses nothing of {text[:4]!r}...", good, pieces[:3])
+PretendTable.replies[:] = ["!! Not used: " + lines]
+why = refused(parted.dispatch_tool, "act", {"code": "1", "answers": ["ok"]})
+parts, text = read_on(why)
+check("a long error comes in parts too", text == "!! Not used: " + lines and len(parts) > 5, why)
+why = refused(parted.dispatch_tool, "more", {"part": "99-2"})
+check("a part that is not there is refused", "no part 99-2" in why, why)
+check("and so is no part", "part is missing" in refused(parted.dispatch_tool, "more", {}))
 server.shutdown()
 server.server_close()
 why = refused(slow.wait)
@@ -323,7 +370,7 @@ names = ["wait", "act", "say", "note", "table", "card", "concede"]
 names += ["list_files", "read_file", "edit_notebook"]
 check("the tools", [x["name"] for x in TOOL_SPECS] == names)
 check("the schemas are JSON", json.loads(json.dumps(TOOL_SPECS)) == TOOL_SPECS)
-for spec in TOOL_SPECS:
+for spec in (*TOOL_SPECS, MORE_SPEC):
     schema = spec["input_schema"]
     known = schema["properties"]
     good = schema["type"] == "object" and set(schema["required"]) <= set(known)

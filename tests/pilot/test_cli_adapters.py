@@ -22,7 +22,7 @@ from pilot_helpers import (
 from pilots.adapters import CLI_ADAPTERS, get_adapter
 from pilots.sandbox import cleanup, start_notebook
 from pilots.types import PilotSpec
-from table.pilot_tools import TOOL_SPECS
+from table.pilot_tools import MORE_SPEC, TOOL_SPECS
 
 clean_environment()
 world = World()
@@ -99,6 +99,17 @@ def launched(spec, **k):
 def read(ctx, name):
     return json.loads((ctx.workdir / name).read_text("utf-8"))
 
+
+# --- a program that cuts long replies gets them in parts
+for kind, limit in (("agy", "10000"), ("cmd", "10000"), ("gemini", "38000"), ("claude", None)):
+    for mode in ("docker", "local"):
+        ctx = world.context(PilotSpec(kind), mcp_mode=mode)
+        argv = ctx.mcp_command
+        got = argv[argv.index("--max-reply-bytes") + 1] if "--max-reply-bytes" in argv else None
+        check(f"{kind}: how long a reply may be, {mode}", got == limit, argv)
+    told = "one more tool, more:" in ctx.system_prompt
+    check(f"{kind}: its prompt names more if it has it", told == bool(limit), ctx.system_prompt)
+    check(f"{kind}: and survives cmd.exe", not set(ctx.system_prompt) & set('"%\r\n'))
 
 more = {"extra_args": ["--more"]}
 specs = [PilotSpec(x.kind, command=["a"] if x.kind == "cmd" else None) for x in CLI_ADAPTERS]
@@ -191,6 +202,7 @@ for part in (
     ("-c", 'approval_policy="never"'),
     ("-c", 'web_search="disabled"'),
     ("-c", "features.shell_tool=false"),
+    ("-c", "tool_output_token_limit=125000"),
     ("-c", 'mcp_servers.table.command="docker"'),
     ("-c", "mcp_servers.table.args=" + json.dumps(ctx.mcp_command[1:])),
     ("-c", 'mcp_servers.table.env_vars=["MTG_TOKEN"]'),
@@ -225,7 +237,7 @@ server = read(ctx, ".agents/mcp_config.json")["mcpServers"]["table"]
 good = [server["command"], *server["args"]] == ctx.mcp_command and server["env"] == SECRET
 check("agy: the server", good, server)
 check("agy: its patience, in seconds", server["timeoutSeconds"] == 600, server)
-names = [x["name"] for x in TOOL_SPECS]
+names = [x["name"] for x in (*TOOL_SPECS, MORE_SPEC)]
 check(
     "agy: all the tools are loaded at once",
     server["tools"] == {x: {"eager": True} for x in names},
@@ -261,6 +273,24 @@ check("agy: no --print, which takes the prompt as its value", "--print" not in c
 event = json.loads(launch.stdin)
 want = {"event": "user", "message": {"content": ctx.combined_prompt}}
 check("agy: the prompt is one event on stdin", event == want and launch.stdin.endswith("\n"), event)
+check("agy: no limit unless its profile has one", launch.env == {}, launch.env)
+ctx, launch, command = launched(PilotSpec("agy", "gemini-y", max_context_tokens=100_000))
+limit = {"AGY_CLI_AUTO_COMPACT_OVERRIDE": "100000"}
+check("agy: each pilot has its own limit", launch.env == limit, launch.env)
+said = (ctx.workdir / ".agents/agents/pilot.md").read_text("utf-8")
+same = said.startswith(agent.split("---\n")[1].join(["---\n"] * 2) + ctx.system_prompt)
+check("agy: its agent is the same, and has the system prompt", same, said[:600])
+for name in kept:
+    text = (world.league / name).read_text("utf-8").strip()
+    check(
+        f"agy: a summary cannot drop {name}", f"===== {name} =====\n{text}\n" in said, said[-300:]
+    )
+check("agy: a summary keeps the deals", "deals and promises" in said, said[-900:])
+check("agy: no token or folder with the logs", not any(x in said for x in (*TOKENS, OUT)))
+event = json.loads(launch.stdin)["message"]["content"]
+check("agy: the first message is the rest of the prompt", event == ctx.user_prompt, event)
+said = " ".join(get_adapter("agy").problems(PilotSpec("agy", max_context_tokens=30_000)))
+check("agy: a limit that its files nearly fill is refused", "at least 50000" in said, said)
 
 # --- opencode
 spec = PilotSpec("opencode", "a/b", effort="max", wait_ms=540_000, **more)
@@ -269,6 +299,11 @@ config = read(ctx, "opencode.json")
 want = {"type": "local", "command": ctx.mcp_command, "environment": SECRET, "timeout": 600_000}
 check("opencode: the server", config["mcp"]["table"] == want, config)
 want = [("*", "deny"), ("table_*", "allow")]
+limits = config["tool_output"]
+check(
+    "opencode: long replies are not cut",
+    limits["max_bytes"] >= 200_000 and limits["max_lines"] >= 10_000,
+)
 check("opencode: only the table's tools", list(config["permission"].items()) == want, config)
 for part in (("run", "--dir", str(ctx.workdir), "--pure", "--auto"), ("--format", "json")):
     check(f"opencode: {part[0]}", has(command, *part), command)
@@ -375,6 +410,13 @@ for name, text in (
     used = reply.usage
     got = (reply.text, reply.error, used.input_tokens, used.cached_tokens, used.output_tokens)
     check(f"agy: reads {name}", got == ("I won.", None, 30492, 30214, 4), reply)
+kinds = ("user_input", "agent_response", "tool", "agent_response", "checkpoint", "agent_response")
+steps = [{"state": "ACTIVE", "step_type": "tool"}]
+steps += [{"state": "DONE", "step_type": x} for x in kinds]
+steps = [{"event": "step_update", "step_update": x} for x in steps]
+used = get_adapter("agy").parse("\n".join(map(json.dumps, [*steps, *events]))).usage
+got = (used.api_calls, used.tool_calls, used.compactions)
+check("agy: counts requests, calls and summaries", got == (4, 1, 1), used)
 failed = {"status": "ERROR", "response": "", "error": "no quota"}
 reply = get_adapter("agy").parse(json.dumps({"event": "result", "result": failed}))
 check("agy: reads an error", reply.error == "no quota", reply)
