@@ -45,6 +45,8 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 3. `python3 scripts/tournament.py NAME --play` plays the next round, all its games at once, each at a table of its own. Add `--to-the-end` to go on round after round, `--roster pilots.toml` if entrants name profiles, and `--tables 1-4` to use fewer than ten tables.
 4. Run it again for the next round. A game without a result is played again, and nothing else is.
 
+**After-action reports.** Each pilot writes a structured self-review after GAME OVER, in addition to its notebook. At completion the tournament runner compiles the pilot's own game-by-game smart plays, mistakes and reasoned risks, then uses its latest valid ranking of all distinct tournament decklists. One ballot per entrant (including its own deck), with the non-owner mean shown separately. No ballot is invented for a missing or malformed reply. Each report is under `league/tournament-reports/NAME/`; `deck-rankings.md` summarizes the ballots and quotes their reasons. Run `python3 scripts/tournament.py NAME --reports` to regenerate these for a finished tournament; it starts no games. The existing `share.py` exports the finished reports as separate sections in the league's public README, subject to the existing privacy checker. Old games without structured replies remain marked missing.
+
 The rules follow the [tournament rules of TopDeck.gg](https://topdeck.gg/mtr-ipg-addendum), except where this list says so:
 
 - **Rounds.** The pods are fixed before the first game, so that every two entrants meet equally often. With 16 entrants and 5 rounds that is a round robin: everybody meets everybody else once. Real events pair each round by the standings instead.
