@@ -664,7 +664,9 @@ def check_tournament_reports(x):
     write(x.league / "results.csv", result_header + results[0])
     code, said, _ = x.share("--unfinished")
     check("unfinished tournament reviews stay private", code == 0, said)
-    check("no aggregate before completion", b"aggregate decklist rankings" not in x.read("README.md"))
+    check(
+        "no aggregate before completion", b"aggregate decklist rankings" not in x.read("README.md")
+    )
 
     x.finish(1)
     write(x.league / "results.csv", result_header + "".join(results))
