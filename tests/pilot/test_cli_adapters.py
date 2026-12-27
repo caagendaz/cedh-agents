@@ -1,6 +1,7 @@
 """What each coding agent is started with, what it is denied, and what its answers say."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -130,8 +131,54 @@ for part in (
     check(f"claude: {part[0]}", has(command, *part), command)
 want = {"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1", "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}
 want |= {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "MCP_TOOL_TIMEOUT": "600000"}
+want |= {"FORCE_PROMPT_CACHING_5M": "1"}
 check("claude: no advisor, no other instructions, and patience", launch.env == want, launch.env)
 check("claude: the prompt is on stdin", launch.stdin == ctx.user_prompt)
+minutes = ctx.mcp_command[ctx.mcp_command.index("--wait-ms") + 1]
+check("claude: asks again before its cache forgets the game", int(minutes) < 300_000, minutes)
+check("claude: --settings", has(command, "--settings", str(ctx.workdir / "settings.json")), command)
+
+
+def hook(event, stdin=b""):
+    """Runs what Claude Code would run at this event."""
+    ran = read(ctx, "settings.json")["hooks"][event][0]["hooks"][0]
+    argv = [ran["command"], *ran["args"]]
+    return subprocess.run(argv, input=stdin, capture_output=True, check=True).stdout.decode()
+
+
+said = hook("PreCompact")
+check("claude: a summary keeps the deals and the first message", "deals" in said, said)
+real = "asks for a summary" in ctx.system_prompt and "program that runs you" in said
+check("claude: the pilot knows that the request for a summary is real", real, ctx.system_prompt)
+check("claude: hook output is not cut", "Magic" in said and len(said) < 10_000, len(said))
+ctx.log_dir.mkdir(parents=True, exist_ok=True)
+for x in (b'{"compact_summary": "one", "cwd": "/home/me"}', b'{"compact_summary": "two"}\n'):
+    hook("PostCompact", x)
+log = ctx.log_dir / f"{ctx.log_name}.compactions.jsonl"
+said = [json.loads(x)["summary"] for x in log.read_text("utf-8").splitlines()]
+check("claude: the summaries are logged", said == ["one", "two"], said)
+ctx, launch, command = launched(PilotSpec("claude", "haiku", max_context_tokens=130_000))
+lasting = has(command, "--system-prompt-file", str(ctx.workdir / "system.txt"))
+check("claude: a system prompt that outlasts summaries", lasting, command)
+check("claude: and no other", "--system-prompt" not in command, command)
+said = (ctx.workdir / "system.txt").read_text("utf-8")
+check("claude: it begins as for every pilot", said.startswith(ctx.system_prompt), said[:300])
+kept = (
+    "BRIEF.md",
+    "LEAGUE.md",
+    "guides/_how-to-play-cedh.md",
+    "guides/rog-si.md",
+    "decks/rog-si.txt",
+)
+for name in kept:
+    text = (world.league / name).read_text("utf-8").strip()
+    check(f"claude: it has {name}", f"===== {name} =====\n{text}\n" in said, said[-300:])
+check("claude: and no other file", said.count("\n===== ") == len(kept), said)
+check("claude: no token or folder with the logs", not any(x in said for x in (*TOKENS, OUT)))
+window = launch.env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW")
+check("claude: each pilot has its own limit", window == "130000", launch.env)
+said = " ".join(get_adapter("claude").problems(PilotSpec("claude", max_context_tokens=90_000)))
+check("claude: a limit that Claude Code would raise is refused", "at least 100000" in said, said)
 
 # --- codex
 ctx, launch, command = launched(PilotSpec("codex", "gpt-x", effort="high", **more))
@@ -274,11 +321,23 @@ for kind in [x.kind for x in CLI_ADAPTERS]:
 
 # --- what the agents answer
 said = {"type": "result", "result": "I won.", "total_cost_usd": 1.5, "num_turns": 9}
-said["usage"] = {"input_tokens": 10, "output_tokens": 20, "cache_read_input_tokens": 300}
+said["usage"] = {"input_tokens": 1, "output_tokens": 2, "cache_read_input_tokens": 3}
+said[
+    "modelUsage"
+] = {  # also the summaries, which usage leaves out, and the requests to other models
+    "opus": {
+        "inputTokens": 5,
+        "cacheCreationInputTokens": 4,
+        "cacheReadInputTokens": 300,
+        "outputTokens": 20,
+    },
+    "haiku": {"inputTokens": 1},
+}
 reply = get_adapter("claude").parse("a warning\n" + json.dumps(said))
 used = reply.usage
-got = (reply.text, reply.error, used.input_tokens, used.cached_tokens, used.cost_usd)
-check("claude: reads the answer", got == ("I won.", None, 310, 300, 1.5), reply)
+got = (reply.text, reply.error, used.input_tokens, used.cached_tokens, used.output_tokens)
+check("claude: reads the answer", got == ("I won.", None, 310, 300, 20), reply)
+check("claude: and what it cost", used.cost_usd == 1.5, reply)
 reply = get_adapter("claude").parse(json.dumps({**said, "is_error": True, "result": "No login"}))
 check("claude: reads an error", reply.error == "No login", reply)
 check("claude: takes plain text", get_adapter("claude").parse("Hi {\n").text == "Hi {")

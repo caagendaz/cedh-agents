@@ -19,7 +19,8 @@ win then, stopping them proves nothing.
     #406.0 ok "=Black Lotus" pass pass
 
 First its name, then the options that open its position, then the answers, one line for each act. The line works if every
-answer is accepted and the deck wins, or if the last prompt has the text of a final line such as `shows floating 300G`.
+answer is accepted and the deck wins, or if the table or the last prompt has the text of a final line such as
+`shows floating 300G`.
 Leave out what you `say` in table talk, because a replay says nothing by itself.
 
 Run it in a container of its own, never in the container of a game. The skill deck-to-guide says how."""
@@ -233,7 +234,8 @@ def replay(deck, wanted):
         if answers[-1].startswith("shows "):
             goal = answers.pop().removeprefix("shows ")
         prompt, refused = play_line(args, answers)
-        works = not refused and goal in prompt
+        # A prompt shows only what changed on the table
+        works = not refused and goal in prompt + mtg("me", "table")
         results.append(works)
         print("PASS" if works else "FAIL", name.removeprefix("# "), flush=True)
         if not works:

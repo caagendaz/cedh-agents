@@ -103,6 +103,8 @@ async def main():
         want = ["act", "card", "concede", "edit_notebook", "list_files", "note"]
         want += ["read_file", "say", "table", "wait"]
         check("the tools", names == want, names)
+        long = [(x.meta or {}).get("anthropic/maxResultSizeChars") for x in tools]
+        check("Claude Code shows a pilot long prompts too", long == [500_000] * len(tools), long)
         asks = [x.name for x in tools if "token" in x.input_schema["properties"]]
         check("no tool asks for a token", not asks, asks)
 

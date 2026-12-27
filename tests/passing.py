@@ -116,6 +116,8 @@ def talk(i, r):
     talks[i].append(r)
     if "say agree" in r:
         return "refuse"
+    if "Anyone awake?" in r and i == 3:
+        return "Yes."
     return "I hear you." if i == 3 and len(talks[3]) == 1 else "nothing"
 
 
@@ -234,6 +236,12 @@ check(
 )
 z = [p.r for i in range(4) for p in seen[i] if p.prio and '  say "TEXT" = speak' not in p.last]
 check("every priority prompt offers to speak", not z, z[:1])
+WAYS = {
+    True: "  pass (moves to the next step) | yield | endstep | nextturn",
+    False: "  pass | resolve | ignore | yield | endstep | nextturn",
+}
+z = [p.r for i in range(4) for p in seen[i] if p.prio and WAYS[p.empty] not in p.last.splitlines()]
+check("it names the ways to pass, without the help that act has", not z, z[:1])
 z = after(3, lambda a: a == ["nextturn"])
 check("saying something there ends nextturn", z.turn == "2 P1" and z.prio, show(3))
 
@@ -285,7 +293,7 @@ check(
 )
 check(
     "and the counters stay",
-    re.search(r"Wall of Roots#\d+ 0/1", seen[0][-1].r),
+    re.findall(r"Wall of Roots#\d+ (\d/\d)", "".join(p.r for p in seen[0]))[-1] == "0/1",
     seen[0][-1].r,
 )
 check(
@@ -447,31 +455,31 @@ PLAYS = [  # a spell, its target, and who must be asked: the outlets on offer an
 ENTERS = ("Flametongue Kavu", "Manic Vandal", "Agent of Treachery", "Phantasmal Image")
 L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i, board in enumerate(BOARDS):
-    hand = ";".join(play[0] for play in PLAYS) if i == 0 else ""
+    hand = ";".join(x[0] for x in PLAYS) if i == 0 else ""
     L += [f"p{i}life=60", f"p{i}battlefield={board}", f"p{i}hand={hand}"]
     L += [f"p{i}library=" + ";".join(["Evermind"] * 40)]
 open(state, "w").write("\n".join(L) + "\n")
 t = T(port, state, cls, opts=["-DmaxTurns=2"])
 seen = {i: [] for i in range(4)}
-play = -1  # the number of the spell that P0 has cast last
+played = -1  # the number of the spell that P0 has cast last
 asked = {}  # by play and player: the outlets offered, prompt by prompt
 codes = {}
 
 
 def caster(p):
-    global play
+    global played
     codes.update(ids(p.r))
-    if p.empty and p.turn == "2 P0" and play < len(PLAYS) - 1:
-        play += 1
-        spell, aim, _ = PLAYS[play]
+    if p.empty and p.turn == "2 P0" and played < len(PLAYS) - 1:
+        played += 1
+        spell, aim, _ = PLAYS[played]
         code = re.findall(rf"^  (#\d+\.\d+)  Cast {spell}", p.last, re.MULTILINE)
         if aim == "overload":
             return [code[1], "ok"]
         if aim is None or spell in (*ENTERS, "Dockside Extortionist"):
             return [code[0], "ok"]
         return [code[0], codes.get(aim, aim), "ok"]
-    if not p.prio and codes.get(PLAYS[play][1], "none") in p.last:
-        return [codes[PLAYS[play][1]], "ok"]
+    if not p.prio and codes.get(PLAYS[played][1], "none") in p.last:
+        return [codes[PLAYS[played][1]], "ok"]
     if "Distribute" in p.last:  # the mana of Culling Ritual
         return ["0"]
 
@@ -484,9 +492,9 @@ def outlet(i):
         m = re.search(
             r"would hit, take, copy, count or make you sacrifice, before it resolves: (.*)", p.last
         )
-        prompts = asked.setdefault((play, i), [])
+        prompts = asked.setdefault((played, i), [])
         prompts.append(re.sub(r"#\S+ ", "", m[1]) if m else "")
-        _, aim, who = PLAYS[play]
+        _, aim, who = PLAYS[played]
         want = who.get(i, [])
         answer = want[len(prompts) - 1][1] if len(prompts) <= len(want) else "pass"
         if answer != "use" or not m:
@@ -503,7 +511,7 @@ for x in threads:
     x.start()
 for x in threads:
     x.join(100)
-check("every spell was played", play == len(PLAYS) - 1, show(0))
+check("every spell was played", played == len(PLAYS) - 1, show(0))
 for n, (spell, aim, who) in enumerate(PLAYS):
     want = {i: [offer for offer, _ in prompts] for i, prompts in who.items()}
     got = {i: v for (k, i), v in sorted(asked.items()) if k == n}
@@ -568,6 +576,83 @@ check("nobody else with a Lotus Petal is asked", not tops(2), show(2))
 check("watching without such a mana ability changes nothing", len(tops(3)) == 1, show(3))
 log = open(t.out + "/transcript.log").read()
 check("no faults while watching", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
+t.close()
+
+# endstep. Everyone but P0 has a fetchland. P0 aims a Lightning Bolt at P2, has everyone draw with Temple Bell, which
+# gives P2 an Opt, and casts creatures. P1 only passes, and attacks P2.
+# In turn 3, P3 answers a question of P0.
+SPELLS = ["Lightning Bolt", "Runeclaw Bear", "Temple Bell", "Balduvian Bears", "Bear Cub"]
+seen = {i: [] for i in range(4)}
+left = iter(SPELLS)
+
+
+def bell(p):
+    if p.empty and p.turn == "2 P0" and (name := next(left, None)):
+        verb = "Activate" if name == "Temple Bell" else "Cast"
+        code = re.search(rf"^  (#\d+\.\d+)  {verb} {name}", p.last, re.MULTILINE)[1]
+        return [code, "p2", "ok"] if name == "Lightning Bolt" else [code, "ok"]
+    if p.empty and p.turn == "3 P0" and once("awake"):
+        return ["SAY", "Anyone awake?"]
+
+
+def attacker(p):
+    code = re.search(r"(#\d+) declare", p.last)
+    if code and p.turn == "2 P1" and once("P1 attacks"):
+        return ["p2", code[1], "ok"]
+
+
+def late(p):
+    return ["endstep"] if p.prio else None
+
+
+play(
+    [
+        (
+            "Temple Bell;" + ";".join(["Taiga"] * 12),
+            ";".join(x for x in SPELLS if "Bell" not in x),
+            "Evermind",
+        ),
+        ("Hill Giant;Flooded Strand;Island", "", "Evermind"),
+        ("Flooded Strand;Island;Island", "", "Opt"),
+        ("Flooded Strand;Island", "", "Evermind"),
+    ],
+    [bell, attacker, late, late],
+    turns=4,
+    wait=120,
+)
+z = [(p.turn, p.phase.split()[0], p.top.split(" - ")[0].split(" (")[0]) for p in seen[3] if p.prio]
+check(
+    "endstep passes until the end step before the player's own turn, and from upkeep until the main phase",
+    z[:4]
+    == [
+        ("2 P0", "Main", "Lightning Bolt"),
+        ("2 P2", "End", ""),
+        ("2 P3", "Upkeep", ""),
+        ("2 P3", "Main", ""),
+    ],
+    show(3),
+)
+check(
+    "it goes on until a player says something",
+    z[4:6] == [("3 P0", "End", ""), ("3 P2", "End", "")]
+    and not [p for p in seen[2] if p.prio and p.turn == "3 P0"],
+    show(3),
+)
+z = [(p.turn, p.phase, p.top) for p in seen[2] if p.prio and p.turn in ("2 P0", "2 P1")]
+check(
+    "endstep ends when something targets the player, for a card they did not have, and for an attack",
+    [(turn, top.split(" - ")[0].split(" (")[0]) for turn, _, top in z]
+    == [("2 P0", "Lightning Bolt"), ("2 P0", "Balduvian Bears"), ("2 P1", ""), ("2 P1", "")]
+    and "ttackers" in z[2][1]
+    and z[3][1].startswith("End"),
+    show(2),
+)
+z = [p for p in seen[1] if p.prio and p.turn == "2 P0"]
+hints = [k for k, p in enumerate(z) if "endstep = ask" in p.r]
+check("who passes twice on the same abilities is told of endstep, once", hints == [2], show(1))
+check("nobody else is", not any("endstep = ask" in p.r for i in (0, 2, 3) for p in seen[i]))
+log = open(t.out + "/transcript.log").read()
+check("no faults with endstep", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()
 os._exit(0 if all(ok) else 1)

@@ -261,6 +261,16 @@ check("say writes a deal as the table reads it", got == want, got)
 got = [asked(slow.say, "1", x)[1] for x in ("", "Nothing.", "say nothing", "Nothing yet")]
 want = ["nothing"] * 3 + ["text=Nothing yet"]
 check("a pilot that says nothing is silent", got == want, got)
+PretendTable.asked.clear()
+slow.act("1", ["ok"], note="Why\nnot.")
+slow.say("1", "hi", note="A bluff.")
+slow.act("1", ["ok"], note=" ")
+want = [("/tok/note/", "Why not."), ("/tok/act/1", "ok"), ("/tok/note/", "A bluff.")]
+want += [("/tok/say/1", "text=hi"), ("/tok/act/1", "ok")]
+check("act and say take a note, which comes first", PretendTable.asked == want, PretendTable.asked)
+said = next(x["description"] for x in TOOL_SPECS if x["name"] == "act")
+ways = ("pass", "resolve", "ignore", "unignore", "yield", "endstep", "nextturn", "hold")
+check("act explains what prompts only name", all(x in said for x in ways), said)
 PretendTable.replies[:] = ["!! Not used: old code.\n", "!! Nothing was said: no.\nprompt"]
 check("an unused answer is an error", refused(slow.act, "1", ["ok"]) == "!! Not used: old code.\n")
 check("other complaints of the table are not", slow.say("1", "x").startswith("!! Nothing"))

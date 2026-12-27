@@ -22,6 +22,12 @@ kind = "claude"
 model = "opus"
 effort = "high"
 name = "Opus high" # in league/pilot_results.csv. Without it: claude:opus
+max_context_tokens = 130000 # each profile can have its own limit. PILOTS.md says when it pays
+
+[pilots.haiku]
+kind = "claude"
+model = "haiku"
+max_context_tokens = 130000 # Claude Code summarizes the game about 33,000 before this, so under Haiku's dearer 100,000
 
 [pilots.codex]
 kind = "codex" # no model: what Codex uses by itself

@@ -17,6 +17,9 @@ from mcp.types import CallToolResult, TextContent, Tool
 from pilot_tools import MAX_WAIT_MS, TABLE_SPECS, SeatToolError, SeatTools, TableClient
 
 LEAGUE = Path(__file__).resolve().parent.parent / "league"
+# Claude Code puts a reply over 50,000 characters into a file that a pilot cannot open, with the answer code in it. With
+# 400 creatures a prompt had 103,000. This is the most that it allows.
+LONG_REPLIES = {"anthropic/maxResultSizeChars": 500_000}
 TOKEN = {"description": "Your secret token, from your first prompt.", "type": "string"}
 
 
@@ -29,7 +32,7 @@ class ToolServer(MCPServer):
         self.run_tool = run_tool
 
     async def list_tools(self) -> list[Tool]:
-        return [Tool(**spec) for spec in self.specs]
+        return [Tool(**spec, _meta=LONG_REPLIES) for spec in self.specs]
 
     async def call_tool(self, name: str, arguments: dict, context=None) -> CallToolResult:
         try:

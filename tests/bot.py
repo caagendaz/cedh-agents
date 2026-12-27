@@ -66,7 +66,9 @@ def choose(prompt):
         actions = re.findall(r"^  (#\d+\.\d+) ", d, re.MULTILINE)
         if actions and random.random() < 0.75:
             return random.choice(actions)
-        return random.choice(["pass", "pass", "pass", "resolve", "yield", "ignore", "nextturn"])
+        return random.choice(
+            ["pass", "pass", "pass", "resolve", "yield", "ignore", "endstep", "nextturn"]
+        )
     if "keep your hand" in d:
         return "ok"
     can_ok, can_cancel = "  ok =" in d, "  cancel =" in d
@@ -107,12 +109,13 @@ def play(token):
     print(token, moves, r[:200], flush=True)
 
 
-random.seed(int(sys.argv[1]))
-end = time.time() + float(sys.argv[2])
-threads = [threading.Thread(target=play, args=(t,), daemon=True) for t in sys.argv[3:]]
-for t in threads:
-    t.start()
-for t in threads:
-    t.join(max(0, end - time.time()))
-print(Counter(re.sub(r"#\d+(\.\d+)?", "#", x) for x in rejects).most_common(12), flush=True)
-os._exit(0)  # do not wait for calls that are still open
+if __name__ == "__main__":
+    random.seed(int(sys.argv[1]))
+    end = time.time() + float(sys.argv[2])
+    threads = [threading.Thread(target=play, args=(t,), daemon=True) for t in sys.argv[3:]]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(max(0, end - time.time()))
+    print(Counter(re.sub(r"#\d+(\.\d+)?", "#", x) for x in rejects).most_common(12), flush=True)
+    os._exit(0)  # do not wait for calls that are still open

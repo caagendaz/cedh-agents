@@ -4,6 +4,7 @@ import forge.game.combat.*;
 import forge.game.phase.*;
 import forge.game.player.*;
 import forge.game.spellability.*;
+import forge.game.zone.*;
 import java.util.*;
 import java.util.stream.*;
 
@@ -13,16 +14,18 @@ final class PassPolicy {
     NONE,
     RESOLVE,
     YIELD,
+    END_STEP,
     NEXT_TURN
   }
 
   /**
    * How long this player passes without being asked. phase and turn: when they said so. stackMark:
-   * the newest item an opponent had on the stack then; anything newer ends it.
+   * the newest item an opponent had on the stack then; anything newer ends it. had: for END_STEP,
+   * the cards they had then and where, so that a new one can end it.
    */
-  record Mode(Kind kind, PhaseType phase, PlayerTurn turn, int stackMark) {}
+  record Mode(Kind kind, PhaseType phase, PlayerTurn turn, int stackMark, Set<String> had) {}
 
-  static final Mode NONE = new Mode(Kind.NONE, null, null, 0);
+  static final Mode NONE = new Mode(Kind.NONE, null, null, 0, Set.of());
 
   private final Seat seat;
   volatile Mode mode = NONE;
@@ -60,6 +63,15 @@ final class PassPolicy {
   /** Whether the open prompt is there because of that. */
   boolean askedAgain;
 
+  /** What the open prompt offers besides mana abilities, as far as this player could pay for it. */
+  private List<LegalActions.Act> options = List.of();
+
+  /** The codes of what this player last passed on, in which player's turn, and how often. */
+  private String passedUp = "";
+
+  private PlayerTurn passedUpIn;
+  private int passedUpTimes;
+
   PassPolicy(Seat s) {
     seat = s;
   }
@@ -72,6 +84,14 @@ final class PassPolicy {
     mode = now(Kind.YIELD);
   }
 
+  /**
+   * Passes until the end step before this player's next turn. An attack on them, an opponent's item
+   * that targets something of theirs, or a card they did not have yet ends it sooner.
+   */
+  void untilEndStep() {
+    mode = now(Kind.END_STEP);
+  }
+
   /** Passes without being asked until this player's next turn. */
   void untilNextTurn() {
     mode = now(Kind.NEXT_TURN);
@@ -79,13 +99,32 @@ final class PassPolicy {
 
   private Mode now(Kind k) {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
-    return new Mode(k, ph.getPhase(), PlayerTurn.now(), oppStackMax());
+    Set<String> had = k == Kind.END_STEP ? new HashSet<>() : Set.of();
+    if (k == Kind.END_STEP) {
+      for (ZoneType z :
+          List.of(
+              ZoneType.Hand,
+              ZoneType.Battlefield,
+              ZoneType.Command,
+              ZoneType.Graveyard,
+              ZoneType.Exile)) for (Card c : seat.me.getCardsIn(z)) had.add(place(c));
+      for (LegalActions.Act x : options) had.add(place(x.sa().getHostCard()));
+    }
+    return new Mode(k, ph.getPhase(), PlayerTurn.now(), oppStackMax(), had);
+  }
+
+  private static String place(Card c) {
+    return c.getId() + "|" + (c.getZone() == null ? "" : c.getZone().getZoneType());
   }
 
   /** Whether they passed for the rest of this player's turn. */
   boolean yielding() {
-    return (mode.kind == Kind.YIELD || mode.kind == Kind.NEXT_TURN)
-        && mode.turn == PlayerTurn.now();
+    return (mode.kind == Kind.YIELD || lasting()) && mode.turn == PlayerTurn.now();
+  }
+
+  /** Whether their way of passing goes on in the turns of other players. */
+  private boolean lasting() {
+    return mode.kind == Kind.END_STEP || mode.kind == Kind.NEXT_TURN;
   }
 
   /** From now on, passes without asking when this source is on top of the stack. */
@@ -109,11 +148,11 @@ final class PassPolicy {
   }
 
   /**
-   * What a player says at the table can lead to a deal, so it ends nextturn. A takeback agreed in
-   * the same conversation must not bring it back.
+   * What a player says at the table can lead to a deal, so it ends endstep and nextturn. A takeback
+   * agreed in the same conversation must not bring them back.
    */
   void spoke() {
-    if (mode.kind != Kind.NEXT_TURN) return;
+    if (!lasting()) return;
     mode = NONE;
     Takeback t = Takeback.last;
     if (t != null) t.forgetMode(seat);
@@ -128,6 +167,43 @@ final class PassPolicy {
   /** Remembers what this player passes on. */
   void passes() {
     passedOn = top();
+  }
+
+  /** The player's answer to the open prompt is to pass. Counts how often they pass on the same. */
+  void declines() {
+    String codes = codes();
+    PlayerTurn turn = PlayerTurn.now();
+    passedUpTimes = turn == passedUpIn && codes.equals(passedUp) ? passedUpTimes + 1 : 1;
+    passedUpIn = turn;
+    passedUp = codes;
+  }
+
+  private String codes() {
+    return options.stream().map(LegalActions.Act::tok).collect(Collectors.joining(" "));
+  }
+
+  /**
+   * Whether to remind this player of endstep: once in each player's turn, after they have passed
+   * twice on the same abilities. Not with a card in hand to use, which may be an answer to the next
+   * spell, and not where endstep would give up their own main phase or changes nothing.
+   */
+  boolean remindsOfEndStep() {
+    PhaseHandler ph = MtgTable.game.getPhaseHandler();
+    return passedUpTimes == 2
+        && passedUpIn == PlayerTurn.now()
+        && !watching
+        && !options.isEmpty()
+        && codes().equals(passedUp)
+        && options.stream()
+            .noneMatch(x -> x.sa().isSpell() || x.sa().getHostCard().isInZone(ZoneType.Hand))
+        && (ph.getPlayerTurn() == seat.me
+            ? ph.getPhase().isBefore(PhaseType.MAIN1)
+            : !beforeOwnTurn(ph));
+  }
+
+  /** Whether this is the end step before this player's next turn. */
+  private boolean beforeOwnTurn(PhaseHandler ph) {
+    return ph.getPhase() == PhaseType.END_OF_TURN && ph.getNextTurn() == seat.me;
   }
 
   boolean hasPassedOn(int item) {
@@ -171,6 +247,7 @@ final class PassPolicy {
     boolean justPlayed = justPlayed();
     askedAgain = !empty && again == top();
     again = -1;
+    options = List.of();
     if (mustAsk || "hold".equals(seat.queue.peek())) {
       mustAsk = false;
       mode = NONE;
@@ -179,7 +256,7 @@ final class PassPolicy {
     // Tournament rule 4.2: who adds to the stack also passes priority, unless they say they hold
     // it.
     if (justPlayed && Loop.current == null && seat.queue.isEmpty()) return null;
-    if (mode.kind == Kind.YIELD
+    if ((mode.kind == Kind.YIELD || mode.kind == Kind.END_STEP)
         && mine
         && empty
         && ph.getPhase() == PhaseType.MAIN1
@@ -187,14 +264,18 @@ final class PassPolicy {
         && mode.phase.isBefore(PhaseType.MAIN1)) mode = NONE;
     if (mode.kind == Kind.YIELD && mode.turn != turn
         || mode.kind == Kind.RESOLVE && empty
-        || mode.kind == Kind.NEXT_TURN && mine && mode.turn != turn) mode = NONE;
+        || lasting() && mine && mode.turn != turn
+        || mode.kind == Kind.END_STEP
+            && beforeOwnTurn(ph)
+            && !(mode.turn == turn && mode.phase == PhaseType.END_OF_TURN)) mode = NONE;
     if (mode.kind == Kind.NEXT_TURN) return null;
     if (mode.kind == Kind.YIELD && empty) return null;
-    if (mode.kind != Kind.NONE && !askedAgain && !stirred()) return null;
+    boolean toEndStep = mode.kind == Kind.END_STEP;
+    if (mode.kind != Kind.NONE && !toEndStep && !askedAgain && !stirred()) return null;
     // Answers left over from the player's last reply are used at this priority, so that they do
-    // not reach a later turn unseen. They wait only while the player passes by resolve, yield or
-    // nextturn, and while something of the player's own is on the stack.
-    if (!seat.queue.isEmpty() && !ownOnStack()) {
+    // not reach a later turn unseen. They wait only while the player passes by resolve, yield,
+    // endstep or nextturn, and while something of the player's own is on the stack.
+    if (!seat.queue.isEmpty() && !toEndStep && !ownOnStack()) {
       mode = NONE;
       return seat.actions.acts();
     }
@@ -224,13 +305,21 @@ final class PassPolicy {
     boolean main = mine && empty && ph.getPhase() == PhaseType.MAIN1;
     int most = seat.actions.mostMana(a);
     String cols = seat.actions.colours(a);
-    boolean any =
+    options =
         a.stream()
-                .anyMatch(x ->
-                    !x.mana()
-                            && x.no() == null
-                            && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols))
-                        || x.manaWithCounter() && (main || !mine && empty))
+            .filter(x ->
+                !x.mana()
+                    && x.no() == null
+                    && (main || x.can() || seat.actions.couldPay(x.sa(), most, cols)))
+            .toList();
+    if (toEndStep
+        && !(empty && !mine && ph.getPhase() == PhaseType.COMBAT_DECLARE_ATTACKERS)
+        && !aimedAt()
+        && options.stream().allMatch(x -> mode.had.contains(place(x.sa().getHostCard()))))
+      return null;
+    boolean any =
+        !options.isEmpty()
+            || a.stream().anyMatch(x -> x.manaWithCounter() && (main || !mine && empty))
             || !seat.actions.sacrifices(a).isEmpty()
             || watching
                 && !empty
@@ -291,6 +380,15 @@ final class PassPolicy {
       if (si.getId() > mode.stackMark
           && (isNews(si) || si.getActivatingPlayer() != seat.me && targets(si, seat.me)))
         return true;
+    return false;
+  }
+
+  /** True if an opponent has targeted this player or something of theirs since their endstep. */
+  private boolean aimedAt() {
+    for (SpellAbilityStackInstance si : MtgTable.game.getStack())
+      if (si.getId() > mode.stackMark
+          && si.getActivatingPlayer() != seat.me
+          && targets(si, seat.me)) return true;
     return false;
   }
 
