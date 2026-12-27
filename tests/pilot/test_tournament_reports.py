@@ -71,6 +71,11 @@ def main():
     assert parse_review(json.dumps(invalid), decks) is None
     assert parse_review(json.dumps(a | {"interface": "x" * 1401}), decks) is None
     assert parse_review("legacy final reply", decks) is None
+    assert parse_review(json.dumps(a | {"interface": "\\u0000"}), decks) is not None
+    assert parse_review(json.dumps(a | {"interface": "\u0000"}), decks) is None
+    assert parse_review(json.dumps(a | {"smart_plays": ["\ud800"]}), decks) is None
+    ambiguous = json.dumps(a)[:-1] + ', "interface": "duplicate"}'
+    assert parse_review(ambiguous, decks) is None
     with tempfile.TemporaryDirectory() as tmp:
         league = Path(tmp)
         game1, game2 = Game("0", [0, 1, 2, 3], 0), Game("1", [0, 1, 2, 3], 3)
