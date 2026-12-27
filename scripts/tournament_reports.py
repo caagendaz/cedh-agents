@@ -6,7 +6,6 @@ notebook, new model call or raw final reply is published.
 
 import json
 import re
-from pathlib import Path
 from statistics import mean
 
 MAX_TEXT = 1400
@@ -56,7 +55,19 @@ def review_prompt(t):
 def _text(value, empty=False):
     if not isinstance(value, str) or len(value) > MAX_TEXT:
         return False
+    # Malformed JSON escapes must not cause a Unicode or NUL failure while writing reports.
+    if any((ord(c) < 32 and c not in "\t\n\r") or 0xD800 <= ord(c) <= 0xDFFF for c in value):
+        return False
     return bool(value.strip()) or empty
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
 
 
 def parse_review(reply, decks):
@@ -64,10 +75,10 @@ def parse_review(reply, decks):
     if not isinstance(reply, str) or len(reply) > 100_000:
         return None
     text = reply.strip()
-    if match := re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S | re.I):
+    if match := re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL | re.IGNORECASE):
         text = match[1]
     try:
-        data = json.loads(text)
+        data = json.loads(text, object_pairs_hook=_unique_object)
     except (ValueError, RecursionError):
         return None
     keys = {"smart_plays", "mistakes", "rankings", "interface"}
@@ -155,13 +166,12 @@ def render_reports(t, course, league):
             f"# {t.name}: {pilot} after-action report",
             "",
             f"Pilot-authored game reviews: {len(valid)} of {len(games)} played games.",
-            "Compiled after the tournament; assessments are the pilot's own claims, "
-            "not independently adjudicated.",
+            "Compiled after the tournament; pilot claims are not independently adjudicated.",
             "",
         ]
         for stage, game, review in games:
-            result = "draw" if game.winner is None else (
-                "win" if game.winner == entrant else "loss"
+            result = (
+                "draw" if game.winner is None else ("win" if game.winner == entrant else "loss")
             )
             lines += [f"## Game {game.name} — {_plain(stage)} ({result})", ""]
             if review is None:
@@ -190,14 +200,15 @@ def render_reports(t, course, league):
                 if played.name == game.name:
                     break
             lines += [
-                f"Ballot from game {game.name}. Disagreement, uncertainty and self-ranking "
-                "are allowed.",
+                f"Ballot from game {game.name}. Uncertainty and disagreement allowed.",
                 "",
             ]
             for rank, item in enumerate(review["rankings"], 1):
                 deck = item["deck"]
-                scope = "own deck" if deck == own_deck else (
-                    "faced" if deck in exposed else "not faced"
+                scope = (
+                    "own deck"
+                    if deck == own_deck
+                    else ("faced" if deck in exposed else "not faced")
                 )
                 lines.append(f"{rank}. **{deck}** ({scope}) — {_plain(item['reason'])}")
         else:
@@ -209,9 +220,8 @@ def render_reports(t, course, league):
         "",
         f"Valid ballots: {len(ballots)} of {len(t.entrants)} entrants.",
         "One ballot per pilot: latest valid full ranking, regardless of number of games played.",
-        "Lower mean rank is better. Equal mean ranks are tied. This is subjective deck strength, "
-        "not win rate or a statistical estimate. Own-deck ballots can bias results; the non-owner "
-        "mean is shown separately (it may use unequal sample sizes).",
+        "Lower mean rank is better, and equal means tie. This is subjective, not a win rate.",
+        "Own-deck ballots may bias results. Non-owner means can have unequal sample sizes.",
         "",
         "| Rank | Deck | Mean rank | First places | Ballots | Non-owner mean | Non-owner ballots |",
         "|---:|---|---:|---:|---:|---:|---:|",
@@ -265,8 +275,9 @@ def save_reports(t, course, league):
 
 def public_reports(league):
     """Regenerate from finished tournament records, never copy arbitrary files or live reviews."""
-    from league import read_results, read_tournament
     from standings import Refused, course
+
+    from league import read_results, read_tournament
 
     for definition in sorted(league.glob("tournaments/*.toml")):
         if definition.stem == "example":
