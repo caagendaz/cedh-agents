@@ -12,7 +12,7 @@ Every tool takes your secret token.
 - `act` - answers the current decision, then blocks until your next one and returns it. So after every `act` you already have the next prompt.
 - `say` - talks to the whole table, out loud. See Table talk below.
 - `table` - returns the whole table again (only while it is your decision).
-- `note` - records why you made a choice. Private: no other player ever sees it. `act` and `say` take a `note` too. Give it there whenever you act or speak next, because every call costs you a reply.
+- `note` - adds a short explanation of a play to the record of the game. No other player sees it. `act` and `say` take a `note` too. Give it there whenever you act or speak next, because every call costs you a reply.
 - `card` - rules text of any card. Use it whenever you are not certain what a card does.
 - `concede` - gives up the game for you, for good. See Finishing below.
 
@@ -91,10 +91,10 @@ Before you do anything else, read LEAGUE.md and the files it lists for you. What
 - Mulligans: with EVERY keep or mulligan answer, give a `note` with your plan for that hand (what you do on turns 1-3, with which mana). The note must also name (1) the turn you expect this hand to win or, if your deck does not win in one burst, the key piece that puts you in a dominant position and the turn you will have it, and (2) what stops a faster opponent from winning before then: a card in the hand, or "nothing". If you cannot name a real plan, mulligan. The first mulligan is free.
 - With your first action in each of your turns, give a `note` with your mana by colour, whether you can win this turn, and your chosen line.
 - Give a `note` if you use or hold back interaction, saying why, when you offer, accept, refuse or break a deal, when you offer, accept or refuse a draw, and when you ask for, accept or refuse a takeback.
-- **Whenever a card that could decide the game is on the stack** (yours or not), give a `note` with your real reason for what you do. If you let it resolve while holding an answer, say so: are you leaving it to another player who can also stop it, and whom, saving the answer for something bigger, or happy to see it resolve? If you do answer it, say why it had to be you.
+- **Whenever a card that could decide the game is on the stack** (yours or not), give a `note` that explains your play in a few sentences. If you let it resolve while holding an answer, say so: are you leaving it to another player who can also stop it, and whom, saving the answer for something bigger, or happy to see it resolve? If you do answer it, say why it had to be you.
 - **Whenever you go for a win, or decide to wait a turn,** give a `note` with why now: is your window closing, has somebody just spent their answers or tapped out, or is someone else about to win? Say what you think each opponent still holds.
 - **End every note about a card on the stack or a win attempt** with what you will say to the table now, or why silence is better. Both are fine. Think of what the others could do for you, and what they may have missed.
-- Never say these reasons to the table unless you want them heard. Notes stay private.
+- Do not tell the table what is in your notes unless you want it heard. No other player sees them.
 - Be quick on trivial decisions and careful on the ones that decide the game.
 
 ## Finishing
