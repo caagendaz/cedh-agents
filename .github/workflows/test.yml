@@ -5,10 +5,10 @@ on:
       - table/**
       - scripts/**
       - tests/**
-      - league/decks/**
-      - league/notebooks/_template.md
-      - league/PILOT-PROMPT.txt
-      - league/setups/example.toml
+      - decks/**
+      - rules/PILOT-PROMPT.txt
+      - rules/notebook-template.md
+      - examples/setup.toml
       - Dockerfile
       - compose.yaml
       - .github/workflows/test.yml

@@ -67,7 +67,9 @@ check("hides command, extra_args and env", "secret-" not in output, output)
 check("and says so", "(from the roster)" in output, output)
 
 # A drawn game whose table is not open: there are no tokens, and none are made up.
-world.write("seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(PILOTS) + ",\n")
+world.write(
+    "league/seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(PILOTS) + ",\n"
+)
 code = f"""
 import asyncio, sys
 sys.path.insert(0, {str(ROOT)!r})
@@ -82,7 +84,9 @@ print("ok")
 """
 done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
 check("a dry run of a drawn game needs no token", done.stdout.strip() == "ok", done)
-world.write("seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(DECKS) + ",\n")
+world.write(
+    "league/seating.csv", "game,seat1,seat2,seat3,seat4,sits_out\n9," + ",".join(DECKS) + ",\n"
+)
 done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
 check("a row without pilots is refused", "is not a pilot" in done.stderr, done)
 (world.league / "seating.csv").unlink()

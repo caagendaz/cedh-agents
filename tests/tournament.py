@@ -122,9 +122,9 @@ check("and another seed another lot", got != [e for e, _ in order(tournament(8, 
 
 folder = Path(tempfile.mkdtemp(prefix="cedh-tournament-"))
 league = folder / "league"
-shutil.copytree(ROOT / "league/decks", league / "decks")
-(league / "tournaments").mkdir()
-shutil.copy(ROOT / "league/tournaments/example.toml", league / "tournaments")
+shutil.copytree(ROOT / "decks", folder / "decks")
+(league / "tournaments").mkdir(parents=True)
+shutil.copy(ROOT / "examples/tournament.toml", league / "tournaments/example.toml")
 
 
 def write(count, rounds, cut, more="", name="cup", seed=7):

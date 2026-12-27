@@ -84,16 +84,15 @@ def seed_faults(seed: object) -> list[str]:
 
 def pilot_faults(league: Path, who: str, entry: dict) -> list[str]:
     """What is wrong with the pilot and the deck of an entry in a TOML file, such as P0 or entrant 1. A missing setting
-    is for the caller to report."""
+    is for the caller to report. The decks are in decks/, next to league/."""
     wrong = []
     if "pilot" in entry and not re.fullmatch(r"pilot-[0-9]+", str(entry["pilot"])):
         wrong.append(f"{who}: pilot is {entry['pilot']!r}, not pilot-NUMBER")
     if "deck" in entry:
         deck = str(entry["deck"])
-        if not (re.fullmatch(r"[a-z-]+", deck) and (league / f"decks/{deck}.txt").is_file()):
-            wrong.append(
-                f"{who}: deck is {entry['deck']!r}, not the name of a deck in league/decks"
-            )
+        list_file = league.parent / f"decks/{deck}/main.txt"
+        if not (re.fullmatch(r"[a-z-]+", deck) and list_file.is_file()):
+            wrong.append(f"{who}: deck is {entry['deck']!r}, not the name of a deck in decks/")
     return wrong
 
 
@@ -103,7 +102,7 @@ def read_tournament(league: Path, name: str) -> Tournament:
         raise Refused(f"{name!r} is not the name of a tournament: use letters, digits and -.")
     file = league / f"tournaments/{name}.toml"
     if not file.is_file():
-        raise Refused(f"There is no {where}. Copy league/tournaments/example.toml and fill it in.")
+        raise Refused(f"There is no {where}. Copy examples/tournament.toml and fill it in.")
     try:
         said = tomllib.loads(file.read_text("utf-8-sig"))
     except tomllib.TOMLDecodeError as e:

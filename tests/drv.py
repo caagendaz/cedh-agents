@@ -36,7 +36,7 @@ class T:
                 "MtgTable",
                 str(port),
                 s.out,
-                ROOT + "/league/decks",
+                ROOT + "/decks",
             ]
             + [
                 f"{d}:{m}:a{i}"

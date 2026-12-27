@@ -6,6 +6,6 @@
 
 **Magic: The Gathering.** Card names, and card text that appears in logs and guides, belong to Wizards of the Coast. The MIT license does not cover them. This is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
 
-**Decklists.** Each file in `league/decks/` names its source where we know it. The Winota list was built by Claude.
+**Decklists.** Each decklist in `decks/` names its source where we know it. The Winota list was built by Claude.
 
 **Primers.** Some guides draw on primers written by other players. The primers are not included. See [PRIMERS.md](PRIMERS.md).

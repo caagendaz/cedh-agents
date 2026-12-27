@@ -40,7 +40,7 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 
 `scripts/tournament.py` plays a tournament with the pilots of `play.py`, so the entrants can be any mix of them. No model organizes it. A file fixes every pod, seat and shuffle, and `league/results.csv` gives the standings. Its games are games of the league: they have numbers, their rows and logs are where those of any game are, and you [share](README.md#share-the-games-of-a-league) them the same way.
 
-1. Copy [league/tournaments/example.toml](league/tournaments/example.toml) to `league/tournaments/NAME.toml`, and fill in the seed, the rounds, the cut and the entrants. An entrant is a pilot ID, a deck and who plays for it.
+1. Copy [examples/tournament.toml](examples/tournament.toml) to `league/tournaments/NAME.toml`, in a folder that you make first, and fill in the seed, the rounds, the cut and the entrants. An entrant is a pilot ID, a deck and who plays for it.
 2. `python3 scripts/tournament.py NAME` shows the pods of every round with the numbers of their games. Nothing is played yet. The games are numbered from 0, round by round and then the elimination. If the league has other games, set `first_game` in the file to a number after them. From its first game until it has a winner, a tournament reserves every number that its games may still get, so `draw.py` passes over them and `game_setup.py` refuses them.
 3. `python3 scripts/tournament.py NAME --play` plays the next round, all its games at once, each at a table of its own. Add `--to-the-end` to go on round after round, `--roster pilots.toml` if entrants name profiles, and `--tables 1-4` to use fewer than ten tables.
 4. Run it again for the next round. A game without a result is played again, and nothing else is.
@@ -64,14 +64,14 @@ Every pilot is told what its game decides: which round it is, or that only the w
 [.claude/agents/game-orchestrator.md](.claude/agents/game-orchestrator.md) plays one game with four `pilot` subagents, from its setup to the saved result. Nothing is drawn. It only runs two scripts and copies the prompts, so it runs on Haiku. It holds every seat's token, so a hook, [.claude/hooks/orchestrator_agents.py](.claude/hooks/orchestrator_agents.py), refuses to start any agent but a `pilot`.
 
 1. Once on each machine, do steps 1 and 4 of [the next section](#by-hand-from-claude-code).
-2. Copy [league/setups/example.toml](league/setups/example.toml) to `league/setups/GAME.toml`, and fill it in:
+2. Copy [examples/setup.toml](examples/setup.toml) to `league/setups/GAME.toml`, in a folder that you make first, and fill it in:
    - `seed` fixes every opening hand and library.
    - The four `[[seats]]` are in turn order. The first one is P0, who goes first. Each names its `pilot`, `deck`, `model` and `memory`.
 3. Ask Claude Code: "Start the game-orchestrator agent for game 12." Add the table if it is not 1.
 
 **Memory** is what the pilot knows when it sits down. What it has learned is its notebook, every other file in `league/notebooks/pilots/ID/`, such as notes on a matchup, and the note in `league/handover/ID/DECK.md`.
 
-| `memory` | What it has learned | Guides and primers |
+| `memory` | What it has learned | Guides |
 |---|---|---|
 | `all` | yes | yes |
 | `own` | yes | no |
@@ -96,7 +96,7 @@ A pilot that stops before GAME OVER is [sent back](#the-pilot-agent) to the tabl
 
 If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`. A closed table cannot be reopened, so any restart of the container ends the games in it. Their logs stay in the output folders.
 
-Each pilot has its own notebook, and it is all that the pilot remembers from one game to the next. Commit the notebooks after each game if you want a history.
+Each pilot has its own notebook, and it is all that the pilot remembers from one game to the next. Git ignores the notebooks, as everything in `league/`. If you want a history, copy them after each game.
 
 ## Who the pilots are
 
@@ -106,7 +106,13 @@ Each pilot has its own notebook, and it is all that the pilot remembers from one
 - **Opponents see the ID, but not the model.** So they can remember who broke a deal, even if several pilots play the same deck.
 - **Pilots learn only from their own games.** `pilot-05/kinnan` writes to `league/notebooks/pilots/pilot-05/kinnan.md`, and no other pilot can open that file, not even one with the same deck. What a pilot knows about a deck it has not met comes from its decklist and the guides.
 - **Give a pilot only its prompt.** Anything that you add from another game reaches it too.
-- **To start a new league,** first [share the old one](README.md#share-the-games-of-a-league). Then move `pilots.txt`, the setups, `handover/`, `seating.csv`, `results.csv`, `pilot_results.csv`, `notebooks/pilots/`, `notebooks/by-pilot/`, `pilot-logs/` and the folder with the logs out of `league/` into a folder of its own. The next draw makes a new folder for the logs. If you have moved the old league before you shared it, use `scripts/share.py --league FOLDER`.
+- **To start a new league,** first [share the old one](README.md#share-the-games-of-a-league). Then, when no game is running, put the whole folder aside and take an empty one:
+  ```bash
+  mv league league-1             # any name. Git ignores it there too
+  git restore league             # an empty league/
+  docker compose restart table   # or the container keeps writing to the old folder
+  ```
+  Decks and rules are not in it, so they stay. The next draw makes a new folder for the logs. If you have not shared the old league yet, use `scripts/share.py --league league-1`.
 - **Do not share a league that is still being played.** Shared games are public and show every hand, so a pilot with web access could read them.
 - **The folder with the logs** has the ID of the league as its name, such as `league/20261225-2238-3f9a/`: when the league began, in UTC, and four random hex digits. In a league from before IDs, the logs are in `league/games/`. Rename that folder to such an ID before the next draw.
 
@@ -134,7 +140,7 @@ These games were played with the `table/mtg` shell command, before the `pilot` a
 
 These are quoted from the calls for games 39 to 41. For games 36 to 38 they are from memory.
 
-The prompt is [league/PILOT-PROMPT.txt](league/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with three changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
+The prompt is [rules/PILOT-PROMPT.txt](rules/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with these changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, primers are gone, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
 
 ## Up to ten games at once
 
@@ -153,11 +159,11 @@ for n in 0 1 2 3; do docker compose exec table scripts/start.sh $((n + 1)) $n; d
 
 ## Handing a pilot's place to another model
 
-`docker compose exec table scripts/brief.py ID/DECK` writes one file to `league/briefs/` with the deck, guide, notebook, opponents' lists and guides, and your primer, if you added one. If the old pilot leaves a note in `league/handover/ID/DECK.md`, it is included. Change the model in `league/pilots.txt`, and give the new pilot that file together with the normal prompt.
+`docker compose exec table scripts/brief.py ID/DECK` writes one file to `league/briefs/` with the deck, guide, notebook, and the opponents' lists and guides. If the old pilot leaves a note in `league/handover/ID/DECK.md`, it is included. Change the model in `league/pilots.txt`, and give the new pilot that file together with the normal prompt.
 
 ## Other models
 
-[play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. Start any other in a checkout where [gamelogs/](README.md#share-the-games-of-a-league) is empty, because those logs show every hand. It needs the prompt, read access to `league/`, and one of these:
+[play.py](#with-playpy) starts most of them. To do it yourself: any agent that supports MCP or can run shell commands can play. The hook does not cover other agents, so there the rule about files rests on trust, unless the agent has only the tools of the first option. Start any other in a checkout where [gamelogs/](README.md#share-the-games-of-a-league) is empty, because those logs show every hand. It needs the prompt, read access to `rules/`, `decks/` and `league/`, and one of these:
 
 - the MCP server for one seat, `docker compose exec -T -e MTG_TOKEN table python3 table/mcp_server.py --pilot ID/DECK`, with the seat's token in the environment variable `MTG_TOKEN`. It adds `list_files`, `read_file` and `edit_notebook`, which reach only the files that LEAGUE.md lists for that pilot, so the agent needs no other access. If its calls may not block for long, add `--wait-ms 50000`. A program that calls a model's API itself can use the same tools from [table/pilot_tools.py](table/pilot_tools.py).
 - the MCP server, started over stdio with `docker compose exec -T table python3 table/mcp_server.py` from this folder. One call can block for 9 minutes, so set the tool timeout to at least 10.

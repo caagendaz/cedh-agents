@@ -134,8 +134,7 @@ pass
 #405.1 ok ok #406
 shows TURN 3
 """
-os.makedirs(ROOT + "/league/lines", exist_ok=True)
-with open(ROOT + "/league/lines/yuriko.txt", "w") as lines:
+with open(ROOT + "/decks/yuriko/lines.txt", "w") as lines:
     print("# Lines for the check\n# in two lines\n", file=lines)
     print("# Whole\n" + START + END, file=lines)
     print("# Half refused\n" + START.replace("ok pass", "ok nonsense") + END, file=lines)
@@ -157,7 +156,7 @@ LOOP = """--seed 1 --play "Kinnan, Bonder Prodigy; Pili-Pala; Cryptolith Rite"
 loop 1000 until u:50 #503.m0 g g u #503.m0 g
 shows 50U
 """
-with open(ROOT + "/league/lines/kinnan.txt", "w") as lines:
+with open(ROOT + "/decks/kinnan/lines.txt", "w") as lines:
     print("# Mana\n" + LOOP, file=lines)
     print("# Broken\n" + LOOP.replace("g\nshows 50U", "g nonsense\nshows Kinnan"), file=lines)
     print(
@@ -169,7 +168,8 @@ r = practice("--replay", deck="kinnan")
 check("a loop is played again", "PASS Mana" in r, r)
 check("a loop that stops early fails", "FAIL Broken" in r and "FAIL Idle" in r, r)
 
-with open(ROOT + "/league/decks/questions.txt", "w") as deck:
+os.mkdir(ROOT + "/decks/questions")
+with open(ROOT + "/decks/questions/main.txt", "w") as deck:
     print("[Commander]\n1 Yuriko, the Tiger's Shadow\n[Main]\n90 Island", file=deck)
     cards = [
         "Gifts Ungiven",

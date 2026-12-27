@@ -55,7 +55,7 @@ def build_mcp_command(
         return command, env
     if mode == "local":
         command = [sys.executable, str(repo_root / "table" / "mcp_server.py"), *mine]
-        command += ["--league-dir", str(league_dir), "--host", seat.host]
+        command += ["--root", str(league_dir.parent), "--host", seat.host]
         if notebook:
             command += ["--notebook-path", str(league_dir / notebook)]
         return command, env
@@ -105,7 +105,7 @@ def seat_tools(ctx: SeatContext) -> SeatTools:
     return SeatTools(
         seat.token,
         seat.pilot,
-        ctx.league_dir,
+        ctx.league_dir.parent,
         host=seat.host,
         port=seat.port,
         wait_ms=ctx.spec.table_wait_ms,

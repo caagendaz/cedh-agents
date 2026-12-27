@@ -53,7 +53,7 @@ public class MtgTable {
   }
 
   static Deck deck(Path f) throws IOException {
-    Deck d = new Deck(f.getFileName().toString().replace(".txt", ""));
+    Deck d = new Deck(f.getParent().getFileName().toString());
     DeckSection s = DeckSection.Main;
     for (String l : Files.readAllLines(f)) {
       l = l.trim();
@@ -74,7 +74,10 @@ public class MtgTable {
     return d;
   }
 
-  /** Arguments: port outDir decksDir deck:name:token x4 (seat order) */
+  /**
+   * Arguments: port outDir decksDir deck:name:token x4 (seat order). A deck is a folder of
+   * decksDir, or the full path of a list.
+   */
   public static void main(String[] a) throws Exception {
     if (a.length == 4 && a[3].startsWith("@")) {
       Path sf = Path.of(a[3].substring(1));
@@ -115,7 +118,7 @@ public class MtgTable {
       Seat s = new Seat(i++, x[1]);
       RegisteredPlayer rp =
           RegisteredPlayer.forCommander(
-                  deck((x[0].startsWith("/") ? Path.of(x[0]) : dd.resolve(x[0] + ".txt"))))
+                  deck((x[0].startsWith("/") ? Path.of(x[0]) : dd.resolve(x[0] + "/main.txt"))))
               .setPlayer(new TakebackPlayer(s.name()));
       ps.add(rp);
       guis.put(rp, s.gui);

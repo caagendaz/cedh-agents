@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOOK = ROOT / ".claude/hooks/pilot_stop.py"
-PROMPT = (ROOT / "league/PILOT-PROMPT.txt").read_text(encoding="utf-8").replace("{TOKEN}", "abc")
+PROMPT = (ROOT / "rules/PILOT-PROMPT.txt").read_text(encoding="utf-8").replace("{TOKEN}", "abc")
 failed = 0
 
 

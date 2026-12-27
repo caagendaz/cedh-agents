@@ -56,7 +56,7 @@ def script(root, name, *args):
         named = args[2:] if args[:1] == ("--seed",) else args
         game = named[0] if named else "8"  # the next one
         row = f"game,seat1,seat2,seat3,seat4,sits_out\n{game}," + ",".join(PILOTS) + ",\n"
-        world.write("seating.csv", row)
+        world.write("league/seating.csv", row)
         return f"{game} {' '.join(PILOTS)}\nsits out: nobody\n"
     return json.dumps(manifest(port, game="8")) if name == "start.sh" else "done"
 

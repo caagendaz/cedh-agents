@@ -30,91 +30,109 @@ refused = refusal(SeatToolError)
 
 folder = tempfile.TemporaryDirectory()
 TOP = Path(folder.name).resolve()
-LEAGUE = TOP / "league"
 NOTEBOOK = "# RogSi\n\n## Lessons\n- Mulligan more.\n\n## Game log\n"
 PILOT = "pilot-02/rog-si"
-OWN = f"notebooks/pilots/{PILOT}.md"
-RIVAL = "notebooks/pilots/pilot-09/rog-si.md"  # another pilot of the same deck
-MINE = ["BRIEF.md", "LEAGUE.md", f"briefs/{PILOT}.md", "decks/kinnan.txt"]
-MINE += ["decks/rog-si.txt", "guides/_how-to-play-cedh.md", "guides/kinnan.md", "guides/rog-si.md"]
-MINE += [f"handover/{PILOT}.md", "notebooks/pilots/pilot-02/matchups.md"]  # what else it learned
-MINE += [OWN, "primers/rog-si-author.txt"]
-NOT_MINE = ["PILOT-PROMPT.txt", "seating.csv", "results.csv", "pilots.txt"]
-NOT_MINE += ["briefs/pilot-09/rog-si.md", "briefs/rog-si-cards.md", "guides/_template.md"]
-NOT_MINE += [RIVAL, "notebooks/pilots/pilot-01/kinnan.md", "notebooks/_template.md"]
-NOT_MINE += [f"notebooks/by-pilot/opus/{PILOT}.md", "setups/12.toml"]
-NOT_MINE += ["notebooks/pilots/pilot-09/matchups.md", "handover/pilot-09/rog-si.md"]
-NOT_MINE += ["primers/kinnan-author.txt", "games/game-1/transcript.log"]
-NOT_MINE += [f"20261225-2238-3f9a/game-0/{x}" for x in ("transcript.log", "game.log", "talk.log")]
-NOT_MINE += ["pilot-logs/0-20261225-223800/P0-kinnan.jsonl"]
+OWN = f"league/notebooks/pilots/{PILOT}.md"
+RIVAL = "league/notebooks/pilots/pilot-09/rog-si.md"  # another pilot of the same deck
+MINE = [f"decks/{x}/{y}" for x in ("kinnan", "rog-si") for y in ("guide.md", "main.txt")]
+MINE += [f"league/briefs/{PILOT}.md", f"league/handover/{PILOT}.md"]
+MINE += ["league/notebooks/pilots/pilot-02/matchups.md", OWN]  # the first is what else it learned
+MINE += ["rules/BRIEF.md", "rules/LEAGUE.md", "rules/how-to-play-cedh.md"]
+NOT_MINE = ["rules/PILOT-PROMPT.txt", "rules/notebook-template.md", "decks/_template/guide.md"]
+NOT_MINE += [f"decks/rog-si/{x}" for x in ("cards.md", "lines.txt", "practice.md", "primer.txt")]
+NOT_MINE += ["decks/loose.txt", "decks/rog-si/old/main.txt", "examples/setup.toml", "README.md"]
+NOT_MINE += [f"league/{x}" for x in ("seating.csv", "results.csv", "pilots.txt", "setups/12.toml")]
+NOT_MINE += ["league/briefs/pilot-09/rog-si.md", "league/handover/pilot-09/rog-si.md"]
+NOT_MINE += [RIVAL, "league/notebooks/pilots/pilot-01/kinnan.md"]
+NOT_MINE += ["league/notebooks/pilots/pilot-09/matchups.md"]
+NOT_MINE += [f"league/notebooks/by-pilot/opus/{PILOT}.md", "league/games/game-1/transcript.log"]
+LOGS = "league/20261225-2238-3f9a/game-0"
+NOT_MINE += [f"{LOGS}/{x}" for x in ("transcript.log", "game.log", "talk.log")]
+NOT_MINE += ["league/pilot-logs/0-20261225-223800/P0-kinnan.jsonl"]
 for name in MINE + NOT_MINE:
-    file = LEAGUE / name
+    file = TOP / name
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(NOTEBOOK if name == OWN else f"text of {name} é\n", "utf-8")
 (TOP / "secret.txt").write_text("secret")
 SHARED = "gamelogs/leagues/20261225-2238-3f9a/game-0/transcript.log"  # next to league/
 (TOP / SHARED).parent.mkdir(parents=True)
 (TOP / SHARED).write_text("every hand")
-seat = SeatTools("tok", PILOT, LEAGUE, port=1)
+seat = SeatTools("tok", PILOT, TOP, port=1)
 
 # --- which files a pilot may read
-check("exactly its own files are allowed", allowed_read_paths(LEAGUE, PILOT) == MINE)
+check("exactly its own files are allowed", allowed_read_paths(TOP, PILOT) == MINE)
 
 # --- what it has learned: not a file without a lesson, but also a file that it could not open, so that one can say so
-MORE = LEAGUE / "notebooks/pilots/pilot-02"
-template = (LEAGUE / "notebooks/_template.md").read_text("utf-8")
-(LEAGUE / "notebooks/_template.md").write_text("# {PILOT}\n", "utf-8")
+MORE = TOP / "league/notebooks/pilots/pilot-02"
+TEMPLATE = TOP / "rules/notebook-template.md"
+template = TEMPLATE.read_text("utf-8")
+TEMPLATE.write_text("# {PILOT}\n", "utf-8")
 (MORE / "empty.md").write_text(" \n", "utf-8")
 (MORE / "new.md").write_text("# pilot-02/new\r\n", "utf-8", newline="")
 (MORE / "my notes.md").write_text("a lesson", "utf-8")
-want = [f"notebooks/pilots/pilot-02/{x}.md" for x in ("matchups", "my notes")]
-want += [OWN, f"handover/{PILOT}.md"]
-got = learned_files(LEAGUE, PILOT)
+want = [f"league/notebooks/pilots/pilot-02/{x}.md" for x in ("matchups", "my notes")]
+want += [OWN, f"league/handover/{PILOT}.md"]
+got = learned_files(TOP, PILOT)
 check("what it has learned", sorted(got) == sorted(want), got)
-got = allowed_read_paths(LEAGUE, PILOT)
+got = allowed_read_paths(TOP, PILOT)
 check("lists no blank file and none that it cannot open", got == MINE, got)
 for name in ("empty", "new", "my notes"):
     (MORE / f"{name}.md").unlink()
-(LEAGUE / "notebooks/_template.md").write_text(template, "utf-8")
+TEMPLATE.write_text(template, "utf-8")
 for name in MINE:
-    for path in (name, "league/" + name):
-        check(f"reads {path}", seat.read_file(path) == (LEAGUE / name).read_text("utf-8"))
-TRICKS = ["../secret.txt", "league/../secret.txt", f"decks/../{RIVAL}", "", ".", "decks"]
-TRICKS += ["decks\\..\\seating.csv", "primers/rog-si\\..\\..\\seating.csv"]
-TRICKS += [str(TOP / "secret.txt"), str(LEAGUE / "BRIEF.md"), "/etc/passwd", "C:/Windows/win.ini"]
-TRICKS += ["league/league/BRIEF.md", "primers/rog-si/../../seating.csv", "decks/a\0.txt"]
-TRICKS += ["primers/rog-si\0.txt", "BRIEF.md\n"]
+    check(f"reads {name}", seat.read_file(name) == (TOP / name).read_text("utf-8"))
+TRICKS = ["secret.txt", "../secret.txt", "league/../secret.txt", f"decks/../{RIVAL}", "", "."]
+TRICKS += ["decks", "decks/rog-si", "league", f"decks/kinnan/../../{RIVAL}", f"./{RIVAL}"]
+TRICKS += ["decks/../main.txt", "decks/../rules/BRIEF.md", "decks//main.txt", "./rules/BRIEF.md"]
+TRICKS += ["decks\\..\\league\\seating.csv", "decks/rog-si\\..\\..\\league\\seating.csv"]
+TRICKS += [
+    str(TOP / "secret.txt"),
+    str(TOP / "rules/BRIEF.md"),
+    "/etc/passwd",
+    "C:/Windows/win.ini",
+]
+TRICKS += ["league/rules/BRIEF.md", "decks/rog-si/main.txt/../../../league/seating.csv"]
+TRICKS += ["decks/rog-si/main\0.txt", "decks/a\0/main.txt", "rules/BRIEF.md\n", "BRIEF.md"]
 TRICKS += [SHARED, f"../{SHARED}", f"league/../{SHARED}", str(TOP / SHARED)]
 for path in NOT_MINE + TRICKS:
     check(f"refuses {path!r}", "may not read" in refused(seat.read_file, path), path)
-check("says that a file is missing", "does not exist" in refused(seat.read_file, "decks/none.txt"))
+check(
+    "says that a file is missing",
+    "does not exist" in refused(seat.read_file, "decks/none/main.txt"),
+)
 
 try:
-    (LEAGUE / "decks/outside.txt").symlink_to(TOP / "secret.txt")
-    (LEAGUE / "decks/inside.txt").symlink_to(LEAGUE / RIVAL)
+    with tempfile.NamedTemporaryFile(delete=False) as beyond:
+        beyond.write(b"secret")
+    for name, target in (("outside", Path(beyond.name)), ("inside", TOP / RIVAL)):
+        (TOP / "decks" / name).mkdir()
+        (TOP / f"decks/{name}/main.txt").symlink_to(target)
 except OSError:  # Windows lets only administrators and developers make links
     print("--  links are not checked: this user may not make them")
 else:
     for name in ("outside", "inside"):
-        path = f"decks/{name}.txt"
+        path = f"decks/{name}/main.txt"
         check(
-            f"refuses a link {name} league/",
-            "may not read" in refused(seat.read_file, path),
+            f"refuses a link {name} the top folder", "may not read" in refused(seat.read_file, path)
         )
-        check(f"does not list a link {name} league/", path not in seat.list_files())
-        (LEAGUE / path).unlink()
+        check(f"does not list a link {name} the top folder", path not in seat.list_files())
+        (TOP / path).unlink()
+    os.unlink(beyond.name)
+for name in ("outside", "inside"):
+    with contextlib.suppress(FileNotFoundError):
+        (TOP / "decks" / name).rmdir()
 
 # The hook of the pilot agent takes the list from pilot_tools.py.
 with tempfile.TemporaryDirectory() as session:
     transcript = Path(session, "agent-a1.jsonl")
     entry = {
         "type": "user",
-        "message": {"role": "user", "content": f"Your notebook is league/{OWN}."},
+        "message": {"role": "user", "content": f"Your notebook is {OWN}."},
     }
     transcript.write_text(json.dumps(entry) + "\n", "utf-8")
     for path in MINE + NOT_MINE:
         call = {"transcript_path": str(transcript), "agent_id": "a1", "tool_name": "Read"}
-        call["tool_input"] = {"file_path": str(ROOT / "league" / path)}
+        call["tool_input"] = {"file_path": str(ROOT / path)}
         hook = subprocess.run(
             [sys.executable, ROOT / ".claude/hooks/pilot_files.py"],
             input=json.dumps(call),
@@ -128,28 +146,27 @@ files = seat.list_files()
 listed = [line.strip() for line in files.splitlines() if line.startswith("  ")]
 check("lists every allowed file once", sorted(listed) == MINE, files)
 rivals = files.split("Guides of the other decks", 1)[-1]
-check("and which guide", "guides/kinnan.md" in rivals and "guides/rog-si.md" not in rivals, files)
-check("says which deck is its own", "Your 100 cards:\n  decks/rog-si.txt\n" in files, files)
-(LEAGUE / OWN).unlink()
+check("and which guide", "decks/kinnan/guide.md" in rivals and "decks/rog-si/" not in rivals, files)
+check("says which deck is its own", "Your 100 cards:\n  decks/rog-si/main.txt\n" in files, files)
+(TOP / OWN).unlink()
 check("always lists the notebook", OWN in seat.list_files())
-for path in (OWN, "league/" + OWN):
-    why = refused(seat.read_file, path)
-    check(f"a missing notebook is empty: {path}", not why and seat.read_file(path) == "", why)
+why = refused(seat.read_file, OWN)
+check("a missing notebook is empty", not why and seat.read_file(OWN) == "", why)
 nowhere = TOP / "pilots/none/rog-si.md"
-empty = SeatTools("t", PILOT, LEAGUE, notebook_path=nowhere)
+empty = SeatTools("t", PILOT, TOP, notebook_path=nowhere)
 check("also one that was moved", empty.read_file(OWN) == "")
 check("reading it does not make it", not nowhere.exists())
 seat.edit_notebook("", NOTEBOOK)
 check("starts a missing notebook", seat.read_file(OWN) == NOTEBOOK)
 
-why = refused(SeatTools, "t", "pilot-02/no-such", LEAGUE)
+why = refused(SeatTools, "t", "pilot-02/no-such", TOP)
 check("needs a deck that exists", "no deck no-such" in why, why)
 for pilot in ("rog-si", "pilot-02", "pilot-02/../kinnan", "pilot-.*/rog-si", "opus/rog-si", ""):
-    why = refused(SeatTools, "t", pilot, LEAGUE)
+    why = refused(SeatTools, "t", pilot, TOP)
     check(f"{pilot!r} is not a pilot", "is not a pilot" in why, why)
 
 # --- the notebook
-own = LEAGUE / OWN
+own = TOP / OWN
 said = seat.edit_notebook("## Game log\n", "## Game log\n### Game 1: won\n")
 check("an edit is confirmed", said == f"Updated {OWN}.", said)
 want = (NOTEBOOK + "### Game 1: won\n").encode()
@@ -173,7 +190,7 @@ errors = []
 
 
 def add(i):
-    mine = SeatTools("t", PILOT, LEAGUE)
+    mine = SeatTools("t", PILOT, TOP)
     for j in range(10):
         with contextlib.suppress(SeatToolError):
             mine.read_file(OWN)
@@ -193,7 +210,7 @@ import sys
 sys.path.insert(0, {str(ROOT / "table")!r})
 from pilot_tools import SeatTools
 for j in range(10):
-    SeatTools("t", {PILOT!r}, {str(LEAGUE)!r}).edit_notebook("## Game log\\n", f"## Game log\\n- {{sys.argv[1]}}/{{j}}\\n")
+    SeatTools("t", {PILOT!r}, {str(TOP)!r}).edit_notebook("## Game log\\n", f"## Game log\\n- {{sys.argv[1]}}/{{j}}\\n")
 """
 jobs = [subprocess.Popen([sys.executable, "-c", code, str(i)]) for i in range(4)]
 codes = [x.wait() for x in jobs]
@@ -207,35 +224,34 @@ with pilot_tools._locked(own):
 check("does not wait forever for the lock", "Try again" in why, why)
 
 elsewhere = TOP / "pilots/a/rog-si.md"
-moved = SeatTools("t", PILOT, LEAGUE, notebook_path=elsewhere)
+moved = SeatTools("t", PILOT, TOP, notebook_path=elsewhere)
 before = own.read_text("utf-8")
-check("a moved notebook starts as a copy", moved.read_file("league/" + OWN) == before)
+check("a moved notebook starts as a copy", moved.read_file(OWN) == before)
 moved.edit_notebook("- bbb", "- only here")
 check("a moved notebook is edited", "- only here" in elsewhere.read_text("utf-8"))
 check("the first notebook stays as it was", own.read_text("utf-8") == before)
 check("the copy is made only once", "- only here" in moved.read_file(OWN))
-edited = SeatTools("t", PILOT, LEAGUE, notebook_path=TOP / "pilots/b/x.md")
+edited = SeatTools("t", PILOT, TOP, notebook_path=TOP / "pilots/b/x.md")
 edited.edit_notebook("- bbb", "- edited first")
 check("an edit also makes the copy", "- edited first" in edited.notebook_path.read_text("utf-8"))
 check("no other files are left", not list(TOP.rglob("*.tmp")), list(TOP.rglob("*.tmp")))
 
 # --- a brief holds the lasting notebook, so a pilot with a notebook of its own may not read it
-BRIEF = f"briefs/{PILOT}.md"
+BRIEF = f"league/briefs/{PILOT}.md"
 check("with the lasting notebook the brief is listed", BRIEF in seat.list_files())
-check("and read", seat.read_file(BRIEF) == (LEAGUE / BRIEF).read_text("utf-8"))
-check("with a notebook of its own it is not listed", "briefs/" not in moved.list_files())
+check("and read", seat.read_file(BRIEF) == (TOP / BRIEF).read_text("utf-8"))
+check("with a notebook of its own it is not listed", "league/briefs/" not in moved.list_files())
 check("but the notebook is", OWN in moved.list_files())
-for path in (BRIEF, "league/" + BRIEF):
-    why = refused(moved.read_file, path)
-    check(f"and {path} is refused", "may not read" in why and "lasting notebook" in why, why)
+why = refused(moved.read_file, BRIEF)
+check("and it is refused", "may not read" in why and "lasting notebook" in why, why)
 why = refused(moved.dispatch_tool, "read_file", {"path": BRIEF})
 check("also to a model", "may not read" in why, why)
 
 # --- the table
 server = serve(PretendTable)
 port = server.server_port
-quick = SeatTools("tok", PILOT, LEAGUE, port=port, wait_ms=1500)
-slow = SeatTools("tok", PILOT, LEAGUE, port=port)
+quick = SeatTools("tok", PILOT, TOP, port=port, wait_ms=1500)
+slow = SeatTools("tok", PILOT, TOP, port=port)
 
 
 def asked(call, *a, **k):
@@ -264,11 +280,11 @@ check("a pilot that says nothing is silent", got == want, got)
 PretendTable.replies[:] = ["!! Not used: old code.\n", "!! Nothing was said: no.\nprompt"]
 check("an unused answer is an error", refused(slow.act, "1", ["ok"]) == "!! Not used: old code.\n")
 check("other complaints of the table are not", slow.say("1", "x").startswith("!! Nothing"))
-got = [SeatTools("t", PILOT, LEAGUE, wait_ms=x).wait_ms for x in (1, 700, 10**9)]
+got = [SeatTools("t", PILOT, TOP, wait_ms=x).wait_ms for x in (1, 700, 10**9)]
 check("the time to wait has limits", got == [500, 700, 540_000], got)
-got = [SeatTools(x, PILOT, LEAGUE).port for x in ("t", "t-8108")]
+got = [SeatTools(x, PILOT, TOP).port for x in ("t", "t-8108")]
 os.environ["MTG_PORT"] = "8300"
-got += [SeatTools(x, PILOT, LEAGUE).port for x in ("t", "t-8108")]
+got += [SeatTools(x, PILOT, TOP).port for x in ("t", "t-8108")]
 check("the token tells the port", got == [8099, 8108, 8300, 8108], got)
 
 calls = {
@@ -283,7 +299,7 @@ calls = {
 for name, arguments in calls.items():
     check(f"dispatch {name}", slow.dispatch_tool(name, arguments) == f"{name} done")
 check("dispatch list_files", "BRIEF.md" in slow.dispatch_tool("list_files", {}))
-check("dispatch read_file", "BRIEF" in slow.dispatch_tool("read_file", {"path": "BRIEF.md"}))
+check("dispatch read_file", "BRIEF" in slow.dispatch_tool("read_file", {"path": "rules/BRIEF.md"}))
 edit = {"old_text": "- bbb", "new_text": "- ddd"}
 check("dispatch edit_notebook", "Updated" in slow.dispatch_tool("edit_notebook", edit))
 got = asked(slow.dispatch_tool, "act", {"code": "1", "answers": '["a", "b"]'})[1]

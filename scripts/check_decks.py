@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""check_decks.py : checks that every deck has a list and a guide in the format of guides/_template.md."""
+"""check_decks.py : checks that every folder in decks/ has a list, main.txt, and a guide, guide.md, in the format of decks/_template."""
 
 import re
 import sys
 from pathlib import Path
 
-LEAGUE = Path(__file__).resolve().parent.parent / "league"
+DECKS = Path(__file__).resolve().parent.parent / "decks"
 WORDS = range(1000, 1501)  # long enough to be useful, short enough to read before every game
 problems = []
 
 
 def problem(path, text):
-    problems.append(f"{path.relative_to(LEAGUE.parent).as_posix()}: {text}")
+    problems.append(f"{path.relative_to(DECKS.parent).as_posix()}: {text}")
 
 
 def shape(guide):
@@ -50,16 +50,17 @@ def check_guide(path):
         problem(path, f"has {len(guide.split())} words, not {WORDS[0]} to {WORDS[-1]}")
 
 
-TEMPLATE = shape((LEAGUE / "guides/_template.md").read_text(encoding="utf-8"))
-decks = {path.stem for path in (LEAGUE / "decks").glob("*.txt")}
-for folder, check in (("guides", check_guide), ("decks", check_deck)):
-    ending = ".txt" if folder == "decks" else ".md"
-    files = {p.stem: p for p in (LEAGUE / folder).glob("*" + ending) if p.stem[0] != "_"}
-    for name in sorted(decks ^ files.keys()):
-        path = LEAGUE / folder / (name + ending)
-        problem(path, "is missing" if name in decks else "has no decklist in league/decks")
-    for path in files.values():
-        check(path)
+TEMPLATE = shape((DECKS / "_template/guide.md").read_text(encoding="utf-8"))
+decks = sorted(path for path in DECKS.iterdir() if path.name != "_template")
+for deck in decks:
+    if not deck.is_dir():
+        problem(deck, "is not in the folder of a deck")
+        continue
+    for name, check in (("main.txt", check_deck), ("guide.md", check_guide)):
+        if (deck / name).is_file():
+            check(deck / name)
+        else:
+            problem(deck / name, "is missing")
 
 print("\n".join(problems) or f"{len(decks)} decks are complete")
 sys.exit(bool(problems))

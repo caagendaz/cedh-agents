@@ -32,19 +32,20 @@ ok = []
 
 # The test image has only the decks, so the other files are made here.
 folder = Path(tempfile.mkdtemp(prefix="cedh-scoped-"))
-league = folder / "league"
-shutil.copytree(ROOT + "/league/decks", league / "decks")
-PILOT, RIVAL = "pilot-03/rog-thras", "notebooks/pilots/pilot-04/rog-thras.md"
-MINE = f"notebooks/pilots/{PILOT}.md"
-for name in ("BRIEF.md", "guides/rog-thras.md", "guides/yuriko.md", MINE, RIVAL):
-    (league / name).parent.mkdir(parents=True, exist_ok=True)
-    (league / name).write_text(f"text of {name}\n")
+top = folder / "top"
+shutil.copytree(ROOT + "/decks", top / "decks")
+PILOT, RIVAL = "pilot-03/rog-thras", "league/notebooks/pilots/pilot-04/rog-thras.md"
+MINE = f"league/notebooks/pilots/{PILOT}.md"
+OWN, THEIRS = "decks/rog-thras/guide.md", "decks/yuriko/guide.md"
+for name in ("rules/BRIEF.md", OWN, THEIRS, MINE, RIVAL):
+    (top / name).parent.mkdir(parents=True, exist_ok=True)
+    (top / name).write_text(f"text of {name}\n")
 notebook = folder / "notebooks/rog-thras.md"
 # The token is in the environment, as scripts/play.py gives it, and not in the command line.
 SERVER = StdioServerParameters(
     command="python3",
     args=[ROOT + "/table/mcp_server.py", "--pilot", PILOT]
-    + ["--league-dir", str(league), "--notebook-path", str(notebook)]
+    + ["--root", str(top), "--notebook-path", str(notebook)]
     + ["--port", str(port), "--wait-ms", "1000"],
     env={"MTG_TOKEN": "a0", "PATH": os.environ["PATH"]},
 )
@@ -107,21 +108,21 @@ async def main():
         check("no tool asks for a token", not asks, asks)
 
         r, e = await call("list_files")
-        good = all(x in r for x in ("guides/rog-thras.md", "decks/yuriko.txt", MINE))
+        good = all(x in r for x in (OWN, "decks/yuriko/main.txt", MINE))
         check("lists its own files", good and RIVAL not in r, r)
-        r, e = await call("read_file", path="league/guides/rog-thras.md")
-        check("reads its own guide", not e and r == "text of guides/rog-thras.md\n", r)
-        r, e = await call("read_file", path="decks/yuriko.txt")
+        r, e = await call("read_file", path=OWN)
+        check("reads its own guide", not e and r == f"text of {OWN}\n", r)
+        r, e = await call("read_file", path="decks/yuriko/main.txt")
         check("reads an opponent's decklist", not e and "[Commander]" in r, r)
-        r, e = await call("read_file", path="guides/yuriko.md")
-        check("reads an opponent's guide", not e and r == "text of guides/yuriko.md\n", r)
-        for path in (RIVAL, f"decks/../{RIVAL}", str(league / "BRIEF.md")):
+        r, e = await call("read_file", path=THEIRS)
+        check("reads an opponent's guide", not e and r == f"text of {THEIRS}\n", r)
+        for path in (RIVAL, f"decks/../{RIVAL}", str(top / "rules/BRIEF.md")):
             r, e = await call("read_file", path=path)
             check(f"may not read {path}", e and "may not read" in r, r)
         text = f"text of {MINE}"
         r, e = await call("edit_notebook", old_text=text, new_text="A lesson.")
         check("edits its notebook", not e and notebook.read_text() == "A lesson.\n", r)
-        first = (league / MINE).read_text()
+        first = (top / MINE).read_text()
         check("the notebook in league/ stays as it was", first == text + "\n", first)
 
         r, e = await call("wait")

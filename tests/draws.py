@@ -33,9 +33,9 @@ class League:
         (self.root / "scripts").mkdir()
         for script in ("draw.py", "league.py", "schedule.py", "standings.py"):
             shutil.copy(ROOT / "scripts" / script, self.root / "scripts")
-        (self.root / "league/decks").mkdir(parents=True)
+        (self.root / "league").mkdir()
         for name in DECKS:
-            shutil.copy(ROOT / f"league/decks/{name}.txt", self.root / "league/decks")
+            shutil.copytree(ROOT / f"decks/{name}", self.root / f"decks/{name}")
         if pilots:
             (self.root / "league/pilots.txt").write_text("\n".join(pilots) + "\n")
 
@@ -45,9 +45,7 @@ class League:
         return r.returncode, r.stdout + r.stderr
 
     def ids(self):
-        return [
-            p.name for p in (self.root / "league").iterdir() if p.is_dir() and p.name != "decks"
-        ]
+        return [p.name for p in (self.root / "league").iterdir() if p.is_dir()]
 
     def games(self):
         rows = (self.root / "league/seating.csv").read_text().splitlines()[1:]
