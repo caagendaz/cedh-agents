@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run.py [--tables N] [GAME...] : plays the games of the guide study that have no result yet.
+"""run.py [--tables N] [--first-table T] [GAME...] : plays the games of the guide study that have no result yet.
 
 Do pilots play differently when they get the guides as well as the primer of their deck? Games 1 to 6 are one setup and
 7 to 12 another: in each, the decks, the seats and the seed stay the same, and only the two seats with guides change.
@@ -37,8 +37,18 @@ async def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("games", nargs="*", type=int, choices=range(13), metavar="GAME")
     args.add_argument("--tables", type=int, choices=range(1, 11), default=6)
+    args.add_argument(
+        "--first-table",
+        type=int,
+        choices=range(1, 11),
+        default=1,
+        help="table T uses port 8098 + T, so this skips ports that another container has",
+    )
     args.add_argument("--mcp-mode", choices=("docker", "local"), default="docker")
     asked = args.parse_args()
+    tables = range(asked.first_table, asked.first_table + asked.tables)
+    if tables[-1] > 10:
+        args.error("the container has tables 1 to 10")
     league = ROOT / "league"
     games = [x for x in asked.games or range(1, 13) if str(x) not in read_results(league)]
     seated = []
@@ -47,7 +57,7 @@ async def main() -> int:
         seated.append((str(x), [f"pilot-{4 * x + i + 1:02}/{d}" for i, d in enumerate(decks)], ""))
     seat_games(league, seated)
     free = asyncio.Queue()
-    for table in range(1, asked.tables + 1):
+    for table in tables:
         free.put_nowait(table)
 
     async def play(number: int) -> bool:
