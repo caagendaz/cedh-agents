@@ -98,6 +98,7 @@ class SeatContext:
     mcp_mode: str  # docker or local
     notebook_mode: str  # shared, by-pilot or ephemeral
     notebook_rel_path: str | None  # under league/. None is the pilot's lasting notebook
+    reads: str  # guides, primer or both: READS of table/pilot_tools.py
     system_prompt: str
     user_prompt: str
     mcp_command: list[str]  # without the token, because every program on the machine may read it

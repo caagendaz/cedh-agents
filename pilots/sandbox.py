@@ -7,7 +7,7 @@ import time
 from contextlib import suppress
 from pathlib import Path
 
-from table.pilot_tools import SeatTools
+from table.pilot_tools import SeatTools, primer_files
 
 from .prompt import build_prompts
 from .types import MCP_MODES, NOTEBOOK_MODES, PilotSpec, SeatAssignment, SeatContext
@@ -39,6 +39,7 @@ def build_mcp_command(
     repo_root: Path,
     league_dir: Path,
     notebook: str | None,
+    reads: str = "guides",
 ) -> tuple[list[str], dict[str, str]]:
     """Starts table/mcp_server.py for one seat, in the table's container or with this Python.
 
@@ -46,6 +47,8 @@ def build_mcp_command(
     can be read by every program on the machine."""
     env = {"MTG_TOKEN": seat.token}
     mine = ["--pilot", seat.pilot, "--wait-ms", str(wait_ms), "--port", str(seat.port)]
+    if reads != "guides":
+        mine += ["--reads", reads]
     if mode == "docker":
         # -e with a name alone: compose takes the value from its own environment
         command = [*compose_exec(repo_root, "-e", "MTG_TOKEN"), "python3", "table/mcp_server.py"]
@@ -73,12 +76,15 @@ def create_seat_context(
     notebook_mode: str = "shared",
     run_id: str = "run",
     about: str = "",
+    reads: str = "guides",
 ) -> SeatContext:
     """Makes the pilot's empty folder. It writes nothing under league/. about is for the pilot's first prompt."""
     notebook = notebook_rel_path(notebook_mode, spec, seat, run_id)
-    system_prompt, user_prompt = build_prompts(seat, about)
+    system_prompt, user_prompt = build_prompts(
+        seat, about, reads, [] if reads == "guides" else primer_files(league_dir.parent, seat.deck)
+    )
     command, env = build_mcp_command(
-        mcp_mode, seat, spec.table_wait_ms, repo_root, league_dir, notebook
+        mcp_mode, seat, spec.table_wait_ms, repo_root, league_dir, notebook, reads
     )
     # resolved, because agents compare it with the folder that they find themselves in
     workdir = Path(tempfile.mkdtemp(prefix=f"cedh-{seat.game}-{seat.seat}-")).resolve()
@@ -92,6 +98,7 @@ def create_seat_context(
         mcp_mode=mcp_mode,
         notebook_mode=notebook_mode,
         notebook_rel_path=notebook,
+        reads=reads,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
         mcp_command=command,
@@ -110,6 +117,7 @@ def seat_tools(ctx: SeatContext) -> SeatTools:
         port=seat.port,
         wait_ms=ctx.spec.table_wait_ms,
         notebook_path=ctx.league_dir / notebook if notebook else None,
+        reads=ctx.reads,
     )
 
 

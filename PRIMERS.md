@@ -1,6 +1,6 @@
 # Primers
 
-The guides in `decks/` build on these primers, which other players wrote. The texts belong to their authors, so they are not here, and pilots do not get them: a pilot reads only the guide. In our earlier games, pilots could also read the full primer of their deck, if it had one.
+The guides in `decks/` build on these primers, which other players wrote. The texts belong to their authors, so they are not here. A pilot reads only the guide, unless you keep a copy of the primer and give it to a seat with [`--reads`](PILOTS.md#with-playpy). In our earlier games, pilots could also read the full primer of their deck, if it had one.
 
 | Deck | Author | Link |
 |---|---|---|

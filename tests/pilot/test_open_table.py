@@ -190,6 +190,12 @@ check("draws, opens the table, plays and saves", got[:2] == want and len(got) ==
 check("a saved table leaves no manifest", "Manifest:" not in errors.getvalue(), errors.getvalue())
 told = build_prompts(seat_assignments(manifest(1))[0], "This game is the final.")[1]
 check("a pilot is told what the game decides", "This game is the final." in told, told)
+seat = seat_assignments(manifest(1))[0]
+told = build_prompts(seat, "", "primer", ["league/primers/x/1.txt"])[1]
+only = "league/primers/x/1.txt" in told and "guide.md" not in told and "without guides" in told
+check("a pilot with only a primer is not sent to a guide", only, told)
+told = build_prompts(seat, "", "both", ["league/primers/x/1.txt"])[1]
+check("a pilot can have both", "league/primers/x/1.txt" in told and "guide.md" in told, told)
 
 GameTable.decisions.clear()
 ran.clear()

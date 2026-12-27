@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from table.pilot_tools import notebook_of
+from table.pilot_tools import READS, notebook_of, primer_files
 
 from .adapters import get_adapter
 from .common import FROM_ROSTER, in_thread, redact, say
@@ -52,6 +52,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # hold keys.
 PUBLIC = ("effort", "wait_ms", "timeout_s", "max_context_tokens", "compact_threshold")
 PUBLIC += ("compactor_model", "max_output_tokens", "max_replies", "max_budget_usd", "temperature")
+
+SEATS_READ = ("p0", "p1", "p2", "p3")
 
 Adapters = Callable[[str], PilotAdapter]
 
@@ -96,6 +98,7 @@ class GameRequest:
     draw: bool
     manifest: Path | Mapping | None  # join this open table
     about: Sequence[str] = ("", "", "", "")  # for each seat's first prompt
+    reads: Mapping[str, str] = field(default_factory=dict)  # by seat, p0 to p3
 
 
 @dataclass
@@ -110,6 +113,7 @@ class Plan:
     players: list[PilotAdapter]
     manifest: dict | None  # what start.sh --json printed. None: this run opens the table
     about: Sequence[str] = ("", "", "", "")  # what each seat is told about this game
+    reads: Sequence[str] = ("guides",) * 4  # what each seat reads about its deck
 
 
 @dataclass
@@ -143,6 +147,20 @@ def check_pilots(pilots: Iterable[tuple[str, PilotSpec]], adapters: Adapters) ->
     ]
     if problems:
         raise GameError("These pilots cannot start:\n" + "\n".join(problems))
+
+
+def _reads(asked: Mapping[str, str], seats: list[SeatAssignment], league_dir: Path) -> list[str]:
+    """What each seat reads about its deck. Refuses a primer that is not there, before a table is opened."""
+    wrong = [f"{k}={v}" for k, v in asked.items() if k not in SEATS_READ or v not in READS]
+    if wrong:
+        raise GameError(f"Not a seat, p0 to p3, with {', '.join(READS)}: {', '.join(wrong)}.")
+    reads = [asked.get(x, "guides") for x in SEATS_READ]
+    for seat, what in zip(seats, reads, strict=True):
+        if what != "guides" and not primer_files(league_dir.parent, seat.deck):
+            raise GameError(
+                f"{seat.seat} is to read a primer, but there is no league/primers/{seat.deck}/1.txt."
+            )
+    return reads
 
 
 async def _plan(
@@ -182,7 +200,10 @@ async def _plan(
         raise GameError(
             "What the pilots are told about the game is one text for each of the four seats."
         )
-    return Plan(game, seats[0].table, asked.seed, seats, specs, players, manifest, asked.about)
+    reads = _reads(asked.reads, seats, settings.league_dir)
+    return Plan(
+        game, seats[0].table, asked.seed, seats, specs, players, manifest, asked.about, reads
+    )
 
 
 def _join(plan: Plan, printed: str, settings: RunSettings) -> None:
@@ -201,7 +222,9 @@ def _seat_folders(
     """Each pilot's own folder, removed afterwards."""
     contexts: list[SeatContext] = []
     try:
-        for seat, spec, about in zip(plan.seats, plan.specs, plan.about, strict=True):
+        for seat, spec, about, reads in zip(
+            plan.seats, plan.specs, plan.about, plan.reads, strict=True
+        ):
             contexts.append(
                 create_seat_context(
                     seat,
@@ -213,6 +236,7 @@ def _seat_folders(
                     notebook_mode=settings.notebooks,
                     run_id=run_id,
                     about=about,
+                    reads=reads,
                 )
             )
         yield contexts
@@ -238,6 +262,7 @@ def _describe(ctx: SeatContext, adapter: PilotAdapter) -> dict:
     about |= {
         "kind": spec.kind,
         "notebook": ctx.notebook_rel_path or notebook_of(ctx.assignment.pilot),
+        "reads": ctx.reads,
     }
     program = (spec.command or [""])[0]  # a problem may name it
     problems = [redact(x, program, mark=FROM_ROSTER) for x in adapter.problems(spec)]
@@ -297,6 +322,7 @@ def _save_pilots(
         result["log"] = Path(log).name if log else None
         seat, notebook = ctx.assignment, ctx.notebook_rel_path or notebook_of(ctx.assignment.pilot)
         about = {"id": seat.pilot.split("/")[0], "settings": spec, "notebook": notebook}
+        about["reads"] = ctx.reads
         seats.append({**result, **about})
     first = contexts[0]
     about = {"game": first.assignment.game, "table": first.assignment.table, "started": started}
@@ -354,6 +380,7 @@ async def run_game(
     draw: bool = False,
     manifest: Path | Mapping | None = None,
     about: Sequence[str] = ("", "", "", ""),
+    reads: Mapping[str, str] | None = None,
     all_spec: str | PilotSpec | None = None,
     seat_overrides: Mapping[str, str | PilotSpec] | None = None,
     roster: RosterConfig | None = None,
@@ -363,13 +390,13 @@ async def run_game(
 ) -> GameResult:
     """Plays one game to its end. Opens the table with start.sh, or joins the one of a manifest.
 
-    about is what each of the four seats is told about this game, such as what it decides in a tournament. how holds
-    fields of RunSettings. Raises GameError or ValueError if the game cannot start. Afterwards the pilots' troubles are
+    about is what each of the four seats is told about this game, such as what it decides in a tournament. reads says
+    for a seat, such as p0, whether it reads the guides, only its primer, or both. how holds fields of RunSettings. Raises GameError or ValueError if the game cannot start. Afterwards the pilots' troubles are
     in the result."""
     roster = roster or RosterConfig()
     settings = RunSettings.of(roster, **how)
     choice = PilotChoice(roster, all_spec, seat_overrides, by_deck)
-    asked = GameRequest(game, table, seed, draw, manifest, about)
+    asked = GameRequest(game, table, seed, draw, manifest, about, reads or {})
     plan = await _plan(asked, choice, settings, adapters)
     outcome = GameResult(game=plan.game, table=plan.table)
     run_id = f"{plan.game}-{time.strftime('%Y%m%d-%H%M%S')}"

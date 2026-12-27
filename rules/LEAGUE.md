@@ -4,6 +4,7 @@ Read this with the game brief. You play one deck all through a league. Before ea
 
 ## Your files (nothing else may be opened)
 The paths start at the top folder of this repository. DECK is your deck's file name. If your first prompt says that you play without guides, leave out `rules/how-to-play-cedh.md` and every `guide.md`. You cannot open them.
+If your first prompt names the primer of your deck, read every part of it.
 1. `decks/DECK/main.txt`: your 100 cards.
 2. `rules/how-to-play-cedh.md`: general guide. `decks/DECK/guide.md`: how to win with your deck, mulligans, and how to play against each archetype.
 3. Your notebook, the file that your first prompt names: your own lessons from the games you played. Read it closely. Where it disagrees with the guide, prefer the guide on card facts and your notebook on what happened, and think about why. If your first prompt names more files with what you have learned, read those as closely.

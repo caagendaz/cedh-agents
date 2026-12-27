@@ -14,7 +14,7 @@ import anyio
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, Tool
-from pilot_tools import MAX_WAIT_MS, TABLE_SPECS, SeatToolError, SeatTools, TableClient
+from pilot_tools import MAX_WAIT_MS, READS, TABLE_SPECS, SeatToolError, SeatTools, TableClient
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = {"description": "Your secret token, from your first prompt.", "type": "string"}
@@ -79,6 +79,9 @@ def options() -> argparse.ArgumentParser:
     args.add_argument(
         "--notebook-path", type=Path, help="the seat's notebook, if not the pilot's lasting one"
     )
+    args.add_argument(
+        "--reads", choices=READS, default="guides", help="what the pilot reads about its deck"
+    )
     args.add_argument("--host", default="127.0.0.1", help="where the table is")
     args.add_argument(
         "--port", type=int, help="the table's port, if not the end of the token, MTG_PORT or 8099"
@@ -96,7 +99,12 @@ def main() -> None:
     if args.token:
         try:
             seat = SeatTools(
-                args.token, args.pilot, args.root, notebook_path=args.notebook_path, **table
+                args.token,
+                args.pilot,
+                args.root,
+                notebook_path=args.notebook_path,
+                reads=args.reads,
+                **table,
             )
         except SeatToolError as e:
             parser.error(str(e))

@@ -44,6 +44,14 @@ def options() -> argparse.ArgumentParser:
         "--by-deck", action="store_true", help="use [decks] of the roster, not [seats]"
     )
     how = args.add_argument_group("how they play")
+    how.add_argument(
+        "--reads",
+        metavar="p0=WHAT",
+        type=seat_option,
+        action="append",
+        default=[],
+        help="guides, primer or both. Default: guides. A primer is in league/primers/DECK/1.txt, 2.txt and so on",
+    )
     how.add_argument("--notebooks", choices=NOTEBOOK_MODES, help="default: shared")
     how.add_argument("--mcp-mode", choices=MCP_MODES, help="default: docker")
     how.add_argument("--host", help="where the table answers. Default: 127.0.0.1")
@@ -107,6 +115,7 @@ def main() -> int:
                 manifest=args.manifest,
                 all_spec=args.all,
                 seat_overrides=dict(args.seat),
+                reads=dict(args.reads),
                 roster=roster,
                 by_deck=args.by_deck,
                 notebooks=args.notebooks,

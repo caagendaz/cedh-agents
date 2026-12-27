@@ -21,6 +21,7 @@ from pilot_tools import (
     allowed_read_paths,
     is_allowed_read,
     learned_files,
+    primer_files,
 )
 
 for name in ("MTG_PORT", "http_proxy", "HTTP_PROXY"):
@@ -323,6 +324,31 @@ server.shutdown()
 server.server_close()
 why = refused(slow.wait)
 check("a closed table is an error", "does not answer" in why and "tok" not in why, why)
+
+# --- what a pilot reads about its deck
+deck = PILOT.split("/")[1]
+for name, text in (("1", "first"), ("2", "second"), ("10", "last")):
+    part = TOP / f"league/primers/{deck}/{name}.txt"
+    part.parent.mkdir(parents=True, exist_ok=True)
+    part.write_text(text, encoding="utf-8")
+primer = [f"league/primers/{deck}/{x}.txt" for x in (1, 2, 10)]
+guides = [f"decks/{deck}/guide.md", "rules/how-to-play-cedh.md"]
+check("the parts of a primer in order", primer_files(TOP, deck) == primer)
+for reads, sees in (("guides", (True, False)), ("primer", (False, True)), ("both", (True, True))):
+    mine = SeatTools("t", PILOT, TOP, reads=reads)
+    listed = mine.list_files()
+    for files, seen in zip((guides, primer), sees, strict=True):
+        for path in files:
+            check(f"{reads}: {path} is listed: {seen}", (f"  {path}\n" in listed) == seen, listed)
+            if not seen:
+                why = refused(mine.read_file, path)
+                check(f"{reads}: {path} is refused", "may not read" in why, why)
+            elif path in primer:
+                check(f"{reads}: {path} can be read", mine.read_file(path))
+    why = refused(mine.read_file, "league/primers/other/1.txt")
+    check(f"{reads}: no primer of another deck", "may not read" in why, why)
+    others = [x for x in allowed_read_paths(TOP, PILOT, reads) if x.endswith("guide.md")]
+    check(f"{reads}: guides of the other decks", bool(others) == sees[0], others)
 
 # --- the schemas
 names = ["wait", "act", "say", "note", "table", "card", "concede"]
