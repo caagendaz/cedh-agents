@@ -29,8 +29,8 @@ model = "claude:haiku"
 memory = "none"
 
 # memory says what the pilot knows when it sits down. It writes in its notebook after the game in any case.
-#   all     the guides and primers, and everything this pilot has learned so far
-#   own     only what it has learned itself, without guides and primers
-#   guides  a new pilot, who has learned nothing yet but reads the guides and primers
+#   all     the guides, and everything this pilot has learned so far
+#   own     only what it has learned itself, without guides
+#   guides  a new pilot, who has learned nothing yet but reads the guides
 #   none    a new pilot without either
 # all and own are refused if the pilot has learned nothing on this machine, and guides and none if it has.

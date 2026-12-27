@@ -2,7 +2,7 @@
 """tournament.py NAME [--play] : shows a tournament's schedule and standings, or plays its next round.
 
 A tournament is league/tournaments/NAME.toml, with its seed, its rounds, its cut and its entrants.
-league/tournaments/example.toml explains the file, and PILOTS.md the rules. Runs on your machine, not in the
+examples/tournament.toml explains the file, and PILOTS.md the rules. Runs on your machine, not in the
 container, and starts the pilots as play.py does, so an entrant can be any pilot that play.py knows.
 
 Nothing here is decided by a model. The file fixes every pod, seat and shuffle, and league/results.csv gives the

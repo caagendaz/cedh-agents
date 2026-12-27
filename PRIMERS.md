@@ -1,8 +1,6 @@
 # Primers
 
-Our pilots could read a full primer for seven of the eight decks. Those texts belong to their authors, so they are not here. The guides in `league/guides/` are enough to play.
-
-To give pilots a primer too, save it as text in `league/primers/` with a file name that starts with the deck name, such as `blue-farm-tremnek.txt`. Git ignores those files.
+The guides in `decks/` build on these primers, which other players wrote. The texts belong to their authors, so they are not here, and pilots do not get them: a pilot reads only the guide. In our earlier games, pilots could also read the full primer of their deck, if it had one.
 
 | Deck | Author | Link |
 |---|---|---|

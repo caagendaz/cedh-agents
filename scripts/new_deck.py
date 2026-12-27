@@ -3,7 +3,8 @@
 new_deck.py NAME --cards-only : only writes the text of every card of a deck that is already there.
 
 EXPORT is a decklist as text, as Moxfield, Archidekt and Arena export it. Give --commander if it does not mark the
-commanders. Writes the decklist, an empty guide in the standard format, and the text of every card."""
+commanders. Writes the folder decks/NAME: main.txt, the decklist, guide.md, an empty guide in the standard format, and
+cards.md, the text of every card, which Git ignores."""
 
 import argparse
 import os
@@ -12,8 +13,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from league import create
+
 ROOT = Path(__file__).resolve().parent.parent
-LEAGUE = ROOT / "league"
+DECKS = ROOT / "decks"
 CARDS = Path(os.environ.get("FORGE_DIR", ROOT / "forge")) / "forge-gui/res/cardsfolder"
 SECTIONS = {"commander": "commander", "commanders": "commander"}
 SECTIONS |= dict.fromkeys(["sideboard", "maybeboard", "considering", "tokens"], "left out")
@@ -94,10 +97,8 @@ if not re.fullmatch(r"[a-z]+(-[a-z]+)*", args.name):
     sys.exit("NAME must be lowercase letters, with - between words, such as blue-farm")
 if not CARDS.is_dir():
     sys.exit("Run this in a container. See README.md, Add a deck.")
-files = [
-    LEAGUE / f"decks/{args.name}.txt",
-    LEAGUE / f"guides/{args.name}.md",
-]
+folder = DECKS / args.name
+files = [folder / "main.txt", folder / "guide.md"]
 if args.cards_only:
     if not files[0].exists():
         sys.exit(f"{files[0]} does not exist")
@@ -153,16 +154,17 @@ for section in ("commander", "main"):
     decklist.append(f"[{section.title()}]")
     decklist += [f"{deck[section][name]} {name}" for name in names[section]]
 short = " / ".join(re.split(r",| the ", name)[0] for name in names["commander"])
-guide = (LEAGUE / "guides/_template.md").read_text(encoding="utf-8")
+guide = (DECKS / "_template/guide.md").read_text(encoding="utf-8")
 guide = guide.replace("DECK (COMMANDERS)", f"{title} ({short})", 1)
-sheet = LEAGUE / f"briefs/{args.name}-cards.md"
-sheet.parent.mkdir(exist_ok=True)
+sheet = folder / "cards.md"
+if not folder.exists():
+    create(DECKS, folder)
 texts = [card_text(*cards[key(name)]) for section in names for name in names[section]]
 written = {sheet: "\n\n".join(texts) + "\n"}
 if not args.cards_only:
     written |= zip(files, ["\n".join(decklist) + "\n", guide])
 for path, text in written.items():
-    path.write_text(text, encoding="utf-8", newline="\n")
+    create(DECKS, path, text)
     print("wrote", path.relative_to(ROOT).as_posix())
 if not args.cards_only:
     print("Next: write the guide, then run scripts/check_decks.py. See README.md, Add a deck.")

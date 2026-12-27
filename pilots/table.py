@@ -170,7 +170,6 @@ def _assignments(manifest: Mapping, host: str) -> list[SeatAssignment]:
                 deck=x["deck"],
                 deck_name=x["name"],
                 token=x.get("token", ""),
-                primers=list(x.get("primers", [])),
                 seats_summary=summary,
                 game=str(manifest["game"]),
                 table=int(manifest["table"]),
@@ -206,9 +205,7 @@ def unopened_seats(league_dir: Path, game: str, table: int, host: str) -> list[S
             )
         deck = pilot.split("/")[1]
         name = "".join(x[:1].upper() + x[1:] for x in deck.split("-"))
-        primers = sorted((league_dir / "primers").glob(f"{deck}*.txt"))
-        seat = {"seat": f"P{i}", "index": i, "pilot": pilot, "deck": deck, "name": name}
-        seats.append({**seat, "primers": [f"league/primers/{x.name}" for x in primers]})
+        seats.append({"seat": f"P{i}", "index": i, "pilot": pilot, "deck": deck, "name": name})
     return _assignments({"table": table, "game": game, "port": 8098 + table, "seats": seats}, host)
 
 

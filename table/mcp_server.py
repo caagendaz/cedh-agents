@@ -16,7 +16,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, Tool
 from pilot_tools import MAX_WAIT_MS, TABLE_SPECS, SeatToolError, SeatTools, TableClient
 
-LEAGUE = Path(__file__).resolve().parent.parent / "league"
+ROOT = Path(__file__).resolve().parent.parent
 TOKEN = {"description": "Your secret token, from your first prompt.", "type": "string"}
 
 
@@ -73,7 +73,9 @@ def options() -> argparse.ArgumentParser:
         help="serve only the seat of this token. Better set MTG_TOKEN, which other programs cannot read",
     )
     args.add_argument("--pilot", metavar="ID/DECK", help="who plays there, such as pilot-05/kinnan")
-    args.add_argument("--league-dir", type=Path, default=LEAGUE)
+    args.add_argument(
+        "--root", type=Path, default=ROOT, help="the folder with rules/, decks/ and league/"
+    )
     args.add_argument(
         "--notebook-path", type=Path, help="the seat's notebook, if not the pilot's lasting one"
     )
@@ -94,7 +96,7 @@ def main() -> None:
     if args.token:
         try:
             seat = SeatTools(
-                args.token, args.pilot, args.league_dir, notebook_path=args.notebook_path, **table
+                args.token, args.pilot, args.root, notebook_path=args.notebook_path, **table
             )
         except SeatToolError as e:
             parser.error(str(e))

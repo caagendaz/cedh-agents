@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = Path(tempfile.mkdtemp(prefix="cedh-start-json-"))
-for folder in ("league", "scripts", "table"):
+for folder in ("decks", "league", "rules", "scripts", "table"):
     shutil.copytree(REPO / folder, ROOT / folder)
 (ROOT / "build").symlink_to(REPO / "build")
 DECKS = ["blue-farm", "rog-si", "kinnan", "yuriko"]
@@ -107,7 +107,8 @@ try:
     time.sleep(1)
     league = ROOT / "league"
     # A number that tables.py does not draw: its results may be in the copy.
-    shutil.copy(league / "setups/example.toml", league / "setups/41.toml")
+    (league / "setups").mkdir()
+    shutil.copy(REPO / "examples/setup.toml", league / "setups/41.toml")
     exact = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
     for pilot in exact[:3]:
         (league / f"notebooks/pilots/{pilot}.md").parent.mkdir(parents=True, exist_ok=True)

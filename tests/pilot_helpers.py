@@ -144,7 +144,6 @@ def manifest(port=8099, table=1, game="7"):
     ]
     for seat, token in zip(seats, TOKENS):
         seat["token"] = token
-    seats[1]["primers"] = ["league/primers/rog-si-author.txt"]
     return {"table": table, "game": game, "port": port, "out": OUT, "seats": seats}
 
 
@@ -156,15 +155,15 @@ class World:
         self.top = Path(self.folder.name).resolve()
         self.league = self.top / "league"
         self.contexts = []
-        for name in ("BRIEF.md", "LEAGUE.md", "guides/_how-to-play-cedh.md"):
+        for name in ("rules/BRIEF.md", "rules/LEAGUE.md", "rules/how-to-play-cedh.md"):
             self.write(name, f"text of {name}\n")
         for pilot, deck in zip(PILOTS, DECKS):
-            self.write(f"decks/{deck}.txt", "1 Sol Ring\n")
-            self.write(f"guides/{deck}.md", f"guide of {deck}\n")
-            self.write(f"notebooks/pilots/{pilot}.md", NOTEBOOK.format(deck))
+            self.write(f"decks/{deck}/main.txt", "1 Sol Ring\n")
+            self.write(f"decks/{deck}/guide.md", f"guide of {deck}\n")
+            self.write(f"league/notebooks/pilots/{pilot}.md", NOTEBOOK.format(deck))
 
     def write(self, name, text):
-        file = self.league / name
+        file = self.top / name
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, "utf-8", newline="\n")
 

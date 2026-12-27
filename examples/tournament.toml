@@ -11,7 +11,7 @@ cut = 4 # how many play on after the rounds: 4 for a final, 16 or 64 for more st
 # first_game = 31 # the number of its first game, if the league has other games: one after them. Without it, 0
 
 # pilot: whose memory this is. It learns from each game, and keeps what it learned in the league before.
-# deck: a file in league/decks. Two entrants may have the same.
+# deck: a folder in decks/. Two entrants may have the same.
 # model: who plays for it, as play.py names its pilots: KIND, KIND:MODEL or a profile of your roster.
 entrants = [
   { pilot = "pilot-01", deck = "kinnan", model = "claude:opus" },

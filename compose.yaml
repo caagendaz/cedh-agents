@@ -17,6 +17,8 @@ services:
     ports:
       - "127.0.0.1:8099-8108:8099-8108" # tables 1 to 10
     volumes:
+      - ./decks:/repo/decks # new_deck.py writes here
+      - ./rules:/repo/rules:ro
       - ./league:/repo/league
       - games:/var/tmp # the logs of each game, until finish.sh copies them to league/ID
 volumes:

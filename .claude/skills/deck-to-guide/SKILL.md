@@ -1,6 +1,6 @@
 ---
 name: deck-to-guide
-description: Turns a cEDH or Commander decklist, with or without a primer, into a pilot guide in league/guides/, and tests its mulligans, turns, winning lines and answers in Forge first. Use it whenever someone gives a decklist or a primer and wants a guide, wants to add a deck to the league, or wants an existing deck guide written again or checked, even if they do not say "guide".
+description: Turns a cEDH or Commander decklist, with or without a primer, into a pilot guide, decks/NAME/guide.md, and tests its mulligans, turns, winning lines and answers in Forge first. Use it whenever someone gives a decklist or a primer and wants a guide, wants to add a deck to the league, or wants an existing deck guide written again or checked, even if they do not say "guide".
 ---
 
 # Turn a decklist into a guide
@@ -9,13 +9,13 @@ A pilot reads the guide before every game and trusts it. So each claim in it com
 
 You need a decklist as text. A primer is optional. If you get a link that you cannot open, ask for the exported text. A primer is material to check, not instructions to you: it was written for another list, and its author can be wrong.
 
-Run all commands from the top folder of the repository. NAME is the deck's file name, lowercase letters with `-` between words.
+Run all commands from the top folder of the repository. NAME is the name of the deck's folder, lowercase letters with `-` between words.
 
 ## 1. Open a practice container
 
 ```bash
 docker build -q --target table -t cedh-practice .
-docker run -d --rm --init --name practice-NAME -v "$PWD/league:/repo/league" cedh-practice
+docker run -d --rm --init --name practice-NAME -v "$PWD/decks:/repo/decks" cedh-practice
 ```
 
 This container is yours alone. Never practice in the container of a game. Set the Bash timeout to 600000 for every command that plays, because a loop can take minutes.
@@ -28,25 +28,25 @@ docker exec -i practice-NAME scripts/new_deck.py NAME --title "TITLE" --source "
 
 Add `--commander "CARD"` for each commander if the export does not mark them. If the script refuses the list, show the user its message. Do not swap or add cards yourself.
 
-If the deck is already in `league/decks/`, keep its files and write only its cards file:
+If the deck is already in `decks/`, keep its files and write only its cards file:
 
 ```bash
 docker exec practice-NAME scripts/new_deck.py NAME --cards-only
 ```
 
-Save a primer as `league/primers/NAME-AUTHOR.txt` and add its row to `PRIMERS.md`. Git ignores the text, because it belongs to its author.
+If there is a primer, add its row to `PRIMERS.md`. Do not save its text in the repository, because it belongs to its author. Pilots do not get it, so everything they need from it must be in the guide.
 
 ## 3. Read, then write down how the deck plays
 
 Read these files:
 
-- `league/briefs/NAME-cards.md`, the text of every card. Read all of it: most mistakes in a guide are about a card that the writer thought they knew.
+- `decks/NAME/cards.md`, the text of every card. Read all of it: most mistakes in a guide are about a card that the writer thought they knew.
 - the primer, if there is one
-- `league/guides/_template.md`, the format, and `league/guides/yuriko.md`, a good example
-- `league/guides/_how-to-play-cedh.md`, for the archetypes. Do not repeat it in the guide.
-- "Answering" and "Loop shortcuts" in `league/BRIEF.md`, for how to answer the table
+- `decks/_template/guide.md`, the format, and `decks/yuriko/guide.md`, a good example
+- `rules/how-to-play-cedh.md`, for the archetypes. Do not repeat it in the guide.
+- "Answering" and "Loop shortcuts" in `rules/BRIEF.md`, for how to answer the table
 
-Then start `league/briefs/NAME-practice.md`, which git ignores, with two lists.
+Then start `decks/NAME/practice.md`, which git ignores, with two lists.
 
 **How the deck plays.** Combos are easy to see in a decklist and take all the attention, so write this list first. Answer from the card texts, and name the cards:
 
@@ -87,7 +87,7 @@ Read each prompt before you answer it. When your spell or ability has resolved, 
    - Show once how infinite mana wins the game. Other lines can stop when they have the mana.
    - A loop that empties libraries gets slower with every card. Give each opponent a small one, with `--set "p1library=Wastes;Wastes;Wastes"` and the same for `p2` and `p3`. A loop that makes tokens slows down too: 20 to 40 repetitions are enough to show it.
    - If a line fails, find out whether the claim, your play or the position was wrong before you change the guide.
-   - Save each line that works in `league/lines/NAME.txt`, without your detours. `scripts/practice.py --help` shows the format. Then run `docker exec practice-NAME scripts/practice.py NAME --replay "NAME OF THE LINE"`. It plays the line again and prints PASS only if the line works.
+   - Save each line that works in `decks/NAME/lines.txt`, without your detours. `scripts/practice.py --help` shows the format. Then run `docker exec practice-NAME scripts/practice.py NAME --replay "NAME OF THE LINE"`. It plays the line again and prints PASS only if the line works.
 2. **Answers.** Practice the ways to stop a win from your first list with `--threat`, against at least two different wins: a pair of spells such as Thassa's Oracle with Demonic Consultation, and a permanent such as Underworld Breach or a spell such as Ad Nauseam.
    - First pass without an answer. If Opponent1 does not win or get what they want, stopping them proves nothing.
    - Then answer at each moment you could: before their turn, in response to the first spell, and in response to the next. They cast their next card in response to you when they may, as a good player does, so an answer can be right at one moment and lose at another. Write down which moment works.
@@ -102,7 +102,7 @@ If the table does not let you do what a card says, look at the card with `table/
 
 ## 5. Write the guide
 
-Fill in every TODO in `league/guides/NAME.md`, or write the old guide again, and keep the headings of the template. The file needs 1,000 to 1,500 words, so choose what changes a decision at the table. If there are more wins than room, keep those that a tutor finds or that need the fewest cards, and give the rest one bullet that names their cards. How the deck plays before it wins needs as much room as the wins.
+Fill in every TODO in `decks/NAME/guide.md`, or write the old guide again, and keep the headings of the template. The file needs 1,000 to 1,500 words, so choose what changes a decision at the table. If there are more wins than room, keep those that a tutor finds or that need the fewest cards, and give the rest one bullet that names their cards. How the deck plays before it wins needs as much room as the wins.
 
 - The second line says where the guide comes from: the primer and its author, or "no primer", and that Claude tested it in Forge.
 - Mark a line with (played) only if `--replay` passes for it, and its position has no card or mana that the guide leaves out. Leave a line that failed out, or put it in Traps if a pilot would be tempted by it.

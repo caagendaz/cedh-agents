@@ -54,7 +54,7 @@ check("it stays after the game", (world.league / own).is_file() and not ctx.work
 ctx = world.context(claude, mcp_mode="local", notebook_mode="ephemeral")
 once = world.league / "notebooks/ephemeral/r1/p1-rog-si.md"
 want = [sys.executable, str(ROOT / "table/mcp_server.py"), "--pilot", "pilot-02/rog-si"]
-want += ["--wait-ms", "50000", "--port", "8099", "--league-dir", str(world.league)]
+want += ["--wait-ms", "50000", "--port", "8099", "--root", str(world.top)]
 want += ["--host", "127.0.0.1", "--notebook-path", str(once)]
 check("the server on this machine", ctx.mcp_command == want, ctx.mcp_command)
 check("with its token in the environment", ctx.mcp_env == SECRET, ctx.mcp_env)
@@ -76,9 +76,9 @@ for part in (
     "BRIEF.md",
 ):
     check(f"the first message has {part}", part in ctx.user_prompt, ctx.user_prompt)
-own = f"Your notebook is notebooks/pilots/{PILOTS[1]}.md."
+own = f"Your notebook is league/notebooks/pilots/{PILOTS[1]}.md."
 check("and the notebook", own in ctx.user_prompt, ctx.user_prompt)
-check("and the primer", "primers/rog-si-author.txt" in ctx.user_prompt, ctx.user_prompt)
+check("and its guide", "decks/rog-si/guide.md" in ctx.user_prompt, ctx.user_prompt)
 
 
 # --- every coding agent keeps the token out of every command line

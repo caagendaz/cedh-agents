@@ -1,12 +1,12 @@
 # builds test positions from the real decklists
 import os
 
-D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/league/decks/"
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/decks/"
 
 
 def deck(n):
     r = []
-    for l in open(D + n + ".txt"):
+    for l in open(D + n + "/main.txt"):
         l = l.strip()
         if l and l[0].isdigit():
             k, c = l.split(" ", 1)

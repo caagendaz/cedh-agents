@@ -22,9 +22,10 @@ from standings import Refused
 
 from league import create, reserved, reserver, seat_games, seating
 
-LEAGUE = Path(__file__).resolve().parent.parent / "league"
+ROOT = Path(__file__).resolve().parent.parent
+LEAGUE = ROOT / "league"
 PILOTS = LEAGUE / "pilots.txt"
-DECKS = sorted(p.stem for p in (LEAGUE / "decks").glob("*.txt"))
+DECKS = sorted(p.parent.name for p in ROOT.glob("decks/*/main.txt"))
 
 
 def deck_of(pilot):
@@ -44,7 +45,7 @@ def read_pilots():
     for pilot in pilots:
         if not re.fullmatch(r"pilot-[0-9]+/[a-z-]+", pilot) or deck_of(pilot) not in DECKS:
             sys.exit(
-                f"league/pilots.txt: {pilot!r} is not pilot-NUMBER/DECK, or league/decks has no such deck"
+                f"league/pilots.txt: {pilot!r} is not pilot-NUMBER/DECK, or decks/ has no such deck"
             )
     if len({pilot.split("/")[0] for pilot in pilots}) < len(pilots):
         sys.exit("league/pilots.txt has the same ID twice")

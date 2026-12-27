@@ -78,7 +78,6 @@ class SeatAssignment:
     deck: str
     deck_name: str
     token: str = field(repr=False)  # empty while the table is not open, as in a dry run
-    primers: list[str]
     seats_summary: str
     game: str
     table: int
@@ -93,7 +92,7 @@ class SeatContext:
     assignment: SeatAssignment
     spec: PilotSpec
     repo_root: Path
-    league_dir: Path
+    league_dir: Path  # rules/ and decks/ are next to it
     workdir: Path
     log_dir: Path
     mcp_mode: str  # docker or local

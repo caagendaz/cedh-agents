@@ -69,9 +69,9 @@ for PILOT in "${PILOTS[@]}"; do
   MINE=$NOTEBOOKS/pilots/$PILOT.md
   [ -f "$MINE" ] && continue
   mkdir -p "$(dirname "$MINE")"
-  sed "s|{PILOT}|$PILOT|" "$NOTEBOOKS/_template.md" > "$MINE"
+  sed "s|{PILOT}|$PILOT|" "$ROOT/rules/notebook-template.md" > "$MINE"
   # The pilots edit it outside the container, where they are not root.
-  chown --reference="$ROOT/league" "$NOTEBOOKS/pilots" "$(dirname "$MINE")" "$MINE" 2> /dev/null
+  chown --reference="$ROOT/league" "$NOTEBOOKS" "$NOTEBOOKS/pilots" "$(dirname "$MINE")" "$MINE" 2> /dev/null
 done
 
 # What each pilot has learned, besides its notebook. Asked before the table opens, so that a failure opens none.
@@ -83,9 +83,9 @@ root, pilot = sys.argv[1:]
 sys.path.insert(0, f"{root}/table")
 from pilot_tools import is_allowed_read, learned_files, notebook_of
 
-for file in learned_files(f"{root}/league", pilot):
+for file in learned_files(root, pilot):
     if file != notebook_of(pilot) and is_allowed_read(file, pilot):
-        print(f"league/{file}")
+        print(file)
 END
 }
 LEARNED=()
@@ -115,7 +115,7 @@ cd "$FORGE_DIR/forge-gui" || exit 1
 # shellcheck disable=SC2086 # JOPT can hold several options
 nohup setsid java -Djava.awt.headless=true -Dlinger=5400000 "-Dseed=$SEED" $JOPT \
   "-Xmx$HEAP" -XX:+UseSerialGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=25 \
-  -cp "$CLASSES:$JAR" MtgTable $PORT "$OUT" "$ROOT/league/decks" "@$OUT/seats" > "$OUT/stdout.txt" 2>&1 9>&- & # the table must not keep the lock
+  -cp "$CLASSES:$JAR" MtgTable $PORT "$OUT" "$ROOT/decks" "@$OUT/seats" > "$OUT/stdout.txt" 2>&1 9>&- & # the table must not keep the lock
 # The next start.sh counts this table once it runs as Java.
 for _ in $(seq 50); do
   pgrep -f "^java .*MtgTable $PORT $OUT" > /dev/null && break
@@ -131,29 +131,18 @@ done
 [ -s "$LOG" ] || fail "The table did not open:
 $(tail -20 "$OUT/stdout.txt")"
 
-primers() { # DECK
-  local f
-  for f in "$ROOT/league/primers/$1"*.txt; do
-    [ -f "$f" ] && echo "league/primers/$(basename "$f")"
-  done
-}
-
 prompt() { # SEAT
-  local deck=${DECKS[$1]} primer='' f
-  for f in ${LEARNED[$1]}; do primer+=" More of what you have learned is in $f. Read it in full."; done
+  local deck=${DECKS[$1]} more='' f
+  for f in ${LEARNED[$1]}; do more+=" More of what you have learned is in $f. Read it in full."; done
   if [ "${GUIDES[$1]}" = no ]; then
-    primer+=" You play without guides and primers. Where LEAGUE.md lists them, skip them." # pilot_files.py knows these words
-  else
-    while read -r f; do primer+=" Your deck has a primer: $f."; done < <(primers "$deck")
+    more+=" You play without guides. Where LEAGUE.md lists them, skip them." # pilot_files.py knows these words
   fi
   # sed takes the token from a pipe and not from its command line, which others can read.
-  sed -f <(printf '%s\n' "s|{DECK}|$(pilot_name "$deck")|g; s|{FILE}|$deck|g; s|{PILOT}|${PILOTS[$1]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$1|g; s|{TOKEN}|${TOKENS[$1]}|g; s|{SEATS}|$SEATS|g; s|{PRIMER}|$primer|g") \
-    "$ROOT/league/PILOT-PROMPT.txt"
+  sed -f <(printf '%s\n' "s|{DECK}|$(pilot_name "$deck")|g; s|{FILE}|$deck|g; s|{PILOT}|${PILOTS[$1]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$1|g; s|{TOKEN}|${TOKENS[$1]}|g; s|{SEATS}|$SEATS|g; s|{MORE}|$more|g") \
+    "$ROOT/rules/PILOT-PROMPT.txt"
 }
 
 if [ -n "$JSON" ]; then
-  PRIMERS=()
-  for i in 0 1 2 3; do PRIMERS+=("$(primers "${DECKS[$i]}")"); done
   # The seats and the prompts hold the tokens, so they go through a pipe and not a command line.
   # The seed stays in OUT, because this output may end up in a log.
   {
@@ -162,7 +151,7 @@ if [ -n "$JSON" ]; then
   } | python3 -c '
 import json, sys
 
-table, game, port, out, *primers = sys.argv[1:]
+table, game, port, out = sys.argv[1:]
 given = sys.stdin.read().split("\0")
 drawn, prompts = given[:4], given[4:8]
 seats = []
@@ -170,9 +159,9 @@ for i, line in enumerate(drawn):
     pilot, name, token = line.split(":")
     seat = {"seat": f"P{i}", "index": i, "pilot": pilot, "deck": pilot.split("/")[1]}
     seat |= {"name": name, "token": token}
-    seats.append({**seat, "primers": primers[i].splitlines(), "prompt": prompts[i]})
+    seats.append({**seat, "prompt": prompts[i]})
 print(json.dumps({"table": int(table), "game": game, "port": int(port), "out": out, "seats": seats}))
-' "$TABLE" "$GAME" "$PORT" "$OUT" "${PRIMERS[@]}"
+' "$TABLE" "$GAME" "$PORT" "$OUT"
   exit
 fi
 

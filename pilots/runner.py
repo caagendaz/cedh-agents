@@ -69,7 +69,7 @@ class RunSettings:
     dry_run: bool = False
     keep_workdirs: bool = False
     repo_root: Path = ROOT
-    league_dir: Path | None = None  # league/ under repo_root
+    league_dir: Path | None = None  # league/ under repo_root. rules/ and decks/ are next to it
 
     def __post_init__(self):
         if self.notebooks not in NOTEBOOK_MODES or self.mcp_mode not in MCP_MODES:

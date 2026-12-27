@@ -11,7 +11,7 @@ they may, also in response to you. After | come their answers to what the card a
 three more cards. A --set line for p1 replaces their hand or lands. Pass once without an answer first: if they do not
 win then, stopping them proves nothing.
 
---replay plays the lines in league/lines/DECK.txt and says which of them still work. An empty line ends each one:
+--replay plays the lines in decks/DECK/lines.txt and says which of them still work. An empty line ends each one:
 
     # Oracle with Demonic Consultation
     --seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
@@ -123,7 +123,7 @@ def play_opponent(token, threat):
 
 
 def read_deck(name):
-    path = ROOT / f"league/decks/{name}.txt"
+    path = ROOT / f"decks/{name}/main.txt"
     if not path.is_file():
         sys.exit(f"{path} does not exist. Import the deck with scripts/new_deck.py first.")
     commanders, main, cards = [], [], []
@@ -214,7 +214,7 @@ def play_line(args, answers):
 
 def replay(deck, wanted):
     """Plays the saved lines whose name contains wanted. Returns whether all of them work."""
-    path = ROOT / f"league/lines/{deck}.txt"
+    path = ROOT / f"decks/{deck}/lines.txt"
     if not path.is_file():
         sys.exit(f"{path} does not exist. See --help for its format.")
     results = []
@@ -275,7 +275,7 @@ def open_table(name, seed, state, threat):
     seats = [f"{name}:Me:me"] + [f"{opponent}:Opponent{p[1]}:{p}" for p in OPPONENTS]
     command = ["java", "-Djava.awt.headless=true", *options, "-Xmx3g"]
     command += ["-cp", f"{ROOT}/build/classes:{jar}", "MtgTable", PORT]
-    command += [OUT / "logs", ROOT / "league/decks", *seats]
+    command += [OUT / "logs", ROOT / "decks", *seats]
     log = OUT / "stdout.txt"
     with log.open("w") as output:
         table = subprocess.Popen(

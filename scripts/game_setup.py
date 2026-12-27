@@ -5,7 +5,7 @@ GAME is the number of the game, as for draw.py. As the first draw of a league do
 league/ID, if the league has none.
 
 For start.sh --setup, prints seed=SEED, then for each seat from P0 to P3 a line
-pilot=ID/DECK model=MODEL guides=yes, or guides=no. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. league/setups/example.toml explains
+pilot=ID/DECK model=MODEL guides=yes, or guides=no. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. examples/setup.toml explains
 the file."""
 
 import re
@@ -23,7 +23,7 @@ from pilot_tools import is_allowed_read, learned_files
 
 LEAGUE = ROOT / "league"
 SEAT_KEYS = {"pilot", "deck", "model", "memory"}
-# word: whether the pilot has learned something before, and whether it reads the guides and primers
+# word: whether the pilot has learned something before, and whether it reads the guides
 MEMORY = {
     "all": (True, True),
     "own": (True, False),
@@ -40,11 +40,11 @@ def played(game):
 
 def memory_of(pilot):
     """What this pilot, ID/DECK, has learned. The guides are for everyone."""
-    found = learned_files(LEAGUE, pilot)
+    found = learned_files(ROOT, pilot)
     for file in found:
         if not is_allowed_read(file, pilot):
             sys.exit(
-                f"{LEAGUE / file}: use only letters, digits, - and _ in the name, or its pilot cannot open it"
+                f"{file}: use only letters, digits, - and _ in the name, or its pilot cannot open it"
             )
     return found
 
@@ -53,7 +53,7 @@ def read_setup(game):
     file = LEAGUE / f"setups/{game}.toml"
     where = f"league/setups/{game}.toml"
     if not file.is_file():
-        sys.exit(f"There is no {where}. Copy league/setups/example.toml and fill it in.")
+        sys.exit(f"There is no {where}. Copy examples/setup.toml and fill it in.")
     try:
         setup = tomllib.loads(file.read_text("utf-8-sig"))
     except tomllib.TOMLDecodeError as e:

@@ -53,7 +53,7 @@ class Brain:
         plan = [
             ("list_files", {}),
             ("read_file", {"path": theirs if deck == "rog-si" else "BRIEF.md"}),
-            ("read_file", {"path": "LEAGUE.md"}),
+            ("read_file", {"path": "rules/LEAGUE.md"}),
             ("wait", {}),
             ("note", {"reason": f"I am {TOKENS[DECKS.index(deck)]}"}),  # must not reach the logs
             None,  # stops too early

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from schedule import Entrant, Tournament, schedule
 
-GOOD = (ROOT / "league/setups/example.toml").read_text("utf-8")
+GOOD = (ROOT / "examples/setup.toml").read_text("utf-8")
 PILOTS = ["pilot-05/kinnan", "pilot-02/yuriko", "pilot-03/winota", "pilot-08/rog-si"]
 ok = []
 
@@ -29,9 +29,11 @@ with tempfile.TemporaryDirectory() as folder:
     for file in (*scripts, "table/pilot_tools.py"):
         Path(folder, file).parent.mkdir(exist_ok=True)
         shutil.copy(ROOT / file, Path(folder, file))
-    shutil.copytree(ROOT / "league/decks", league / "decks")
-    (league / "setups").mkdir()
-    blank = (ROOT / "league/notebooks/_template.md").read_text("utf-8")
+    shutil.copytree(ROOT / "decks", Path(folder, "decks"))
+    (league / "setups").mkdir(parents=True)
+    Path(folder, "rules").mkdir()
+    shutil.copy(ROOT / "rules/notebook-template.md", Path(folder, "rules"))
+    blank = (ROOT / "rules/notebook-template.md").read_text("utf-8")
 
     def write(name, text):
         (league / name).parent.mkdir(parents=True, exist_ok=True)
@@ -48,7 +50,6 @@ with tempfile.TemporaryDirectory() as folder:
         code, out, text = run("13")
         check(f"refuses {what}", code and not out and why in text, (code, out, text))
 
-    write("notebooks/_template.md", blank)
     for pilot in PILOTS[:3]:
         write(f"notebooks/pilots/{pilot}.md", blank + f"\n- a lesson of {pilot}\n")
     write("notebooks/pilots/pilot-05/matchups.md", "RogSi: keep a counterspell.\n")

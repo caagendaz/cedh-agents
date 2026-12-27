@@ -55,7 +55,10 @@ Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million 
 | Folder | What is in it |
 |---|---|
 | `table/` | The table, in Java (`MtgTable.java` says what is in which file), `mcp_server.py`, the tools pilots use, and `mtg`, the same as a shell command |
-| `league/` | Decks, guides and rules, and the notebooks of the pilots |
+| `decks/` | A folder for each deck: its list `main.txt`, its guide `guide.md`, and sometimes `lines.txt`, winning lines that `practice.py` plays again |
+| `rules/` | The rules and the general guide that every pilot reads, their first prompt, and what a new notebook looks like |
+| `examples/` | A setup of one game and a file of a tournament, to copy into `league/` |
+| `league/` | The league that you play: its pilots, notebooks, seating, results and logs. Git ignores all of it, and a new clone has it empty |
 | `pilots/` | What `scripts/play.py` runs: an adapter for each coding agent and API, rosters, and each pilot's own folder |
 | `scripts/` | `play.py` for a whole game, `tournament.py` for a whole tournament, smoke test, seat draw, start, finish, `brief.py` for handing a pilot's place to another model, `share.py` and `get_games.py` for [sharing leagues](#share-the-games-of-a-league), `shorten.py`, which makes the shared logs small, `new_deck.py` for [adding a deck](#add-a-deck), and `practice.py` for trying it out alone |
 | `.claude/` | The `pilot` agent, the hook that limits which files it can open, the `game-orchestrator` agent, their permissions, and the `deck-to-guide` skill |
@@ -100,19 +103,19 @@ If a run stops halfway, run it again.
 
 ### Add a deck
 
-Give Claude Code the exported decklist, and the primer if there is one, and ask for a guide: `/deck-to-guide export.txt primer.txt`. The [skill](.claude/skills/deck-to-guide/SKILL.md) imports the deck, tries out its mulligans, turns and winning lines in Forge, and writes the guide. It saves the winning lines in `league/lines/`, and `scripts/practice.py DECK --replay` plays them again. To do it by hand:
+Give Claude Code the exported decklist, and the primer if there is one, and ask for a guide: `/deck-to-guide export.txt primer.txt`. The [skill](.claude/skills/deck-to-guide/SKILL.md) imports the deck, tries out its mulligans, turns and winning lines in Forge, and writes the guide. It saves the winning lines in the deck's `lines.txt`, and `scripts/practice.py DECK --replay` plays them again. To do it by hand:
 
 1. Export the deck as text, for example from Moxfield, and save it as `export.txt`.
 2. Import it. The name is lowercase letters, with `-` between words. Add `--commander "CARD"` for each commander if the export does not mark them.
    ```bash
    docker compose exec -T table scripts/new_deck.py blue-farm --title "Blue Farm" --source "Tremnek, https://..." < export.txt
    ```
-   This checks the cards against Forge and writes the decklist, an empty guide, and `league/briefs/blue-farm-cards.md` with the text of every card.
-3. If the deck has a primer, save it as `league/primers/blue-farm-AUTHOR.txt` and add it to [PRIMERS.md](PRIMERS.md). Git ignores the text.
-4. Ask Claude Code: "Write `league/guides/blue-farm.md` from its cards file and primer. Follow the TODO notes in it, and use `yuriko.md` as an example." Check every claim about a card against the cards file. To try a line, open the deck alone at a table with `scripts/practice.py`, as [the skill](.claude/skills/deck-to-guide/SKILL.md) shows.
-5. Run `python3 scripts/check_decks.py`. It fails until every guide has the sections of [the template](league/guides/_template.md), 1,000 to 1,500 words and no TODO. pre-commit runs it too.
+   This checks the cards against Forge and writes the folder `decks/blue-farm/` with the decklist, `main.txt`, an empty guide, `guide.md`, and `cards.md` with the text of every card. Git ignores `cards.md`.
+3. If the deck has a primer, add its author and link to [PRIMERS.md](PRIMERS.md). Keep the text out of the repository, because it belongs to its author.
+4. Ask Claude Code: "Write `decks/blue-farm/guide.md` from its cards file and this primer. Follow the TODO notes in it, and use Yuriko's guide as an example." Pilots read only the guide, never the primer. Check every claim about a card against the cards file. To try a line, open the deck alone at a table with `scripts/practice.py`, as [the skill](.claude/skills/deck-to-guide/SKILL.md) shows.
+5. Run `python3 scripts/check_decks.py`. It fails until every guide has the sections of [the template](decks/_template/guide.md), 1,000 to 1,500 words and no TODO. pre-commit runs it too.
 
-Guides give advice against archetypes, which [the general guide](league/guides/_how-to-play-cedh.md) describes, and not against single decks. So a new deck needs no change to the other guides. To change the format, change the template and then every guide.
+Guides give advice against archetypes, which [the general guide](rules/how-to-play-cedh.md) describes, and not against single decks. So a new deck needs no change to the other guides. To change the format, change the template and then every guide.
 
 ### Before you commit
 
@@ -150,7 +153,7 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 - Decklists are open. Hands and libraries are hidden. Pilots may read the guides of their opponents' decks.
 - Players can talk, bluff, show a card, shortcut a loop, and ask for a spell to be taken back.
 
-The full text is in [league/BRIEF.md](league/BRIEF.md) and [league/LEAGUE.md](league/LEAGUE.md).
+The full text is in [rules/BRIEF.md](rules/BRIEF.md) and [rules/LEAGUE.md](rules/LEAGUE.md).
 
 ## Our last league (games 36 to 41)
 

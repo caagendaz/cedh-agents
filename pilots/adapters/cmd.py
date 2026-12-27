@@ -42,7 +42,7 @@ class CmdAdapter(CliAdapter):
         about = {"seat": seat.seat, "index": seat.index, "id": seat.pilot.split("/")[0]}
         about |= {"deck": seat.deck, "name": seat.deck_name}
         about |= {"game": seat.game, "table": seat.table, "seats": seat.seats_summary}
-        about |= {"primers": seat.primers, "pilot": spec.label, "model": spec.model}
+        about |= {"pilot": spec.label, "model": spec.model}
         prompts = {
             "prompt_file": ctx.user_prompt,
             "system_prompt_file": ctx.system_prompt,

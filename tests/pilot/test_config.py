@@ -55,7 +55,7 @@ got = [x.kind for x in specs]
 check("the example has seats", got == ["claude", "codex", "gemini-api", "openrouter"], got)
 got = [x.kind for x in resolve_seat_specs(DECKS, PilotChoice(example, by_deck=True))]
 check("the example has decks", got == ["claude", "anthropic", "codex", "openrouter"], got)
-known = {x.stem for x in (ROOT / "league/decks").glob("*.txt")}
+known = {x.parent.name for x in ROOT.glob("decks/*/main.txt")}
 check("the example names every deck", set(example.decks) == known, set(example.decks) ^ known)
 named = [*example.pilots.items(), *example.seats.items(), *example.decks.items()]
 wrong = [

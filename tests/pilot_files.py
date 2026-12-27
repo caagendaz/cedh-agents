@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOOK = ROOT / ".claude/hooks/pilot_files.py"
-PROMPT = (ROOT / "league/PILOT-PROMPT.txt").read_text(encoding="utf-8")
+PROMPT = (ROOT / "rules/PILOT-PROMPT.txt").read_text(encoding="utf-8")
 ROG_SI = PROMPT.replace("{FILE}", "rog-si").replace("{PILOT}", "pilot-02/rog-si")
 failed = 0
 
@@ -81,29 +81,25 @@ def check_old_python():
 
 
 check_old_python()
-for name in (
-    "BRIEF.md",
-    "LEAGUE.md",
-    "guides/_how-to-play-cedh.md",
-    "guides/rog-si.md",
-    "guides/kinnan.md",
-):
-    check(0, "Read", "league/" + name)
-for name in (
-    "briefs/pilot-02/rog-si.md",
-    "decks/rog-si.txt",
-    "decks/kinnan.txt",
-    "primers/rog-si-author.txt",
-):
-    check(0, "Read", "league/" + name)
+RULES = ("rules/BRIEF.md", "rules/LEAGUE.md", "rules/how-to-play-cedh.md")
+DECKS = ("decks/rog-si/main.txt", "decks/rog-si/guide.md")
+DECKS += ("decks/kinnan/main.txt", "decks/kinnan/guide.md")  # an opponent's
+for name in (*RULES, *DECKS, "league/briefs/pilot-02/rog-si.md"):
+    check(0, "Read", name)
+    check(2, "Edit", name)
 for tool in ("Read", "Edit"):
     check(0, tool, "league/notebooks/pilots/pilot-02/rog-si.md")
     check(2, tool, "league/notebooks/pilots/pilot-09/rog-si.md")  # another pilot of the same deck
     check(2, tool, "league/notebooks/pilots/pilot-01/kinnan.md")
-    check(2, tool, "league/notebooks/rog-si.md")  # what new pilots start from
+    check(2, tool, "rules/notebook-template.md")  # what new pilots start from
+    check(2, tool, "rules/PILOT-PROMPT.txt")
     check(2, tool, "league/briefs/pilot-09/rog-si.md")
-    check(2, tool, "league/decks/../notebooks/pilots/pilot-01/kinnan.md")
-    check(2, tool, "league/primers/kinnan-author.txt")
+    check(2, tool, "decks/kinnan/../../league/notebooks/pilots/pilot-01/kinnan.md")
+    for name in ("cards.md", "lines.txt", "practice.md", "primer.txt"):
+        check(2, tool, f"decks/rog-si/{name}")
+    check(2, tool, "decks/_template/guide.md")
+    check(2, tool, "examples/setup.toml")
+    check(2, tool, "scripts/start.sh")
     check(2, tool, "league/games/game-1/transcript.log")
     check(2, tool, "league/20261225-2238-3f9a/game-0/transcript.log")
     check(2, tool, "league/pilot-logs/0-20261225-223800/P0-kinnan.jsonl")
@@ -118,21 +114,21 @@ check(0, "Edit", "league/notebooks/pilots/pilot-02/rog-si.md", prompt=MORE)
 check(2, "Read", "league/notebooks/pilots/pilot-09/matchups.md", prompt=MORE)
 start = (ROOT / "scripts/start.sh").read_text(encoding="utf-8")
 BARE = ROG_SI + re.search(r' You play without guides[^"]*', start)[0]
-for name in ("guides/rog-si.md", "guides/kinnan.md", "guides/_how-to-play-cedh.md"):
-    check(2, "Read", "league/" + name, prompt=BARE)
-for name in ("primers/rog-si-author.txt", "briefs/pilot-02/rog-si.md"):
-    check(2, "Read", "league/" + name, prompt=BARE)
-for name in ("LEAGUE.md", "decks/kinnan.txt", "notebooks/pilots/pilot-02/rog-si.md"):
-    check(0, "Read", "league/" + name, prompt=BARE)
+for name in ("decks/rog-si/guide.md", "decks/kinnan/guide.md", "rules/how-to-play-cedh.md"):
+    check(2, "Read", name, prompt=BARE)
+check(2, "Read", "league/briefs/pilot-02/rog-si.md", prompt=BARE)
+for name in (
+    *("rules/BRIEF.md", "rules/LEAGUE.md", "decks/rog-si/main.txt", "decks/kinnan/main.txt"),
+    "league/notebooks/pilots/pilot-02/rog-si.md",
+):
+    check(0, "Read", name, prompt=BARE)
 check(2, "Read", "league/setups/12.toml")  # it has the seed, which gives away every hand
-for name in ("guides/rog-si.md", "guides/kinnan.md", "decks/rog-si.txt", "LEAGUE.md"):
-    check(2, "Edit", "league/" + name)
-check(2, "Read", "league/LEAGUE.md", prompt="Play a game.")
-check(2, "Read", "league/LEAGUE.md", prompt=PROMPT.replace("{PILOT}", "pilot-02/no-such-deck"))
+check(2, "Read", "rules/LEAGUE.md", prompt="Play a game.")
+check(2, "Read", "rules/LEAGUE.md", prompt=PROMPT.replace("{PILOT}", "pilot-02/no-such-deck"))
 TWO = ROG_SI + " Compare league/notebooks/pilots/pilot-01/kinnan.md."
 for name in ("pilot-01/kinnan", "pilot-02/rog-si"):
     check(2, "Read", f"league/notebooks/pilots/{name}.md", prompt=TWO)
-check(1, "Read", "league/LEAGUE.md", agent="unknown")  # a crash. onFailure refuses the call
+check(1, "Read", "rules/LEAGUE.md", agent="unknown")  # a crash. onFailure refuses the call
 
 print("FAIL" if failed else "PASS")
 sys.exit(failed > 0)
