@@ -196,9 +196,11 @@ def copy_tables(league, target):
     (target / "seating.csv").write_bytes("\n".join([header, *rows, ""]).encode())
     games = sorted(target.glob("game-*"), key=lambda game: number(game.name))
     text = page(target, games)
+
     # Keep reports in the existing allowed public README path. The gamelogs checker rejects new file types/paths.
     def nested(markdown):
         return re.sub(r"(?m)^#", "###", markdown)
+
     for name, reports, aggregate in public_reports(league):
         text += f"\n## Tournament {name}: after-action reviews\n\n"
         text += nested(aggregate)
