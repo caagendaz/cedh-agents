@@ -19,6 +19,8 @@ class CodexAdapter(CliAdapter):
             "web_search": "disabled",
             # The read-only sandbox lets a shell read every file, such as other pilots' notebooks.
             "features.shell_tool": False,
+            # Codex cuts the middle out of longer replies. Its default, about 10,000 tokens, is too short for a long prompt.
+            "tool_output_token_limit": 125_000,
             "mcp_servers.table.command": program,
             "mcp_servers.table.args": args,
             # By name, so that Codex takes the value from its environment and not from its command line.

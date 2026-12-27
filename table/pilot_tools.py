@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import contextlib
 import http.client
+import itertools
 import json
 import os
 import re
@@ -27,6 +28,8 @@ else:
 MAX_WAIT_MS = 540_000  # as in Seat.java, which answers STILL WAITING after this long
 MIN_WAIT_MS = 500
 LOCK_SECONDS = 10
+MIN_REPLY_BYTES = 1_000
+PART_NOTE_BYTES = 150  # room for what PartedTools says at the end of a part
 
 
 class SeatToolError(Exception):
@@ -159,6 +162,14 @@ FILE_SPECS = [
 ]
 
 TOOL_SPECS = TABLE_SPECS + FILE_SPECS
+
+# Not in TOOL_SPECS, because only a pilot with PartedTools has it.
+MORE_SPEC = _spec(
+    "more",
+    "Returns the next part of a long reply. The part before it says when there is one, and what to give here.",
+    ["part"],
+    part={"description": 'Which part, for example "3-2".', "type": "string"},
+)
 
 
 def notebook_of(pilot: str) -> str:
@@ -522,3 +533,64 @@ class SeatTools(TableClient):
         except (OSError, ValueError) as e:
             raise SeatToolError(f"{self._notebook} could not be changed: {e}.") from e
         return f"Updated {self._notebook}."
+
+
+def split_text(text: str, size: int) -> list[str]:
+    """Pieces of at most size bytes in UTF-8 that together are the text. It cuts after a line where it can."""
+    pieces, rest = [], text.encode()
+    while len(rest) > size:
+        at = rest.rfind(b"\n", 0, size) + 1
+        if not at:
+            at = size
+            while rest[at] & 0xC0 == 0x80:  # never inside a character
+                at -= 1
+        pieces.append(rest[:at].decode())
+        rest = rest[at:]
+    return [*pieces, rest.decode()]
+
+
+class PartedTools:
+    """The tools of a client, for a program that cuts long replies: a pilot gets them in parts, and reads on with more.
+
+    A cut reply looks complete to a pilot, or names a file that it cannot open."""
+
+    def __init__(self, client: TableClient, max_bytes: int):
+        self.client = client
+        self.max_bytes = max(max_bytes, MIN_REPLY_BYTES)
+        self.specs = [*client.specs, MORE_SPEC]
+        self._replies = itertools.count(1)
+        self._parts: dict[str, str] = {}
+
+    def _first_part(self, reply: str) -> str:
+        """The reply, or its first part if it is too long. The other parts wait for more."""
+        if len(reply.encode()) <= self.max_bytes:
+            return reply
+        first, *others = split_text(reply, self.max_bytes - PART_NOTE_BYTES)
+        number, count = (
+            next(self._replies),
+            len(others) + 1,
+        )  # a pilot can ask for several files at once
+
+        def noted(text: str, part: int) -> str:
+            if part == count:
+                return text
+            line = "" if text.endswith("\n") else "\n"
+            return (
+                f"{text}{line}[Part {part} of {count}. Before you do anything else, read on: "
+                f'call more with part "{number}-{part + 1}".]'
+            )
+
+        self._parts |= {f"{number}-{i}": noted(x, i) for i, x in enumerate(others, 2)}
+        return noted(first, 1)
+
+    def dispatch_tool(self, name: str, arguments: dict) -> str:
+        """Runs one call of a model."""
+        if name == "more":
+            part = _checked(MORE_SPEC, arguments)["part"]
+            if part not in self._parts:
+                raise SeatToolError(f"There is no part {part}. Give it as the part before it says.")
+            return self._parts[part]
+        try:
+            return self._first_part(self.client.dispatch_tool(name, arguments))
+        except SeatToolError as e:
+            raise SeatToolError(self._first_part(str(e))) from e

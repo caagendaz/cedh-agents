@@ -38,6 +38,7 @@ kind = "gemini"
 
 [pilots.agy]
 kind = "agy" # Google Antigravity CLI. Run `agy` once and sign in first
+max_context_tokens = 100000 # summarizes the game at this length, and not only somewhere above 222,000
 
 [pilots.opencode-sonnet]
 kind = "opencode"

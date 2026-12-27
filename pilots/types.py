@@ -12,6 +12,10 @@ DEFAULT_CONTEXT_TOKENS = 128_000
 # kinds ask the table again before that, with a minute to spare for the model's own reply.
 CACHE_WAIT_MS = 240_000
 CACHED_KINDS = ("claude", "anthropic")
+# Programs that cut a tool's reply, with the longest that gets through whole. agy cuts over 10,240 bytes and has no
+# setting for that. Gemini CLI cuts over 40,000 characters, and always over 64 KiB. What the program of a cmd pilot does
+# is unknown. The adapters of codex, opencode and claude raise the limit instead.
+MAX_REPLY_BYTES = {"agy": 10_000, "cmd": 10_000, "gemini": 38_000}
 MCP_MODES = ("docker", "local")
 NOTEBOOK_MODES = ("shared", "by-pilot", "ephemeral")
 
@@ -67,6 +71,11 @@ class PilotSpec:
     @property
     def table_wait_ms(self) -> int:
         return self.wait_ms or (CACHE_WAIT_MS if self.kind in CACHED_KINDS else MAX_WAIT_MS)
+
+    @property
+    def max_reply_bytes(self) -> int | None:
+        """Longer replies of the tools come in parts. None is no limit."""
+        return MAX_REPLY_BYTES.get(self.kind)
 
 
 OPTIONS = tuple(x.name for x in fields(PilotSpec) if x.name not in ("kind", "stated"))

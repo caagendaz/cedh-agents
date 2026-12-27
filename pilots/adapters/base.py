@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import math
 import os
 import shutil
 import signal
@@ -239,10 +240,15 @@ class CliAdapter(Adapter):
 
     program = ""
     supported_options = CLI_OPTIONS
+    min_context_tokens = 0  # the smallest max_context_tokens that works
 
     def executable(self, spec: PilotSpec) -> list[str]:
         first, *more = spec.command or [self.program]
         return [resolve_executable(first), *more]
+
+    def unplaced(self, spec: PilotSpec) -> set[str]:
+        limit = spec.max_context_tokens
+        return {"max_context_tokens"} if limit and limit < self.min_context_tokens else set()
 
     def problems(self, spec: PilotSpec) -> list[str]:
         command = self.executable(spec)
@@ -252,6 +258,8 @@ class CliAdapter(Adapter):
             check_batch_arguments(command, spec.extra_args)
         except ValueError as e:
             found.append(str(e))
+        if (spec.max_context_tokens or math.inf) < self.min_context_tokens:
+            found.append(f"max_context_tokens of {self.kind} is at least {self.min_context_tokens}")
         return super().problems(spec) + found
 
     def launch(self, ctx: SeatContext) -> Launch:

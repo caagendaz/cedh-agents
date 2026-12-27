@@ -14,7 +14,14 @@ import anyio
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, Tool
-from pilot_tools import MAX_WAIT_MS, TABLE_SPECS, SeatToolError, SeatTools, TableClient
+from pilot_tools import (
+    MAX_WAIT_MS,
+    TABLE_SPECS,
+    PartedTools,
+    SeatToolError,
+    SeatTools,
+    TableClient,
+)
 
 LEAGUE = Path(__file__).resolve().parent.parent / "league"
 # Claude Code puts a reply over 50,000 characters into a file that a pilot cannot open, with the answer code in it. With
@@ -43,7 +50,7 @@ class ToolServer(MCPServer):
         return CallToolResult(content=[TextContent(type="text", text=text)])
 
 
-def seat_server(seat: SeatTools) -> ToolServer:
+def seat_server(seat: SeatTools | PartedTools) -> ToolServer:
     """All the tools, for one seat."""
     return ToolServer(seat.specs, seat.dispatch_tool)
 
@@ -85,6 +92,11 @@ def options() -> argparse.ArgumentParser:
         "--port", type=int, help="the table's port, if not the end of the token, MTG_PORT or 8099"
     )
     args.add_argument("--wait-ms", type=int, default=MAX_WAIT_MS)
+    args.add_argument(
+        "--max-reply-bytes",
+        type=int,
+        help="with --pilot: give longer replies in parts, for a program that would cut them",
+    )
     return args
 
 
@@ -101,7 +113,8 @@ def main() -> None:
             )
         except SeatToolError as e:
             parser.error(str(e))
-        server = seat_server(seat)
+        limit = args.max_reply_bytes
+        server = seat_server(PartedTools(seat, limit) if limit else seat)
     else:
         server = token_server(functools.partial(TableClient, **table))
     anyio.run(serve, server)

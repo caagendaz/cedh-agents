@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from ..prompt import SUMMARY_KEEPS, lasting_prompt
-from ..types import Outcome, PilotSpec, SeatContext, UsageStats
+from ..types import Outcome, SeatContext, UsageStats
 from .base import (
     CLI_OPTIONS,
     CliAdapter,
@@ -17,7 +17,6 @@ from .base import (
     write_mcp_json,
 )
 
-MIN_CONTEXT_TOKENS = 100_000  # Claude Code takes less for this much
 HOOK = Path(__file__).resolve().parent.parent / "claude_compact.py"
 INSTRUCTIONS = f"""\
 This request comes from the program that runs you, as your system prompt says. This is a game of Magic, not a coding \
@@ -54,16 +53,7 @@ class ClaudeAdapter(CliAdapter):
     kind = "claude"
     program = "claude"
     supported_options = CLI_OPTIONS | {"effort", "max_budget_usd", "max_context_tokens"}
-
-    def unplaced(self, spec: PilotSpec) -> set[str]:
-        small = (spec.max_context_tokens or MIN_CONTEXT_TOKENS) < MIN_CONTEXT_TOKENS
-        return {"max_context_tokens"} if small else set()
-
-    def problems(self, spec: PilotSpec) -> list[str]:
-        found = super().problems(spec)
-        if self.unplaced(spec):
-            found.append(f"For Claude Code, max_context_tokens is at least {MIN_CONTEXT_TOKENS}.")
-        return found
+    min_context_tokens = 100_000  # Claude Code takes less for this much
 
     def launch(self, ctx: SeatContext) -> Launch:
         spec = ctx.spec

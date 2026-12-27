@@ -9,7 +9,7 @@ from pathlib import Path
 
 from table.pilot_tools import SeatTools
 
-from .prompt import build_prompts
+from .prompt import IN_PARTS, build_prompts
 from .types import MCP_MODES, NOTEBOOK_MODES, PilotSpec, SeatAssignment, SeatContext
 
 
@@ -35,7 +35,7 @@ def notebook_rel_path(mode: str, spec: PilotSpec, seat: SeatAssignment, run_id: 
 def build_mcp_command(
     mode: str,
     seat: SeatAssignment,
-    wait_ms: int,
+    spec: PilotSpec,
     repo_root: Path,
     league_dir: Path,
     notebook: str | None,
@@ -45,7 +45,10 @@ def build_mcp_command(
     Returns the command and what to add to its environment. The token is only in the latter, because a command line
     can be read by every program on the machine."""
     env = {"MTG_TOKEN": seat.token}
-    mine = ["--pilot", seat.pilot, "--wait-ms", str(wait_ms), "--port", str(seat.port)]
+    mine = ["--pilot", seat.pilot, "--wait-ms", str(spec.table_wait_ms)]
+    mine += ["--port", str(seat.port)]
+    if spec.max_reply_bytes:
+        mine += ["--max-reply-bytes", str(spec.max_reply_bytes)]
     if mode == "docker":
         # -e with a name alone: compose takes the value from its own environment
         command = [*compose_exec(repo_root, "-e", "MTG_TOKEN"), "python3", "table/mcp_server.py"]
@@ -77,9 +80,9 @@ def create_seat_context(
     """Makes the pilot's empty folder. It writes nothing under league/. about is for the pilot's first prompt."""
     notebook = notebook_rel_path(notebook_mode, spec, seat, run_id)
     system_prompt, user_prompt = build_prompts(seat, about)
-    command, env = build_mcp_command(
-        mcp_mode, seat, spec.table_wait_ms, repo_root, league_dir, notebook
-    )
+    if spec.max_reply_bytes:
+        system_prompt += IN_PARTS
+    command, env = build_mcp_command(mcp_mode, seat, spec, repo_root, league_dir, notebook)
     # resolved, because agents compare it with the folder that they find themselves in
     workdir = Path(tempfile.mkdtemp(prefix=f"cedh-{seat.game}-{seat.seat}-")).resolve()
     return SeatContext(
