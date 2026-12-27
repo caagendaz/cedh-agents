@@ -11,6 +11,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from schedule import Entrant, Tournament, schedule
+
 PR = "https://github.com/someone/gamelogs/pull/7"
 ID, NEWER = "20261225-2238-3f9a", "20270102-0915-a07c"
 ok = []
@@ -283,8 +286,13 @@ class World:
 
         source = top / "source"
         for script in (
-            "share.py", "shorten.py", "get_games.py", "tournament_reports.py",
-            "league.py", "standings.py", "schedule.py",
+            "share.py",
+            "shorten.py",
+            "get_games.py",
+            "tournament_reports.py",
+            "league.py",
+            "standings.py",
+            "schedule.py",
         ):
             write(source / "scripts" / script, (ROOT / "scripts" / script).read_text("utf-8"))
         modules = (ROOT / ".gitmodules").read_text("utf-8")
@@ -606,10 +614,95 @@ def check_get_games(x):
     check("a worktree has games of its own", games == [f"{NEWER}/game-1"], (text, games))
 
 
+def check_tournament_reports(x):
+    """Exercise the real public export, including its refusal to upload personal details."""
+    names = ["kinnan", "sisay", "rog-si", "yuriko"]
+    entrants = [Entrant(f"pilot-0{i}/{deck}", "claude:haiku") for i, deck in enumerate(names, 1)]
+    tournament = Tournament("review-test", 7, 2, 0, entrants)
+    definition = ["seed = 7", "rounds = 2", "cut = 0", "entrants = ["]
+    for entrant in entrants:
+        ident, deck = entrant.pilot.split("/")
+        definition.append(f'{{ pilot = "{ident}", deck = "{deck}", model = "claude:haiku" }},')
+        write(x.league / f"decks/{deck}.txt", "Open decklist")
+    definition.append("]")
+    write(x.league / "tournaments/review-test.toml", "\n".join(definition))
+    write(x.league / "pilots.txt", "\n".join(f"{e.pilot} {e.model}" for e in entrants) + "\n")
+    games = [pods[0] for pods, _ in schedule(tournament)]
+    rows = [f"{i}," + ",".join(entrants[e].pilot for e in pod) + "," for i, pod in enumerate(games)]
+    header = "game,seat1,seat2,seat3,seat4,sits_out"
+    write(x.league / "seating.csv", header + "\n" + "\n".join(rows) + "\n")
+    result_header = header + ",result,turn,seed\n"
+    results = [row + ",draw,4,42\n" for row in rows]
+    review = {
+        "smart_plays": ["Held interaction for a visible threat."],
+        "mistakes": [
+            {"category": "reasonable-risk", "explanation": "Took a sound risk with a bad outcome."}
+        ],
+        "rankings": [{"deck": deck, "reason": f"Strength of {deck}."} for deck in names],
+        "interface": "",
+    }
+
+    def saved_review(game, private=False):
+        seats = []
+        for i, entrant in enumerate(games[game]):
+            ident, deck = entrants[entrant].pilot.split("/")
+            reply = review | {"interface": "SomeLogin" if private and i == 0 else ""}
+            seats.append(
+                {
+                    "seat": f"P{i}",
+                    "id": ident,
+                    "deck": deck,
+                    "status": "ok",
+                    "final_reply": json.dumps(reply) if i < 2 else "INTERNAL UNSTRUCTURED REPLY",
+                }
+            )
+        saved = {"game": str(game), "seats": seats}
+        write(x.league / ID / f"game-{game}/pilots.json", json.dumps(saved))
+
+    x.finish(0)
+    saved_review(0)
+    write(x.league / "results.csv", result_header + results[0])
+    code, said, _ = x.share("--unfinished")
+    check("unfinished tournament reviews stay private", code == 0, said)
+    check("no aggregate before completion", b"aggregate decklist rankings" not in x.read("README.md"))
+
+    x.finish(1)
+    write(x.league / "results.csv", result_header + "".join(results))
+    saved_review(1, private=True)
+    before = x.branches()
+    code, said, calls = x.share()
+    check("a personal detail in a tournament review blocks sharing", code != 0, said)
+    check("nothing with that detail was uploaded", x.branches() == before and not calls, calls)
+
+    saved_review(1)
+    code, said, _ = x.share()
+    check("the completed tournament's reviews can be shared", code == 0, said)
+    page = x.read("README.md").decode("utf-8")
+    expected = (
+        "aggregate decklist rankings",
+        "after-action report",
+        "Held interaction for a visible threat.",
+        "Reasonable risk / unlucky outcome",
+        "Strength of kinnan.",
+    )
+    check(
+        "the aggregate and pilot reviews appear on the league page",
+        all(t in page for t in expected),
+        page,
+    )
+    check("unstructured replies are not published", "INTERNAL UNSTRUCTURED REPLY" not in page, page)
+    check(
+        "raw final replies stay out of public metadata",
+        b"final_reply" not in x.read("game-1/pilots.json"),
+    )
+
+
 with tempfile.TemporaryDirectory() as temp:
     check_py = Path(sys.argv[1]).read_text("utf-8") if sys.argv[1:] else CHECK
     world = World(Path(temp).resolve(), check_py)
     check_share(world)
     check_get_games(world)
+with tempfile.TemporaryDirectory() as temp:
+    check_tournament_reports(World(Path(temp).resolve(), check_py))
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(not all(ok))
