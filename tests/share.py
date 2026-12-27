@@ -282,7 +282,10 @@ class World:
         self.git("clone", "-q", "--bare", first, self.github, cwd=top)
 
         source = top / "source"
-        for script in ("share.py", "shorten.py", "get_games.py"):
+        for script in (
+            "share.py", "shorten.py", "get_games.py", "tournament_reports.py",
+            "league.py", "standings.py", "schedule.py",
+        ):
             write(source / "scripts" / script, (ROOT / "scripts" / script).read_text("utf-8"))
         modules = (ROOT / ".gitmodules").read_text("utf-8")
         url = "https://github.com/feimaomiao/gamelogs"
