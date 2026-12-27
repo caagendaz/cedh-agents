@@ -85,30 +85,64 @@ final class BoardView {
     return s;
   }
 
+  /**
+   * The whole table at the first prompt of each of this player's own turns, and otherwise the lines
+   * that changed. A pilot reads every prompt again with each later one, so what it has already seen
+   * costs it again and again.
+   */
   private String boardDiff(String b) {
     PlayerTurn t = PlayerTurn.now();
-    if (lastBoard.isEmpty() || t != fullAt) {
+    boolean mine = MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me;
+    if (lastBoard.isEmpty() || mine && !t.equals(fullAt)) {
       fullAt = t;
       return "--- TABLE ---\n" + b;
     }
-    Set<String> old = new HashSet<>(blocks(lastBoard));
-    StringBuilder s = new StringBuilder("--- TABLE (changed parts only) ---\n");
-    for (String x : blocks(b))
-      if (!old.contains(x) || x.startsWith("TURN") || x.startsWith("STACK")) s.append(x);
+    Map<String, List<String>> old = new HashMap<>();
+    for (List<String> x : blocks(lastBoard)) old.put(owner(x), x);
+    StringBuilder s = new StringBuilder("--- TABLE (changed lines only) ---\n");
+    for (List<String> x : blocks(b)) {
+      if (x.get(0).matches("P\\d .*")) s.append(changes(old.get(owner(x)), x));
+      else if (x.get(0).matches("(TURN|STACK) .*") || !x.equals(old.get(owner(x))))
+        s.append(String.join("\n", x)).append("\n");
+    }
     return s.toString();
   }
 
-  private static List<String> blocks(String b) {
+  /**
+   * The lines of one player that changed, under their name. A line that is gone, such as an empty
+   * graveyard, is named as empty.
+   */
+  private static String changes(List<String> old, List<String> now) {
+    if (old == null) old = List.of("");
     List<String> r = new ArrayList<>();
-    StringBuilder c = new StringBuilder();
+    for (String l : now.subList(1, now.size())) if (!old.contains(l)) r.add(l);
+    Set<String> left = new HashSet<>();
+    for (String l : now) left.add(zone(l));
+    for (String l : old.subList(1, old.size()))
+      if (!left.contains(zone(l))) r.add(zone(l) + ": none");
+    boolean same = old.get(0).equals(now.get(0));
+    if (same && r.isEmpty()) return "";
+    r.add(0, same ? now.get(0).split(" \\| ")[0] : now.get(0));
+    return String.join("\n", r) + "\n";
+  }
+
+  /** What a line of a player lists, such as " graveyard". */
+  private static String zone(String line) {
+    return line.split(":")[0];
+  }
+
+  /** What a block is about: a player, or the turn, the stack, the combat or the hand. */
+  private static String owner(List<String> block) {
+    return block.get(0).split("[ :]")[0];
+  }
+
+  /** The lines of the table, each player's and the stack's together. */
+  private static List<List<String>> blocks(String b) {
+    List<List<String>> r = new ArrayList<>();
     for (String l : b.split("\n")) {
-      if (!l.startsWith("   ") && c.length() > 0) {
-        r.add(c.toString());
-        c.setLength(0);
-      }
-      c.append(l).append("\n");
+      if (!l.startsWith("   ") || r.isEmpty()) r.add(new ArrayList<>());
+      r.get(r.size() - 1).add(l);
     }
-    r.add(c.toString());
     return r;
   }
 

@@ -30,11 +30,21 @@ Each coding agent is shut in differently. Seat tokens reach the MCP server in th
 - `gemini` gets an allowlist, `tools.core`, that names only the table's tools, so it has no built-in ones.
 - `agy` is allowed the table's tools and denied commands, files and web pages. Its permissions cannot refuse its web search or its subagents, so `play.py` starts it as an agent of its own, `pilot`, which lists none of them. MCP servers and plugins that you set up for all of `agy` still load. A run without a person cannot approve them, but look at your own `agy` settings for any that you have allowed for good. Sign in before the game: an `agy` that is not signed in opens a browser and waits. Its prompt goes in as one event of `stream-json` input, because `--print` would put it on the command line. The `init` event in a seat's `.stdout.log` lists every tool that `agy` has, also those that the pilot does not get. After a new version of `agy`, see what a pilot calls in the `step_update` events of that log in `league/pilot-logs/`: only tools of the table, whose names begin with `mcp_table_`.
 
-Models behind an API have no agent that keeps the conversation short, so `play.py` does it: at 72% of `max_context_tokens`, the model summarizes the older part of its game. Set this limit for models with less than 128,000 tokens. Ollama cuts longer prompts without a word unless you start it with a higher `OLLAMA_CONTEXT_LENGTH`.
+Models behind an API have no agent that keeps the conversation short, so `play.py` does it: at 72% of `max_context_tokens`, the model summarizes the older part of its game. `compact_threshold` changes that share. Set this limit for models with less than 128,000 tokens. Ollama cuts longer prompts without a word unless you start it with a higher `OLLAMA_CONTEXT_LENGTH`.
 
 Some of OpenAI's newest models take tools only through its Responses API, which the `openai` kind does not speak. Play those with `codex`.
 
 If a pilot stops before GAME OVER, the others wait for it until time is called, and there is no result until then. `docker compose restart table` closes the table without one.
+
+### What a game costs
+
+A pilot's model reads the whole game again before each answer, so a game costs about its length times the number of answers. Nearly all of that comes from the cache of the provider, which is much cheaper.
+
+- **A shorter memory:** give a `claude` profile a `max_context_tokens` of its own, at least 100000. Claude Code then summarizes the game about 33,000 tokens before that limit, and the pilot plays on from the summary. The brief, the league's rules, the general guide, and the pilot's own guide and list stay, because such a pilot has them in its system prompt. The summaries are in the seat's `.compactions.jsonl` in `league/pilot-logs/`, and `pilots.json` counts them. A `claude` pilot ignores a smaller limit from `[defaults]`, and has no `compact_threshold`.
+- **When it pays:** always for Haiku, whose price is five times as high for each prompt over 100,000 tokens. For Opus and Sonnet, 130000 saves about a fifth of what our league's games would cost, by a simulation of its 78 Claude seats, but a summary can lose a detail that matters. In two test games, 27 summaries by Haiku kept every card in hand and 489 of 500 on the boards. Compare them with the logs after the first games of a dearer model too. For Fable it saves almost nothing, because most of its cost is new text and its own answers.
+- **The cache:** Claude's cache forgets a game after 5 minutes. So `claude` and `anthropic` pilots wait for the table for 4 minutes at a time and then ask again. `wait_ms` changes that.
+
+These settings count for the pilots of `play.py` and `tournament.py`, not for `pilot` subagents.
 
 ## A tournament
 

@@ -19,6 +19,9 @@ import java.util.stream.*;
  * together because every code in the text must be one the answers accept.
  */
 final class Decision {
+  /** The line that offers to speak. */
+  static final String TALK_HINT = "  say \"TEXT\" = speak first";
+
   private final Seat seat;
 
   /** Prompts shown so far. */
@@ -184,25 +187,13 @@ final class Decision {
                   + " would hit, take, copy, count or make you sacrifice, before it resolves: ")
           .append(gone)
           .append("\n");
-    if (Talk.left() > 0)
-      s.append(
-          "  say \"TEXT\" = speak to the whole table first; you get this decision back after"
-              + " the talk\n");
-    s.append("  pass = pass priority once")
-        .append(
-            MtgTable.game.getStack().isEmpty()
-                ? " (moves to the next step)"
-                : " (the top of the stack resolves if everyone passes) | resolve = keep passing"
-                    + " until the stack is empty or an opponent casts or activates something"
-                    + " | ignore = pass, and never ask again this game about this same source"
-                    + " (unignore undoes that)")
-        .append(
-            " | yield = pass until this player's turn ends, attacks included (never skips your"
-                + " own main phase from upkeep) unless an opponent casts or activates something"
-                + " | nextturn = pass until your next turn, whatever happens. You still hear table"
-                + " talk; if you say something there, nextturn ends\n"
-                + "  When you cast or activate, you also pass priority. To keep it, end that answer"
-                + " with hold.\n");
+    if (Talk.left() > 0) s.append(TALK_HINT).append("\n");
+    // Only the names. A pilot reads every prompt again with each later one, so what they mean is
+    // told once: in the brief, and in the act tool of pilot_tools.py.
+    s.append(
+        MtgTable.game.getStack().isEmpty()
+            ? "  pass (moves to the next step) | yield | nextturn\n"
+            : "  pass | resolve | ignore | yield | nextturn\n");
     if (MtgTable.game.getStack().isEmpty()
         && MtgTable.game.getPhaseHandler().getPlayerTurn() == seat.me) {
       if (!seat.passing.ignored().isEmpty())

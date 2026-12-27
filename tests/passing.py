@@ -234,6 +234,12 @@ check(
 )
 z = [p.r for i in range(4) for p in seen[i] if p.prio and '  say "TEXT" = speak' not in p.last]
 check("every priority prompt offers to speak", not z, z[:1])
+WAYS = {
+    True: "  pass (moves to the next step) | yield | nextturn",
+    False: "  pass | resolve | ignore | yield | nextturn",
+}
+z = [p.r for i in range(4) for p in seen[i] if p.prio and WAYS[p.empty] not in p.last.splitlines()]
+check("it names the ways to pass, without the help that act has", not z, z[:1])
 z = after(3, lambda a: a == ["nextturn"])
 check("saying something there ends nextturn", z.turn == "2 P1" and z.prio, show(3))
 
@@ -285,7 +291,7 @@ check(
 )
 check(
     "and the counters stay",
-    re.search(r"Wall of Roots#\d+ 0/1", seen[0][-1].r),
+    re.findall(r"Wall of Roots#\d+ (\d/\d)", "".join(p.r for p in seen[0]))[-1] == "0/1",
     seen[0][-1].r,
 )
 check(

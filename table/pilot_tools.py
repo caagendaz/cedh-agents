@@ -48,6 +48,26 @@ def _strings(description: str) -> dict:
 
 
 _CODE = {"description": "The answer code at the end of your latest prompt.", "type": "string"}
+# In act and say, because a note of its own is one more request, which reads the whole game again.
+_NOTE = {
+    "default": "",
+    "description": "Why you do this. Private: no other player ever sees it. It saves you a call of the tool note.",
+    "type": "string",
+}
+# Decision.java only names these answers. In a prompt, this text would be read again with every later one. A tool's
+# description stays when a pilot's game is summarized.
+_PASSING = (
+    "When you have priority, you can also answer with one of these. "
+    "pass = pass priority once: the top of the stack resolves if everyone passes, and with an empty stack the game "
+    "moves to the next step. "
+    "resolve = keep passing until the stack is empty or an opponent casts or activates something. "
+    "ignore = pass, and never ask again this game about this same source; unignore undoes that. "
+    "yield = pass until this player's turn ends, attacks included, unless an opponent casts or activates something. "
+    "It never skips your own main phase from upkeep. "
+    "nextturn = pass until your next turn, whatever happens. You still hear table talk; if you say something there, "
+    "nextturn ends. "
+    "When you cast or activate, you also pass priority. To keep it, end that answer with hold."
+)
 
 TABLE_SPECS = [
     _spec(
@@ -56,8 +76,9 @@ TABLE_SPECS = [
     ),
     _spec(
         "act",
-        "Answers the current decision, then blocks until your next one and returns it.",
+        f"Answers the current decision, then blocks until your next one and returns it. {_PASSING}",
         ["code", "answers"],
+        note=_NOTE,
         code=_CODE,
         answers=_strings(
             'Answers used one after another, for example ["#54.0", "ok"] to cast a spell and pay automatically.'
@@ -67,6 +88,7 @@ TABLE_SPECS = [
         "say",
         'Talks to the whole table, out loud, then blocks until you have to answer again. Prompts write this as: say KIND show="Card Name" "TEXT".',
         ["code"],
+        note=_NOTE,
         code=_CODE,
         text={
             "default": "",
@@ -90,7 +112,7 @@ TABLE_SPECS = [
     ),
     _spec(
         "note",
-        "Records why you made a choice. Private: no other player ever sees it.",
+        "Records why you made a choice. Private: no other player ever sees it. If you act or say something next, give the note there instead.",
         ["reason"],
         reason={"type": "string"},
     ),
@@ -327,7 +349,9 @@ class TableClient:
     def wait(self) -> str:
         return self._post("wait", blocks=True)
 
-    def act(self, code: str, answers: Sequence[str]) -> str:
+    def act(self, code: str, answers: Sequence[str], note: str = "") -> str:
+        if note.strip():
+            self.note(note)
         return self._post("act", *answers, code=code, blocks=True)
 
     def say(
@@ -338,7 +362,10 @@ class TableClient:
         show: Sequence[str] = (),
         partners: Sequence[str] = (),
         until: int = 0,
+        note: str = "",
     ) -> str:
+        if note.strip():
+            self.note(note)
         words = [f"show={card}" for card in show]
         if kind == "deal":
             words.append("deal=" + ",".join(partners))

@@ -164,6 +164,18 @@ for kind in ADAPTERS:
 why = problems("codex", max_budget_usd=5)
 check("a budget from [defaults] is no false promise", "max_budget_usd" in why, why)
 check("claude holds one from [defaults]", not problems("claude:opus", max_budget_usd=5))
+small = {"max_context_tokens": 32_000}
+spec = RosterConfig.from_dict({"defaults": small}).spec("claude:haiku")
+check("a limit too small for Claude Code is ignored in [defaults]", not spec.max_context_tokens)
+spec = RosterConfig.from_dict({}).spec({"kind": "claude", **small})
+why = get_adapter("claude").problems(spec)
+check("and refused as the pilot's own", "at least 100000" in " ".join(why), why)
+waits = [PilotSpec(x).table_wait_ms for x in ("claude", "anthropic", "codex")]
+check(
+    "Claude's pilots ask again before the cache is gone",
+    waits[0] == waits[1] < 300_000 < waits[2],
+    waits,
+)
 why = problems("claude", temperature=0.5, max_replies=5)
 check("other defaults are only for those they fit", not why, why)
 check("a pilot made in code", PilotSpec("gemini", effort="high").own_options() == {"effort"})

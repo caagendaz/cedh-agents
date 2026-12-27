@@ -50,7 +50,7 @@ The logs are then in `league/ID/game-0/`. ID stands for your league, such as `20
 
 After you change `table/` or `scripts/`, run `docker compose run --rm --build test`. It runs every check in a new container, so it is safe during a game. To play with the change, run `docker compose up -d --build` again, but not during a game: it replaces the table's container. GitHub runs the [pre-commit](https://pre-commit.com) hooks and the same checks on every pull request.
 
-Our finished league games took 9 to 82 minutes and about 500,000 to 1.2 million tokens each.
+Our finished league games took 9 to 82 minutes. In each, the four pilots together read 9 to 135 million tokens and wrote about 200,000, because a pilot reads its whole game again before each answer. About 98% of what they read came from the cache, which is much cheaper. [PILOTS.md](PILOTS.md#what-a-game-costs) says how to spend less.
 
 | Folder | What is in it |
 |---|---|

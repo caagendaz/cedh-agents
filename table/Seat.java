@@ -412,7 +412,7 @@ final class Seat {
 
   /** Removes the offer to speak from the open prompt. */
   void dropTalkHint() {
-    dropLines("  say \"TEXT\" = speak to the whole table first");
+    dropLines(Decision.TALK_HINT);
   }
 
   private void dropLines(String text) {

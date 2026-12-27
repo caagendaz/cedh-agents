@@ -48,8 +48,9 @@ TRANSCRIPT = f"""\
 
 [  33.0] P0 ANSWERED #15.0 #15.0 #62.m0 0 ok p1 #999
 [  34.0] P0 ASKED (BlueFarm)
-    --- TABLE (changed parts only) ---
+    --- TABLE (changed lines only) ---
     P0 (YOU) BlueFarm | life 40 | hand 2 | library 91
+       graveyard: none
        board: (hidden)#80 2/2, Walking Ballista#15 1/1[sick,1 +1/+1], Utopia Sprawl#9[on #62,chosen [white]], Sol Ring#8[T]
        lands: Otawara, Soaring City#62[T]
        exile: (hidden), Snapback#70
@@ -70,8 +71,8 @@ TRANSCRIPT = f"""\
 
 [  37.0] P0 ANSWERED 1
 [  38.0] P1 ASKED (Kinnan)
-    --- TABLE (changed parts only) ---
-    P1 (YOU) Kinnan | life 40 | hand 1 | library 92
+    --- TABLE (changed lines only) ---
+    P1 (YOU) Kinnan
        board: Sol Ring#54[copy]
     YOUR HAND:{" "}
     --- DECISION 1 ---

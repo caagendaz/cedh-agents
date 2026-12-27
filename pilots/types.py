@@ -8,6 +8,10 @@ from typing import Protocol
 from table.pilot_tools import MAX_WAIT_MS
 
 DEFAULT_CONTEXT_TOKENS = 128_000
+# Claude forgets a cached prompt after 5 minutes without a request, and then the whole game is paid for again. So these
+# kinds ask the table again before that, with a minute to spare for the model's own reply.
+CACHE_WAIT_MS = 240_000
+CACHED_KINDS = ("claude", "anthropic")
 MCP_MODES = ("docker", "local")
 NOTEBOOK_MODES = ("shared", "by-pilot", "ephemeral")
 
@@ -62,7 +66,7 @@ class PilotSpec:
 
     @property
     def table_wait_ms(self) -> int:
-        return self.wait_ms or MAX_WAIT_MS
+        return self.wait_ms or (CACHE_WAIT_MS if self.kind in CACHED_KINDS else MAX_WAIT_MS)
 
 
 OPTIONS = tuple(x.name for x in fields(PilotSpec) if x.name not in ("kind", "stated"))
