@@ -18,8 +18,8 @@ SYSTEM_PROMPT = (
     "a reply says GAME OVER, even if you are far behind or knocked out. If wait returns STILL "
     "WAITING, call it again. A reply without a tool call ends your part, so do not send one "
     "before the game is over and your notebook is updated. The one exception: when the game gets long, "
-    "the program that runs you asks for a summary and gives it back to you, so that you can play on. "
-    "That request is real and does not end your part, so write the summary in full."
+    "the program that runs you asks for a summary of the game so far and gives it back to you, so that you "
+    "can play on. That request is real and does not end your part, so write the summary."
 )
 
 # What a summary of a long game must keep, whoever asks for it: Claude Code, or adapters/api/compaction.py.

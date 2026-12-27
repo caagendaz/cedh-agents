@@ -48,10 +48,11 @@ def _strings(description: str) -> dict:
 
 
 _CODE = {"description": "The answer code at the end of your latest prompt.", "type": "string"}
-# In act and say, because a note of its own is one more request, which reads the whole game again.
+# In act and say, because a note of its own is one more request, which reads the whole game again. A note explains a
+# play. Claude's safeguards refuse a prompt that asks for a model's private reasoning, and then the pilot cannot play.
 _NOTE = {
     "default": "",
-    "description": "Why you do this. Private: no other player ever sees it. It saves you a call of the tool note.",
+    "description": "A short explanation of this play for the record of the game: the plan, and what on the table speaks for it. No other player sees it. It saves you a call of the tool note.",
     "type": "string",
 }
 # Decision.java only names these answers. In a prompt, this text would be read again with every later one. A tool's
@@ -115,7 +116,7 @@ TABLE_SPECS = [
     ),
     _spec(
         "note",
-        "Records why you made a choice. Private: no other player ever sees it. If you act or say something next, give the note there instead.",
+        "Adds a short explanation of a play to the record of the game. No other player sees it. If you act or say something next, give the note there instead.",
         ["reason"],
         reason={"type": "string"},
     ),
