@@ -33,6 +33,7 @@ from standings import (
     other_pilots_advice,
     standings,
 )
+from tournament_reports import review_prompt, save_reports
 
 from league import SeatedOtherwise, create, read_results, read_tournament, seat_games
 from pilots.adapters import get_adapter
@@ -164,7 +165,9 @@ async def play(
                 game.name,
                 table=table,
                 seed=game_seed(t.seed, game.name),
-                about=[stage.about + _place(t, stage.board, e) for e in game.seats],
+                about=[
+                    stage.about + _place(t, stage.board, e) + review_prompt(t) for e in game.seats
+                ],
                 seat_overrides={f"p{i}": specs[e] for i, e in enumerate(game.seats)},
                 roster=roster,
                 league_dir=league,
@@ -218,6 +221,9 @@ def options() -> argparse.ArgumentParser:
     args.add_argument("--notebooks", choices=NOTEBOOK_MODES, help="default: shared")
     args.add_argument("--mcp-mode", choices=MCP_MODES, help="default: docker")
     args.add_argument("--host", help="where the tables answer. Default: 127.0.0.1")
+    args.add_argument(
+        "--reports", action="store_true", help="regenerate reports for a finished tournament"
+    )
     return args
 
 
@@ -225,6 +231,9 @@ def main(
     argv: list[str] | None = None, league: Path = ROOT / "league", run: Callable = run_game
 ) -> int:
     args = options().parse_args(argv)
+    if args.reports and args.play:
+        print("--reports does not play games; omit --play.", file=sys.stderr)
+        return 2
     how = {"notebooks": args.notebooks, "mcp_mode": args.mcp_mode, "host": args.host}
     try:
         t = read_tournament(league, args.name)
@@ -246,6 +255,13 @@ def main(
         print("Stopped.", file=sys.stderr)  # run_game has said which tables it left open, if any
         return 130
     print(show(t, so_far))
+    if args.reports or (args.play and so_far.winner is not None):
+        try:
+            folder = save_reports(t, so_far, league)
+            print(f"\nAfter-action reports: {folder}")
+        except (OSError, ValueError) as e:
+            print(f"After-action reports not generated: {e}", file=sys.stderr)
+            return 1
     if not saved:
         print("\nNot every game has a result. Run this again to play those.", file=sys.stderr)
     return 0 if saved else 1

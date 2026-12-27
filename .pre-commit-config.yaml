@@ -72,7 +72,7 @@ repos:
         name: games are shared and fetched, and nothing personal is uploaded
         language: python
         entry: python tests/share.py
-        files: ^(scripts/(share|shorten|get_games)\.py|tests/share\.py|\.gitmodules)$
+        files: ^(scripts/(share|shorten|get_games|tournament_reports)\.py|tests/share\.py|\.gitmodules)$
         pass_filenames: false
       - id: pilot-files
         name: pilots can open only their own files

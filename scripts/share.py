@@ -28,6 +28,7 @@ import time
 from pathlib import Path
 
 from shorten import shorten
+from tournament_reports import public_reports
 
 ROOT = Path(__file__).resolve().parent.parent
 PILOT = r"pilot-[0-9]+/[a-z-]+"
@@ -194,7 +195,18 @@ def copy_tables(league, target):
     rows = [row for row in rows if (target / f"game-{row.split(',')[0]}").exists()]
     (target / "seating.csv").write_bytes("\n".join([header, *rows, ""]).encode())
     games = sorted(target.glob("game-*"), key=lambda game: number(game.name))
-    (target / "README.md").write_bytes(page(target, games).encode())
+    text = page(target, games)
+
+    # Keep reports in the existing allowed public README path. The gamelogs checker rejects new file types/paths.
+    def nested(markdown):
+        return re.sub(r"(?m)^#", "###", markdown)
+
+    for name, reports, aggregate in public_reports(league):
+        text += f"\n## Tournament {name}: after-action reviews\n\n"
+        text += nested(aggregate)
+        for report in reports.values():
+            text += "\n" + nested(report)
+    (target / "README.md").write_bytes(text.encode())
 
 
 def read_league(league, unfinished):

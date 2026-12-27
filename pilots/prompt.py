@@ -34,6 +34,6 @@ guide rules/how-to-play-cedh.md, your list decks/{x.deck}/main.txt, your noteboo
 opponents.
 2. Call wait, and play until GAME OVER.
 3. After GAME OVER, read your notebook again and update it with edit_notebook, as LEAGUE.md says.
-4. Then send your final reply of at most 200 words: the result, the turning points from your seat, your worst mistake, \
+4. Then send your final reply as requested in the tournament instructions above, if present. Otherwise, send at most 200 words: the result, the turning points from your seat, your worst mistake, \
 and anything in the interface that looked wrong."""
     return SYSTEM_PROMPT, user
