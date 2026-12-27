@@ -67,6 +67,12 @@ t.opp(1, p1)
 
 r = t.act(0, "cancel", "cancel") if "keep your hand" in (r := t.wait(0)) else r
 check("a second cancel does not throw away an unread hand", "would mulligan the hand" in r, r)
+r = until(t.act(0, "cancel"), "to the bottom of your library")
+check(
+    "who puts cards back is told that they can still keep or mulligan",
+    "can still keep it or mulligan" in prompt(r),
+    r,
+)
 r = until(r, "(moves to the next step)")
 
 board = t.call(0, "table")

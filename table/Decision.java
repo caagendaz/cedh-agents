@@ -67,6 +67,10 @@ final class Decision {
     else if (in instanceof InputPassPriority) priority(s, acts);
     else {
       s.append(seat.gui.prompt).append("\n").append(seat.gui.beside());
+      if (in instanceof InputLondonMulligan)
+        s.append(
+            "You choose this before you keep. Next you see the hand that is left, and can still"
+                + " keep it or mulligan again.\n");
       if (in instanceof InputPayMana) payment(s);
       else selection(s, in, again);
     }
@@ -530,6 +534,14 @@ final class Decision {
     return r;
   }
 
+  /** Whether ok would take a target that the engine suggests, although there are others. */
+  private boolean suggests(Input in) {
+    return in instanceof InputSelectStackItems
+        && in != picked
+        && !seat.gui.getSelection().chosen().isEmpty()
+        && choices(in).size() > 1;
+  }
+
   private boolean declines(Input in) {
     Selection sel = seat.gui.getSelection();
     return (in instanceof InputSelectManyBase || in instanceof InputSelectTargets)
@@ -621,6 +633,9 @@ final class Decision {
       if (seat.seqLen > 1 && declines(in))
         return "This prompt is an optional choice and you have chosen nothing, so ok would"
             + " decline it. Pick a card, or answer none to decline.";
+      if (seat.seqLen > 1 && suggests(in))
+        return "This target has not been named by you: the engine suggests the first of several."
+            + " Name yours, or answer ok alone to take the suggestion.";
       seat.onEdt(in::selectButtonOK);
       return null;
     }
@@ -727,7 +742,13 @@ final class Decision {
           List<LegalActions.Act> nm = m.stream().filter(x -> !x.mana()).toList();
           if (nm.size() == 1) m = nm;
         }
-        if (m.isEmpty()) return "'" + t + "' is not an available action now.";
+        if (m.isEmpty())
+          return "'"
+              + t
+              + "' is not an available action now."
+              + (top == null
+                  ? ""
+                  : " " + top.getSourceCard().getName() + " is still on top of the stack.");
         if (m.size() > 1)
           return t
               + " has several abilities: use "
