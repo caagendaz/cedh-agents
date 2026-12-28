@@ -24,9 +24,9 @@ def edit_state(change):
     open(state, "w").write(change(text))
 
 
-if case == "slow":  # P1 also has a Wurm's Tooth, which asks them at each green creature spell
+if case == "slow":  # P2 also has a Wurm's Tooth, which asks them at each green creature spell
     edit_state(lambda x: x.replace("p1battlefield=", "p1battlefield=Wurm's Tooth;"))
-if case == "mute":  # P1 has no land, so nothing to cast when it stops the loop
+if case == "mute":  # P2 has no land, so nothing to cast when it stops the loop
     edit_state(
         lambda x: re.sub(
             "(?m)^p1hand=.*$",
@@ -37,13 +37,13 @@ if case == "mute":  # P1 has no land, so nothing to cast when it stops the loop
 # The seats that stop the loop at its third repetition and then do nothing.
 stops = {"spent": (1, 2), "mute": (1,)}.get(case, ())
 # "long": the engine plays a loop for one second in one go, as if the board had made it slow
-# "slow": P1 takes longer than that to answer, which is not the engine's time
+# "slow": P2 takes longer than that to answer, which is not the engine's time
 opts = {"long": ["-DloopMs=1000"], "slow": ["-DloopMs=3000"]}.get(case, ())
 t = T(port, state, cls, opts=opts, quiet=True)
 seen, ignores, slow = [], [], []
 
 
-def p1(r):
+def p2(r):
     d = r.split("--- DECISION")[-1]
     agreed = any("proposes a shortcut" in x[2] for x in t.log)
     if case == "slow" and agreed and "Wurm's Tooth" in d and "You have priority" not in d:
@@ -75,7 +75,7 @@ def stop(r):
 
 
 for i in (1, 2, 3):
-    p = p1 if i == 1 and case in ("swords", "slow") else passive
+    p = p2 if i == 1 and case in ("swords", "slow") else passive
     t.opp(i, stop if i in stops else p)
 r = t.wait(0)
 for _ in range(6):
@@ -110,26 +110,26 @@ votes = lambda: sum("proposes a shortcut" in x[2] for x in t.log)
 if case == "swords":
     r = lp("100", *snap)
     check(
-        "loop ended because P1 acted", "ended after 4 complete repetitions: an opponent acted" in r
+        "loop ended because P2 acted", "ended after 4 complete repetitions: an opponent acted" in r
     )
     check("Swords was cast", bool(seen))
     check("owner is back in control", "--- DECISION" in r)
     check(
-        "P2, who agreed to the loop, is asked about Swords",
+        "P3, who agreed to the loop, is asked about Swords",
         # They see Swords in the talk about it, and get priority before the owner does.
         re.search(
-            r"with Swords to Plowshares\. Everyone(?:(?!LOOP by P0 ended).)*P2 ASKED \(RogSi\)",
+            r"with Swords to Plowshares\. Everyone(?:(?!LOOP by P1 ended).)*P3 ASKED \(RogSi\)",
             open(t.out + "/transcript.log").read(),
             re.DOTALL,
         ),
     )
-    # P1 ignored every spell of the loop before it ran: they are still asked at their stop, and go on ignoring it
+    # P2 ignored every spell of the loop before it ran: they are still asked at their stop, and go on ignoring it
     for _ in range(30):
-        if any(i == 1 and "active: P1" in d for i, _, d, _ in t.log) or "GAME OVER" in r:
+        if any(i == 1 and "active: P2" in d for i, _, d, _ in t.log) or "GAME OVER" in r:
             break
         r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
     check(
-        "stopping the loop does not undo P1's ignore",
+        "stopping the loop does not undo P2's ignore",
         ignores and any(i == 1 and re.search("You ignore: .*Snap", d) for i, _, d, _ in t.log),
     )
 if stops:
@@ -156,14 +156,14 @@ if stops:
     ]
     r = lp("50", *body)
     ended = time.time()
-    who = " and ".join(f"P{i}" for i in stops)
+    who = " and ".join(f"P{i + 1}" for i in stops)
     check("the stoppers named", f"ended after 4 complete repetitions: {who} stopped" in r)
     v = votes()
     check("three votes", v == 3)
     if case == "mute":
         voted = next(k for k, x in enumerate(t.log) if x[0] == 1 and "stop:3" in x[3])
         check(
-            "P1 is asked in the repetition it stopped, with nothing to cast",
+            "P2 is asked in the repetition it stopped, with nothing to cast",
             any(
                 x[0] == 1 and x[1] < ended and "You have priority" in x[2]
                 for x in t.log[voted + 1 :]
@@ -202,7 +202,7 @@ if case == "long":
     n = int(
         (
             re.search(
-                r"LOOP by P0 ended after (\d+) complete repetitions: the table plays a loop for at most 1 seconds",
+                r"LOOP by P1 ended after (\d+) complete repetitions: the table plays a loop for at most 1 seconds",
                 r,
             )
             or [0, 0]
@@ -216,8 +216,8 @@ if case == "long":
     check("and can start it again", f"the goal g:{g + 2} is reached" in r)
 if case == "slow":
     r = lp("5", *snap[:2], "pass", *snap[2:])  # one pass more, for the Tooth's trigger
-    check("P1 was asked while the engine played the loop", slow)
-    check("the time P1 takes does not end the loop", "ended after 5 complete repetitions" in r)
+    check("P2 was asked while the engine played the loop", slow)
+    check("the time P2 takes does not end the loop", "ended after 5 complete repetitions" in r)
 if case == "bad":
     r = lp("5", "until", "nonsense:4", "pass")
     check("bad goal refused", "Unknown goal" in r)
@@ -234,7 +234,7 @@ if case == "bad":
     r = lp("10", "#99999.0")
     check("unknown card stops it", "was not available" in r)
     b = ids(t.call(0, "table"))
-    r = lp("10", f"{m['Brain Freeze']}.0", "p1", f"{T_}.m0", "ok", "pass")
+    r = lp("10", f"{m['Brain Freeze']}.0", "p2", f"{T_}.m0", "ok", "pass")
     check("one-shot spell is not a loop", "ended after" in r and not votes())
     check("no votes were asked", votes() == 0)
 if case == "rhystic":
@@ -273,11 +273,11 @@ if case == "rhystic":
     time.sleep(1)
     asked = [x for x in t.log if x[0] == 1 and "You have priority" in x[2]]
     check("loop finished", n < 3 and "after 12 complete" in r)
-    check("P1 drew 24 cards", "hand 26" in t.call(0, "table"))
+    check("P2 drew 24 cards", "hand 26" in t.call(0, "table"))
     print(
-        "  P1 priority prompts:",
+        "  P2 priority prompts:",
         len(asked),
-        re.findall("P1 BlueFarm.*", t.call(0, "table"))[0][:80],
+        re.findall("P2 BlueFarm.*", t.call(0, "table"))[0][:80],
     )
 passed = bool(ok) and all(ok)
 print(case, "PASS" if passed else "FAIL", flush=True)

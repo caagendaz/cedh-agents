@@ -49,14 +49,14 @@ def make_log_folder(league: Path) -> None:
 
 
 def seating(league: Path) -> list[list[str]]:
-    """The rows of league/seating.csv: the game, the pilots from P0 to P3 and who sits out."""
+    """The rows of league/seating.csv: the game, the pilots from P1 to P4 and who sits out."""
     file = league / "seating.csv"
     lines = file.read_text("utf-8").splitlines()[1:] if file.is_file() else []
     return [line.split(",") for line in lines if line]
 
 
 def seat_games(league: Path, games: list[tuple[str, list[str], str]]) -> None:
-    """Adds each game, as (number, pilots from P0 to P3, who sits out), that league/seating.csv does not have yet, and
+    """Adds each game, as (number, pilots from P1 to P4, who sits out), that league/seating.csv does not have yet, and
     makes the folder for the logs. Writes nothing if the file has other pilots for one of them."""
     seated = {row[0]: row[1:5] for row in seating(league)}
     new = []
@@ -83,7 +83,7 @@ def seed_faults(seed: object) -> list[str]:
 
 
 def pilot_faults(league: Path, who: str, entry: dict) -> list[str]:
-    """What is wrong with the pilot and the deck of an entry in a TOML file, such as P0 or entrant 1. A missing setting
+    """What is wrong with the pilot and the deck of an entry in a TOML file, such as P1 or entrant 1. A missing setting
     is for the caller to report. The decks are in decks/, next to league/."""
     wrong = []
     if "pilot" in entry and not re.fullmatch(r"pilot-[0-9]+", str(entry["pilot"])):

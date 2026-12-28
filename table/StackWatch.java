@@ -6,7 +6,8 @@ import forge.util.*;
 final class StackWatch {
   static volatile int stackNo = 0;
 
-  static final int[] castBy = new int[4], ownCast = new int[4];
+  /** By the number of the seat, so the first place is not used. */
+  static final int[] castBy = new int[5], ownCast = new int[5];
 
   /** The thread that runs the game. It dies if the engine throws. */
   static volatile Thread gameThread;

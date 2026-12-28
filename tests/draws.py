@@ -31,7 +31,7 @@ class League:
     def __init__(self, folder, pilots=None):
         self.root = Path(folder)
         (self.root / "scripts").mkdir()
-        for script in ("draw.py", "league.py", "schedule.py", "standings.py"):
+        for script in ("draw.py", "league.py", "schedule.py", "seat_numbers.py", "standings.py"):
             shutil.copy(ROOT / "scripts" / script, self.root / "scripts")
         (self.root / "league").mkdir()
         for name in DECKS:

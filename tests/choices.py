@@ -11,7 +11,7 @@ INIT = "Glory-Bound Initiate"  # may be exerted as it attacks
 L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i in range(4):
     L += [f"p{i}life=40", f"p{i}battlefield=Island", f"p{i}hand="]
-    # P0 has two cards left, so Adventurous Impulse offers a choice of up to one from exactly two.
+    # P1 has two cards left, so Adventurous Impulse offers a choice of up to one from exactly two.
     L += [
         f"p{i}library="
         + ("Birds of Paradise;Elvish Mystic" if i == 0 else ";".join(["Island"] * 20))

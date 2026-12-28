@@ -79,7 +79,7 @@ def answer(i, r, by, top):
                 return ("act", k, "ok")
     if i == 0 and top == "Counterspell" and (k := castable(r, "Dispel")) and once("dispel"):
         return ("act", k)
-    if i == 1 and by == "0":
+    if i == 1 and by == "1":
         k = castable(r, "Counterspell")
         if top.startswith("Night's Whisper") and k and once("counter"):
             return ("act", k)
@@ -117,8 +117,8 @@ log = open(t.out + "/transcript.log").read()
 talks = [[r for _, r in seen[i] if "--- TABLE TALK ---" in r] for i in range(4)]
 P = [[x for x in seen[i] if "You have priority" in last(x[1]) and x[0]] for i in range(4)]
 ASKED = "Everyone is asked now, before anyone passes."
-FIRST = "P1 has answered P0's Night's Whisper with Counterspell. " + ASKED
-SECOND = "P0 has answered P1's Counterspell with Dispel. " + ASKED
+FIRST = "P2 has answered P1's Night's Whisper with Counterspell. " + ASKED
+SECOND = "P1 has answered P2's Counterspell with Dispel. " + ASKED
 
 
 def about(i, name):
@@ -128,9 +128,13 @@ def about(i, name):
 
 for i in (0, 2, 3):
     check(
-        f"P{i} is asked to talk when P1 answers P0", sum(FIRST in r for r in talks[i]) == 1, talks
+        f"P{i + 1} is asked to talk when P2 answers P1",
+        sum(FIRST in r for r in talks[i]) == 1,
+        talks,
     )
-    check(f"P{i} is not asked again when that is answered", not any(SECOND in r for r in talks[i]))
+    check(
+        f"P{i + 1} is not asked again when that is answered", not any(SECOND in r for r in talks[i])
+    )
 check("the player who answered is not", not any(FIRST in r for r in talks[1]), talks[1])
 check("but is asked when they are answered", sum(SECOND in r for r in talks[1]) == 1, talks[1])
 check("and hears what was said", any("that has to go" in r for _, r in seen[1]), seen[1])
@@ -146,7 +150,7 @@ check(
     SECOND[:40] not in open(t.out + "/talk.log").read(),
 )
 
-# P1 speaks about Divination in their second chance, so they get that decision back once.
+# P2 speaks about Divination in their second chance, so they get that decision back once.
 for name, want in (("Divination", [False, True, True]), ("Counsel", [False, True])):
     x = about(1, name)
     check(

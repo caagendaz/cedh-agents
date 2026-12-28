@@ -5,10 +5,10 @@ Plain, it opens a game with an opening hand to keep or mulligan. The three oppon
 With any of the zone options, it opens in the main phase of the deck's own turn, with those cards in those zones.
 Then play with `table/mtg me act CODE ANSWER...`. A new run closes the last table.
 
---threat "Thassa's Oracle; Demonic Consultation|=Black Lotus" lets Opponent1 try to win on their next turn, so that you
+--threat "Thassa's Oracle; Demonic Consultation|=Black Lotus" lets Opponent2 try to win on their next turn, so that you
 can practice an answer. They hold these cards and six Mana Confluences, and cast them in this order, each one as soon as
 they may, also in response to you. After | come their answers to what the card asks, as in "Ad Nauseam|ok|ok|ok" for
-three more cards. A --set line for p1 replaces their hand or lands. Pass once without an answer first: if they do not
+three more cards. A --set line for p2 replaces their hand or lands. Pass once without an answer first: if they do not
 win then, stopping them proves nothing.
 
 --replay plays the lines in decks/DECK/lines.txt and says which of them still work. An empty line ends each one:
@@ -42,8 +42,8 @@ OUT = Path(f"/tmp/practice-{PORT}")
 PID = OUT / "pid"
 ZONES = ("hand", "play", "graveyard", "exile", "top")
 # Forge reads any key that ends in "hand" as a hand, and so on, so this lists the keys that cannot add cards to the deck
-SET = r"(turn|activeplayer|activephase|p0(life|counters|landsplayed|manapool)|p[123][a-z]+)=.*"
-OPPONENTS = ("p1", "p2", "p3")  # their tokens. The deck's own is "me"
+SET = r"(turn|activeplayer|activephase|p1(life|counters|landsplayed|manapool)|p[234][a-z]+)=.*"
+OPPONENTS = ("p2", "p3", "p4")  # their tokens. The deck's own is "me"
 
 
 def mtg(token, *args):
@@ -136,6 +136,11 @@ def read_deck(name):
     return commanders, main
 
 
+def for_forge(line):
+    """The line of a game state as Forge reads it. It calls the players p0 to p3, and everybody here p1 to p4."""
+    return re.sub(r"^(activeplayer=)?p([1-4])", lambda m: f"{m[1] or ''}p{int(m[2]) - 1}", line)
+
+
 def position(args, commanders, main):
     """The lines of a Forge game state. Every card must be in the deck, so that a line cannot use one that it lacks."""
     command, library, zones = list(commanders), list(main), {}
@@ -157,19 +162,19 @@ def position(args, commanders, main):
                 details.append("NoETBTrigs")
             zones[zone].append("|".join([name, *details]))
     random.Random(args.seed).shuffle(library)
-    lines = ["turn=5", "activeplayer=p0", "activephase=MAIN1"]
+    lines = ["turn=5", "activeplayer=p1", "activephase=MAIN1"]
     lines += [
-        "p0life=40",
-        "p0command=" + ";".join(f"{name}|IsCommander" for name in command),
-        "p0battlefield=" + ";".join(zones["play"]),
-        "p0hand=" + ";".join(zones["hand"]),
-        "p0graveyard=" + ";".join(zones["graveyard"]),
-        "p0exile=" + ";".join(zones["exile"]),
-        "p0library=" + ";".join(zones["top"] + library),
+        "p1life=40",
+        "p1command=" + ";".join(f"{name}|IsCommander" for name in command),
+        "p1battlefield=" + ";".join(zones["play"]),
+        "p1hand=" + ";".join(zones["hand"]),
+        "p1graveyard=" + ";".join(zones["graveyard"]),
+        "p1exile=" + ";".join(zones["exile"]),
+        "p1library=" + ";".join(zones["top"] + library),
     ]
     threat = [name for name, _ in read_threat(args.threat)]
     for p in OPPONENTS:
-        cards = threat if threat and p == "p1" else ["Wastes"] * 7
+        cards = threat if threat and p == "p2" else ["Wastes"] * 7
         lines += [f"{p}life=40", f"{p}hand=" + ";".join(cards)]
         if cards is threat:
             lines.append(f"{p}battlefield=" + ";".join(["Mana Confluence"] * 6))
@@ -179,7 +184,7 @@ def position(args, commanders, main):
             sys.exit(
                 f"{line}: not a line --set takes. The deck's own cards have options, which check them."
             )
-    return lines + args.set
+    return [for_forge(line) for line in lines + args.set]
 
 
 def open_practice(args):
@@ -205,7 +210,7 @@ def play_line(args, answers):
         while "STILL WAITING" in prompt or "--- TABLE TALK ---" in prompt:
             talk = "--- TABLE TALK ---" in prompt
             prompt = mtg("me", "say", code(prompt)[1], "nothing") if talk else mtg("me", "wait")
-        ends = re.findall(r"^NOTE: LOOP by P0 ended after (.*)", prompt, re.MULTILINE)
+        ends = re.findall(r"^NOTE: LOOP by P1 ended after (.*)", prompt, re.MULTILINE)
         finished = all(re.search("is reached|all repetitions are done", end) for end in ends)
         if not finished or re.search("^!!", prompt, re.MULTILINE):
             return prompt, answer
@@ -293,7 +298,7 @@ def open_table(name, seed, state, threat):
     if "table open" not in log.read_text():
         sys.exit("The table did not open:\n" + log.read_text()[-3000:])
     for p in OPPONENTS:
-        threatens = ["--threat", threat] if threat and p == "p1" else []
+        threatens = ["--threat", threat] if threat and p == "p2" else []
         subprocess.Popen(
             [sys.executable, __file__, name, "--opponent", p, *threatens],
             stdout=subprocess.DEVNULL,
@@ -315,7 +320,7 @@ parser.add_argument("--graveyard")
 parser.add_argument("--exile")
 parser.add_argument("--top", help="cards on top of the library, first one first")
 parser.add_argument("--set", action="append", default=[], help="any line of a Forge game state")
-parser.add_argument("--threat", metavar="CARDS", help="Opponent1 casts these on their next turn")
+parser.add_argument("--threat", metavar="CARDS", help="Opponent2 casts these on their next turn")
 parser.add_argument("--opponent", help=argparse.SUPPRESS)
 args = parser.parse_args()
 

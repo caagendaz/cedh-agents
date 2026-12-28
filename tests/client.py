@@ -43,10 +43,10 @@ while "You have priority" not in r:
 
 r2 = t.call(0, "say", "shall", "we", "draw")
 check("a sentence without quotes proposes nothing", "one pair of double quotes" in r2, r2)
-t.call(0, "say", "@P2 please counter that")
-t.call(0, "note", "@P1 is bluffing")
+t.call(0, "say", "@P3 please counter that")
+t.call(0, "note", "@P2 is bluffing")
 log = open(t.out + "/transcript.log").read()
-check("text that starts with @ arrives", "@P2 please" in log and "@P1 is bluffing" in log, log)
+check("text that starts with @ arrives", "@P3 please" in log and "@P2 is bluffing" in log, log)
 
 NO = "Not used: that is not the answer code"
 r = t.wait(0)

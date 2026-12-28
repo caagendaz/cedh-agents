@@ -25,7 +25,9 @@ def check(n, c, x=""):
 
 with tempfile.TemporaryDirectory() as folder:
     league = Path(folder, "league")
-    scripts = [f"scripts/{x}.py" for x in ("game_setup", "league", "schedule", "standings")]
+    scripts = [
+        f"scripts/{x}.py" for x in ("game_setup", "league", "schedule", "seat_numbers", "standings")
+    ]
     for file in (*scripts, "table/pilot_tools.py"):
         Path(folder, file).parent.mkdir(exist_ok=True)
         shutil.copy(ROOT / file, Path(folder, file))

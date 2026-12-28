@@ -52,7 +52,7 @@ check("it starts as a copy", (world.league / own).read_bytes() == usual)
 cleanup(ctx)
 check("it stays after the game", (world.league / own).is_file() and not ctx.workdir.exists())
 ctx = world.context(claude, mcp_mode="local", notebook_mode="ephemeral")
-once = world.league / "notebooks/ephemeral/r1/p1-rog-si.md"
+once = world.league / "notebooks/ephemeral/r1/p2-rog-si.md"
 want = [sys.executable, str(ROOT / "table/mcp_server.py"), "--pilot", "pilot-02/rog-si"]
 want += ["--wait-ms", "50000", "--port", "8099", "--root", str(world.top)]
 want += ["--host", "127.0.0.1", "--notebook-path", str(once)]
@@ -71,8 +71,8 @@ for x in TOOL_SPECS:
 for part in (
     "(file name: rog-si)",
     "game 7",
-    "seat P1",
-    "P2 Kinnan (kinnan, pilot-03)",
+    "seat P2",
+    "P3 Kinnan (kinnan, pilot-03)",
     "BRIEF.md",
 ):
     check(f"the first message has {part}", part in ctx.user_prompt, ctx.user_prompt)
@@ -233,7 +233,7 @@ places = ["{seat}", "{deck}", "{model}", "{effort}", "{workdir}", "{mcp_config}"
 places += ["{prompt_file}", "{system_prompt_file}", "--x={combined_prompt_file}", "{other}"]
 ctx, launch, command = launched(PilotSpec("cmd", "m", command=["my-agent", *places], **more))
 files = [ctx.workdir / x for x in ("mcp.json", "seat.json", "prompt.txt", "system_prompt.txt")]
-want = ["my-agent", "P1", "rog-si", "m", "", str(ctx.workdir), *map(str, files)]
+want = ["my-agent", "P2", "rog-si", "m", "", str(ctx.workdir), *map(str, files)]
 want += [f"--x={ctx.workdir / 'combined_prompt.txt'}", "{other}", "--more"]
 check("cmd: the places are filled", command == want, command)
 check("cmd: the files are there", all(x.is_file() for x in files))

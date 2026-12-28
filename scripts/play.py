@@ -22,7 +22,7 @@ from pilots.types import MCP_MODES, NOTEBOOK_MODES
 def seat_option(text: str) -> tuple[str, str]:
     seat, equals, spec = text.partition("=")
     if not equals or not spec:
-        raise argparse.ArgumentTypeError(f"{text!r} is not of the form p0=SPEC")
+        raise argparse.ArgumentTypeError(f"{text!r} is not of the form p1=SPEC")
     return seat, spec
 
 
@@ -38,7 +38,7 @@ def options() -> argparse.ArgumentParser:
     args.add_argument("--draw", action="store_true", help="first draw GAME, or the next game")
     who = args.add_argument_group("who plays")
     who.add_argument("--all", metavar="SPEC", help="the pilot of every seat")
-    who.add_argument("--seat", metavar="p0=SPEC", type=seat_option, action="append", default=[])
+    who.add_argument("--seat", metavar="p1=SPEC", type=seat_option, action="append", default=[])
     who.add_argument("--roster", type=Path, metavar="PATH", help="a .toml or .json file")
     who.add_argument(
         "--by-deck", action="store_true", help="use [decks] of the roster, not [seats]"

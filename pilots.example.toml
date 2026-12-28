@@ -74,10 +74,10 @@ base_url = "http://127.0.0.1:8000/v1"
 
 # --- Who plays each seat: a profile, KIND:MODEL, or a table with the same settings as a profile.
 [seats]
-p0 = "opus"
-p1 = "codex"
-p2 = "gemini-api"
-p3 = { kind = "openrouter", model = "moonshotai/kimi-k2.5", temperature = 0.7 }
+p1 = "opus"
+p2 = "codex"
+p3 = "gemini-api"
+p4 = { kind = "openrouter", model = "moonshotai/kimi-k2.5", temperature = 0.7 }
 
 # --- Who plays each deck, wherever it sits. Used with --by-deck, or if there is no [seats].
 [decks]

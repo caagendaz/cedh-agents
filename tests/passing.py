@@ -54,7 +54,7 @@ class Prompt:
         if m := re.search(r"TURN (\d+ - active: P\d) - ([^\n]+)", r):
             Prompt.now[i] = m.groups()
         turn, self.phase = Prompt.now[i]
-        self.turn = turn.replace(" - active: ", " ")  # such as "2 P0"
+        self.turn = turn.replace(" - active: ", " ")  # such as "2 P1"
         self.r = r
         self.last = r.split("--- DECISION")[-1]
         self.prio = "You have priority" in self.last
@@ -67,12 +67,12 @@ class Prompt:
 
 def cast(i, p, name, *rest):
     m = re.search(r"^  (#\d+\.\d+)  Cast " + re.escape(name), p.last, re.MULTILINE)
-    if p.empty and m and p.turn.endswith(f"P{i}") and once((name, p.turn)):
+    if p.empty and m and p.turn.endswith(f"P{i + 1}") and once((name, p.turn)):
         return [m[1], "ok", *rest]
 
 
-def p0(p):
-    if p.turn == "2 P0":
+def p1(p):
+    if p.turn == "2 P1":
         for c in (
             ("Sol Ring",),
             ("Reach Through Mists", "hold"),
@@ -85,30 +85,30 @@ def p0(p):
                 return a
         if p.empty and once("upkeep"):
             return ["upkeep:on"]
-    if p.turn in ("3 P0", "4 P0"):
+    if p.turn in ("3 P1", "4 P1"):
         return cast(0, p, "Runeclaw Bear")
 
 
-def p1(p):
+def p2(p):
     if p.top.startswith(("Grizzly", "Elvish", "Thassa's Oracle -")):
         return ["yield"]
     if p.top.startswith("Runeclaw"):
         return ["ignore"]
-    if p.turn == "2 P1" and p.empty and once("hello"):
+    if p.turn == "2 P2" and p.empty and once("hello"):
         return ["SAY", "Hello table."]
-    if p.turn == "2 P1" and p.empty and once("draw"):
+    if p.turn == "2 P2" and p.empty and once("draw"):
         return ["SAY", "draw", "Shall we?"]
-    if p.turn == "3 P1" and p.empty and once("unignore"):
+    if p.turn == "3 P2" and p.empty and once("unignore"):
         return ["unignore"]
 
 
-def p2(p):
-    if p.top and p.turn == "2 P0":
+def p3(p):
+    if p.top and p.turn == "2 P1":
         return ["nextturn"]
 
 
-def p3(p):
-    if p.top and once("p3 nextturn"):
+def p4(p):
+    if p.top and once("p4 nextturn"):
         return ["nextturn"]
 
 
@@ -138,7 +138,7 @@ def seat(i, rule):
 
 
 threads = [
-    threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate([p0, p1, p2, p3])
+    threading.Thread(target=seat, args=(i, f), daemon=True) for i, f in enumerate([p1, p2, p3, p4])
 ]
 for x in threads:
     x.start()
@@ -176,7 +176,7 @@ check(
 )
 check(
     "and is back in the main phase after it",
-    any(p.empty and p.turn == "2 P0" and "Sol Ring#" in p.r for p in seen[0]),
+    any(p.empty and p.turn == "2 P1" and "Sol Ring#" in p.r for p in seen[0]),
     show(0),
 )
 z = after(0, lambda a: a[-1] == "hold")
@@ -193,7 +193,7 @@ check(
     show(1),
 )
 
-x = tops(1, "2 P0")
+x = tops(1, "2 P1")
 grizzly = next(k for k, n in enumerate(x) if n.startswith("Grizzly"))
 elvish = next(k for k, n in enumerate(x) if n.startswith("Elvish"))
 check(
@@ -210,20 +210,20 @@ check(
 
 check(
     "ignore lasts into later turns",
-    not has(tops(1, "3 P0"), "Runeclaw") and has(tops(3, "3 P0"), "Runeclaw"),
+    not has(tops(1, "3 P1"), "Runeclaw") and has(tops(3, "3 P1"), "Runeclaw"),
     show(1),
 )
 check(
     "what is ignored is listed",
-    any("You ignore: " in p.r and "Runeclaw Bear" in p.r for p in seen[1] if p.turn == "3 P1"),
+    any("You ignore: " in p.r and "Runeclaw Bear" in p.r for p in seen[1] if p.turn == "3 P2"),
     show(1),
 )
-check("unignore works", has(tops(1, "4 P0"), "Runeclaw"), show(1))
+check("unignore works", has(tops(1, "4 P1"), "Runeclaw"), show(1))
 
 z = after(2, lambda a: a == ["nextturn"])
 check(
     "nextturn passes until the player's own next turn, even with a usable answer",
-    z.turn == "2 P2" and any("Swan Song" in p.r for p in seen[2] if p.turn == "2 P0"),
+    z.turn == "2 P3" and any("Swan Song" in p.r for p in seen[2] if p.turn == "2 P1"),
     show(2),
 )
 check("and shows what was missed", "Thassa's Oracle" in z.r, z.r)
@@ -235,22 +235,24 @@ check(
 z = [p.r for i in range(4) for p in seen[i] if p.prio and '  say "TEXT" = speak' not in p.last]
 check("every priority prompt offers to speak", not z, z[:1])
 z = after(3, lambda a: a == ["nextturn"])
-check("saying something there ends nextturn", z.turn == "2 P1" and z.prio, show(3))
+check("saying something there ends nextturn", z.turn == "2 P2" and z.prio, show(3))
 
 
 def upkeeps(i):
     return {
-        p.turn for p in seen[i] if "Upkeep" in p.phase and not p.turn.endswith(f"P{i}") and p.empty
+        p.turn
+        for p in seen[i]
+        if "Upkeep" in p.phase and not p.turn.endswith(f"P{i + 1}") and p.empty
     }
 
 
 check("opponents' upkeeps are skipped", not any(upkeeps(i) for i in (1, 2, 3)), show(1))
-check("upkeep:on asks there", {"2 P1", "2 P2", "2 P3"} <= upkeeps(0), show(0))
+check("upkeep:on asks there", {"2 P2", "2 P3", "2 P4"} <= upkeeps(0), show(0))
 log = open(t.out + "/transcript.log").read()
 check("no faults", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
 t.close()
 
-# Nobody has anything but mana abilities. Wall of Roots has five uses, and P0 leaves it alone in P1's turns.
+# Nobody has anything but mana abilities. Wall of Roots has five uses, and P1 leaves it alone in P2's turns.
 L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i in range(4):
     walls = "Wall of Roots;Llanowar Elves;" if i == 0 else "Llanowar Elves;"
@@ -263,7 +265,7 @@ seen = {i: [] for i in range(4)}
 
 def wall(p):
     m = re.search(r"also put a counter.*?: (#\S+) Wall of Roots", p.last)
-    return [m[1]] if p.empty and m and not p.turn.endswith("P1") else None
+    return [m[1]] if p.empty and m and not p.turn.endswith("P2") else None
 
 
 rules = [wall] + [lambda p: None] * 3
@@ -275,12 +277,12 @@ for x in threads:
 z = [(p.turn, p.phase) for p in seen[0] if p.prio]
 check(
     "a mana ability that puts a counter is offered once in every player's turn",
-    [turn for turn, _ in z] == ["2 P0", "2 P1", "2 P2", "2 P3", "3 P0", "3 P1", "3 P2"],
+    [turn for turn, _ in z] == ["2 P1", "2 P2", "2 P3", "2 P4", "3 P1", "3 P2", "3 P3"],
     show(0),
 )
 check(
     "in the own main phase and in opponents' end steps",
-    all(phase.startswith("Main phase" if turn.endswith("P0") else "End") for turn, phase in z),
+    all(phase.startswith("Main phase" if turn.endswith("P1") else "End") for turn, phase in z),
     z,
 )
 check(
@@ -320,21 +322,21 @@ def answered(i, tokens):
 
 
 # What is left of an answer is used at the next priority, and does not wait for a later turn.
-# P1: in P0's end step, P1 makes mana with Wall of Roots and passes in the same answer, once with
-# yield, then with pass, then with nextturn. After the mana nothing is left for P1 there, so the
-# table would pass for P1, but the rest of the answer belongs to that priority and not to P1's turn.
-# P0: two creatures in one answer. In turn 2 the second one waits until the first one's enters
+# P2: in P1's end step, P2 makes mana with Wall of Roots and passes in the same answer, once with
+# yield, then with pass, then with nextturn. After the mana nothing is left for P2 there, so the
+# table would pass for P2, but the rest of the answer belongs to that priority and not to P2's turn.
+# P1: two creatures in one answer. In turn 2 the second one waits until the first one's enters
 # trigger has resolved. In turn 3 a resolve stands between them and must end with the first
-# creature: P0 has drawn an instant by then, so it is asked about the second one's trigger.
+# creature: P1 has drawn an instant by then, so it is asked about the second one's trigger.
 leftovers = iter(["yield", "pass", "nextturn"])
 
 
 def mana_then(p):
     m = re.search(r"also put a counter.*?: (#\S+) Wall of Roots", p.last)
-    if p.empty and m and p.turn.endswith("P0") and (x := next(leftovers, None)):
+    if p.empty and m and p.turn.endswith("P1") and (x := next(leftovers, None)):
         return [m[1], x]
     land = re.search(r"^  (#\d+\.0)  Play land Forest", p.last, re.MULTILINE)
-    if p.empty and land and p.turn.endswith("P1"):
+    if p.empty and land and p.turn.endswith("P2"):
         return [land[1]]
 
 
@@ -343,9 +345,9 @@ def two_creatures(p):
         m = re.search(rf"^  (#\d+\.0)  Cast {name}", p.last, re.MULTILINE)
         return m and m[1]
 
-    if p.empty and p.turn == "2 P0" and code("Elvish Visionary") and code("Grizzly Bears"):
+    if p.empty and p.turn == "2 P1" and code("Elvish Visionary") and code("Grizzly Bears"):
         return [code("Elvish Visionary"), "ok", code("Grizzly Bears"), "ok"]
-    if p.empty and p.turn == "3 P0" and code("Runeclaw Bear") and code("Elvish Visionary"):
+    if p.empty and p.turn == "3 P1" and code("Runeclaw Bear") and code("Elvish Visionary"):
         return [code("Runeclaw Bear"), "ok", "resolve", code("Elvish Visionary"), "ok"]
 
 
@@ -367,13 +369,13 @@ play(
 for x in ("yield", "nextturn"):
     a, z = answered(1, lambda tokens, x=x: tokens[1:] == [x])
     check(
-        f"{x} after a mana ability is used at once, so P1 is asked in its own main phase",
-        z and z.turn == a.turn.replace("P0", "P1") and "Main" in z.phase,
+        f"{x} after a mana ability is used at once, so P2 is asked in its own main phase",
+        z and z.turn == a.turn.replace("P1", "P2") and "Main" in z.phase,
         show(1),
     )
 a, z = answered(1, lambda tokens: tokens[1:] == ["pass"])
 check(
-    "pass after a mana ability is refused at once, and P1 is told",
+    "pass after a mana ability is refused at once, and P2 is told",
     z and z.turn == a.turn and "End" in z.phase and "pass was not used" in z.r,
     show(1),
 )
@@ -385,7 +387,7 @@ check(
 )
 a, z = answered(0, lambda tokens: "resolve" in tokens)
 check(
-    "a resolve between two creatures ends with the first, so P0 is asked about its own trigger",
+    "a resolve between two creatures ends with the first, so P1 is asked about its own trigger",
     z and z.top.startswith("When Elvish Visionary enters"),
     show(0),
 )
@@ -393,7 +395,7 @@ log = open(t.out + "/transcript.log").read()
 check("no faults after leftovers", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
 t.close()
 
-# The others have empty hands and mana abilities that sacrifice or exile. P0 plays one spell after another.
+# The others have empty hands and mana abilities that sacrifice or exile. P1 plays one spell after another.
 BOARDS = [
     ";".join(["Plateau", "Volcanic Island", "Bayou"] * 20),
     "Phyrexian Altar;Phyrexian Tower;Hill Giant;Sol Ring;Spellbook;Runeclaw Bear;Balduvian Bears;Forest Bear",
@@ -404,9 +406,9 @@ ALTAR, CHAIN, KCI = "Phyrexian Altar", "Food Chain", "Krark-Clan Ironworks"
 PLAYS = [  # a spell, its target, and who must be asked: the outlets on offer and the answer, prompt by prompt
     ("Swords to Plowshares", "Runeclaw Bear", {1: [("Phyrexian Altar; Phyrexian Tower", "use")]}),
     # A player whom a spell targets is always asked once, because they could ask to take it back.
-    ("Lightning Bolt", "p1", {1: [("", "pass")]}),
+    ("Lightning Bolt", "p2", {1: [("", "pass")]}),
     ("Manic Vandal", "Sol Ring", {}),
-    # Each opponent loses the creature with the greatest mana value: a Hill Giant, or P3's Blood Vassal.
+    # Each opponent loses the creature with the greatest mana value: a Hill Giant, or P4's Blood Vassal.
     (
         "Flare of Malice",
         None,
@@ -420,7 +422,7 @@ PLAYS = [  # a spell, its target, and who must be asked: the outlets on offer an
     ("Swords to Plowshares", "Grizzly Bears", {2: [(CHAIN, "use")]}),
     ("Swords to Plowshares", "Bear Cub", {2: [(CHAIN, "ignore")]}),
     ("Swords to Plowshares", "Ashcoat Bear", {}),
-    # But it is one where P0 gains from what is there, or makes them sacrifice one of their choice.
+    # But it is one where P1 gains from what is there, or makes them sacrifice one of their choice.
     (
         "Dockside Extortionist",
         "Transmogrant Altar",
@@ -453,7 +455,7 @@ for i, board in enumerate(BOARDS):
 open(state, "w").write("\n".join(L) + "\n")
 t = T(port, state, cls, opts=["-DmaxTurns=2"])
 seen = {i: [] for i in range(4)}
-play = -1  # the number of the spell that P0 has cast last
+play = -1  # the number of the spell that P1 has cast last
 asked = {}  # by play and player: the outlets offered, prompt by prompt
 codes = {}
 
@@ -461,7 +463,7 @@ codes = {}
 def caster(p):
     global play
     codes.update(ids(p.r))
-    if p.empty and p.turn == "2 P0" and play < len(PLAYS) - 1:
+    if p.empty and p.turn == "2 P1" and play < len(PLAYS) - 1:
         play += 1
         spell, aim, _ = PLAYS[play]
         code = re.findall(rf"^  (#\d+\.\d+)  Cast {spell}", p.last, re.MULTILINE)
@@ -491,8 +493,8 @@ def outlet(i):
         answer = want[len(prompts) - 1][1] if len(prompts) <= len(want) else "pass"
         if answer != "use" or not m:
             return ["pass" if answer == "use" else answer]
-        code = m[1].split("; ")[-1 if i == 1 else 0].split()[0]  # P1 has the Tower as the last one
-        return [code, codes[aim], "ok"] if i < 3 else [code]  # P3's sacrifice only themselves
+        code = m[1].split("; ")[-1 if i == 1 else 0].split()[0]  # P2 has the Tower as the last one
+        return [code, codes[aim], "ok"] if i < 3 else [code]  # P4's sacrifice only themselves
 
     return rule
 
@@ -508,21 +510,21 @@ for n, (spell, aim, who) in enumerate(PLAYS):
     want = {i: [offer for offer, _ in prompts] for i, prompts in who.items()}
     got = {i: v for (k, i), v in sorted(asked.items()) if k == n}
     check(f"who is asked, and offered which outlet: {spell}, {aim}", got == want, (got, want))
-lives = re.findall(r"Life: P([12]) \w+ (6\d) > (\d+)", t.game_log())
-want = [("1", "60", "57"), ("2", "60", "62"), ("2", "62", "64")]
+lives = re.findall(r"Life: P([23]) \w+ (6\d) > (\d+)", t.game_log())
+want = [("2", "60", "57"), ("3", "60", "62"), ("3", "62", "64")]
 check("no life from Swords for what was given up", lives == want, lives)
 log = open(t.out + "/transcript.log").read()
 check("no faults here", not re.search("HARNESS|CHECK FAILED|TIMED|ngine error", log))
 t.close()
 
-# P1 and P3 watch every spell from the Lightning Bolt on. P3 has only lands. P2 has a Lotus Petal but does not watch.
+# P2 and P4 watch every spell from the Lightning Bolt on. P4 has only lands. P3 has a Lotus Petal but does not watch.
 BOARDS = [
     ";".join(["Taiga"] * 12) + ";Soul Warden",
     "Lotus Petal;Forest",
     "Lotus Petal;Forest",
     "Forest",
 ]
-SPELLS = [("Lightning Bolt", "p1"), ("Lightning Bolt", "p3"), ("Grizzly Bears",)]
+SPELLS = [("Lightning Bolt", "p2"), ("Lightning Bolt", "p4"), ("Grizzly Bears",)]
 SPELLS += [("Runeclaw Bear",), ("Forest Bear",), ("Balduvian Bears",)]
 L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
 for i, board in enumerate(BOARDS):
@@ -536,14 +538,14 @@ left = iter(SPELLS)
 
 
 def spells(p):
-    if p.empty and p.turn == "2 P0" and (spell := next(left, None)):
+    if p.empty and p.turn == "2 P1" and (spell := next(left, None)):
         code = re.search(rf"^  (#\d+\.\d+)  Cast {spell[0]}", p.last, re.MULTILINE)[1]
         return [code, *spell[1:], "ok"]
 
 
 def watcher(i):
     def rule(p):
-        if p.top.startswith("Lightning Bolt") and once(f"P{i} watches"):
+        if p.top.startswith("Lightning Bolt") and once(f"P{i + 1} watches"):
             return ["watch:on"]
         if p.top.startswith("Forest Bear"):
             return ["watch:off", "pass"]

@@ -69,14 +69,19 @@ threading.Thread(target=stand_in(2).wait).start()  # a killed table that is slow
 again = practice("--seed", "1")
 check("the same seed gives the same hand", hand(again) == hand(first), again)
 
+check(
+    "before the first turn it is turn 0, and nobody is active", "TURN 0 - pregame" in again, again
+)
+
 r = practice("--hand", "Black Lotus")
 check("a card that is not in the deck is refused", "Black Lotus: not in the deck" in r, r)
 
 for line in (
-    "p0hand=Black Lotus",
-    "P0Hand=Black Lotus",
+    "p1hand=Black Lotus",
+    "P1Hand=Black Lotus",
     "humanprecast=Black Lotus",
-    "p0lifehand=Black Lotus",
+    "p1lifehand=Black Lotus",
+    "p0life=5",  # no such seat
 ):
     r = practice("--set", line)
     check("and cannot come in through --set " + line, "not a line --set takes" in r, r)
@@ -84,12 +89,12 @@ for line in (
 r = practice(
     *("--hand", "Thassa's Oracle; Demonic Consultation", "--top", "Gush"),
     *("--play", "Underground Sea; Island; Swamp|Tapped; Snow-Covered Swamp"),
-    *("--set", "p1life=5", "--set", "p1battlefield=Grizzly Bears"),
+    *("--set", "p2life=5", "--set", "p2battlefield=Grizzly Bears"),
 )
 check("the position is on the table", "Swamp#" in r and "Grizzly Bears#" in r, r)
 check("cards enter tapped if asked", re.search(r"(?<!-Covered )Swamp#\d+\[T\]", r), r)
 check("the commander is in the command zone", "command zone: Yuriko" in r, r)
-check("extra lines set the opponents", re.search(r"Opponent1 \| life 5 ", r), r)
+check("extra lines set the opponents", re.search(r"Opponent2 \| life 5 ", r), r)
 r = act(r, cast(r, "Thassa's Oracle"), "ok", "pass")
 r = act(r, cast(r, "Demonic Consultation"), "ok", "=Black Lotus", "pass", "pass")
 check("the line wins", "Me has won" in r, r)
@@ -98,7 +103,7 @@ WIN = "Thassa's Oracle; Demonic Consultation|=Black Lotus"
 
 
 def their_turn(r, stop="STACK"):
-    """Passes until Opponent1 has a spell on the stack, or until the game ends or the next turn starts."""
+    """Passes until Opponent2 has a spell on the stack, or until the game ends or the next turn starts."""
     for _ in range(20):
         if stop in r or "GAME OVER" in r or "TURN 3" in r:
             break
@@ -108,20 +113,20 @@ def their_turn(r, stop="STACK"):
 
 HOLD = ("--play", "Island; Snow-Covered Swamp; Underground Sea", "--hand", "Force of Will; Gush")
 r = their_turn(practice(*HOLD, "--threat", WIN))
-check("Opponent1 tries to win on their turn", "Thassa's Oracle" in r and "active: P1" in r, r)
+check("Opponent2 tries to win on their turn", "Thassa's Oracle" in r and "active: P2" in r, r)
 r = act(r, "pass")
-check("and goes on in response to the trigger", "[P1] Demonic Consultation" in r, r)
+check("and goes on in response to the trigger", "[P2] Demonic Consultation" in r, r)
 r = act(act(r, "pass"), "pass")
-check("and wins if nobody answers", "P1 Opponent1 has won" in r, r)
+check("and wins if nobody answers", "P2 Opponent2 has won" in r, r)
 r = their_turn(practice(*HOLD, "--threat", WIN))
 gush = re.search(r"Gush(#\d+)", r)[1]
 r = their_turn(act(r, cast(r, "Force of Will"), "ok", "ok", gush), "TURN 3")
 check("an answer stops them", "TURN 3" in r and "GAME OVER" not in r, r)
-r = practice("--threat", "Toxic Deluge|2", "--set", "p2battlefield=Grizzly Bears", *HOLD)
+r = practice("--threat", "Toxic Deluge|2", "--set", "p3battlefield=Grizzly Bears", *HOLD)
 r = act(their_turn(r), "pass")
-check("they pay for their own spell", re.search(r"Opponent1 \| life 3[0-7]", r), r)
-r = practice("--threat", WIN, "--set", "p1hand=Wastes", "--set", "p1life=7")
-check("and --set can replace what they hold", re.search(r"Opponent1 \| life 7 \| hand 1 ", r), r)
+check("they pay for their own spell", re.search(r"Opponent2 \| life 3[0-7]", r), r)
+r = practice("--threat", WIN, "--set", "p2hand=Wastes", "--set", "p2life=7")
+check("and --set can replace what they hold", re.search(r"Opponent2 \| life 7 \| hand 1 ", r), r)
 
 START = """--seed 1 --hand "Thassa's Oracle; Demonic Consultation" --play "Underground Sea; Island; Swamp"
 #405.0 ok pass
@@ -181,18 +186,18 @@ with open(ROOT + "/decks/questions/main.txt", "w") as deck:
     cards += ["Sol Ring", "Mana Vault", "Lotus Petal", "Llanowar Elves"]
     print("1 " + "\n1 ".join(cards), file=deck)
 r = practice(
-    *("--hand", "Gifts Ungiven", "--set", "p1battlefield=Island;Island"),
+    *("--hand", "Gifts Ungiven", "--set", "p2battlefield=Island;Island"),
     *("--play", "Smothering Tithe; Mox Diamond; Watery Grave; Birds of Paradise; Island; Island"),
     deck="questions",
 )
 check("no card asks for anything on the way in", "Cast Gifts Ungiven" in r, r)
-r = act(r, cast(r, "Gifts Ungiven"), "p1", "ok", *("=" + card for card in cards[-4:]))
+r = act(r, cast(r, "Gifts Ungiven"), "p2", "ok", *("=" + card for card in cards[-4:]))
 check("an opponent who must pick two cards picks two", len(hand(r)) == 2, r)
 r = act(r, "nextturn")
 check("an opponent with lands does not pay", r.count("Treasure Token#") >= 3, r)
 r = practice(
     *("--hand", "Lotus Petal; Sol Ring", "--play", "Island"),
-    *("--set", "p1battlefield=Dreamtide Whale|Counters:TIME=2"),
+    *("--set", "p2battlefield=Dreamtide Whale|Counters:TIME=2"),
     deck="questions",
 )
 r = act(r, cast(r, "Lotus Petal"))

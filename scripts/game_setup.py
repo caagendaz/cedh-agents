@@ -4,7 +4,7 @@
 GAME is the number of the game, as for draw.py. As the first draw of a league does, it makes the folder for the logs,
 league/ID, if the league has none.
 
-For start.sh --setup, prints seed=SEED, then for each seat from P0 to P3 a line
+For start.sh --setup, prints seed=SEED, then for each seat from P1 to P4 a line
 pilot=ID/DECK model=MODEL guides=yes, or guides=no. On stderr it says who plays and with what memory. Refuses a setup that leaves anything open. examples/setup.toml explains
 the file."""
 
@@ -66,18 +66,20 @@ def read_setup(game):
         or len(seats) != 4
         or not all(isinstance(x, dict) for x in seats)
     ):
-        sys.exit(f"{where}: " + "; ".join([*wrong, "it needs four [[seats]], from P0 to P3"]))
+        sys.exit(f"{where}: " + "; ".join([*wrong, "it needs four [[seats]], from P1 to P4"]))
     for i, entry in enumerate(seats):
-        wrong += [f"P{i} has no {key}" for key in sorted(SEAT_KEYS - entry.keys())]
-        wrong += [f"P{i}: there is no setting {key!r}" for key in sorted(entry.keys() - SEAT_KEYS)]
-        wrong += pilot_faults(LEAGUE, f"P{i}", entry)
+        wrong += [f"P{i + 1} has no {key}" for key in sorted(SEAT_KEYS - entry.keys())]
+        wrong += [
+            f"P{i + 1}: there is no setting {key!r}" for key in sorted(entry.keys() - SEAT_KEYS)
+        ]
+        wrong += pilot_faults(LEAGUE, f"P{i + 1}", entry)
         checks = {
             "model": (r"claude:(opus|sonnet|haiku|fable)", "claude:opus, sonnet, haiku or fable"),
             "memory": ("|".join(MEMORY), "all, own, guides or none"),
         }
         for key, (pattern, meaning) in checks.items():
             if key in entry and not re.fullmatch(pattern, str(entry[key])):
-                wrong.append(f"P{i}: {key} is {entry[key]!r}, not {meaning}")
+                wrong.append(f"P{i + 1}: {key} is {entry[key]!r}, not {meaning}")
     pilots = [str(x["pilot"]) for x in seats if "pilot" in x]
     wrong += [
         f"pilot {x} has two seats" for x in sorted({x for x in pilots if pilots.count(x) > 1})
@@ -111,15 +113,15 @@ def main():
         learned, guides = MEMORY[entry["memory"]]
         if learned and not memory:
             sys.exit(
-                f"P{i}: {pilot} has learned nothing in this league folder. For a new pilot, set memory to guides or none."
+                f"P{i + 1}: {pilot} has learned nothing in this league folder. For a new pilot, set memory to guides or none."
             )
         if memory and not learned:
             sys.exit(
-                f"P{i}: {pilot} has learned something, {', '.join(memory)}. Set memory to all or own, or take a new "
+                f"P{i + 1}: {pilot} has learned something, {', '.join(memory)}. Set memory to all or own, or take a new "
                 "pilot number."
             )
         said.append(
-            f"P{i} {pilot}, {entry['model']}, memory: {', '.join(memory) or 'nothing learned'}, "
+            f"P{i + 1} {pilot}, {entry['model']}, memory: {', '.join(memory) or 'nothing learned'}, "
             f"{'with' if guides else 'without'} guides"
         )
         fields.append(f"pilot={pilot} model={entry['model']} guides={'yes' if guides else 'no'}")

@@ -13,7 +13,7 @@
 | `anthropic`, `openai`, `openrouter`, `gemini-api` | A model behind that API | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `GEMINI_API_KEY` |
 | `ollama`, `openai-compat` | A local or other server with Chat Completions | For `openai-compat`, a `base_url` |
 
-- **Who plays:** `--all SPEC` for every seat, `--seat p0=SPEC` for one, or `--roster FILE`. Copy [pilots.example.toml](pilots.example.toml) to `pilots.toml` for a roster. It gives a pilot to each seat, or with `--by-deck` to each deck. `--seat` comes before `--all`, and `--all` before the roster. `play.py` does not read the models in [league/pilots.txt](#who-the-pilots-are), so name the same ones here if each pilot of your league is to keep its model.
+- **Who plays:** `--all SPEC` for every seat, `--seat p1=SPEC` for one, or `--roster FILE`. Copy [pilots.example.toml](pilots.example.toml) to `pilots.toml` for a roster. It gives a pilot to each seat, or with `--by-deck` to each deck. `--seat` comes before `--all`, and `--all` before the roster. `play.py` does not read the models in [league/pilots.txt](#who-the-pilots-are), so name the same ones here if each pilot of your league is to keep its model.
 - **Settings:** a pilot takes only those that its kind honors. `play.py` refuses any other setting that you give a pilot, such as `effort` for `gemini` or `temperature` for `claude`, and ignores it where it comes from `[defaults]`. `max_budget_usd` is the exception: only `claude` and `openrouter` can hold a pilot to a budget, so it is refused for every other kind, wherever it comes from.
 - **Look first:** `--dry-run` shows what would start for a game that is drawn, and names missing programs and keys. It does not show the `command`, `extra_args` or `env` of a roster, which may hold secrets. `play.py` checks every pilot that could play before it draws the decks or opens a table.
 - **Notebooks:** `--notebooks shared` is the lasting notebook of each [pilot of the league](#who-the-pilots-are), whatever model plays for it. `by-pilot` gives every model its own copy of that in `league/notebooks/by-pilot/`, so that no model learns from the games of another. `ephemeral` is a copy that is gone after the game, to compare models under the same conditions.
@@ -50,7 +50,7 @@ If a pilot stops before GAME OVER, the others wait for it until time is called, 
 The rules follow the [tournament rules of TopDeck.gg](https://topdeck.gg/mtr-ipg-addendum), except where this list says so:
 
 - **Rounds.** The pods are fixed before the first game, so that every two entrants meet equally often. With 16 entrants and 5 rounds that is a round robin: everybody meets everybody else once. Real events pair each round by the standings instead.
-- **Turn order.** P0 takes the first turn, as at every table here. The schedule gives every entrant each place in the turn order equally often, to within one game. Real events seat at random, although [the first seat wins more often than the last](https://topdeck.gg/articles/first-player-adv-silicon-dynasty).
+- **Turn order.** P1 takes the first turn, as at every table here. The schedule gives every entrant each place in the turn order equally often, to within one game. Real events seat at random, although [the first seat wins more often than the last](https://topdeck.gg/articles/first-player-adv-silicon-dynasty).
 - **Points.** 5 for a win, 1 for a draw, 0 for a loss.
 - **Byes.** If the entrants are not a multiple of four, one to three of them sit out each round, and nobody twice before everybody has once. A bye counts as a win.
 - **Ties.** First the points from the games against those with the same points, which real events do not count. Then the win rate of the opponents, each counted as 0.2 at least, as are the three opponents of a bye. Then a lot that the seed draws.
@@ -68,7 +68,7 @@ Every pilot is told what its game decides: which round it is, or that only the w
 1. Once on each machine, do steps 1 and 4 of [the next section](#by-hand-from-claude-code).
 2. Copy [examples/setup.toml](examples/setup.toml) to `league/setups/GAME.toml`, in a folder that you make first, and fill it in:
    - `seed` fixes every opening hand and library.
-   - The four `[[seats]]` are in turn order. The first one is P0, who goes first. Each names its `pilot`, `deck`, `model` and `memory`.
+   - The four `[[seats]]` are in turn order. The first one is P1, who goes first. Each names its `pilot`, `deck`, `model` and `memory`.
 3. Ask Claude Code: "Start the game-orchestrator agent for game 12." Add the table if it is not 1.
 
 **Memory** is what the pilot knows when it sits down. What it has learned is its notebook, every other file in `league/notebooks/pilots/ID/`, such as notes on a matchup, and the note in `league/handover/ID/DECK.md`.
@@ -94,7 +94,7 @@ A pilot that stops before GAME OVER is [sent back](#the-pilot-agent) to the tabl
 4. Before the first game on a machine, have one `pilot` subagent list its tools and stop. It must name `wait`, `act`, `say`, `note`, `table`, `card` and `concede`. Pilots without them read all their files before they find out, which wastes tokens.
 5. Ask Claude Code to start four `pilot` subagents at the same time, one with each prompt and the model named above it. They must run in parallel, because every player waits for the others.
 6. Wait until all four report back. Do not tell them the output folder, because the transcript there shows every hand.
-7. Run `docker compose exec table scripts/finish.sh --pilots M0,M1,M2,M3 TABLE GAME OUT`, with the models of P0 to P3, such as `claude:opus`. Without `--pilots`, the game is missing from `league/pilot_results.csv`.
+7. Run `docker compose exec table scripts/finish.sh --pilots M1,M2,M3,M4 TABLE GAME OUT`, with the models of P1 to P4, such as `claude:opus`. Without `--pilots`, the game is missing from `league/pilot_results.csv`.
 
 If the pilots cannot play, run `docker compose restart table`. That closes all tables without a result. Then start again from `start.sh`. A closed table cannot be reopened, so any restart of the container ends the games in it. Their logs stay in the output folders.
 
@@ -142,7 +142,7 @@ These games were played with the `table/mtg` shell command, before the `pilot` a
 
 These are quoted from the calls for games 39 to 41. For games 36 to 38 they are from memory.
 
-The prompt is [rules/PILOT-PROMPT.txt](rules/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with these changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, primers are gone, and seats are called P0 to P3 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
+The prompt is [rules/PILOT-PROMPT.txt](rules/PILOT-PROMPT.txt). It is the wording from games 39 to 41 with these changes: pilots use the table tools in place of the shell command, file paths are relative to this repository, primers are gone, and seats are called P1 to P4 as on the table, because "seat 1" confused a pilot. The exact prompts for games 1 to 33 were not kept.
 
 ## Up to ten games at once
 

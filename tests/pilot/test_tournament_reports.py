@@ -35,7 +35,7 @@ def write_game(league, game, t, ballots):
         ident, deck = t.entrants[entrant].pilot.split("/")
         seats.append(
             {
-                "seat": f"P{i}",
+                "seat": f"P{i + 1}",
                 "id": ident,
                 "deck": deck,
                 "status": "ok",

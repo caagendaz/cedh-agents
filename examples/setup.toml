@@ -3,7 +3,7 @@
 
 seed = 7 # fixes every opening hand and library. Never tell it to a pilot
 
-# The four seats in turn order: P0, who goes first, then P1, P2 and P3.
+# The four seats in turn order: P1, who goes first, then P2, P3 and P4.
 [[seats]]
 pilot = "pilot-05" # whose memory this is
 deck = "kinnan"

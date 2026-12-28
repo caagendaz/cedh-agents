@@ -554,7 +554,7 @@ final class Decision {
   }
 
   /**
-   * Runs one answer. "p3+" answers this prompt and every next prompt of the same kind; "any3" picks
+   * Runs one answer. "p4+" answers this prompt and every next prompt of the same kind; "any3" picks
    * three listed cards that are not being kept.
    */
   String runAnswer(Input in, List<LegalActions.Act> acts, String t) {
@@ -808,7 +808,7 @@ final class Decision {
           && !inCombat(in, t)) return t + " is not one of the choices.";
       picked = in;
       if (t.startsWith("p")) {
-        Player p = MtgTable.game.getRegisteredPlayers().get(Integer.parseInt(t.substring(1)));
+        Player p = MtgTable.player(Integer.parseInt(t.substring(1)));
         seat.onEdt(() -> in.selectPlayer(p, null));
         return null;
       }
@@ -922,7 +922,7 @@ final class Decision {
                     .orElse("cancel");
   }
 
-  /** "p2x40" stands for p2 forty times, for example to point forty copies at one player. */
+  /** "p3x40" stands for p3 forty times, for example to point forty copies at one player. */
   static List<String> times(List<String> t) {
     List<String> r = new ArrayList<>();
     for (String x : t) {

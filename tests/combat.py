@@ -25,7 +25,7 @@ def check(n, c, x=""):
     print("ok " if c else "BAD", n, "" if c else str(x)[-2500:], flush=True)
 
 
-def p1(r):
+def p2(r):
     d = r.split("--- DECISION")[-1]
     if "block" in d.lower() and "You have priority" not in d and not asked:
         asked.append(d)
@@ -39,7 +39,7 @@ def p1(r):
 
 
 for i in (1, 2, 3):
-    t.opp(i, p1 if i == 1 else passive)
+    t.opp(i, p2 if i == 1 else passive)
 r = t.wait(0)
 attacked = False
 for _ in range(40):
@@ -48,7 +48,7 @@ for _ in range(40):
     d = r.split("--- DECISION")[-1]
     if "declare" in d and not attacked:
         attacked = True
-        a = ["p1"] + re.findall(r"(#\d+) declare", d) + ["ok"]
+        a = ["p2"] + re.findall(r"(#\d+) declare", d) + ["ok"]
     elif "combat damage among" in d:
         a = ["1" if "Gigantosaurus #" in d.split("deals")[0] else "0"]
     elif "Damage to" in d:
@@ -64,10 +64,10 @@ if os.environ.get("V"):
 end = t.game_log()
 t.close()
 check(
-    "P1 blocked every attacker with two creatures", asked and log.count("Grizzly Bears") > 6, asked
+    "P2 blocked every attacker with two creatures", asked and log.count("Grizzly Bears") > 6, asked
 )
 life = re.findall(r"BlueFarm \| life (-?\d+)", log)
-check("only the trampler's 2 extra damage reaches P1", life and life[-1] == "38", life)
+check("only the trampler's 2 extra damage reaches P2", life and life[-1] == "38", life)
 dmg = lambda n: re.findall(n + r" \(\d+\) deals (\d+) damage[^\n]* to Grizzly", end)
 check("damage divided by the player", dmg("Gigantosaurus") == ["8", "2"], end)
 check("deathtouch gives 1 to each", dmg("Gifted Aetherborn") == ["1", "1"], end)

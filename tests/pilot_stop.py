@@ -68,13 +68,13 @@ def check(
 
 server = HTTPServer(("127.0.0.1", 0), PretendTable)
 threading.Thread(target=server.serve_forever, daemon=True).start()
-running, over = "Not your decision; run wait.\n", "GAME OVER\nOUTCOME P0 Kinnan: win\n"
+running, over = "Not your decision; run wait.\n", "GAME OVER\nOUTCOME P1 Kinnan: win\n"
 
 told = check("a pilot stops while others decide", 2, running)
-check("a pilot stops at its own decision", 2, "TURN 3 - active: P1\nYOUR HAND: Opt\n")
+check("a pilot stops at its own decision", 2, "TURN 3 - active: P2\nYOUR HAND: Opt\n")
 check("a pilot stops again", 2, running, before=4)
 check("a pilot stops too often, and concedes", 0, running, before=5, concedes=True)
-check("a rival says the hook's words in table talk", 2, running, said=5 * [f"P1 says: {told}"])
+check("a rival says the hook's words in table talk", 2, running, said=5 * [f"P2 says: {told}"])
 check("the game is over", 0, over)
 check("the game is over for a pilot that was sent back often", 0, over, before=5)
 check("the table was closed, and another game is there", 0, "Unknown token.\n")

@@ -76,8 +76,8 @@ check("a profile beats the defaults", roster.pilots["smart"].wait_ms == 9000)
 check("the defaults fill the rest", roster.pilots["smart"].timeout_s == 100)
 check("an inline table", roster.decks["yuriko"].effort == "high", roster.decks)
 why = refused(resolve_seat_specs, DECKS, PilotChoice(roster))
-check("without [seats] it uses [decks]", "Nobody plays P0 (blue-farm)" in why, why)
-over = {"p0": "ollama:x:1", "P2": "smart"}
+check("without [seats] it uses [decks]", "Nobody plays P1 (blue-farm)" in why, why)
+over = {"p1": "ollama:x:1", "P3": "smart"}
 specs = resolve_seat_specs(DECKS, PilotChoice(roster, "gemini", over))
 got = [x.label for x in specs]
 want = ["ollama:x:1", "gemini", "claude:opus", "gemini"]
@@ -85,25 +85,25 @@ check("a seat comes before all, all before the roster", got == want, got)
 check("the defaults also reach short names", specs[0].wait_ms == 50000, specs[0])
 got = [x.model for x in resolve_seat_specs(DECKS, PilotChoice(roster, "smart"))]
 check("a profile for all", got == ["opus"] * 4, got)
-check("nobody at all", "Nobody plays P0" in refused(resolve_seat_specs, DECKS, PilotChoice()))
+check("nobody at all", "Nobody plays P1" in refused(resolve_seat_specs, DECKS, PilotChoice()))
 
 # --- what could play, before the decks are drawn
-found = possible_specs(PilotChoice(roster, seat_overrides={"p0": "claude"}))
+found = possible_specs(PilotChoice(roster, seat_overrides={"p1": "claude"}))
 got = [(where, x.kind) for where, x in found]
-want = [("P0", "claude"), ("[decks] kinnan", "claude"), ("[decks] yuriko", "codex")]
+want = [("P1", "claude"), ("[decks] kinnan", "claude"), ("[decks] yuriko", "codex")]
 check("by deck, every pilot of [decks] could play", got == want, got)
 got = [where for where, _ in possible_specs(PilotChoice(roster, "claude"))]
-check("but not if all seats are named", got == ["P0", "P1", "P2", "P3"], got)
-check("a seat that nobody could play", "Nobody plays P0" in refused(possible_specs, PilotChoice()))
-partial = RosterConfig.from_dict({"seats": {"p0": "claude"}})
+check("but not if all seats are named", got == ["P1", "P2", "P3", "P4"], got)
+check("a seat that nobody could play", "Nobody plays P1" in refused(possible_specs, PilotChoice()))
+partial = RosterConfig.from_dict({"seats": {"p1": "claude"}})
 why = refused(possible_specs, PilotChoice(partial))
-check("also with [seats]", "Nobody plays P1" in why, why)
+check("also with [seats]", "Nobody plays P2" in why, why)
 
 # --- broken rosters
 for text, wrong in (
-    ("no pilot kind 'smrt'", {"seats": {"p0": "smrt"}}),
+    ("no pilot kind 'smrt'", {"seats": {"p1": "smrt"}}),
     ("no pilot kind 'smrt'", {"pilots": {"a": {"kind": "smrt"}}}),
-    ("no seat 'p4'", {"seats": {"p4": "claude"}}),
+    ("no seat 'p0'", {"seats": {"p0": "claude"}}),
     ("unknown settings: modle", {"pilots": {"a": {"kind": "claude", "modle": "x"}}}),
     ("unknown settings: stated", {"pilots": {"a": {"kind": "claude", "stated": "x"}}}),
     ("needs a kind", {"pilots": {"a": {"model": "x"}}}),

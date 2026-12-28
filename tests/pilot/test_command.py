@@ -39,7 +39,7 @@ def listing():
 before, old = listing(), pilot_folders()
 play = ("--manifest", world.top / "manifest.json", "--roster", ROOT / "pilots.example.toml")
 play += ("--dry-run",)
-done = command_line(*play, "--seat", "p2=agy:a/b", "--wait-ms", "1234")
+done = command_line(*play, "--seat", "p3=agy:a/b", "--wait-ms", "1234")
 check("a dry run", done.returncode == 0 and "Nothing was started" in done.stdout, done)
 for part in ("claude", "codex", "agy:a/b", "openrouter", "--strict-mcp-config", "1234"):
     check(f"a dry run shows {part}", part in done.stdout, done.stdout)
@@ -57,7 +57,7 @@ roster = {
         "b": {"kind": "claude", "extra_args": ["secret-in-extra-args"]},
         "c": {"kind": "codex", "command": ["secret-as-program"], "env": {"A": "secret-in-env"}},
     },
-    "seats": {"p0": "a", "p1": "b", "p2": "c", "p3": "gemini"},
+    "seats": {"p1": "a", "p2": "b", "p3": "c", "p4": "gemini"},
 }
 (world.top / "secrets.json").write_text(json.dumps(roster), "utf-8")
 done = command_line(*play[:2], "--roster", world.top / "secrets.json", "--dry-run")
@@ -76,7 +76,7 @@ sys.path.insert(0, {str(ROOT)!r})
 from pilots.runner import run_game
 from pilots.table import unopened_seats
 seats = unopened_seats({str(world.league)!r} and __import__("pathlib").Path({str(world.league)!r}), "9", 2, "h")
-assert [(x.seat, x.pilot, x.deck_name, x.token, x.port) for x in seats][0] == ("P0", "pilot-01/blue-farm", "BlueFarm", "", 8100), seats
+assert [(x.seat, x.pilot, x.deck_name, x.token, x.port) for x in seats][0] == ("P1", "pilot-01/blue-farm", "BlueFarm", "", 8100), seats
 out = asyncio.run(run_game("9", all_spec="claude", dry_run=True, league_dir={str(world.league)!r}))
 assert [x["deck"] for x in out.plans] == {list(DECKS)!r}, out.plans
 assert "[token]" not in str(out.plans[0]["command"]), out.plans
@@ -96,7 +96,7 @@ for args, part in (
     ((), "name a GAME"),
     (("7", "--manifest", "x"), "leave out GAME"),
     (("--manifest", "x", "--draw"), "not open yet"),
-    (("7", "--seat", "claude"), "p0=SPEC"),
+    (("7", "--seat", "claude"), "p1=SPEC"),
     (("--manifest", world.top / "none.json", "--all", "claude"), "Cannot read the manifest"),
     ((*play, "--seat", "p9=claude"), "no seat 'p9'"),
     ((*play[:2], "--roster", world.top / "bad.toml"), "bad.toml"),

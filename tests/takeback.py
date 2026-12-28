@@ -148,7 +148,7 @@ def play(name, r, *rest):
 F = {}
 
 
-def counterer(name, rest):  # P0 casts NAME on Rhystic, once; then talks per case
+def counterer(name, rest):  # P1 casts NAME on Rhystic, once; then talks per case
     def f(r):
         if "--- TABLE TALK ---" in r and "say agree" in r:
             st["asked"] = r
@@ -175,7 +175,7 @@ def counterer(name, rest):  # P0 casts NAME on Rhystic, once; then talks per cas
             and once("petal")
         ):
             return ("act", re.search(r"(#\d+\.m\d+) Lotus Petal", r)[1], "u")
-        if "STACK" in r or "[P1] Rhystic" in r or "Rhystic Study" in r:
+        if "STACK" in r or "[P2] Rhystic" in r or "Rhystic Study" in r:
             return play(name, r, *rest)
 
     return f
@@ -214,7 +214,7 @@ if case in ("cmdr", "bolt", "land", "key"):
         case
     ]
 
-    def p0(r):
+    def p1(r):
         if "say agree" in r:
             st["asked"] = r
             return ("say", "agree", "ok")
@@ -227,7 +227,7 @@ if case in ("cmdr", "bolt", "land", "key"):
             return ("act", re.search(r"^  (#\d+) Birds", r, re.MULTILINE)[1])
         return play(nm, r, *({"cmdr": ["ok"]}.get(case, ["ok"] if case != "bolt" else [])))
 
-    F = {0: p0, (2 if case in ("cmdr", "land") else 1): asker}
+    F = {0: p1, (2 if case in ("cmdr", "land") else 1): asker}
 if case == "stale":
     F = {0: lambda r: play("Rhystic Study", r, "ok")}
 _c = F.get(0)
@@ -244,7 +244,7 @@ def targeting(r):  # choose the Rhystic spell as target when the engine asks
 
 
 F[0] = targeting
-if case == "nextturn":  # P2 and P3 send nextturn before the spell, then only P2 speaks
+if case == "nextturn":  # P3 and P4 send nextturn before the spell, then only P3 speaks
 
     def passer(i):
         def f(r):
@@ -265,7 +265,7 @@ if case == "respond":
             and key(r, "Swan Song")
             and once("swan")
         ):
-            st["p1"] = r
+            st["p2"] = r
             return ("act", key(r, "Swan Song"))
         d = r.split("--- DECISION")[-1]
         m = re.search(r"^  (s\d+) .*Fierce", d, re.MULTILINE)
@@ -294,7 +294,7 @@ end = time.time() + float(os.environ.get("SEC", "28"))
 while time.time() < end:
     time.sleep(0.5)
     L = open(t.out + "/transcript.log").read() if os.path.exists(t.out + "/transcript.log") else ""
-    if ("TURN 3 - active: P2" if case == "stale" else "TURN 3") in L and (not reply or reply in st):
+    if ("TURN 3 - active: P3" if case == "stale" else "TURN 3") in L and (not reply or reply in st):
         break
 done.set()
 print(open(t.out + "/talk.log").read() if os.path.exists(t.out + "/talk.log") else "no talk")
@@ -334,20 +334,20 @@ if case == "again":
     )
     check("no offer shown", not OFFER.search(st.get("r3", CAN)))
 if case == "stale":
-    check("P1 was asked about the spell", any("STACK" in x and prio(x) for x in R[1]), R[1])
+    check("P2 was asked about the spell", any("STACK" in x and prio(x) for x in R[1]), R[1])
     check(
-        "P1 gets to play their turn",
+        "P2 gets to play their turn",
         any("TURN 3" in x and "Cast Sol Ring" in x and "You have priority" in x for x in R[1]),
         R[1][-3:],
     )
 if case == "nextturn":
 
-    def asked(i):  # after the takeback, in P1's turn
+    def asked(i):  # after the takeback, in P2's turn
         n = next((k for k, x in enumerate(R[i]) if x == ">> act nextturn"), len(R[i]))
         return [x for x in R[i][n + 1 :] if prio(x) and "TURN 2" in x]
 
-    check("P2 spoke, so their nextturn stays ended after the takeback", asked(2), R[2])
-    check("P3 kept quiet, so theirs goes on", "next3" in st and not asked(3), R[3])
+    check("P3 spoke, so their nextturn stays ended after the takeback", asked(2), R[2])
+    check("P4 kept quiet, so theirs goes on", "next3" in st and not asked(3), R[3])
 if case == "respond":
     check("late ask refused", "Nothing was said" in st.get("later", ""), st)
 print(

@@ -11,7 +11,7 @@ from typing import get_args, get_origin, get_type_hints
 from .adapters import ADAPTERS, get_adapter
 from .types import MCP_MODES, NOTEBOOK_MODES, OPTIONS, PilotSpec
 
-SEATS = ("P0", "P1", "P2", "P3")
+SEATS = ("P1", "P2", "P3", "P4")
 
 SPEC_FIELDS = {"kind", *OPTIONS}
 _HINTS = get_type_hints(PilotSpec)
@@ -148,7 +148,7 @@ class RosterConfig:
 
 def seat_name(text: str) -> str:
     if text.upper() not in SEATS:
-        raise ValueError(f"There is no seat {text!r}. The seats are p0 to p3.")
+        raise ValueError(f"There is no seat {text!r}. The seats are p1 to p4.")
     return text.upper()
 
 
@@ -177,7 +177,7 @@ class PilotChoice:
 
 
 def resolve_seat_specs(decks: Sequence[str], choice: PilotChoice) -> list[PilotSpec]:
-    """The pilot of each seat, for the decks of P0 to P3 in that order."""
+    """The pilot of each seat, for the decks of P1 to P4 in that order."""
     specs = []
     for seat, deck in zip(SEATS, decks, strict=True):
         spec = choice.before_the_roster(seat)

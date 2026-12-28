@@ -22,7 +22,7 @@ Do these steps in order. Run each command as it stands here, by itself. If one f
 
 1. **Open the table.** `docker compose exec -T table scripts/start.sh --setup TABLE GAME`
    It prints who plays and with what memory, a folder after `OUT`, and four prompts. The line above each prompt names its seat and model.
-2. **Play.** Call Agent four times in one message, once for each prompt, P0 to P3:
+2. **Play.** Call Agent four times in one message, once for each prompt, P1 to P4:
    - `subagent_type`: `pilot`
    - `prompt`: that prompt, copied exactly, with nothing added. Never give a pilot the `OUT` folder.
    - `model`: what follows `claude:` in the line above the prompt, such as `opus`.

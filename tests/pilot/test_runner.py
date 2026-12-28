@@ -35,7 +35,7 @@ world = World()
 
 
 class Brain:
-    """A model that plays by the book, and tries to read an opponent's notebook in seat P1."""
+    """A model that plays by the book, and tries to read an opponent's notebook in seat P2."""
 
     def __init__(self, spec):
         self.spec = spec
@@ -78,8 +78,8 @@ port = serve(GameTable).server_port
 check("a table answers", runner.check_table_ready("127.0.0.1", port))
 check("something else is no table", not runner.check_table_ready("127.0.0.1", 1))
 before = world.files()
-seats = {f"p{i}": PilotSpec("openai", f"model-{i}", wait_ms=1000) for i in range(4)}
-seats["p3"].max_context_tokens = 250  # so that P3 has to summarize
+seats = {f"p{i + 1}": PilotSpec("openai", f"model-{i}", wait_ms=1000) for i in range(4)}
+seats["p4"].max_context_tokens = 250  # so that P4 has to summarize
 scripts = []
 
 
@@ -103,7 +103,7 @@ outcome = asyncio.run(
     )
 )
 got = [(x.seat, x.status, x.final_reply) for x in outcome.results]
-want = [(f"P{i}", "ok", f"{deck} is done.") for i, deck in enumerate(DECKS)]
+want = [(f"P{i + 1}", "ok", f"{deck} is done.") for i, deck in enumerate(DECKS)]
 check("four pilots play to the end, at the same time", got == want and outcome.ok, outcome)
 for i, deck in enumerate(DECKS):
     mine = world.league / f"notebooks/by-pilot/openai-model-{i}/{PILOTS[i]}.md"
@@ -115,7 +115,7 @@ commands = [x[1] for x in GameTable.asked if x[0] == 1]
 check("the table saw every command", commands == ["wait", "note", "act", "act"], commands)
 check("with the pilot's patience", GameTable.asked[0][3] == "wait_ms=1000", GameTable.asked[0])
 trace = [
-    json.loads(x) for x in (world.top / "game/P1-rog-si.jsonl").read_text("utf-8").splitlines()
+    json.loads(x) for x in (world.top / "game/P2-rog-si.jsonl").read_text("utf-8").splitlines()
 ]
 got = [x for x in trace if x["event"] == "tool" and x["is_error"]]
 good = len(got) == 1 and f"may not read notebooks/pilots/{PILOTS[2]}.md" in got[0]["result"]
@@ -195,7 +195,7 @@ outcome = asyncio.run(
 )
 result = outcome.results[2]
 got = (result.seat, result.deck, result.kind, result.model, result.pilot_label, result.final_reply)
-want = ("P2", "kinnan", "claude", "opus", "claude:opus", "half a game")
+want = ("P3", "kinnan", "claude", "opus", "claude:opus", "half a game")
 check("the runner says who it was", got == want, result)
 check("and hides the token in an error", result.error == "gave up with [token]", result.error)
 

@@ -19,7 +19,7 @@ ok = []
 seen = {i: [] for i in range(4)}
 said = {}
 did = set()
-FIRST, SECOND = "P0 does not attack P1", "P1 and P2 do not attack P0"
+FIRST, SECOND = "P1 does not attack P2", "P2 and P3 do not attack P1"
 
 
 def check(n, c, x=""):
@@ -31,12 +31,12 @@ def once(k):
     return k not in did and not did.add(k)
 
 
-REFUSED = [  # what P0 tries first, and why the table does not take it
-    (("deal=p0", "x"), "to yourself"),
+REFUSED = [  # what P1 tries first, and why the table does not take it
+    (("deal=p1", "x"), "to yourself"),
     (("deal=p7", "x"), "name the players"),
-    (("deal=p1",), "needs its terms"),
-    (("deal=p1", "until=1", "x"), "This is turn 2"),
-    (("deal=p1", "until=99", "x"), "until turn 5 at most"),
+    (("deal=p2",), "needs its terms"),
+    (("deal=p2", "until=1", "x"), "This is turn 2"),
+    (("deal=p2", "until=99", "x"), "until turn 5 at most"),
     (("until=3", "x"), "belongs to a deal"),
 ]
 
@@ -46,7 +46,7 @@ def talk(i, r):
         if FIRST in r:
             return ("agree", "Fine.")
         return ("refuse",) if i == 2 else ("agree",)
-    if i == 3 and "Open offer" in r and once("P3 votes"):
+    if i == 3 and "Open offer" in r and once("P4 votes"):
         said["other"] = t.call(3, "say", "agree")
     return ("nothing",)
 
@@ -64,11 +64,11 @@ def seat(i):
         elif i == 0 and "You have priority" in d and "Cast Opt" in d and once("offers"):
             for words, _ in REFUSED:
                 said[words] = t.call(0, "say", *words)
-            r = t.call(0, "say", "deal=p1", "until=2", FIRST)
+            r = t.call(0, "say", "deal=p2", "until=2", FIRST)
         elif i == 0 and "You have priority" in d and FIRST in d and once("second"):
-            r = t.call(0, "say", "deal=p1,p2", SECOND)
+            r = t.call(0, "say", "deal=p2,p3", SECOND)
         elif i == 0 and "declare Grizzly Bears" in d and once("attack"):
-            r = t.act(0, "p1", re.search(r"(#\d+) declare", d)[1], "ok")
+            r = t.act(0, "p2", re.search(r"(#\d+) declare", d)[1], "ok")
         else:
             r = t.act(i, *(["pass"] if "You have priority" in d else passive(r)))
     said["end", i] = r
@@ -91,36 +91,36 @@ for words, why in REFUSED:
     check(f"say {' '.join(words)} is refused", why in said.get(words, ""), said.get(words))
 check(
     "everyone hears the offer",
-    f'P0 OFFERS P1 A DEAL until the end of turn 2: "{FIRST}". Only P1 decides.' in talks,
+    f'P1 OFFERS P2 A DEAL until the end of turn 2: "{FIRST}". Only P2 decides.' in talks,
     talks,
 )
 offers = [[last(r) for r in seen[i] if "Open offer" in r and FIRST in last(r)] for i in range(4)]
 check(
-    "P1 is asked, and warned that nothing enforces it",
+    "P2 is asked, and warned that nothing enforces it",
     offers[1] and "say agree" in offers[1][0] and "Nothing enforces a deal" in offers[1][0],
     offers[1],
 )
 check("the others are not asked to agree", offers[2] and "say agree" not in offers[2][0], offers[2])
-check("and cannot", "only P1 can answer" in said.get("other", ""), said.get("other"))
+check("and cannot", "only P2 can answer" in said.get("other", ""), said.get("other"))
 check(
     "the deal is recorded",
-    f'DEAL between P0, P1 until the end of turn 2: "{FIRST}".' in talks,
+    f'DEAL between P1, P2 until the end of turn 2: "{FIRST}".' in talks,
     talks,
 )
 MINE = "  Your deal with P{} until the end of turn 2, which any of you can break: "
 prompts = [[last(r) for r in seen[i] if "--- DECISION" in r] for i in range(4)]
 check(
-    "P0 is reminded at priority and in the attack",
-    {("You have priority" in d, "declare Grizzly" in d) for d in prompts[0] if MINE.format(1) in d}
+    "P1 is reminded at priority and in the attack",
+    {("You have priority" in d, "declare Grizzly" in d) for d in prompts[0] if MINE.format(2) in d}
     >= {(True, False), (False, True)},
     prompts[0],
 )
-check("P1 is reminded", any(MINE.format(0) in d for d in prompts[1]), prompts[1])
+check("P2 is reminded", any(MINE.format(1) in d for d in prompts[1]), prompts[1])
 check("the others are not", not any("Your deal" in d for i in (2, 3) for d in prompts[i]))
-check("the table lets P0 break it", re.search(r"BlueFarm \| life 38\b", log), log)
+check("the table lets P1 break it", re.search(r"BlueFarm \| life 38\b", log), log)
 check(
     "everyone hears that it ended",
-    f'DEAL ENDED between P0, P1: "{FIRST}".' in talks,
+    f'DEAL ENDED between P1, P2: "{FIRST}".' in talks,
     talks,
 )
 after = [d for r in seen[1] if "TURN 3" in r for d in [last(r)]]
@@ -128,14 +128,14 @@ check("no reminder after that", after and not any("Your deal" in d for d in afte
 check(
     "a deal with two players needs both",
     "until the end of turn 3" in talks
-    and "NO DEAL: P0's offer of a deal to P1, P2 fails, because P2 did not agree" in talks
-    and f'between P0, P1, P2 until the end of turn 3: "{SECOND}"' not in talks,
+    and "NO DEAL: P1's offer of a deal to P2, P3 fails, because P3 did not agree" in talks
+    and f'between P1, P2, P3 until the end of turn 3: "{SECOND}"' not in talks,
     talks,
 )
 end = [said.get(("end", i), "") for i in range(4)]
 check(
     "GAME OVER lists the deals that were made",
-    all(f'DEALS IN THIS GAME:\n  P0, P1, turns 2 to 2: "{FIRST}"\n' in r for r in end)
+    all(f'DEALS IN THIS GAME:\n  P1, P2, turns 2 to 2: "{FIRST}"\n' in r for r in end)
     and not any(SECOND in r.split("DEALS IN THIS GAME")[-1] for r in end),
     end[0],
 )

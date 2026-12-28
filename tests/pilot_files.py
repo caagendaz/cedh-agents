@@ -102,7 +102,7 @@ for tool in ("Read", "Edit"):
     check(2, tool, "scripts/start.sh")
     check(2, tool, "league/games/game-1/transcript.log")
     check(2, tool, "league/20261225-2238-3f9a/game-0/transcript.log")
-    check(2, tool, "league/pilot-logs/0-20261225-223800/P0-kinnan.jsonl")
+    check(2, tool, "league/pilot-logs/0-20261225-223800/P1-kinnan.jsonl")
     check(2, tool, "gamelogs/leagues/20261225-2238-3f9a/game-0/transcript.log")
     check(2, tool, "gamelogs/leagues/20261225-2238-3f9a/notebooks/pilots/pilot-01/kinnan.md")
     check(2, tool, "records/league/guides/kinnan.md")

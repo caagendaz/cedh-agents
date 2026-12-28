@@ -117,8 +117,8 @@ final class BoardView {
     PhaseHandler ph = MtgTable.game.getPhaseHandler();
     s.append("TURN ")
         .append(PlayerTurn.now().number())
-        .append(" - active: P")
-        .append(MtgTable.seatOf(ph.getPlayerTurn()))
+        .append(
+            ph.getPlayerTurn() == null ? "" : " - active: P" + MtgTable.seatOf(ph.getPlayerTurn()))
         .append(" - ")
         .append(ph.getPhase() == null ? "pregame" : ph.getPhase().nameForUi)
         .append("\n");

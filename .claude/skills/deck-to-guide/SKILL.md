@@ -67,11 +67,11 @@ Then start `decks/NAME/practice.md`, which git ignores, with two lists.
 docker exec practice-NAME scripts/practice.py NAME --hands 20      # only prints 20 opening hands, not those of a game with that seed
 docker exec practice-NAME scripts/practice.py NAME --seed 7        # a game from the opening hand, with mulligans
 docker exec practice-NAME scripts/practice.py NAME --hand "Dark Ritual; Doomsday" --play "Swamp; Island|Tapped" --top "Gush"   # your main phase, with these cards
-docker exec practice-NAME scripts/practice.py NAME --play "Island; Island" --hand "Counterspell" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"   # Opponent1 tries to win on their next turn
+docker exec practice-NAME scripts/practice.py NAME --play "Island; Island" --hand "Counterspell" --threat "Thassa's Oracle; Demonic Consultation|=Black Lotus"   # Opponent2 tries to win on their next turn
 docker exec practice-NAME table/mtg me act CODE '#54.0' ok         # CODE is at the end of the latest prompt
 ```
 
-`--graveyard` and `--exile` work like `--hand`. `--set` adds any line of a Forge game state, such as `--set "p1battlefield=Cursed Totem"`, `--set "p2life=20"` or `--set "p0manapool=B B B"`.
+`--graveyard` and `--exile` work like `--hand`. `--set` adds any line of a Forge game state, such as `--set "p2battlefield=Cursed Totem"`, `--set "p3life=20"` or `--set "p1manapool=B B B"`.
 
 A set position can make a line look cheaper or faster than it is:
 
@@ -85,11 +85,11 @@ Read each prompt before you answer it. When your spell or ability has resolved, 
 
 1. **Lines.** Play every win that will be in the guide from its set position, with exactly the mana and cards you will list. For a loop, play one repetition by hand, then use the loop shortcut.
    - Show once how infinite mana wins the game. Other lines can stop when they have the mana.
-   - A loop that empties libraries gets slower with every card. Give each opponent a small one, with `--set "p1library=Wastes;Wastes;Wastes"` and the same for `p2` and `p3`. A loop that makes tokens slows down too: 20 to 40 repetitions are enough to show it.
+   - A loop that empties libraries gets slower with every card. Give each opponent a small one, with `--set "p2library=Wastes;Wastes;Wastes"` and the same for `p3` and `p4`. A loop that makes tokens slows down too: 20 to 40 repetitions are enough to show it.
    - If a line fails, find out whether the claim, your play or the position was wrong before you change the guide.
    - Save each line that works in `decks/NAME/lines.txt`, without your detours. `scripts/practice.py --help` shows the format. Then run `docker exec practice-NAME scripts/practice.py NAME --replay "NAME OF THE LINE"`. It plays the line again and prints PASS only if the line works.
 2. **Answers.** Practice the ways to stop a win from your first list with `--threat`, against at least two different wins: a pair of spells such as Thassa's Oracle with Demonic Consultation, and a permanent such as Underworld Breach or a spell such as Ad Nauseam.
-   - First pass without an answer. If Opponent1 does not win or get what they want, stopping them proves nothing.
+   - First pass without an answer. If Opponent2 does not win or get what they want, stopping them proves nothing.
    - Then answer at each moment you could: before their turn, in response to the first spell, and in response to the next. They cast their next card in response to you when they may, as a good player does, so an answer can be right at one moment and lose at another. Write down which moment works.
    - Your answer opens table talk. Send `table/mtg me say CODE nothing` and go on.
    - Save the answers that work as lines too, without the table talk. They end with `shows TURN 3`, which is your next turn.

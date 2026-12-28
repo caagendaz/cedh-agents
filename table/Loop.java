@@ -66,7 +66,7 @@ final class Loop {
     if (goal != null && value() == null)
       return "Unknown goal '"
           + goal
-          + "'. Use for example p2.library:0, p2.life:0, me.graveyard:60, mana:200, u:50,"
+          + "'. Use for example p3.library:0, p3.life:0, me.graveyard:60, mana:200, u:50,"
           + " storm:40 or 'hand:Card Name'.";
     if (goal != null && met()) return "The goal " + goal + " is already met.";
     body = Decision.times(t.subList(i, t.size()));
@@ -129,7 +129,7 @@ final class Loop {
           if (c.getName().equalsIgnoreCase(n)) return 1;
         return 0;
       }
-      if (!g.matches("((p[0-3]|me)\\.(life|library|hand|graveyard)|mana|storm|[wubrgc]):\\d+"))
+      if (!g.matches("((p[1-4]|me)\\.(life|library|hand|graveyard)|mana|storm|[wubrgc]):\\d+"))
         return null;
       target();
       if (g.startsWith("mana")) return me.getManaPool().totalMana();
@@ -140,8 +140,7 @@ final class Loop {
                 g.charAt(0) == 'c'
                     ? (byte) ManaAtom.COLORLESS
                     : MagicColor.fromName(g.substring(0, 1)));
-      Player p =
-          g.startsWith("me") ? me : MtgTable.game.getRegisteredPlayers().get(g.charAt(1) - '0');
+      Player p = g.startsWith("me") ? me : MtgTable.player(g.charAt(1) - '0');
       String w = g.substring(g.indexOf('.') + 1, g.indexOf(':'));
       return w.equals("life")
           ? p.getLife()

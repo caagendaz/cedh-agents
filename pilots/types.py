@@ -72,7 +72,7 @@ OPTIONS = tuple(x.name for x in fields(PilotSpec) if x.name not in ("kind", "sta
 class SeatAssignment:
     """One seat of a game, as start.sh --json prints it."""
 
-    seat: str  # P0 to P3
+    seat: str  # P1 to P4
     index: int
     pilot: str  # who sits there all league, such as pilot-05/kinnan, whatever model plays for it
     deck: str

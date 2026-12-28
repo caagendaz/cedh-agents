@@ -1,16 +1,16 @@
 # The finish: infinite mana, Tayam, Carrion Feeder and Orcish Bowmasters in the graveyard
---seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|Counters:P1P1=5" --graveyard "Orcish Bowmasters; Forest" --set "p0manapool=B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B"
+--seed 1 --play "Tayam, Luminous Enigma; Carrion Feeder|Counters:P1P1=5" --graveyard "Orcish Bowmasters; Forest" --set "p1manapool=B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B"
 #503.0 b b b #504 #504 #504
 "=Orcish Bowmasters"
-p1 pass
+p2 pass
 #503.0 b b b #501 #504 #504 hold
 #504.0 #501
 pass
 "=Orcish Bowmasters"
-p1 pass
-loop 200 until p1.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p1 pass
+p2 pass
 loop 200 until p2.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p2 pass
 loop 200 until p3.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p3 pass
+loop 200 until p4.life:0 '#503.0' b b b '#501' '#504' '#783' 1 '#504.0' '#501' pass pass "=Orcish Bowmasters" p4 pass
 
 # Marvin with Patrol Signaler and Bloom Tender, Tayam in play
 --seed 1 --play "Marvin, Murderous Mimic; Tayam, Luminous Enigma|SummonSick; Forest; Plains; Bayou; Command Tower" --hand "Patrol Signaler; Bloom Tender"
@@ -42,10 +42,10 @@ shows floating 8G
 #502.m0 #502.0 pass #502.m0 #502.0 pass #502.m0 #502.0 pass
 #501.0 g g g #502 #502 #502
 "=Orcish Bowmasters"
-p1 #498.0 #499 pass pass
-loop 200 until p1.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p1 '#498.0' '#499' pass pass
+p2 #498.0 #499 pass pass
 loop 200 until p2.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p2 '#498.0' '#499' pass pass
 loop 200 until p3.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p3 '#498.0' '#499' pass pass
+loop 200 until p4.life:0 '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#502.m0' '#502.0' pass '#501.0' g g g '#502' '#502' '#502' pass "=Orcish Bowmasters" p4 '#498.0' '#499' pass pass
 
 # Young Wolf, Carrion Feeder, Lion's Eye Diamond and a basic land, with Tayam from the command zone, to the win
 --seed 1 --play "Birds of Paradise; Elvish Mystic; Carrion Feeder; Forest; Bayou; Command Tower" --hand "Young Wolf; Lion's Eye Diamond"
@@ -61,10 +61,10 @@ loop 40 until me.library:0 '#504.0' b b b '#500' '#405' 0 '#405' pass "=Lion's E
 loop 400 until mana:380 '#500.0' '#405' pass pass '#471.0' '#501' '#405' pass '#501.m0' '#504.0' g g g '#500' '#405' 0 '#405' pass "=Lion's Eye Diamond" '#406.m0' ok ok g
 #500.0 #405 pass pass #504.0 g g g #500 #405 0 #405
 "=Orcish Bowmasters"
-p1 #500.0 #491 pass pass
-loop 60 until p1.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p1 '#500.0' '#491' pass pass
+p2 #500.0 #491 pass pass
 loop 60 until p2.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p2 '#500.0' '#491' pass pass
 loop 60 until p3.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p3 '#500.0' '#491' pass pass
+loop 60 until p4.life:0 '#500.0' '#405' pass pass '#504.0' g g g '#500' '#405' 0 '#405' pass "=Orcish Bowmasters" p4 '#500.0' '#491' pass pass
 
 # Hermit Druid with no basic land in the library, then Shifting Woodland as Necrotic Ooze, to the win
 --seed 1 --play "Birds of Paradise; Elvish Mystic; Hermit Druid; Forest; Bayou; Plains; Shifting Woodland"
@@ -84,17 +84,17 @@ loop 6 '#503.m5' '#503.2' w g
 #504.0 b b b #503 #819 #821
 "=Carrion Feeder"
 #504.0 b b b #823 #825 #827
-"=Orcish Bowmasters" p1 pass
+"=Orcish Bowmasters" p2 pass
 #503.m5
 #503.5 pass #504.0 w b g #503 #459 #833
 0 hold
 #492.0 #459
 pass
-"=Orcish Bowmasters" p1 pass
+"=Orcish Bowmasters" p2 pass
 #503.m5
-loop 60 until p1.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p1 pass '#503.m5'
 loop 60 until p2.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p2 pass '#503.m5'
 loop 60 until p3.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p3 pass '#503.m5'
+loop 60 until p4.life:0 '#503.5' pass '#504.0' w b g '#503' '#459' '#833' '#492.0' '#459' pass pass "=Orcish Bowmasters" p4 pass '#503.m5'
 
 # Necrotic Ooze with Patrol Signaler and Bloom Tender in the graveyard
 --seed 1 --play "Forest; Bayou; Command Tower; Birds of Paradise; Necrotic Ooze" --graveyard "Patrol Signaler; Bloom Tender"
@@ -209,7 +209,7 @@ pass
 shows TURN 3
 
 # Answer: Tayam returns Aven Interrupter in response to Ad Nauseam
---seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Aven Interrupter" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Aven Interrupter" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p2battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
 pass
 pass
 pass
@@ -233,7 +233,7 @@ pass
 shows TURN 3
 
 # Answer: Tayam returns Eidolon of Rhetoric in response to a ritual
---seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Eidolon of Rhetoric" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+--seed 1 --play "Tayam, Luminous Enigma|SummonSick; Wall of Roots|SummonSick|Counters:M0M1=3; Bayou; Plains" --graveyard "Eidolon of Rhetoric" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p2battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
 pass
 pass
 pass
@@ -244,7 +244,7 @@ pass
 shows TURN 3
 
 # Answer: Ranger-Captain of Eos sacrificed in response to a ritual
---seed 1 --play "Ranger-Captain of Eos|SummonSick; Plains" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p1battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
+--seed 1 --play "Ranger-Captain of Eos|SummonSick; Plains" --threat "Dark Ritual; Ad Nauseam|ok|ok|ok" --set "p2battlefield=Mana Confluence;Mana Confluence;Mana Confluence"
 pass
 pass
 pass

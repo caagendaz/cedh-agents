@@ -1,17 +1,17 @@
 #!/bin/bash
-# finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/ID, adds the result to league/results.csv and closes the table.
+# finish.sh [--pilots P1,P2,P3,P4] [--pilots-file FILE] TABLE GAME OUT : after GAME OVER, saves the logs to league/ID, adds the result to league/results.csv and closes the table.
 # --pilots names who played for the pilot in each seat, for example the models, and adds the game to league/pilot_results.csv.
 # After start.sh --setup it is not needed: the setup has the models.
 # --pilots-file is a JSON file with more about them. It is kept with the logs as pilots.json.
 . "$(dirname "$0")/env.sh"
-USAGE="usage: finish.sh [--pilots P0,P1,P2,P3] [--pilots-file FILE] TABLE GAME OUT, with the folder that start.sh printed"
+USAGE="usage: finish.sh [--pilots P1,P2,P3,P4] [--pilots-file FILE] TABLE GAME OUT, with the folder that start.sh printed"
 PILOTS="" PILOTS_FILE=""
 while [[ $1 == --* ]]; do
   [ $# -ge 2 ] || fail "$USAGE"
   case $1 in
     --pilots)
       PILOTS=$2
-      [[ $PILOTS =~ ^[^,\"[:cntrl:]]+(,[^,\"[:cntrl:]]+){3}$ ]] || fail "--pilots needs four names with commas between them, and no quotes: P0,P1,P2,P3"
+      [[ $PILOTS =~ ^[^,\"[:cntrl:]]+(,[^,\"[:cntrl:]]+){3}$ ]] || fail "--pilots needs four names with commas between them, and no quotes: P1,P2,P3,P4"
       ;;
     --pilots-file) PILOTS_FILE=$2 ;;
     *) fail "$USAGE" ;;
@@ -41,7 +41,9 @@ cat "$DIR/result.txt"
 echo "faults: $(faults "$DIR/transcript.log")"
 
 RESULTS=$ROOT/league/results.csv PILOT_RESULTS=$ROOT/league/pilot_results.csv
-WINNER=$(sed -nE 's/^OUTCOME (P[0-3] [A-Za-z]+): win.*/\1/p' "$DIR/result.txt")
+# Such as "seat 1 Kinnan". Rows from when the seats were P0 to P3 have "P0 Kinnan", so scripts/seat_numbers.py can tell them apart.
+WINNER=$(sed -nE 's/^OUTCOME P([1-4]) ([A-Za-z]+): win.*/seat \1 \2/p' "$DIR/result.txt")
+grep -q '^OUTCOME P0 ' "$DIR/result.txt" && WINNER=$(sed -nE 's/^OUTCOME (P[0-3] [A-Za-z]+): win.*/\1/p' "$DIR/result.txt")
 grep -q '^Aborted' "$DIR/result.txt" && WINNER=aborted
 TURN=$(head -1 "$DIR/result.txt" | sed -nE 's/.*Turn ([0-9]+).*/\1/p')
 DRAWN=$(grep "^$GAME," "$ROOT/league/seating.csv" | tr -d '\r')
@@ -51,11 +53,11 @@ END=${WINNER:-draw},$TURN,$(cat "$OUT/seed")
 [ -f "$RESULTS" ] || echo "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed" > "$RESULTS"
 grep -q "^$GAME," "$RESULTS" || echo "$DRAWN,$END" >> "$RESULTS"
 if [ -n "$PILOTS" ]; then
-  [ -f "$PILOT_RESULTS" ] || echo "game,p0_pilot,p0_model,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,result,turn,seed" > "$PILOT_RESULTS"
+  [ -f "$PILOT_RESULTS" ] || echo "game,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,p4_pilot,p4_model,result,turn,seed" > "$PILOT_RESULTS"
   if ! grep -q "^$GAME," "$PILOT_RESULTS"; then
-    IFS=, read -r _ P0 P1 P2 P3 _ <<< "$DRAWN"
-    IFS=, read -r M0 M1 M2 M3 <<< "$PILOTS"
-    echo "$GAME,$P0,$M0,$P1,$M1,$P2,$M2,$P3,$M3,$END" >> "$PILOT_RESULTS"
+    IFS=, read -r _ P1 P2 P3 P4 _ <<< "$DRAWN"
+    IFS=, read -r M1 M2 M3 M4 <<< "$PILOTS"
+    echo "$GAME,$P1,$M1,$P2,$M2,$P3,$M3,$P4,$M4,$END" >> "$PILOT_RESULTS"
   fi
 fi
 exec 9>&-

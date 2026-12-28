@@ -57,7 +57,7 @@ for _ in range(40):
         line = next(x for x in d.splitlines() if " declare Grizzly Bears as attacker" in x)
         codes = re.findall(r"#\d+", line)
         seen["codes"] = codes
-        r = t.act(0, "p1", *codes, "ok")
+        r = t.act(0, "p2", *codes, "ok")
         continue
     r = t.act(0, *passive(r))
 first, attack = seen.get("first", ""), seen.get("attack", "")
@@ -99,16 +99,16 @@ combat = next((x for x in blocks.splitlines() if x.startswith("COMBAT: ")), "")
 check(
     "combat counts the attackers of one player",
     re.fullmatch(
-        rf"COMBAT: Grizzly Bears#\d+ 2/2\[T\] -> P1 BlueFarm  \(x{MANY} identical; others: [#\d,]+\.\.\.\); ",
+        rf"COMBAT: Grizzly Bears#\d+ 2/2\[T\] -> P2 BlueFarm  \(x{MANY} identical; others: [#\d,]+\.\.\.\); ",
         combat,
     ),
     combat[:600],
 )
-# P0 has nothing to do in this combat, so the table does not ask it again. The others hear of it in their next prompt.
+# P1 has nothing to do in this combat, so the table does not ask it again. The others hear of it in their next prompt.
 after = next((x[2] for x in t.log if "didn't block" in x[2]), "")
 check(
     "the log counts the lines that differ only by a card's number",
-    re.search(rf"P1 BlueFarm didn't block Grizzly Bears\. \(x{MANY}\)", after),
+    re.search(rf"P2 BlueFarm didn't block Grizzly Bears\. \(x{MANY}\)", after),
     after[:3000],
 )
 check("so the next prompt of the others is short", 0 < len(after) < 12000, len(after))

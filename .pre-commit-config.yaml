@@ -48,19 +48,19 @@ repos:
         name: nobody is drawn for two games at once, and leagues have IDs
         language: python
         entry: python tests/draws.py
-        files: ^(scripts/(draw|league|schedule|standings)\.py|tests/draws\.py|decks/.*)$
+        files: ^(scripts/(draw|league|schedule|seat_numbers|standings)\.py|tests/draws\.py|decks/.*)$
         pass_filenames: false
       - id: game-setup
         name: a game's setup leaves nothing open
         language: python
         entry: python tests/game_setup.py
-        files: ^(scripts/(game_setup|league|schedule|standings)\.py|table/pilot_tools\.py|tests/game_setup\.py|decks/.*|examples/setup\.toml|rules/notebook-template\.md)$
+        files: ^(scripts/(game_setup|league|schedule|seat_numbers|standings)\.py|table/pilot_tools\.py|tests/game_setup\.py|decks/.*|examples/setup\.toml|rules/notebook-template\.md)$
         pass_filenames: false
       - id: tournament
         name: a tournament's pods, standings and elimination follow its file
         language: python
         entry: python tests/tournament.py
-        files: ^(scripts/(tournament|league|schedule|standings)\.py|tests/(tournament|pilot_helpers)\.py|pilots/|decks/.*|examples/tournament\.toml)$
+        files: ^(scripts/(tournament|league|schedule|seat_numbers|standings)\.py|tests/(tournament|pilot_helpers)\.py|pilots/|decks/.*|examples/tournament\.toml)$
         pass_filenames: false
       - id: shorten
         name: the short logs of a game keep what matters
@@ -72,7 +72,7 @@ repos:
         name: games are shared and fetched, and nothing personal is uploaded
         language: python
         entry: python tests/share.py
-        files: ^(scripts/(share|shorten|get_games|tournament_reports)\.py|tests/share\.py|\.gitmodules)$
+        files: ^(scripts/(share|shorten|get_games|seat_numbers|tournament_reports)\.py|tests/share\.py|\.gitmodules)$
         pass_filenames: false
       - id: pilot-files
         name: pilots can open only their own files
@@ -121,6 +121,17 @@ repos:
         language: pygrep
         entry: 'max_turns|TurnResponse|TURNS_AFTER_GAME'
         files: ^(pilots/|scripts/play\.py$)
+      - id: seat-number
+        name: seats are P1 to P4, not P0 to P3
+        language: pygrep
+        entry: '(?<!activeplayer=)\b[pP]0(?![a-zA-Z0-9])|--set "p0|\b[pP]\[0-3\]'
+        exclude: ^(records/|AGENTS\.md$|README\.md$|rules/LEAGUE\.md$|\.pre-commit-config\.yaml$|(scripts|tests)/seat_numbers\.py$|tests/README\.md$|scripts/(finish\.sh|share\.py|practice\.py)$|table/MtgTable\.java$|tests/pilot/test_config\.py$|.*\.state$)
+      - id: seat-numbers
+        name: files with the seats P0 to P3 are still read correctly
+        language: python
+        entry: python tests/seat_numbers.py
+        files: ^(scripts/(seat_numbers|share|standings|get_games|tournament_reports|finish)\.(py|sh)|tests/seat_numbers\.py)$
+        pass_filenames: false
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
