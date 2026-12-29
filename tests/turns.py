@@ -8,7 +8,7 @@ from drv import *
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
-L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]  # P1 began
+L = ["turn=8", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]  # P2 began
 for i in range(4):
     L += [f"p{i}life={3 if i == 1 else 40}", f"p{i}library=" + ";".join(["Island"] * 20)]
     L += [f"p{i}hand=" + ("Time Warp;Time Warp;Lightning Bolt" if i == 0 else "")]
@@ -29,8 +29,8 @@ def check(n, c, x=""):
 def answer(i, r):
     d = r.split("--- DECISION")[-1]
     if "You have priority" not in d:
-        return ["p1"] if i == 0 and re.search(r"^  p1\b", d, re.MULTILINE) else passive(r)
-    for card, target in (("Time Warp", "p0"), ("Lightning Bolt", "p1")):
+        return ["p2"] if i == 0 and re.search(r"^  p2\b", d, re.MULTILINE) else passive(r)
+    for card, target in (("Time Warp", "p1"), ("Lightning Bolt", "p2")):
         if i == 0 and (m := re.search(r"(#\d+\.\d+)  Cast " + card, d)):
             return [m[1], target, "ok"]
     return ["pass"]
@@ -55,26 +55,26 @@ check(
     "the number goes up after each trip around the table",
     begun[-6:]
     == [
-        "Turn 2, extra turn 1 (P0 RogThras)",
-        "Turn 2, extra turn 2 (P0 RogThras)",
-        "Turn 3 (P2 RogSi)",  # P1 went first and is out
-        "Turn 3 (P3 Yuriko)",
-        "Turn 3 (P0 RogThras)",
-        "Turn 4 (P2 RogSi)",
+        "Turn 2, extra turn 1 (P1 RogThras)",
+        "Turn 2, extra turn 2 (P1 RogThras)",
+        "Turn 3 (P3 RogSi)",  # P2 went first and is out
+        "Turn 3 (P4 Yuriko)",
+        "Turn 3 (P1 RogThras)",
+        "Turn 4 (P3 RogSi)",
     ],
     begun,
 )
 heads = {x for r in prompts for x in re.findall(r"^TURN \d+ - active: P\d", r, re.MULTILINE)}
 check(
     "prompts show the same number",
-    {"TURN 2 - active: P0", "TURN 3 - active: P0"}
+    {"TURN 2 - active: P1", "TURN 3 - active: P1"}
     <= heads
-    <= {f"TURN {n} - active: P{p}" for n, p in ((2, 0), (3, 2), (3, 3), (3, 0), (4, 2))},
+    <= {f"TURN {n} - active: P{p}" for n, p in ((2, 1), (3, 3), (3, 4), (3, 1), (4, 3))},
     heads,
 )
 check(
     "a player who was not asked in between sees both extra turns",
-    any(all(f"  Turn 2, extra turn {n} (P0 RogThras)\n" in r for n in (1, 2)) for r in prompts),
+    any(all(f"  Turn 2, extra turn {n} (P1 RogThras)\n" in r for n in (1, 2)) for r in prompts),
     prompts,
 )
 check("so does the result", "Draw by turn limit. Turn 4." in end.get(0, ""), end)

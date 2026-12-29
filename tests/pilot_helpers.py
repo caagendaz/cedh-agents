@@ -139,7 +139,13 @@ def serve(handler):
 def manifest(port=8099, table=1, game="7"):
     """As start.sh --json prints it."""
     seats = [
-        {"seat": f"P{i}", "index": i, "pilot": PILOTS[i], "deck": deck, "name": deck.title()}
+        {
+            "seat": f"P{i + 1}",
+            "index": i + 1,
+            "pilot": PILOTS[i],
+            "deck": deck,
+            "name": deck.title(),
+        }
         for i, deck in enumerate(DECKS)
     ]
     for seat, token in zip(seats, TOKENS):

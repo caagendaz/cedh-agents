@@ -146,7 +146,7 @@ def refuses(what, why, old, new):
     check(f"refuses {what}", code == 2 and why in said, (code, said))
 
 
-RESULTS = {}  # game: the seat that wins, "draw", "aborted", "lost" for a table that fails, or "broken" for an error that nobody expects. Otherwise P1 wins
+RESULTS = {}  # game: the seat that wins, "draw", "aborted", "lost" for a table that fails, or "broken" for an error that nobody expects. Otherwise P2 wins
 started = []
 at_once = [0, 0]  # now, and the most
 
@@ -165,7 +165,7 @@ async def pretend_game(game, **how):
         raise RuntimeError("out of luck")
     seating = (league / "seating.csv").read_text("utf-8").splitlines()
     row = next(x for x in seating if x.split(",")[0] == game)
-    end = f"P{result} Name" if isinstance(result, int) else result
+    end = f"seat {result + 1} Name" if isinstance(result, int) else result
     file = league / "results.csv"
     header = "" if file.is_file() else "game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed\n"
     with file.open("a", encoding="utf-8") as f:
@@ -230,7 +230,7 @@ try:
         started,
     )
     how = dict(started)["0"]
-    got = [how["seat_overrides"][f"p{i}"].label for i in range(4)]
+    got = [how["seat_overrides"][f"p{i + 1}"].label for i in range(4)]
     check(
         "every seat with the model of its entrant",
         got == [t.entrants[e].model for e in first[0]],
@@ -272,7 +272,7 @@ try:
         "Standings after 0 of 2 rounds" in out and len(games) == 4,
         out,
     )
-    check("the draw and the win are shown", "draw" in out and "won by P1" in out, out)
+    check("the draw and the win are shown", "draw" in out and "won by P2" in out, out)
 
     del started[:]
     RESULTS.clear()
@@ -341,7 +341,7 @@ try:
     about = how["8"]["about"][3]
     check(
         "its pilots are told that only the winner plays on",
-        "only its winner plays on" in about and "a draw is a loss for P1, P2 and P3" in about,
+        "only its winner plays on" in about and "a draw is a loss for P2, P3 and P4" in about,
         about,
     )
     check(
@@ -349,7 +349,7 @@ try:
         "the final" in how["12"]["about"][0] and "wins the tournament" in how["12"]["about"][0],
         how["12"],
     )
-    # The winners were P1 of pods 1, 3 and 4, and P0 of pod 2 after its draw: seeds 8, 2, 6 and 5.
+    # The winners were P2 of pods 1, 3 and 4, and P1 of pod 2 after its draw: seeds 8, 2, 6 and 5.
     got = [x.label for x in how["12"]["seat_overrides"].values()]
     want = [t.entrants[ranked[i]].model for i in (1, 4, 5, 7)]
     check("a draw sends the best seed of the pod on", got == want, (got, want))
@@ -388,7 +388,7 @@ try:
     code, out, said = organize("broken", "--play")
     good = code == 1 and "Game 50 was not played. RuntimeError: out of luck" in said
     check("an error that nobody expects is one game not played", good, (code, said))
-    check("and the other games of the round go on", "won by P1" in out, out)
+    check("and the other games of the round go on", "won by P2" in out, out)
     del started[:]
 
     # --- pilots that cannot start

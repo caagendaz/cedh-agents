@@ -104,7 +104,7 @@ for i in 0 1 2 3; do
   NAME=$(pilot_name "${DECKS[$i]}")
   TOKEN=$(openssl rand -hex 8)-$PORT # table/mtg and table/mcp_server.py read the port from it
   TOKENS+=("$TOKEN")
-  SEATS+="${SEATS:+, }P$i $NAME (${DECKS[$i]}, ${PILOTS[$i]%/*})"
+  SEATS+="${SEATS:+, }P$((i + 1)) $NAME (${DECKS[$i]}, ${PILOTS[$i]%/*})"
   DRAWN+=("${PILOTS[$i]}:$NAME:$TOKEN")
 done
 printf '%s\n' "${DRAWN[@]#*/}" > "$OUT/seats" # DECK:NAME:TOKEN. The table removes it once it has read it
@@ -131,14 +131,14 @@ done
 [ -s "$LOG" ] || fail "The table did not open:
 $(tail -20 "$OUT/stdout.txt")"
 
-prompt() { # SEAT
+prompt() { # the place in the arrays, 0 to 3
   local deck=${DECKS[$1]} more='' f
   for f in ${LEARNED[$1]}; do more+=" More of what you have learned is in $f. Read it in full."; done
   if [ "${GUIDES[$1]}" = no ]; then
     more+=" You play without guides. Where LEAGUE.md lists them, skip them." # pilot_files.py knows these words
   fi
   # sed takes the token from a pipe and not from its command line, which others can read.
-  sed -f <(printf '%s\n' "s|{DECK}|$(pilot_name "$deck")|g; s|{FILE}|$deck|g; s|{PILOT}|${PILOTS[$1]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$1|g; s|{TOKEN}|${TOKENS[$1]}|g; s|{SEATS}|$SEATS|g; s|{MORE}|$more|g") \
+  sed -f <(printf '%s\n' "s|{DECK}|$(pilot_name "$deck")|g; s|{FILE}|$deck|g; s|{PILOT}|${PILOTS[$1]}|g; s|{GAME}|$GAME|g; s|{SEAT}|P$(($1 + 1))|g; s|{TOKEN}|${TOKENS[$1]}|g; s|{SEATS}|$SEATS|g; s|{MORE}|$more|g") \
     "$ROOT/rules/PILOT-PROMPT.txt"
 }
 
@@ -155,11 +155,11 @@ table, game, port, out = sys.argv[1:]
 given = sys.stdin.read().split("\0")
 drawn, prompts = given[:4], given[4:8]
 seats = []
-for i, line in enumerate(drawn):
+for i, line in enumerate(drawn, 1):
     pilot, name, token = line.split(":")
     seat = {"seat": f"P{i}", "index": i, "pilot": pilot, "deck": pilot.split("/")[1]}
     seat |= {"name": name, "token": token}
-    seats.append({**seat, "prompt": prompts[i]})
+    seats.append({**seat, "prompt": prompts[i - 1]})
 print(json.dumps({"table": int(table), "game": game, "port": int(port), "out": out, "seats": seats}))
 ' "$TABLE" "$GAME" "$PORT" "$OUT"
   exit
@@ -169,6 +169,6 @@ echo "OUT $OUT"
 for i in 0 1 2 3; do
   MODEL=${MODELS[$i]:-$(awk -v pilot="${PILOTS[$i]}" '$1 == pilot { print $2 }' <(tr -d '\r\357\273\277' < "$ROOT/league/pilots.txt"))}
   echo
-  echo "----- prompt for P$i, ${PILOTS[$i]}, model: ${MODEL:-none given in league/pilots.txt} -----"
+  echo "----- prompt for P$((i + 1)), ${PILOTS[$i]}, model: ${MODEL:-none given in league/pilots.txt} -----"
   prompt "$i"
 done

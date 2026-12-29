@@ -78,9 +78,9 @@ missing = PilotSpec("codex", command=["no-such-program"])
 for text, k in (
     (
         "no-such-program is not installed",
-        {"seat_overrides": {"p0": missing}, "all_spec": "ollama:x"},
+        {"seat_overrides": {"p1": missing}, "all_spec": "ollama:x"},
     ),
-    ("Nobody plays P0", {}),
+    ("Nobody plays P1", {}),
     ("No table answers", {"manifest": manifest(1), "all_spec": "ollama:x"}),
     ("not what start.sh --json prints", {"manifest": {"game": "7"}}),
     ("each with a token", {"manifest": {**manifest(), "seats": []}, "all_spec": "ollama:x"}),
@@ -105,10 +105,10 @@ by_deck = RosterConfig.from_dict(
 for name, k in (
     ("no pilot", {}),
     ("an unknown kind", {"all_spec": "gpt"}),
-    ("a missing program", {"seat_overrides": {"p3": missing}, "all_spec": "ollama:x"}),
+    ("a missing program", {"seat_overrides": {"p4": missing}, "all_spec": "ollama:x"}),
     ("an option that is not supported", {"all_spec": PilotSpec("gemini", effort="high")}),
     ("a budget that nothing holds", {"all_spec": PilotSpec("ollama", "x", max_budget_usd=1)}),
-    ("a seat of [seats] without a pilot", {"roster": RosterConfig(seats={"P0": missing})}),
+    ("a seat of [seats] without a pilot", {"roster": RosterConfig(seats={"P1": missing})}),
     ("any pilot of [decks]", {"roster": by_deck, "by_deck": True}),
     ("a seat that does not exist", {"all_spec": "ollama:x", "seat_overrides": {"p7": "claude"}}),
 ):

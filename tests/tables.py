@@ -56,7 +56,7 @@ def check_short_logs(out, tokens):
     for token in tokens:
         answer(token, "ok")
     prompt = TableClient(tokens[0]).wait()
-    # Something in its hand that P0 can play: a land, or a spell that costs nothing.
+    # Something in its hand that P1 can play: a land, or a spell that costs nothing.
     play = r"^  (#\S+)  ((?:Play land|Cast) ([^\[{\n]+?))(?: \{cost: .*)?$"
     code, label, card = re.search(play, prompt, re.MULTILINE).groups()
     answer(tokens[0], code)
@@ -70,11 +70,11 @@ def check_short_logs(out, tokens):
         check("the transcript of a table can be shortened", not failed, text)
         text = "" if failed else (short / "transcript.log").read_text()
     hands = re.findall(r"^\[.*?\] (P\d) HAND: (.+)", text, re.MULTILINE)
-    check("it shows all four hands", {seat for seat, _ in hands} == {"P0", "P1", "P2", "P3"}, text)
+    check("it shows all four hands", {seat for seat, _ in hands} == {"P1", "P2", "P3", "P4"}, text)
     check("with their cards", hands and card in hands[0][1].split("; "), (card, hands))
     check(
         "why an answer was refused",
-        re.search(r"^\[.*?\] P0 !! 'nonsense' ", text, re.MULTILINE),
+        re.search(r"^\[.*?\] P1 !! 'nonsense' ", text, re.MULTILINE),
         text,
     )
     said = re.findall(r"^\[.*?\] (P\d.*) -> (.*)", text, re.MULTILINE)
@@ -83,7 +83,7 @@ def check_short_logs(out, tokens):
     check(
         "the question before it", len(kept) == 4 and all("keep your hand?" in q for q in kept), said
     )
-    check("and its meaning", ("P0", f"{code} [{label}]") in said, said)
+    check("and its meaning", ("P1", f"{code} [{label}]") in said, said)
 
 
 # The seeds give table 10 the same hands every time.
@@ -121,7 +121,7 @@ for table, (out, tokens) in games.items():
         TableClient(token).note(f"mcp {table} {i}")
         run("table/mtg", token, "note", f"mtg {table} {i}")
     heard = re.findall(r"P(\d) REASON: (\w+) (\d+) (\d)", read(out + "/transcript.log"))
-    want = {(str(i), way, str(table), str(i)) for i in range(4) for way in ("mcp", "mtg")}
+    want = {(str(i + 1), way, str(table), str(i)) for i in range(4) for way in ("mcp", "mtg")}
     check(f"table {table} hears its own four players and no others", set(heard) == want, heard)
 
 out, tokens = games[10]

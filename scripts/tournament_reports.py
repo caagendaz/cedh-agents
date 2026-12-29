@@ -8,6 +8,8 @@ import json
 import re
 from statistics import mean
 
+import seat_numbers
+
 MAX_TEXT = 1400
 CATEGORIES = {
     "reasonable-risk": "Reasonable risk / unlucky outcome",
@@ -132,15 +134,10 @@ def _game_reviews(league, game, tournament, decks):
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         return {}
     results = {}
-    for i, entrant in enumerate(game.seats):
+    for seat, entrant in zip(seat_numbers.in_order(seats) or [], game.seats):
         ident, deck = tournament.entrants[entrant].pilot.split("/")
-        matches = [
-            s for s in seats if isinstance(s, dict) and str(s.get("seat", "")).lower() == f"p{i}"
-        ]
-        if len(matches) == 1:
-            seat = matches[0]
-            if seat.get("id") == ident and seat.get("deck") == deck and seat.get("status") == "ok":
-                results[entrant] = parse_review(seat.get("final_reply"), decks)
+        if seat.get("id") == ident and seat.get("deck") == deck and seat.get("status") == "ok":
+            results[entrant] = parse_review(seat.get("final_reply"), decks)
     return results
 
 

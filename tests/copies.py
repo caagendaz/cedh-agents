@@ -22,7 +22,7 @@ st = f"/tmp/cedh-tests/copies{port}.state"
 open(st, "w").write("\n".join(L) + "\n")
 t = T(port, st, cls, opts=["-DmaxTurns=2"])
 ok = []
-asked = []  # what P1 was asked about each copy
+asked = []  # what P2 was asked about each copy
 did = set()
 
 
@@ -40,7 +40,7 @@ def castable(d, name):
     return m and m[1]
 
 
-def p0(r, d):
+def p1(r, d):
     if "You have priority" in d and "(moves to the next step)" in d:
         for name in ("Divination", "Opt"):
             if (k := castable(d, name)) and once(name):
@@ -48,7 +48,7 @@ def p0(r, d):
     return ["pass"] if "You have priority" in d else passive(r)
 
 
-def p1(r, d):
+def p2(r, d):
     if "ok = keep the target this copy has now" in d:
         asked.append(d)
         if len(asked) == 2:  # the second Flusterstorm: point its first copy at the original
@@ -56,12 +56,12 @@ def p1(r, d):
         return ["ok"] if len(asked) == 1 else ["ok+"]
     if "Select target instant or sorcery" in d:
         return [re.search(r"^  (s\d+) (?:Divination|Opt)", d, re.MULTILINE)[1]]
-    if re.search(r"^  p2 ", d, re.MULTILINE):
-        return ["p2"]
+    if re.search(r"^  p3 ", d, re.MULTILINE):
+        return ["p3"]
     if "You have priority" not in d:
         return passive(r)
     for name in ("Divination", "Opt"):
-        on_top = re.search(r"STACK \(top first\):\n\s+\S+ \[P0\] " + name, r)
+        on_top = re.search(r"STACK \(top first\):\n\s+\S+ \[P1\] " + name, r)
         if on_top and (k := castable(d, "Flusterstorm")) and once("answer " + name):
             return [k]
     if "End step" in r and (k := castable(d, "Brain Freeze")) and once("freeze"):
@@ -78,7 +78,7 @@ def seat(i):
             r = t.call(i, "say", "nothing")
         else:
             d = r.split("--- DECISION")[-1]
-            r = t.act(i, *(p0(r, d) if i == 0 else p1(r, d) if i == 1 else passive(r)))
+            r = t.act(i, *(p1(r, d) if i == 0 else p2(r, d) if i == 1 else passive(r)))
 
 
 threads = [threading.Thread(target=seat, args=(i,), daemon=True) for i in range(4)]
@@ -103,10 +103,10 @@ check(
 check("ok+ keeps the target of the others", "Flusterstorm (copy) - Counter Opt" in log, log)
 check(
     "the prompt names a player as target",
-    any("copy has now: p2 P2 RogSi\n" in d for d in asked),
+    any("copy has now: p3 P3 RogSi\n" in d for d in asked),
     asked[-1:],
 )
-check("all of Brain Freeze hits P2", re.search(r"RogSi \| [^\n]*library 25\b", log), log)
+check("all of Brain Freeze hits P3", re.search(r"RogSi \| [^\n]*library 25\b", log), log)
 check("no faults", not re.search("HARNESS|TIMED|ngine error|CHECK FAILED", log))
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()

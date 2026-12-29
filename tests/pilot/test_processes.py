@@ -50,7 +50,7 @@ def play_with(what, **k):
 
 outcome, _ = play_with("play")
 check("a program plays", (outcome.status, outcome.exit_code) == ("ok", 0), outcome)
-check("its reply", outcome.reply.startswith("my token is [token] é True P1"), outcome)
+check("its reply", outcome.reply.startswith("my token is [token] é True P2"), outcome)
 log = Path(outcome.log_file).read_text("utf-8")
 check("its whole output is in the log", len(log) > 200_000 and TOKENS[1] not in log, log)
 outcome, _ = play_with("fail")

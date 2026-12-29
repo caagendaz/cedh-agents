@@ -24,7 +24,7 @@ for i in range(4):
     L += [f"p{i}life=40", f"p{i}battlefield=Island;Island;Island"]
     L += [f"p{i}library=" + ";".join(["Island"] * 20)]
 L += [f"p{i}hand=" for i in (1, 2, 3)]
-L += ["p0hand=Brainstorm"]  # without a card to play, the table would not ask P0 before turn 3
+L += ["p0hand=Brainstorm"]  # without a card to play, the table would not ask P1 before turn 3
 state = f"/tmp/cedh-tests/scoped{port}.state"
 open(state, "w").write("\n".join(L) + "\n")
 t = T(port, state, cls, opts=["-DmaxTurns=2"], quiet=True)
@@ -84,7 +84,7 @@ r = t.wait(0)
 while "You have priority" not in r:
     r = t.act(0, *passive(r))
 
-# P0 has to answer now, so nobody else has anything to do.
+# P1 has to answer now, so nobody else has anything to do.
 r, s = timed(TableClient("a1", port=port, wait_ms=1000).wait)
 check("wait comes back after the time it was given", "STILL WAITING" in r and 0.9 < s < 10, (s, r))
 url = f"http://127.0.0.1:{port}/a1/wait?wait_ms=1"
@@ -167,7 +167,7 @@ async def limited():
 
 anyio.run(limited)
 log = open(t.out + "/transcript.log").read()
-check("P0 said it", '"Hello."' in log, re.findall("TALK.*", log))
+check("P1 said it", '"Hello."' in log, re.findall("TALK.*", log))
 check("no faults", not re.search("HARNESS|TIMED|ngine error", log))
 print("PASS" if all(ok) else "FAIL", flush=True)
 t.close()

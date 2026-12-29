@@ -44,9 +44,9 @@ def until(t, i, r, *want):
 
 
 def out(t, i, seconds=30):
-    """Whether P0 to P3 see that player i is out, within some seconds."""
+    """Whether P1 to P4 see that player i is out, within some seconds."""
     for _ in range(seconds * 5):
-        if "CONCEDES and leaves" in log(t) and f"P{i} " in log(t).split("CONCEDES")[-2][-40:]:
+        if "CONCEDES and leaves" in log(t) and f"P{i + 1} " in log(t).split("CONCEDES")[-2][-40:]:
             return True
         time.sleep(0.2)
     return False
@@ -72,7 +72,7 @@ r = t.call(0, "act", "ok", code="1234")
 check("the player can do nothing more", "Not used" in r or "GAME OVER" in r, r)
 r = until(t, 1, t.wait(1), "You have priority")
 check("the next player goes on, and has heard it", "GAME OVER" not in r and "DECISION" in r, r)
-check("the table shows who is out", "P0 RogThras - OUT" in t.call(1, "table"), r)
+check("the table shows who is out", "P1 RogThras - OUT" in t.call(1, "table"), r)
 t.call(3, "concede", "")
 r = t.act(1, "nextturn")
 check("a player leaves at their next priority", out(t, 3), log(t))
@@ -81,7 +81,7 @@ for _ in range(20):
     if "GAME OVER" in r:
         break
     r = t.act(1, *passive(r)) if "DECISION" in r else t.wait(1)
-check("the last player left wins", "OUTCOME P1 BlueFarm: win" in r, r)
+check("the last player left wins", "OUTCOME P2 BlueFarm: win" in r, r)
 t.game_log()
 result = open(t.out + "/result.txt").read()
 check("the result says who conceded", result.count(", conceded") == 3, result)
@@ -101,7 +101,7 @@ def cast(r):
 
 t.opp(0, cast)
 r = until(t, 1, t.wait(1), "acrifice")
-check("P1 is asked what to sacrifice", "acrifice" in r, r)
+check("P2 is asked what to sacrifice", "acrifice" in r, r)
 t.call(1, "concede", "")
 check("the choice is made and the player leaves", out(t, 1), log(t))
 check("without a fault", not re.search("HARNESS|TIMED OUT|CHECK FAILED", log(t)), log(t))
@@ -128,10 +128,10 @@ for _ in range(50):
         break
     time.sleep(0.2)
 t.call(1, "concede", "")
-asked = log(t).count("P2 ASKED (")
+asked = log(t).count("P3 ASKED (")
 time.sleep(3)
 check("a vote is open", "PROPOSES A DRAW" in log(t) and "NO DEAL" not in log(t), log(t))
-check("nothing is chosen for them while it is", log(t).count("P2 ASKED (") == asked, log(t))
+check("nothing is chosen for them while it is", log(t).count("P3 ASKED (") == asked, log(t))
 t.quiet = True  # whoever is asked again has nothing to add
 for i, vote in ((2, "refuse"), (3, "agree"), (0, "agree")):  # say waits for the others' votes
     threading.Thread(target=t.call, args=(i, "say", vote), daemon=True).start()
@@ -153,7 +153,7 @@ for v in votes:
 start = time.time()
 while "GAME OVER" not in log(t) and time.time() - start < 60:
     time.sleep(0.5)
-check("a draw goes through without waiting for them", "OUTCOME P0 RogThras: draw" in log(t), log(t))
+check("a draw goes through without waiting for them", "OUTCOME P1 RogThras: draw" in log(t), log(t))
 t.close()
 print("PASS" if all(ok) else "FAIL", flush=True)
 sys.exit(not all(ok))

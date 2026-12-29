@@ -59,7 +59,7 @@ if st == "draw":
     W[0][0].join(60)
     r1 = W[0][1]["r"]
     check(
-        "P1 is asked, with an uncastable FoW",
+        "P2 is asked, with an uncastable FoW",
         re.search(r"cannot pay or target[^\n]*Force of Will", r1),
         r1,
     )
@@ -71,19 +71,19 @@ if st == "draw":
         1,
         "show=Force of Will",
         "draw",
-        'I can stop you, but I can\'t stop P2 next turn. $5 `x` "q"',
+        'I can stop you, but I can\'t stop P3 next turn. $5 `x` "q"',
     )
     if case == "slow":
         B[0].join(20)
         check(
-            "silent players counted, P1 gets decision back",
-            "NO DEAL" in B[1].get("r", "") and "P0, P2, P3 did not agree" in B[1]["r"],
+            "silent players counted, P2 gets decision back",
+            "NO DEAL" in B[1].get("r", "") and "P1, P3, P4 did not agree" in B[1]["r"],
             str(B),
         )
     else:
         [w[0].join(30) for w in (A, W[1], W[2])]
         r0, r2, r3 = A[1]["r"], W[1][1]["r"], W[2][1]["r"]
-        for n, r in (("P0", r0), ("P2", r2), ("P3", r3)):
+        for n, r in (("P1", r0), ("P3", r2), ("P4", r3)):
             check(
                 n + " sees shown card and vote", "SHOWS Force of Will" in r and "Open vote" in r, r
             )
@@ -111,17 +111,17 @@ if st == "draw":
         D = bg(say, 3, "nothing")
         [q[0].join(20) for q in (A, B, C, D) if q is not A]
         r1 = B[1]["r"]
-        check("fails naming both", "P0, P3 did not agree" in r1, r1)
+        check("fails naming both", "P1, P4 did not agree" in r1, r1)
         print(r1)
-        # P1 offers pact to P2;
-        B = bg(say, 1, "pact=p2", "Pact then?")
+        # P2 offers pact to P3;
+        B = bg(say, 1, "pact=p3", "Pact then?")
         A2 = [bg(say, i, "nothing") for i in (0, 3)]
         [q[0].join(20) for q in (A, C, D)]
         x = C[1]["r"]
         print(x[-900:])
-        r = say(2, "pact=p1")
+        r = say(2, "pact=p2")
         check("second offer handled", True)
-        print("P2:", r[-1200:])
+        print("P3:", r[-1200:])
     if case == "time":
         time.sleep(1)
         B[0].join(20)
@@ -135,19 +135,19 @@ elif case == "dead":
     for i in (1, 2, 3):
         W[i - 1]
 
-    def p1(r):
+    def p2(r):
         return ["pass"] if "You have priority" in r else passive(r)
 
     def drive(i):
         r = W[i - 1][1].get("r") or (W[i - 1][0].join() or W[i - 1][1]["r"])
         while "TABLE TALK ---" not in r and "GAME OVER" not in r:
-            r = t.act(i, *p1(r)) if "--- DECISION" in r else t.wait(i)
+            r = t.act(i, *p2(r)) if "--- DECISION" in r else t.wait(i)
         return r
 
     D = {i: bg(drive, i) for i in (1, 2, 3)}
     r = t.act(0, key(r0, card))
     for _ in range(20):
-        if "P3 Yuriko - OUT" in r and "P2 RogSi - OUT" in r and "- DECISION" in r:
+        if "P4 Yuriko - OUT" in r and "P3 RogSi - OUT" in r and "- DECISION" in r:
             break
         d = r.split("--- DECISION")[-1]
         a = (
@@ -160,8 +160,8 @@ elif case == "dead":
             else passive(r)
         )
         r = t.act(0, *a)
-    check("P2 and P3 are out", "P2 RogSi - OUT" in r and "P3 Yuriko - OUT" in r, r)
-    x = t.call(0, "say", "pact=p1", "x")
+    check("P3 and P4 are out", "P3 RogSi - OUT" in r and "P4 Yuriko - OUT" in r, r)
+    x = t.call(0, "say", "pact=p2", "x")
     check("pact refused", "no binding pacts" in x, x)
     A = bg(say, 0, "draw", "draw?")
     [D[i][0].join(20) for i in D]
@@ -174,7 +174,7 @@ elif case == "dead":
     A[0].join(20)
     r = A[1]["r"]
     check(
-        "draw, silent knocked-out P3 does not block it",
+        "draw, silent knocked-out P4 does not block it",
         "Draw by agreement" in r and r.count(": draw") == 4,
         r,
     )
@@ -209,13 +209,13 @@ else:
         )
     elif case == "limit":
         r = t.wait(0)
-        check("told that time is called", "TIME IS CALLED. P0's turn is the last one" in r, r)
+        check("told that time is called", "TIME IS CALLED. P1's turn is the last one" in r, r)
         for _ in range(20):
             if "GAME OVER" in r:
                 break
             r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
         check(
-            "draw at the end of P0's turn",
+            "draw at the end of P1's turn",
             "Draw by time limit. Turn 2" in r and r.count(": draw") == 4,
             r,
         )
@@ -227,11 +227,11 @@ else:
             r = t.act(0, *(["pass"] if "You have priority" in r else passive(r)))
         check(
             "a win in the last player's turn still wins",
-            "Winner: P0 RogThras" in r and "P0 RogThras: win" in r and r.count(": loss") == 3,
+            "Winner: P1 RogThras" in r and "P1 RogThras: win" in r and r.count(": loss") == 3,
             r,
         )
     print(r[:700])
-    print("P1 saw end:", "GAME OVER" in (D[0][0].join(5) or D[0][1].get("r", "")))
+    print("P2 saw end:", "GAME OVER" in (D[0][0].join(5) or D[0][1].get("r", "")))
 print(open(t.out + "/talk.log").read())
 print("HARNESS", [l for l in open(t.out + "/transcript.log") if "HARNESS" in l][:3])
 print(open(t.out + ".log").read().count("Exception"), "exceptions")

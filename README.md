@@ -26,7 +26,7 @@ Instead of the last three commands, `scripts/play.py` plays a whole game. It dra
 
 ```bash
 python3 scripts/play.py --draw --all claude:opus                            # four of the same
-python3 scripts/play.py --draw --all claude:opus --seat p2=codex            # one seat is different
+python3 scripts/play.py --draw --all claude:opus --seat p3=codex            # one seat is different
 python3 scripts/play.py 0 --roster pilots.example.toml --dry-run            # show who would play a game that is drawn
 ```
 
@@ -148,6 +148,7 @@ Without a seed, `start.sh` picks one at random. To repeat an earlier game, copy 
 
 - A win is 5 points. A draw is 1 point for all four players. A loss is 0.
 - A draw needs a yes from all four players. After 80 minutes time is called, and the game is a draw if nobody wins before the active player's turn ends.
+- Seats are 1 to 4, and P1 goes first. The first turn is turn 1. Turn 0 is only what happens before it, such as Gemstone Caverns. Logs of older games call the seats P0 to P3.
 - Turn numbers count trips around the table: turn 3 lasts until everyone has had their third turn.
 - Each pilot keeps its own notebook, and learns only from the games it played. A deck can have [several pilots](PILOTS.md#who-the-pilots-are).
 - Decklists are open. Hands and libraries are hidden. Pilots may read the guides of their opponents' decks.

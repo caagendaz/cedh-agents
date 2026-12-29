@@ -56,14 +56,14 @@ def show(t: Tournament, so_far: Course) -> str:
     cut = f"then the best {t.cut} play on" if t.cut else "which decide it"
     out = [f"Tournament {t.name}: {len(t.entrants)} entrants, {t.rounds} rounds, {cut}."]
     for stage in [*so_far.rounds, *so_far.elimination]:
-        out.append(f"\n{stage.title}, P0 to P3")
+        out.append(f"\n{stage.title}, P1 to P4")
         rows = []
         for game in stage.games:
             end = "not played"
             if game.result is not None:
-                end = "draw" if game.result == DRAWN else f"won by P{game.result}"
+                end = "draw" if game.result == DRAWN else f"won by P{game.result + 1}"
                 if stage in so_far.elimination and game.result == DRAWN:
-                    end = "draw, so P0 plays on"
+                    end = "draw, so P1 plays on"
             who = (t.entrants[e].pilot for e in game.seats)
             rows.append((f"game {game.name}", *who, end))
         out += [f"  {x}" for x in columns(rows)]
@@ -168,7 +168,7 @@ async def play(
                 about=[
                     stage.about + _place(t, stage.board, e) + review_prompt(t) for e in game.seats
                 ],
-                seat_overrides={f"p{i}": specs[e] for i, e in enumerate(game.seats)},
+                seat_overrides={f"p{i + 1}": specs[e] for i, e in enumerate(game.seats)},
                 roster=roster,
                 league_dir=league,
                 **how,

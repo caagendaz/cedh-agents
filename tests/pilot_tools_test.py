@@ -48,7 +48,7 @@ NOT_MINE += ["league/notebooks/pilots/pilot-09/matchups.md"]
 NOT_MINE += [f"league/notebooks/by-pilot/opus/{PILOT}.md", "league/games/game-1/transcript.log"]
 LOGS = "league/20261225-2238-3f9a/game-0"
 NOT_MINE += [f"{LOGS}/{x}" for x in ("transcript.log", "game.log", "talk.log")]
-NOT_MINE += ["league/pilot-logs/0-20261225-223800/P0-kinnan.jsonl"]
+NOT_MINE += ["league/pilot-logs/0-20261225-223800/P1-kinnan.jsonl"]
 for name in MINE + NOT_MINE:
     file = TOP / name
     file.parent.mkdir(parents=True, exist_ok=True)
@@ -270,9 +270,9 @@ check("the usual time is not passed on", got == want, got)
 got = [asked(quick.note, "a\nb"), asked(quick.table), asked(quick.card, "Thassa's Oracle")]
 want = [("/tok/note/", "a b"), ("/tok/table/", ""), ("/tok/card/", "Thassa's Oracle")]
 check("note, table and card do not wait", got == want, got)
-deal = {"kind": "deal", "show": ["Opt", "Sol Ring"], "partners": ["p1", "p2"], "until": 3}
+deal = {"kind": "deal", "show": ["Opt", "Sol Ring"], "partners": ["p2", "p3"], "until": 3}
 got = asked(slow.say, "1", "No\nattacks.", **deal)[1]
-want = "show=Opt\nshow=Sol Ring\ndeal=p1,p2\nuntil=3\ntext=No attacks."
+want = "show=Opt\nshow=Sol Ring\ndeal=p2,p3\nuntil=3\ntext=No attacks."
 check("say writes a deal as the table reads it", got == want, got)
 got = [asked(slow.say, "1", x)[1] for x in ("", "Nothing.", "say nothing", "Nothing yet")]
 want = ["nothing"] * 3 + ["text=Nothing yet"]

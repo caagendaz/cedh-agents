@@ -45,7 +45,7 @@ def cast(name):
 blocks = []
 
 
-def p1(r):
+def p2(r):
     d = prompt(r)
     if "to block" not in d or blocks:
         return passive(r)
@@ -63,7 +63,7 @@ def p1(r):
 
 for i in (2, 3):
     t.opp(i, passive)
-t.opp(1, p1)
+t.opp(1, p2)
 
 r = t.act(0, "cancel", "cancel") if "keep your hand" in (r := t.wait(0)) else r
 check("a second cancel does not throw away an unread hand", "would mulligan the hand" in r, r)
@@ -78,8 +78,8 @@ r = until(r, "(moves to the next step)")
 board = t.call(0, "table")
 elves = re.findall(r"Llanowar Elves(#\d+)", board)
 card = ids(board)
-check("a player is named with the seat", "P0 (YOU) RogThras | life" in board, board)
-check("and so are the others", re.search(r"^P1 BlueFarm \| life", board, re.MULTILINE), board)
+check("a player is named with the seat", "P1 (YOU) RogThras | life" in board, board)
+check("and so are the others", re.search(r"^P2 BlueFarm \| life", board, re.MULTILINE), board)
 
 r = t.act(0, cast("Hedron Archive"))
 check("a source that a card forbids is not listed", "Sol Ring" not in prompt(r), r)
@@ -113,21 +113,21 @@ check("none picks no target", "is not a valid answer" not in r, r)
 r = until(r, "(moves to the next step)")
 r = t.act(0, "pass")
 r = until(r, "declare")
-check("the attacked player has a seat", "p1 attack P1 BlueFarm" in prompt(r), r)
+check("the attacked player has a seat", "p2 attack P2 BlueFarm" in prompt(r), r)
 r = t.act(0, "cancel")
 check("cancel does not attack with everything", "nothing to cancel" in r, r)
 check("nothing is declared", "declared so far: nothing" in prompt(r), r)
-r = t.act(0, "p1", card["Serra Angel"], card["Grizzly Bears"])
+r = t.act(0, "p2", card["Serra Angel"], card["Grizzly Bears"])
 check(
     "declared attackers are listed",
-    prompt(r).count("attacks P1 BlueFarm") == 2 and "cancel = take back" in prompt(r),
+    prompt(r).count("attacks P2 BlueFarm") == 2 and "cancel = take back" in prompt(r),
     r,
 )
 r = t.act(0, "cancel")
 check("cancel takes them back", "declared so far: nothing" in prompt(r) and "!!" not in r, r)
-r = t.act(0, "p1", "ok")
+r = t.act(0, "p2", "ok")
 check("a sequence does not attack with nothing", "declared no attackers" in r, r)
-r = until(t.act(0, "p1", card["Serra Angel"], card["Grizzly Bears"], "ok"), "You have priority")
+r = until(t.act(0, "p2", card["Serra Angel"], card["Grizzly Bears"], "ok"), "You have priority")
 if len(blocks) == 7:
     first, flyer, empty, done, _, mine, bear = blocks
     check("a blocker names what it can block", f"can block only {mine}" in prompt(first), first)
@@ -135,7 +135,7 @@ if len(blocks) == 7:
     check("a sequence does not block with nothing", "declared no blockers" in empty, empty)
     check("a block is listed", f"{bear} blocks Grizzly Bears {mine}" in prompt(done), done)
 else:
-    check("P1 was asked to block", False, blocks or r)
+    check("P2 was asked to block", False, blocks or r)
 t.close()
 print("PASS" if all(ok) else "FAIL", flush=True)
 os._exit(0 if all(ok) else 1)

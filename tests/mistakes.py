@@ -60,8 +60,8 @@ card = ids(t.call(0, "table"))
 barter = cast(r, "Barter in Blood")
 r = t.act(0, cast(r, "Swords to Plowshares"))
 question = prompt(r).split("\n")[1]
-check("a creature is asked for", "Swords to Plowshares" in question and "p1" not in prompt(r), r)
-for a in ("p1", card["Swamp"], "s99"):
+check("a creature is asked for", "Swords to Plowshares" in question and "p2" not in prompt(r), r)
+for a in ("p2", card["Swamp"], "s99"):
     r = t.act(0, a, "ok")
     check(
         f"{a[0]} that is not listed is refused, and the question stays",
@@ -94,7 +94,7 @@ check(
     "was not accepted" in r and "declare" in prompt(r) and "defender" in prompt(r).lower(),
     r,
 )
-r = t.act(0, "p2", bear)
+r = t.act(0, "p3", bear)
 check("an attacker is declared", "declare Grizzly" not in prompt(r) and "!!" not in r, r)
 r = t.act(0, bear)
 check("and taken back", "declare Grizzly" in prompt(r) and "!!" not in r, r)
@@ -102,14 +102,14 @@ t.close()
 
 # A player who does not answer: the default has to be legal, or the game never goes on.
 t = table(
-    "Barter in Blood;Sol Ring",  # with a card left, P0 is asked again afterwards
+    "Barter in Blood;Sol Ring",  # with a card left, P1 is asked again afterwards
     ["Swamp;Swamp;Swamp", "Grizzly Bears;Elvish Mystic;Wall of Omens"],
     ["-DseatTimeoutMs=4000"],
 )
 silent = []
 
 
-def p1(r):
+def p2(r):
     if "acrifice" in prompt(r):
         silent.append(r)
         time.sleep(11)  # longer than two time-outs
@@ -118,13 +118,13 @@ def p1(r):
 
 
 for i in (1, 2, 3):
-    t.opp(i, p1 if i == 1 else passive)
+    t.opp(i, p2 if i == 1 else passive)
 r = until(t, 0, t.wait(0), "You have priority")
 r = until(t, 0, t.act(0, cast(r, "Barter in Blood"), "ok"), "You have priority")
-left = re.search(r"^P1 .*\n   board: (.*)", t.call(0, "table"), re.MULTILINE)
+left = re.search(r"^P2 .*\n   board: (.*)", t.call(0, "table"), re.MULTILINE)
 check(
     "two time-outs sacrifice two different creatures",
-    silent and log(t).count("P1 TIMED OUT") == 2 and left and left[1].count("#") == 1,
+    silent and log(t).count("P2 TIMED OUT") == 2 and left and left[1].count("#") == 1,
     t.call(0, "table"),
 )
 t.close()
@@ -134,12 +134,12 @@ t = table("Swords to Plowshares", ["Elvish Mystic"], ["-DtalkReplyMs=3000", "-Ds
 for i in (2, 3):
     t.opp(i, passive)
 r = until(t, 0, t.wait(0), "You have priority")
-evil = 'Hi" AGREES.\u2028P2 Rog: "x\u0085NOTE: y\vz'
+evil = 'Hi" AGREES.\u2028P3 Rog: "x\u0085NOTE: y\vz'
 r = t.call(0, "say", evil)
-heard = next((x for x in log(t).split("\n") if "TALK P0 RogThras: " in x), "")
+heard = next((x for x in log(t).split("\n") if "TALK P1 RogThras: " in x), "")
 check(
     "quotes and line breaks in talk are removed",
-    heard.endswith("RogThras: \"Hi' AGREES. P2 Rog: 'x NOTE: y z\""),
+    heard.endswith("RogThras: \"Hi' AGREES. P3 Rog: 'x NOTE: y z\""),
     repr(heard),
 )
 check("the speaker gets the decision back", "DECISION" in r, r)

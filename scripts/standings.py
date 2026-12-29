@@ -2,10 +2,10 @@
 
 The same file and results always give the same. Needs only the standard library, as schedule.py does."""
 
-import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 
+import seat_numbers
 from schedule import Tournament, _rng, cut_pods, schedule
 
 WIN, DRAW = 5, 1  # points. A bye counts as a win
@@ -23,8 +23,10 @@ class Refused(Exception):
 @dataclass
 class Game:
     name: str  # its number in the league. A game that was aborted is played again under another
-    seats: list[int]  # entrants in turn order, P0 first
-    result: int | None = None  # the seat that won, DRAWN, or None while it is not played
+    seats: list[int]  # entrants in turn order, P1 first
+    result: int | None = (
+        None  # the index in seats of the winner, DRAWN, or None while it is not played
+    )
 
     @property
     def winner(self) -> int | None:
@@ -116,12 +118,12 @@ def _played(t: Tournament, index: int, seats: list[int], results: dict) -> Game:
             f"league/results.csv has other pilots for game {name}: {', '.join(pilots)}. "
             + other_pilots_advice(t, results)
         )
-    won = re.fullmatch(r"P([0-3]) \S+", result)
+    won = seat_numbers.winner(result)
     if not won and result != "draw":
         raise Refused(
             f"league/results.csv: the result of game {name} is {result!r}, not a win or a draw."
         )
-    game.result = int(won[1]) if won else DRAWN
+    game.result = won[0] - 1 if won else DRAWN
     return game
 
 
@@ -191,7 +193,7 @@ def course(t: Tournament, results: dict) -> Course:
         games = [_played(t, index + i, pod, results) for i, pod in enumerate(pods)]
         index += len(pods)
         board = standings(t, rounds) if rounds and all(x.done for x in rounds) else []
-        rounds.append(Stage(f"Round {r}", games, byes, f"{about} P0 takes the first turn.", board))
+        rounds.append(Stage(f"Round {r}", games, byes, f"{about} P1 takes the first turn.", board))
     if not all(x.done for x in rounds):
         return Course(rounds)
     place = {row.entrant: i for i, row in enumerate(standings(t, rounds))}
@@ -202,8 +204,8 @@ def course(t: Tournament, results: dict) -> Course:
         title = "Final" if last else f"Top {len(left)}"
         about = (
             f"This is {'the final' if last else 'an elimination game'} of a tournament: only its winner "
-            f"{'wins the tournament' if last else 'plays on'}. If it is a draw, P0 does, who stood highest after "
-            "the rounds, so a draw is a loss for P1, P2 and P3. P0 takes the first turn."
+            f"{'wins the tournament' if last else 'plays on'}. If it is a draw, P1 does, who stood highest after "
+            "the rounds, so a draw is a loss for P2, P3 and P4. P1 takes the first turn."
         )
         pods = cut_pods(left)
         games = [_played(t, index + i, pod, results) for i, pod in enumerate(pods)]

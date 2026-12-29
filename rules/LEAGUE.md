@@ -6,7 +6,7 @@ Read this with the game brief. You play one deck all through a league. Before ea
 The paths start at the top folder of this repository. DECK is your deck's file name. If your first prompt says that you play without guides, leave out `rules/how-to-play-cedh.md` and every `guide.md`. You cannot open them.
 1. `decks/DECK/main.txt`: your 100 cards.
 2. `rules/how-to-play-cedh.md`: general guide. `decks/DECK/guide.md`: how to win with your deck, mulligans, and how to play against each archetype.
-3. Your notebook, the file that your first prompt names: your own lessons from the games you played. Read it closely. Where it disagrees with the guide, prefer the guide on card facts and your notebook on what happened, and think about why. If your first prompt names more files with what you have learned, read those as closely.
+3. Your notebook, the file that your first prompt names: your own lessons from the games you played. Read it closely. Seats used to be called P0 to P3, so in an older entry P0 may be seat 1 and P3 seat 4. Where it disagrees with the guide, prefer the guide on card facts and your notebook on what happened, and think about why. If your first prompt names more files with what you have learned, read those as closely.
 4. For each opponent in this game, `decks/THEIRS/main.txt` and `decks/THEIRS/guide.md`: their 100 cards and their plan. Both are open in this league. Use them to know what the win looks like, which card is the one to stop, and what answers they can hold. They do not tell you what is in anyone's hand.
 
 All deck guides have the same sections. They give advice against archetypes, not against single decks, because you may meet a deck that nobody has played against. What you learn about one particular deck belongs in your notebook.

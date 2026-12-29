@@ -41,7 +41,7 @@ def check(n, c, x=""):
 
 
 def free(r):
-    """Goes on until the stack is empty and P0 can act."""
+    """Goes on until the stack is empty and P1 can act."""
     while "GAME OVER" not in r and "(moves to the next step)" not in r:
         r = t.act(0, *passive(r))
     return r

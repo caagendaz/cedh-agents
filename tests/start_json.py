@@ -1,5 +1,5 @@
 """start_json.py : start.sh --json, which scripts/play.py reads, and start.sh --setup open table 2 and say who sits where.
-P0 takes the first turn there, whatever the seed.
+P1 takes the first turn there, whatever the seed.
 
 start.sh opens the table itself here, not T from drv.py. It also stops and shows the log if the table does not open.
 It runs in a copy of the repository, because tables.py draws games in league/ at the same time."""
@@ -64,7 +64,7 @@ try:
     seats = said["seats"]
     got = [(x["seat"], x["index"], x["pilot"], x["deck"], x["name"]) for x in seats]
     names = ["BlueFarm", "RogSi", "Kinnan", "Yuriko"]
-    want = [(f"P{i}", i, PILOTS[i], DECKS[i], names[i]) for i in range(4)]
+    want = [(f"P{i + 1}", i + 1, PILOTS[i], DECKS[i], names[i]) for i in range(4)]
     check("the seats", got == want, got)
     tokens = [x["token"] for x in seats]
     good = len(set(tokens)) == 4 and all(x.endswith("-8100") for x in tokens)
@@ -81,7 +81,7 @@ try:
     check("and no other", asked("bad").strip() == "Unknown token.")
     check("the table has removed its copy", not Path(said["out"], "seats").exists())
 
-    # What a tournament relies on: P0 takes the first turn whatever the seed, and a deck may be there twice.
+    # What a tournament relies on: P1 takes the first turn whatever the seed, and a deck may be there twice.
     twice = ["pilot-95/kinnan", "pilot-96/kinnan", "pilot-97/yuriko", "pilot-98/rog-si"]
     with (ROOT / "league/seating.csv").open("a") as f:
         f.write(f"first,{','.join(twice)},\n")
@@ -96,10 +96,10 @@ try:
             Path(json.loads(done.stdout)["out"], "transcript.log") if done.returncode == 0 else None
         )
         found = re.search(
-            r"(P[0-3]) \w+(, you are| is) going first", log.read_text() if log else ""
+            r"(P[1-4]) \w+(, you are| is) going first", log.read_text() if log else ""
         )
         first.append(found[1] if found else done.stderr[-300:])
-    check("P0 takes the first turn with every seed", first == ["P0"] * 3, first)
+    check("P1 takes the first turn with every seed", first == ["P1"] * 3, first)
     names = [x["name"] for x in json.loads(done.stdout)["seats"]] if done.returncode == 0 else []
     check("a deck can sit at a table twice", names[:2] == ["Kinnan", "Kinnan"], names)
 
@@ -137,7 +137,7 @@ try:
     done = script("start.sh", "--setup", "2", "41")
     check("a setup opens the table", done.returncode == 0, done)
     models = ["claude:opus", "claude:fable", "claude:opus", "claude:haiku"]
-    want = [f"P{i}, {exact[i]}, model: {models[i]}" for i in range(4)]
+    want = [f"P{i + 1}, {exact[i]}, model: {models[i]}" for i in range(4)]
     got = [x[17:-6] for x in done.stdout.splitlines() if x.startswith("----- prompt for ")]
     check("with its seats in order and their models", got == want, got)
     prompts = done.stdout.split("----- prompt for ")[1:]

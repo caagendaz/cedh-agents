@@ -41,15 +41,20 @@ public class MtgTable {
   static long seatTimeoutMs = Long.getLong("seatTimeoutMs", 25 * 60_000L);
   static int maxTurns = 1000;
 
-  /** A player's number at the table, 0 to 3. */
+  /** A player's number at the table, 1 to 4. P1 goes first. */
   static int seatOf(Player p) {
-    return MtgTable.game.getRegisteredPlayers().indexOf(p);
+    return MtgTable.game.getRegisteredPlayers().indexOf(p) + 1;
+  }
+
+  /** The player with this number, 1 to 4. */
+  static Player player(int seat) {
+    return MtgTable.game.getRegisteredPlayers().get(seat - 1);
   }
 
   static int seatOf(PlayerView p) {
     for (Player q : MtgTable.game.getRegisteredPlayers())
       if (q.getId() == p.getId()) return seatOf(q);
-    return -1;
+    return 0;
   }
 
   static Deck deck(Path f) throws IOException {
@@ -115,7 +120,7 @@ public class MtgTable {
     int i = 0;
     for (int k = 3; k < a.length; k++) {
       String[] x = a[k].split(":");
-      Seat s = new Seat(i++, x[1]);
+      Seat s = new Seat(++i, x[1]);
       RegisteredPlayer rp =
           RegisteredPlayer.forCommander(
                   deck((x[0].startsWith("/") ? Path.of(x[0]) : dd.resolve(x[0] + "/main.txt"))))
@@ -131,7 +136,7 @@ public class MtgTable {
     r.setAppliedVariants(EnumSet.of(GameType.Commander));
     CountDownLatch done = new CountDownLatch(1);
     hm.setEndGameHook(done::countDown);
-    // For test positions only. Never set for real games.
+    // For test positions only. Never set for real games. Forge calls the players p0 to p3 there.
     if (System.getProperty("devState") != null) {
       List<String> dl = Files.readAllLines(Path.of(System.getProperty("devState")));
       hm.setStartGameHook(() -> {

@@ -68,9 +68,9 @@ def answer(i, r):
         if once("grace"):
             return [key(r, "Angel's Grace")]
         if once("x0"):
-            return [key(r, "Blaze"), "0", "p1", "ok"]
+            return [key(r, "Blaze"), "0", "p2", "ok"]
         if once("x1"):
-            return [key(r, "Blaze"), "1", "p1", "ok"]
+            return [key(r, "Blaze"), "1", "p2", "ok"]
     return ["pass"] if "You have priority" in d else passive(r)
 
 
@@ -99,8 +99,8 @@ check("empty path has no server error", "Unknown token" in raw("/"), raw("/"))
 th = [threading.Thread(target=seat, args=(i,), daemon=True) for i in range(4)]
 [x.start() for x in th]
 [x.join(240) for x in th]
-P0 = [r for r, _ in seen[0]]
-mains = [r for r in P0 if "Blaze" in last(r) and "(moves to the next step)" in last(r)]
+P1 = [r for r, _ in seen[0]]
+mains = [r for r in P1 if "Blaze" in last(r) and "(moves to the next step)" in last(r)]
 m = mains[0] if mains else ""
 ban = next((l for l in m.split("\n") if "You cannot cast or activate" in l), "")
 check("forbidden spell is named", "Angel's Grace (Sanctum Prelate)" in ban, m)
@@ -114,20 +114,20 @@ check(
 check("X spell stays castable", re.search(r"#\d+\.\d+  Cast Blaze", m), m)
 check(
     "failed cast says which card forbids it",
-    any("NOTE: Angel's Grace was not cast" in r and "Sanctum Prelate forbids it" in r for r in P0),
-    P0[-1:],
+    any("NOTE: Angel's Grace was not cast" in r and "Sanctum Prelate forbids it" in r for r in P1),
+    P1[-1:],
 )
 check(
     "failed X cast is explained",
-    any("NOTE: Blaze was not cast" in r and "forbids it with this X" in r for r in P0),
-    P0[-2:],
+    any("NOTE: Blaze was not cast" in r and "forbids it with this X" in r for r in P1),
+    P1[-2:],
 )
 check(
     "X that avoids the ban works",
     any(re.search(r"Life: .*BlueFarm.* 40 > 39|40 > 39", r) for v in seen.values() for r, _ in v),
-    P0[-2:],
+    P1[-2:],
 )
-check("a finished cast gives no such note", sum("was not cast" in r for r in P0) == 2, P0)
+check("a finished cast gives no such note", sum("was not cast" in r for r in P1) == 2, P1)
 check(
     "nobody asked when all is forbidden",
     not any(
@@ -135,9 +135,9 @@ check(
         and "You have priority" in last(r)
         and "Sanctum Prelate" in r
         and "(moves to the next step)" in last(r)
-        for r in P0[1:]
+        for r in P1[1:]
     ),
-    P0,
+    P1,
 )
 check("mulligan was taken", "mulligan" in tried)
 check(

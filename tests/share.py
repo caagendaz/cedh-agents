@@ -119,22 +119,22 @@ GIT = """\
 """
 
 TRANSCRIPT = """\
-[   2.4] P0 ASKED (Kinnan)
+[   2.4] P1 ASKED (Kinnan)
     --- TABLE ---
     YOUR HAND: Sol Ring#1, Lim-Dûl's Vault#2
     --- DECISION 1 ---
     Keep your hand?
       ok = Keep
 
-[   3.0] P0 REASON: A fine hand.
-[   3.1] P0 ANSWERED ok
+[   3.0] P1 REASON: A fine hand.
+[   3.1] P1 ANSWERED ok
 [   9.0] GAME OVER Winner: Kinnan Turn 5.
 """
 
 SHORT = """\
-[   2.4] P0 HAND: Sol Ring; Lim-Dûl's Vault
-[   3.0] P0 REASON: A fine hand.
-[   3.1] P0: Keep your hand? -> ok [Keep]
+[   2.4] P1 HAND: Sol Ring; Lim-Dûl's Vault
+[   3.0] P1 REASON: A fine hand.
+[   3.1] P1: Keep your hand? -> ok [Keep]
 [   9.0] GAME OVER Winner: Kinnan Turn 5.
 """
 
@@ -159,14 +159,14 @@ game,seat1,seat2,seat3,seat4,sits_out
 RESULTS = """\
 game,seat1,seat2,seat3,seat4,sits_out,result,turn,seed
 1,pilot-05/winota,pilot-04/yuriko,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,draw,9,22
-0,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,pilot-04/yuriko,pilot-05/winota,P0 Kinnan,5,11
+0,pilot-01/kinnan,pilot-02/sisay,pilot-03/rog-si,pilot-04/yuriko,pilot-05/winota,seat 1 Kinnan,5,11
 """
 
 GAME_2 = "2,pilot-03/rog-si,pilot-01/kinnan,pilot-04/yuriko,pilot-05/winota,pilot-02/sisay,aborted,3,33\n"
 
 # Game 1 was played with play.py, by other models than pilots.txt has.
 PILOT_RESULTS = """\
-game,p0_pilot,p0_model,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,result,turn,seed
+game,p1_pilot,p1_model,p2_pilot,p2_model,p3_pilot,p3_model,p4_pilot,p4_model,result,turn,seed
 1,pilot-05/winota,codex,pilot-04/yuriko,Opus | high,pilot-01/kinnan,ollama:qwen3,pilot-02/sisay,claude:haiku,draw,9,22
 """
 
@@ -178,7 +178,7 @@ PLAYED = {
     "notebooks": "by-pilot",
     "seats": [
         {
-            "seat": "P0",
+            "seat": "P1",
             "deck": "winota",
             "pilot_label": "codex",
             "kind": "codex",
@@ -194,7 +194,7 @@ PLAYED = {
                 "cached_tokens": 700,
                 "cost_usd": 2,
             },
-            "log": "P0-winota.jsonl",
+            "log": "P1-winota.jsonl",
             "id": "pilot-05",
             "settings": {"timeout_s": 7200},
             "notebook": "notebooks/by-pilot/codex/pilot-05/winota.md",
@@ -205,7 +205,7 @@ PLAYED = {
 SHARED = {
     "seats": [
         {
-            "seat": "P0",
+            "seat": "P1",
             "id": "pilot-05",
             "deck": "winota",
             "pilot_label": "codex",
@@ -222,13 +222,13 @@ SHARED = {
 PAGE = f"""\
 # League {ID}
 
-P0 to P3 are the seats. Below each pilot is its model, and its name leads to its notebook.
+P1 to P4 are the seats. Below each pilot is its model, and its name leads to its notebook.
 The logs show every hand.
 The notebooks of single models are in [notebooks/by-pilot](notebooks/by-pilot).
 
-| Game | P0 | P1 | P2 | P3 | Result | Turn | Logs |
+| Game | P1 | P2 | P3 | P4 | Result | Turn | Logs |
 |---|---|---|---|---|---|---|---|
-| 0 | [pilot-01/kinnan](notebooks/pilots/pilot-01/kinnan.md)<br>claude:opus | pilot-02/sisay<br>claude:haiku | pilot-03/rog-si | pilot-04/yuriko<br>claude:haiku | P0 Kinnan won | 5 | [transcript](game-0/transcript.log), [talk](game-0/talk.log), [game log](game-0/game.log), [result](game-0/result.txt), [full transcript](game-0/transcript-full.log.xz) |
+| 0 | [pilot-01/kinnan](notebooks/pilots/pilot-01/kinnan.md)<br>claude:opus | pilot-02/sisay<br>claude:haiku | pilot-03/rog-si | pilot-04/yuriko<br>claude:haiku | P1 Kinnan won | 5 | [transcript](game-0/transcript.log), [talk](game-0/talk.log), [game log](game-0/game.log), [result](game-0/result.txt), [full transcript](game-0/transcript-full.log.xz) |
 | 1 | pilot-05/winota<br>codex | pilot-04/yuriko<br>Opus \\| high | [pilot-01/kinnan](notebooks/pilots/pilot-01/kinnan.md)<br>ollama:qwen3 | pilot-02/sisay<br>claude:haiku | Draw | 9 | [transcript](game-1/transcript.log), [game log](game-1/game.log), [result](game-1/result.txt), [full transcript](game-1/transcript-full.log.xz), [time and tokens](game-1/pilots.json) |
 """
 
@@ -287,6 +287,7 @@ class World:
         source = top / "source"
         for script in (
             "share.py",
+            "seat_numbers.py",
             "shorten.py",
             "get_games.py",
             "tournament_reports.py",
@@ -333,7 +334,7 @@ class World:
         write(saved / "game.log", "TURN: Turn 1 (Kinnan)\nPHASE: a\nPHASE: b\nLAND: c\n")
         write(saved / "result.txt", f"Winner of game {game}\n")
         if talk:
-            write(saved / "talk.log", 'P0 Kinnan: "Hello"\n')
+            write(saved / "talk.log", 'P1 Kinnan: "Hello"\n')
 
     def run(self, script, *args, folder=None):
         command = [sys.executable, f"scripts/{script}", *args]
@@ -390,14 +391,14 @@ def check_share(x):
     write(x.league / "results.csv", RESULTS)
     write(x.league / "notebooks/pilots/pilot-01/kinnan.md", "# pilot-01/kinnan notebook\n")
     write(x.league / "notebooks/by-pilot/codex/pilot-05/winota.md", "# pilot-05/winota notebook\n")
-    write(x.league / "notebooks/ephemeral/1-20261225-233800/p0-winota.md", "for one game\n")
+    write(x.league / "notebooks/ephemeral/1-20261225-233800/p1-winota.md", "for one game\n")
     write(x.league / "notebooks/_template.md", "# {PILOT} notebook\n")
-    write(x.league / "pilot-logs/1-20261225-233800/P0-winota.jsonl", "{}\n")
+    write(x.league / "pilot-logs/1-20261225-233800/P1-winota.jsonl", "{}\n")
     write(x.league / "pilot_results.csv", PILOT_RESULTS)
     x.finish(0)
     x.finish(1, talk=False)
     write(x.league / ID / "game-1/pilots.json", json.dumps(PLAYED))
-    write(x.league / ID / "game-2/transcript.log", "[   2.4] P0 HAND: a game without a result")
+    write(x.league / ID / "game-2/transcript.log", "[   2.4] P1 HAND: a game without a result")
     before = x.branches()
 
     code, text, calls = x.share()
@@ -522,7 +523,7 @@ def check_share(x):
     code, text, calls = x.share()
     where = str(x.league / ID / "game-2")
     check("a game that cannot be shortened is named", code and f"{where}: This" in text, text)
-    x.finish(2, TRANSCRIPT + "[  10.0] P1 REASON: I read /home/someone/notes.txt\n")
+    x.finish(2, TRANSCRIPT + "[  10.0] P2 REASON: I read /home/someone/notes.txt\n")
     code, text, calls = x.share()
     check(
         "a personal path is found", code and "transcript-full.log.xz:11: has a home" in text, text
@@ -649,7 +650,7 @@ def check_tournament_reports(x):
             reply = review | {"interface": "SomeLogin" if private and i == 0 else ""}
             seats.append(
                 {
-                    "seat": f"P{i}",
+                    "seat": f"P{i + 1}",
                     "id": ident,
                     "deck": deck,
                     "status": "ok",

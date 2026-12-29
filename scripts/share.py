@@ -27,6 +27,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import seat_numbers
 from shorten import shorten
 from tournament_reports import public_reports
 
@@ -151,29 +152,39 @@ def page(target, games):
     # check.py names the file if it is not in UTF-8.
     model = models((target / "pilots.txt").read_text(encoding="utf-8", errors="replace"))
     rows, played = read_rows(target / "results.csv"), read_rows(target / "pilot_results.csv")
+    from_zero = [
+        rows[game.name]["game"]
+        for game in games
+        if "OUTCOME P0 " in (game / "result.txt").read_text(encoding="utf-8", errors="replace")
+    ]
+    older = f"In the logs of these games, the seats are P0 to P3 instead: {', '.join(from_zero)}."
     own = "The notebooks of single models are in [notebooks/by-pilot](notebooks/by-pilot)."
     lines = [
         f"# League {target.name}",
         "",
-        "P0 to P3 are the seats. Below each pilot is its model, and its name leads to its notebook.",
+        "P1 to P4 are the seats. Below each pilot is its model, and its name leads to its notebook.",
         "The logs show every hand.",
+        *([older] if from_zero else []),
         *([own] if (target / "notebooks/by-pilot").exists() else []),
         "",
-        "| Game | P0 | P1 | P2 | P3 | Result | Turn | Logs |",
+        "| Game | P1 | P2 | P3 | P4 | Result | Turn | Logs |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for game in games:
         row = rows[game.name]
         seats = []
+        real = seat_numbers.models(played.get(game.name, {}))
         for i in range(4):
             pilot = row[f"seat{i + 1}"]
             notebook = f"notebooks/pilots/{pilot}.md"
             seat = f"[{pilot}]({notebook})" if (target / notebook).exists() else pilot
             # play.py records who really played. Otherwise pilots.txt says who was meant to.
-            who = played.get(game.name, {}).get(f"p{i}_model") or model.get(pilot, "")
+            who = real[i] or model.get(pilot, "")
             who = who.replace("|", "\\|")
             seats.append(f"{seat}<br>{who}".removesuffix("<br>"))
         result = {"draw": "Draw", "aborted": "Aborted"}.get(row["result"], f"{row['result']} won")
+        if won := seat_numbers.winner(row["result"]):
+            result = f"P{won[0]} {won[1]} won"
         logs = [
             f"[{text}]({game.name}/{log})" for log, text in LOGS.items() if (game / log).exists()
         ]

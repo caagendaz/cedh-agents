@@ -46,7 +46,7 @@ def cast(r, name):
 
 
 def free(r):
-    """Goes on until the stack is empty and P0 can act."""
+    """Goes on until the stack is empty and P1 can act."""
     while "GAME OVER" not in r and "(moves to the next step)" not in r:
         r = t.act(0, *passive(r))
     return r
@@ -116,7 +116,7 @@ for _ in range(6):
     else:
         r = t.act(0, "ok")
 stack = re.search(r"STACK[^\n]*\n([^\n]*)", r)
-check("P0 still holds priority", stack and "Coral Merfolk" in stack[1], r)
+check("P1 still holds priority", stack and "Coral Merfolk" in stack[1], r)
 
 r = t.act(0, cast(r, "Redirect"))
 for _ in range(8):

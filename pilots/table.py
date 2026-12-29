@@ -186,7 +186,7 @@ def seat_assignments(manifest: Mapping, host: str = "127.0.0.1") -> list[SeatAss
     """The four seats of an open table."""
     seats = _assignments(manifest, host)
     if tuple(x.seat for x in seats) != SEATS or not all(x.token for x in seats):
-        raise GameError("The manifest needs the seats P0 to P3, each with a token.")
+        raise GameError("The manifest needs the seats P1 to P4, each with a token.")
     return seats
 
 
@@ -205,7 +205,9 @@ def unopened_seats(league_dir: Path, game: str, table: int, host: str) -> list[S
             )
         deck = pilot.split("/")[1]
         name = "".join(x[:1].upper() + x[1:] for x in deck.split("-"))
-        seats.append({"seat": f"P{i}", "index": i, "pilot": pilot, "deck": deck, "name": name})
+        seats.append(
+            {"seat": f"P{i + 1}", "index": i + 1, "pilot": pilot, "deck": deck, "name": name}
+        )
     return _assignments({"table": table, "game": game, "port": 8098 + table, "seats": seats}, host)
 
 

@@ -7,7 +7,7 @@ from drv import *
 
 port = int(sys.argv[1])
 cls = sys.argv[2] if len(sys.argv) > 2 else CP
-# Giant Growth is castable all the time, so P0 could always answer its own spells.
+# Giant Growth is castable all the time, so P1 could always answer its own spells.
 HAND = "Young Wolf;Birds of Paradise;Giant Growth;Opt;Opt;Counterspell;Counterspell;Ethersworn Canonist;Runeclaw Bear;Runeclaw Bear"
 BOARD = ";".join(["Forest"] * 6 + ["Island"] * 8 + ["Plains"] * 2 + ["Grizzly Bears"])
 L = ["turn=5", "activeplayer=p0", "activephase=MAIN1", "removesummoningsickness=true"]
@@ -64,7 +64,7 @@ r = t.act(0, cast(r, "Opt"), "ok", "hold")
 r = t.act(0, cast(r, "Counterspell"), "ok", "ok", "hold")
 check(
     "ok takes the only target there is",
-    "[P0] Counterspell" in r and "!!" not in r,
+    "[P1] Counterspell" in r and "!!" not in r,
     r,
 )
 r = until(r, MAIN)

@@ -81,7 +81,7 @@ TABLE_SPECS = [
         },
         show={"default": []} | _strings("Names of cards in your hand to show to everyone."),
         partners={"default": []}
-        | _strings('Only for a deal: who you offer it to, for example ["p1"].'),
+        | _strings('Only for a deal: who you offer it to, for example ["p2"].'),
         until={
             "default": 0,
             "description": "Only for a deal: the last turn on which it holds.",

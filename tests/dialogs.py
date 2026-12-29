@@ -17,7 +17,7 @@ L[6] = "p0hand=Summoner's Pact;Boros Charm"
 L[7] = (
     "p0library=Birds of Paradise;Elvish Mystic;Llanowar Elves;Fyndhorn Elves;Brainstorm;Brainstorm;Force of Will;Counterspell"
 )
-# Wonder gives P0's creatures flying. The Archetype gives them first strike and takes it from the Archers.
+# Wonder gives P1's creatures flying. The Archetype gives them first strike and takes it from the Archers.
 L[5] += ";Archetype of Courage"
 L += ["p0graveyard=Wonder"]
 L[L.index("p1battlefield=Island")] += ";Elvish Archers"

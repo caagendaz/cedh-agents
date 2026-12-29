@@ -146,7 +146,7 @@ final class Talk {
         return "Nothing was said: there are no binding pacts under the tournament rules, because"
             + " a draw needs a yes from every player. You can still promise something in"
             + " words, or offer a deal, which the table records but does not enforce: say"
-            + " deal=p1 \"TERMS\".";
+            + " deal=p2 \"TERMS\".";
       else if (l.startsWith("until=")) until = l.substring(6);
       else if (l.startsWith("deal=") || l.matches("draw|takeback|agree|refuse|nothing|leave")) {
         if (!kind.isEmpty())
@@ -202,7 +202,7 @@ final class Talk {
           + ". You can still talk.";
     Offer o = null;
     if (!until.isEmpty() && !kind.equals("deal"))
-      return "Nothing was said: until= belongs to a deal, for example: say deal=p1 until="
+      return "Nothing was said: until= belongs to a deal, for example: say deal=p2 until="
           + (PlayerTurn.now().number() + Deal.USUAL)
           + " \"TERMS\".";
     if (kind.equals("draw") || kind.equals("takeback") || kind.equals("deal")) {
@@ -323,8 +323,8 @@ final class Talk {
   /** Fills in the offer of a deal. Returns what is wrong with it, or null. */
   private static String terms(Offer o, String partners, String until, String text) {
     int now = PlayerTurn.now().number();
-    if (!partners.matches("p[0-3](,p[0-3])*"))
-      return "name the players you offer the deal to, for example deal=p1 or deal=p1,p2";
+    if (!partners.matches("p[1-4](,p[1-4])*"))
+      return "name the players you offer the deal to, for example deal=p2 or deal=p2,p3";
     for (String p : partners.split(","))
       for (Seat s : MtgTable.SEATS.values()) if (p.equals("p" + s.idx)) o.need.add(s);
     if (o.need.contains(o.by)) return "you cannot offer a deal to yourself";
